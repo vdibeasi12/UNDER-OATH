@@ -5,6 +5,7 @@
 #include "UOPlayerController.generated.h"
 
 class AUOHUD;
+struct FUODialogue;
 
 /**
  * Owns the flow between the menu and gameplay, and is the one place that
@@ -32,6 +33,18 @@ public:
 	bool HasSaveGame() const;
 	void QuitToDesktop();
 
+	/**
+	 * Starts a conversation from the dialogue library. Returns false if the
+	 * id is unknown, in which case nothing changes.
+	 */
+	bool StartDialogue(FName DialogueId);
+
+	/** Index into the responses currently on screen. */
+	void SelectDialogueResponse(int32 VisibleIndex);
+
+	void EndDialogue();
+	bool IsInDialogue() const { return ActiveDialogue != nullptr; }
+
 	/** Shows a titled line of text on the HUD for Duration seconds. */
 	UFUNCTION(BlueprintCallable, Category = "Under Oath|HUD")
 	void ShowMessage(const FText& Title, const FText& Body, float Duration = 8.0f);
@@ -44,6 +57,14 @@ private:
 	void ShowMenuInternal(bool bPauseMode);
 	void RefreshObjective(bool bForce);
 	void RefreshPrompt();
+	void PresentDialogueNode(FName NodeId);
+	void ReleasePawnInput();
+
+	/** Points into the dialogue library, which outlives any conversation. */
+	const FUODialogue* ActiveDialogue = nullptr;
+	FName ActiveDialogueNode;
+	/** Indices into the active node's choices that passed their conditions. */
+	TArray<int32> VisibleChoiceIndices;
 
 	bool bMenuOpen = false;
 	bool bPendingMainMenu = false;

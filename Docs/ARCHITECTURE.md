@@ -43,7 +43,8 @@ Status: BUILT = in the repository and exercised by Phase 1. PLANNED = designed, 
 | UI | BUILT (menu, HUD overlay) | `UI/` | Slate. Case board, reputation dashboard etc. are PLANNED. |
 | World | BUILT (greybox) | `World/UOPrecinctBuilder` | Replaced by hand-built levels in Phase 6. |
 | Character customization | PLANNED (Phase 2) | `Player/` | Needs a character art pipeline decision first. |
-| Dialogue manager | PLANNED (Phase 2) | `Dialogue/` | Data table driven; conditions and effects read/write the state. |
+| State rules | BUILT | `Core/UOStateRules` | Conditions and effects parsed from JSON. The only way data touches the state. |
+| Dialogue | BUILT | `Dialogue/`, `UI/SUODialoguePanel` | JSON files in `Content/Data/Dialogue`, overridable from `Mods/`. Flow lives in the player controller. |
 | Evidence and investigation | PLANNED (Phase 2) | `Investigation/` | Evidence items, case files, board links, warrants. |
 | Reputation manager | PARTIAL | `Core/` | Storage and clamping exist. Thresholds and reactions are PLANNED (Phase 3). |
 | Mission manager | PLANNED (Phase 4) | `Missions/` | Availability, objectives, branching, rating inputs. |

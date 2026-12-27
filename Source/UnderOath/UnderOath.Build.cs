@@ -21,6 +21,7 @@ public class UnderOath : ModuleRules
 
 		PrivateDependencyModuleNames.AddRange(new string[]
 		{
+			"Json",
 			"Slate",
 			"SlateCore"
 		});

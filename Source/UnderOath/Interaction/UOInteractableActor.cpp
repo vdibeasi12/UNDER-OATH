@@ -4,24 +4,9 @@
 #include "Core/UOGameInstance.h"
 #include "Engine/StaticMesh.h"
 #include "GameFramework/Pawn.h"
-#include "Materials/MaterialInstanceDynamic.h"
 #include "Player/UOPlayerController.h"
 #include "UObject/ConstructorHelpers.h"
-
-namespace
-{
-	void TintComponent(UStaticMeshComponent* Component, const FLinearColor& Color)
-	{
-		if (!Component || !Component->GetStaticMesh())
-		{
-			return;
-		}
-		if (UMaterialInstanceDynamic* Material = Component->CreateAndSetMaterialInstanceDynamic(0))
-		{
-			Material->SetVectorParameterValue(TEXT("Color"), Color);
-		}
-	}
-}
+#include "World/UOPlaceholderMaterial.h"
 
 AUOInteractableActor::AUOInteractableActor()
 {
@@ -66,7 +51,7 @@ void AUOInteractableActor::ConfigurePlaceholder(EUOPlaceholderShape Shape, const
 		HeadMesh->SetRelativeScale3D(FVector(0.35, 0.35, 0.35));
 		HeadMesh->SetRelativeLocation(FVector(0.0, 0.0, 167.0));
 		HeadMesh->SetVisibility(true);
-		TintComponent(HeadMesh, FLinearColor(0.78f, 0.62f, 0.5f));
+		UOPlaceholderMaterial::Tint(HeadMesh, FLinearColor(0.78f, 0.62f, 0.5f));
 	}
 	else
 	{
@@ -76,7 +61,7 @@ void AUOInteractableActor::ConfigurePlaceholder(EUOPlaceholderShape Shape, const
 		HeadMesh->SetVisibility(false);
 	}
 
-	TintComponent(BodyMesh, Color);
+	UOPlaceholderMaterial::Tint(BodyMesh, Color);
 }
 
 FText AUOInteractableActor::GetInteractionPrompt_Implementation() const
@@ -101,7 +86,18 @@ void AUOInteractableActor::Interact_Implementation(AActor* Interactor)
 
 	const APawn* Pawn = Cast<APawn>(Interactor);
 	AUOPlayerController* Controller = Pawn ? Cast<AUOPlayerController>(Pawn->GetController()) : nullptr;
-	if (Controller && !MessageBody.IsEmpty())
+	if (!Controller)
+	{
+		return;
+	}
+
+	// A dialogue takes priority. The plain message is the fallback, so an
+	// actor still responds if its dialogue file is missing or broken.
+	if (!DialogueId.IsNone() && Controller->StartDialogue(DialogueId))
+	{
+		return;
+	}
+	if (!MessageBody.IsEmpty())
 	{
 		Controller->ShowMessage(MessageTitle, MessageBody);
 	}

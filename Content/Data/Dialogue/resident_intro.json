@@ -1,0 +1,30 @@
+{
+  "id": "resident_intro",
+  "start": "hello",
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Resident",
+      "text": "You the new detective? Folks around here stopped calling the 14th a long time ago.",
+      "choices": [
+        {
+          "text": "Call me next time. I'll come.",
+          "effects": [ { "type": "reputation", "stat": "PublicReputation", "amount": 3 } ],
+          "next": "hope"
+        },
+        { "text": "Why did they stop?", "next": "why" },
+        { "text": "Not my problem." , "effects": [ { "type": "reputation", "stat": "PublicReputation", "amount": -3 } ] }
+      ]
+    },
+    {
+      "id": "hope",
+      "speaker": "Resident",
+      "text": "We'll see. People heard something at that warehouse across the street last night. Nobody's going to say so twice."
+    },
+    {
+      "id": "why",
+      "speaker": "Resident",
+      "text": "Because the last person who gave a statement moved away in a hurry. Draw your own conclusions."
+    }
+  ]
+}

@@ -10,7 +10,7 @@
 #include "Engine/World.h"
 #include "GameFramework/PlayerStart.h"
 #include "Interaction/UOInteractableActor.h"
-#include "Materials/MaterialInstanceDynamic.h"
+#include "World/UOPlaceholderMaterial.h"
 #include "UnderOath.h"
 
 namespace
@@ -60,10 +60,7 @@ namespace
 			Component->SetStaticMesh(Cube);
 			Actor->SetActorScale3D(Size / 100.0);
 
-			if (UMaterialInstanceDynamic* Material = Component->CreateAndSetMaterialInstanceDynamic(0))
-			{
-				Material->SetVectorParameterValue(TEXT("Color"), Color);
-			}
+			UOPlaceholderMaterial::Tint(Component, Color);
 		}
 
 		/** Axis-aligned wall from (X0,Y0) to (X1,Y1), standing on Z 0. */
@@ -91,7 +88,8 @@ namespace
 			const TCHAR* DiscoveryId,
 			const TCHAR* Prompt,
 			const TCHAR* Title,
-			const TCHAR* Body)
+			const TCHAR* Body,
+			const TCHAR* DialogueId = nullptr)
 		{
 			AUOInteractableActor* Actor = World->SpawnActor<AUOInteractableActor>(AUOInteractableActor::StaticClass(), FTransform(Base), SpawnParams());
 			if (!Actor)
@@ -104,6 +102,10 @@ namespace
 			Actor->Prompt = FText::FromString(Prompt);
 			Actor->MessageTitle = FText::FromString(Title);
 			Actor->MessageBody = FText::FromString(Body);
+			if (DialogueId)
+			{
+				Actor->DialogueId = FName(DialogueId);
+			}
 			++PointsOfInterest;
 			return Actor;
 		}
@@ -207,7 +209,8 @@ namespace
 				TEXT("resident"),
 				TEXT("Talk to resident"),
 				TEXT("RESIDENT"),
-				TEXT("You the new detective? Folks around here stopped calling the 14th a long time ago. Maybe you can change that."));
+				TEXT("You the new detective? Folks around here stopped calling the 14th a long time ago. Maybe you can change that."),
+				TEXT("resident_intro"));
 		}
 
 		void BuildPrecinct()
@@ -253,7 +256,8 @@ namespace
 				TEXT("desk_sergeant"),
 				TEXT("Talk to the desk sergeant"),
 				TEXT("DESK SERGEANT"),
-				TEXT("Task force is through the doors behind me. Captain Reed's office is first on the left. Try not to get lost on day one."));
+				TEXT("Task force is through the doors behind me. Captain Reed's office is first on the left. Try not to get lost on day one."),
+				TEXT("desk_sergeant_intro"));
 
 			// Bullpen.
 			Prop(FVector(1700.0, -200.0, 0.0), FVector(160.0, 90.0, 75.0), ColFurniture);
@@ -265,7 +269,8 @@ namespace
 				TEXT("mitchell"),
 				TEXT("Talk to Detective Mitchell"),
 				TEXT("DETECTIVE SARAH MITCHELL"),
-				TEXT("So you are my new partner. I read your file. Here is how this works: I notice things, you notice things, and we tell each other. All of it."));
+				TEXT("So you are my new partner. I read your file. Here is how this works: I notice things, you notice things, and we tell each other. All of it."),
+				TEXT("mitchell_intro"));
 			PointOfInterest(
 				FVector(2400.0, -200.0, 75.0), EUOPlaceholderShape::Box, FVector(12.0, 55.0, 40.0), FLinearColor(0.05f, 0.25f, 0.3f),
 				TEXT("case_terminal"),
@@ -280,7 +285,8 @@ namespace
 				TEXT("captain_reed"),
 				TEXT("Talk to Captain Reed"),
 				TEXT("CAPTAIN MARCUS REED"),
-				TEXT("Welcome to Blackridge. Around here the job is different. Witnesses change their stories. Evidence goes missing. Keep your eyes open, Detective."));
+				TEXT("Welcome to Blackridge. Around here the job is different. Witnesses change their stories. Evidence goes missing. Keep your eyes open, Detective."),
+				TEXT("captain_reed_intro"));
 
 			// Briefing room.
 			Prop(FVector(2500.0, -1000.0, 0.0), FVector(260.0, 500.0, 74.0), ColFurniture);

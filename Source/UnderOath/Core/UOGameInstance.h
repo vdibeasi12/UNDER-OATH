@@ -42,6 +42,9 @@ public:
 
 	const FUOPersistentState& GetState() const { return State; }
 
+	/** For rule-driven systems (dialogue effects, later missions) that change several things at once. */
+	FUOPersistentState& GetMutableState() { return State; }
+
 private:
 	UPROPERTY()
 	FUOPersistentState State;

@@ -5,6 +5,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/StaticMesh.h"
+#include "Engine/World.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -239,6 +240,26 @@ void AUOPlayerCharacter::OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHei
 	UpdateMoveSpeed();
 }
 
+void AUOPlayerCharacter::ResetInputState()
+{
+	bPauseDown = false;
+	bInteractDown = false;
+	bCrouchDown = false;
+	bJumpDown = false;
+	bSprinting = false;
+	bWalking = false;
+	StopJumping();
+	UpdateMoveSpeed();
+}
+
+void AUOPlayerCharacter::BlockInteractBriefly(float Seconds)
+{
+	if (const UWorld* World = GetWorld())
+	{
+		InteractBlockedUntil = World->GetTimeSeconds() + Seconds;
+	}
+}
+
 void AUOPlayerCharacter::UpdateMoveSpeed()
 {
 	float Speed = RunSpeed;
@@ -360,6 +381,12 @@ void AUOPlayerCharacter::HandleInteractPressed()
 	}
 	bInteractDown = true;
 
+	const UWorld* World = GetWorld();
+	if (World && World->GetTimeSeconds() < InteractBlockedUntil)
+	{
+		return;
+	}
+
 	const bool bUsed = Interaction && Interaction->TryInteract();
 	UE_LOG(LogUnderOath, Log, TEXT("Interact pressed: %s"), bUsed ? TEXT("used the focused object") : TEXT("nothing in reach"));
 }
@@ -379,14 +406,6 @@ void AUOPlayerCharacter::HandlePausePressed()
 
 	if (AUOPlayerController* PlayerController = Cast<AUOPlayerController>(GetController()))
 	{
-		// The menu takes over input, so the release event never arrives.
-		bPauseDown = false;
-		bInteractDown = false;
-		bCrouchDown = false;
-		bJumpDown = false;
-		bSprinting = false;
-		bWalking = false;
-		UpdateMoveSpeed();
 		PlayerController->OpenPauseMenu();
 	}
 }

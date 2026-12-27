@@ -1,0 +1,253 @@
+#include "Core/UOStateRules.h"
+#include "Dom/JsonObject.h"
+#include "Dom/JsonValue.h"
+
+namespace
+{
+	bool RulesReadName(const TSharedPtr<FJsonObject>& Json, const TCHAR* Field, FName& Out)
+	{
+		FString Text;
+		if (Json.IsValid() && Json->TryGetStringField(Field, Text) && !Text.IsEmpty())
+		{
+			Out = FName(*Text);
+			return true;
+		}
+		return false;
+	}
+
+	bool RulesReadStatAndAmount(const TSharedPtr<FJsonObject>& Json, EUOReputationStat& OutStat, int32& OutAmount, FString& OutError)
+	{
+		FString StatName;
+		if (!Json->TryGetStringField(TEXT("stat"), StatName) || !UOStateRules::ParseStat(StatName, OutStat))
+		{
+			OutError = FString::Printf(TEXT("unknown or missing \"stat\" (\"%s\")"), *StatName);
+			return false;
+		}
+		double Number = 0.0;
+		if (!Json->TryGetNumberField(TEXT("amount"), Number))
+		{
+			OutError = TEXT("missing numeric \"amount\"");
+			return false;
+		}
+		OutAmount = FMath::RoundToInt32(Number);
+		return true;
+	}
+}
+
+TSharedPtr<FJsonObject> UOStateRules::AsObject(const TSharedPtr<FJsonValue>& Value)
+{
+	const TSharedPtr<FJsonObject>* Object = nullptr;
+	if (Value.IsValid() && Value->TryGetObject(Object) && Object)
+	{
+		return *Object;
+	}
+	return TSharedPtr<FJsonObject>();
+}
+
+bool UOStateRules::ParseStat(const FString& Name, EUOReputationStat& Out)
+{
+	static const TCHAR* Names[] =
+	{
+		TEXT("PoliceIntegrity"),
+		TEXT("CriminalInfluence"),
+		TEXT("DepartmentTrust"),
+		TEXT("PublicReputation"),
+		TEXT("InternalAffairsSuspicion"),
+		TEXT("UndercoverTrust"),
+		TEXT("PartnerLoyalty"),
+		TEXT("WitnessConfidence")
+	};
+	static_assert(UE_ARRAY_COUNT(Names) == static_cast<int32>(EUOReputationStat::Count), "Keep the name table in step with EUOReputationStat.");
+
+	const int32 NameCount = static_cast<int32>(UE_ARRAY_COUNT(Names));
+	for (int32 Index = 0; Index < NameCount; ++Index)
+	{
+		if (Name.Equals(Names[Index], ESearchCase::IgnoreCase))
+		{
+			Out = static_cast<EUOReputationStat>(Index);
+			return true;
+		}
+	}
+	return false;
+}
+
+bool FUOStateCondition::Evaluate(const FUOPersistentState& State) const
+{
+	switch (Type)
+	{
+	case EUOConditionType::Decision:      return State.HasChoice(Id, Choice);
+	case EUOConditionType::NoDecision:    return State.GetChoice(Id).IsNone();
+	case EUOConditionType::Discovery:     return State.HasDiscovery(Id);
+	case EUOConditionType::NoDiscovery:   return !State.HasDiscovery(Id);
+	case EUOConditionType::ReputationMin: return State.GetReputation(Stat) >= Amount;
+	case EUOConditionType::ReputationMax: return State.GetReputation(Stat) <= Amount;
+	default:                              return false;
+	}
+}
+
+bool FUOStateCondition::AllPass(const TArray<FUOStateCondition>& Conditions, const FUOPersistentState& State)
+{
+	for (const FUOStateCondition& Condition : Conditions)
+	{
+		if (!Condition.Evaluate(State))
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+bool FUOStateCondition::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateCondition& Out, FString& OutError)
+{
+	FString TypeName;
+	if (!Json.IsValid() || !Json->TryGetStringField(TEXT("type"), TypeName))
+	{
+		OutError = TEXT("condition is missing \"type\"");
+		return false;
+	}
+
+	if (TypeName == TEXT("decision"))
+	{
+		Out.Type = EUOConditionType::Decision;
+		if (!RulesReadName(Json, TEXT("decision"), Out.Id) || !RulesReadName(Json, TEXT("choice"), Out.Choice))
+		{
+			OutError = TEXT("\"decision\" condition needs \"decision\" and \"choice\"");
+			return false;
+		}
+		return true;
+	}
+	if (TypeName == TEXT("no_decision"))
+	{
+		Out.Type = EUOConditionType::NoDecision;
+		if (!RulesReadName(Json, TEXT("decision"), Out.Id))
+		{
+			OutError = TEXT("\"no_decision\" condition needs \"decision\"");
+			return false;
+		}
+		return true;
+	}
+	if (TypeName == TEXT("discovery") || TypeName == TEXT("no_discovery"))
+	{
+		Out.Type = TypeName == TEXT("discovery") ? EUOConditionType::Discovery : EUOConditionType::NoDiscovery;
+		if (!RulesReadName(Json, TEXT("id"), Out.Id))
+		{
+			OutError = FString::Printf(TEXT("\"%s\" condition needs \"id\""), *TypeName);
+			return false;
+		}
+		return true;
+	}
+	if (TypeName == TEXT("reputation_min") || TypeName == TEXT("reputation_max"))
+	{
+		Out.Type = TypeName == TEXT("reputation_min") ? EUOConditionType::ReputationMin : EUOConditionType::ReputationMax;
+		return RulesReadStatAndAmount(Json, Out.Stat, Out.Amount, OutError);
+	}
+
+	OutError = FString::Printf(TEXT("unknown condition type \"%s\""), *TypeName);
+	return false;
+}
+
+void FUOStateEffect::Apply(FUOPersistentState& State) const
+{
+	switch (Type)
+	{
+	case EUOEffectType::Reputation:
+		State.ModifyReputation(Stat, Amount);
+		break;
+	case EUOEffectType::Decision:
+		State.RecordDecision(Mission, Id, Choice);
+		break;
+	case EUOEffectType::Discovery:
+		State.AddDiscovery(Id);
+		break;
+	default:
+		break;
+	}
+}
+
+void FUOStateEffect::ApplyAll(const TArray<FUOStateEffect>& Effects, FUOPersistentState& State)
+{
+	for (const FUOStateEffect& Effect : Effects)
+	{
+		Effect.Apply(State);
+	}
+}
+
+bool FUOStateEffect::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateEffect& Out, FString& OutError)
+{
+	FString TypeName;
+	if (!Json.IsValid() || !Json->TryGetStringField(TEXT("type"), TypeName))
+	{
+		OutError = TEXT("effect is missing \"type\"");
+		return false;
+	}
+
+	if (TypeName == TEXT("reputation"))
+	{
+		Out.Type = EUOEffectType::Reputation;
+		return RulesReadStatAndAmount(Json, Out.Stat, Out.Amount, OutError);
+	}
+	if (TypeName == TEXT("decision"))
+	{
+		Out.Type = EUOEffectType::Decision;
+		RulesReadName(Json, TEXT("mission"), Out.Mission);
+		if (!RulesReadName(Json, TEXT("decision"), Out.Id) || !RulesReadName(Json, TEXT("choice"), Out.Choice))
+		{
+			OutError = TEXT("\"decision\" effect needs \"decision\" and \"choice\"");
+			return false;
+		}
+		return true;
+	}
+	if (TypeName == TEXT("discovery"))
+	{
+		Out.Type = EUOEffectType::Discovery;
+		if (!RulesReadName(Json, TEXT("id"), Out.Id))
+		{
+			OutError = TEXT("\"discovery\" effect needs \"id\"");
+			return false;
+		}
+		return true;
+	}
+
+	OutError = FString::Printf(TEXT("unknown effect type \"%s\""), *TypeName);
+	return false;
+}
+
+bool UOStateRules::ParseConditions(const TSharedPtr<FJsonObject>& Json, const TCHAR* Field, TArray<FUOStateCondition>& Out, FString& OutError)
+{
+	const TArray<TSharedPtr<FJsonValue>>* Items = nullptr;
+	if (!Json.IsValid() || !Json->TryGetArrayField(Field, Items) || !Items)
+	{
+		return true;
+	}
+	for (const TSharedPtr<FJsonValue>& Item : *Items)
+	{
+		FUOStateCondition Condition;
+		const TSharedPtr<FJsonObject> Object = UOStateRules::AsObject(Item);
+		if (!FUOStateCondition::Parse(Object, Condition, OutError))
+		{
+			return false;
+		}
+		Out.Add(Condition);
+	}
+	return true;
+}
+
+bool UOStateRules::ParseEffects(const TSharedPtr<FJsonObject>& Json, const TCHAR* Field, TArray<FUOStateEffect>& Out, FString& OutError)
+{
+	const TArray<TSharedPtr<FJsonValue>>* Items = nullptr;
+	if (!Json.IsValid() || !Json->TryGetArrayField(Field, Items) || !Items)
+	{
+		return true;
+	}
+	for (const TSharedPtr<FJsonValue>& Item : *Items)
+	{
+		FUOStateEffect Effect;
+		const TSharedPtr<FJsonObject> Object = UOStateRules::AsObject(Item);
+		if (!FUOStateEffect::Parse(Object, Effect, OutError))
+		{
+			return false;
+		}
+		Out.Add(Effect);
+	}
+	return true;
+}

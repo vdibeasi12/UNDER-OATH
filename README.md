@@ -65,12 +65,15 @@ and run the three tests (reputation, decision history, save round trip).
 
 ```
 Config/                 Project settings
+Content/Data/           Base game story data (JSON)
+Mods/                   Player mods, loaded after the base game
 Docs/                   Architecture, roadmap, progress tracker
 Source/UnderOath/
   Core/                 Game mode, game instance, persistent state, save game
   Player/               Character and player controller
   Interaction/          Interactable interface, focus component, placeholder actors
   World/                Greybox precinct builder
+  Dialogue/             Dialogue data model, parser and library
   UI/                   HUD host and Slate widgets
   Tests/                Automation tests
 ```

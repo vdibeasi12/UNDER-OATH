@@ -1,0 +1,20 @@
+{
+  "id": "desk_sergeant_intro",
+  "start": "hello",
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Desk Sergeant",
+      "text": "Task force is through the doors behind me. Captain Reed's office is first on the left. Try not to get lost on day one.",
+      "choices": [
+        { "text": "Anything I should know about this place?", "next": "advice" },
+        { "text": "Thanks, Sergeant." }
+      ]
+    },
+    {
+      "id": "advice",
+      "speaker": "Desk Sergeant",
+      "text": "Sign for everything you take out of Evidence. Every time. The sheet has gaps in it lately, and nobody wants their name next to one."
+    }
+  ]
+}
