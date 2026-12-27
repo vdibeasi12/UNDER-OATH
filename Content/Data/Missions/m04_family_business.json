@@ -1,0 +1,136 @@
+{
+  "id": "M04",
+  "title": "Family Business",
+  "chapter": 1,
+  "order": 4,
+  "briefing": "Moretti Construction Supply is holding an open house for contractors. Go in as a buyer and find out how the money moves.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M03"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "get_assignment",
+      "text": "Report to Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m04_started"
+        }
+      ]
+    },
+    {
+      "id": "meet_moretti",
+      "text": "Meet Anthony Moretti at the yard (east of the precinct)",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m04_spoke_moretti"
+        }
+      ]
+    },
+    {
+      "id": "get_proof",
+      "text": "Find proof of how the company's money moves",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m04_has_proof"
+        }
+      ]
+    },
+    {
+      "id": "both_documents",
+      "text": "Collect both public documents in the office",
+      "optional": true,
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_delivery_log"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_permit_filings"
+        }
+      ]
+    },
+    {
+      "id": "resolve",
+      "text": "Decide what to do with what you know",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m04_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Made contact without exposing yourself",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_met_moretti"
+        }
+      ]
+    },
+    {
+      "label": "Obtained proof",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_has_proof"
+        }
+      ]
+    },
+    {
+      "label": "Built the case from lawful documents",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_delivery_log"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_permit_filings"
+        }
+      ]
+    },
+    {
+      "label": "Reported to your supervisor",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_reported"
+        }
+      ]
+    },
+    {
+      "label": "Coerced an employee into handing over records",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_pressured"
+        }
+      ]
+    },
+    {
+      "label": "Accepted money from the subject of an investigation",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_took_money"
+        }
+      ]
+    }
+  ]
+}

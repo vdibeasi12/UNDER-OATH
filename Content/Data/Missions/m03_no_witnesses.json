@@ -1,0 +1,142 @@
+{
+  "id": "M03",
+  "title": "No Witnesses",
+  "chapter": 1,
+  "order": 3,
+  "briefing": "The night guard from Harbor Street never came in to give his formal statement. Find him before someone else does.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M02"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear_news",
+      "text": "Talk to Detective Mitchell",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m03_started"
+        }
+      ]
+    },
+    {
+      "id": "find_witness",
+      "text": "Find Walt Kessler at his Carver Street apartment (west, past the warehouse)",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m03_witness_found"
+        }
+      ]
+    },
+    {
+      "id": "who_threatened",
+      "text": "Find out who has been threatening him",
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_burner_phone"
+        }
+      ]
+    },
+    {
+      "id": "search_flat",
+      "text": "Search the apartment thoroughly",
+      "optional": true,
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_threat_note"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_burner_phone"
+        }
+      ]
+    },
+    {
+      "id": "get_clear",
+      "text": "Get back to the precinct front desk",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m03_escape_done"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Located the witness",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m03_witness_found"
+        }
+      ]
+    },
+    {
+      "label": "Apartment fully searched",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_threat_note"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_burner_phone"
+        }
+      ]
+    },
+    {
+      "label": "Witness delivered into protection",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m03_witness_safe"
+        }
+      ]
+    },
+    {
+      "label": "Got clear of the ambush untouched",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m03_escape_done"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m03_ambush_caught"
+        }
+      ]
+    },
+    {
+      "label": "Left a threatened witness on his own",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M03_Witness",
+          "choice": "LeftAlone"
+        }
+      ]
+    },
+    {
+      "label": "Took a witness's information and walked away",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M03_Witness",
+          "choice": "UsedAndLeft"
+        }
+      ]
+    }
+  ]
+}

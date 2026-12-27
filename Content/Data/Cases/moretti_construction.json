@@ -1,0 +1,33 @@
+{
+  "id": "moretti_construction",
+  "title": "Moretti Construction Supply",
+  "summary": "A building-supply company whose paperwork does not match its trucks. Suspected of washing money for the Moretti family.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m04_started"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_delivery_log",
+      "name": "Delivery log",
+      "description": "Open on the office desk in plain view. Forty pallets signed out to the Harbor Street warehouse the night of the robbery, weight left blank."
+    },
+    {
+      "id": "ev_permit_filings",
+      "name": "Public permit filings",
+      "description": "Copies anyone can request from the city. Eleven job sites billed for materials. Four of the addresses are empty lots."
+    },
+    {
+      "id": "ev_second_ledger",
+      "name": "The second ledger",
+      "description": "Handed over by the bookkeeper under pressure. Cash in, cash out, and a column headed 'B.C.' that matches no customer."
+    },
+    {
+      "id": "ev_eddie_tip",
+      "name": "Eddie Russo's tip",
+      "description": "The warehouse job was a rehearsal. The Morettis are moving something far larger through Ironport, and they are not the ones giving the orders."
+    }
+  ]
+}

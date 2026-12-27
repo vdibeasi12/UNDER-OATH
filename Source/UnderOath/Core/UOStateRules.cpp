@@ -89,6 +89,15 @@ bool FUOStateCondition::Evaluate(const FUOPersistentState& State) const
 	}
 }
 
+FUOStateCondition FUOStateCondition::Make(EUOConditionType InType, FName InId, FName InChoice)
+{
+	FUOStateCondition Condition;
+	Condition.Type = InType;
+	Condition.Id = InId;
+	Condition.Choice = InChoice;
+	return Condition;
+}
+
 bool FUOStateCondition::AllPass(const TArray<FUOStateCondition>& Conditions, const FUOPersistentState& State)
 {
 	for (const FUOStateCondition& Condition : Conditions)

@@ -147,6 +147,7 @@ void AUOSuspectCharacter::EnterState(EUOSuspectState NewState)
 		SetPresentInWorld(true);
 		break;
 	case EUOSuspectState::Fleeing:
+	case EUOSuspectState::Hunting:
 		GetCharacterMovement()->MaxWalkSpeed = FleeSpeed;
 		break;
 	case EUOSuspectState::Caught:
@@ -200,12 +201,37 @@ void AUOSuspectCharacter::Tick(float DeltaSeconds)
 	case EUOSuspectState::Waiting:
 		if (Distance <= NoticeDistance)
 		{
-			EnterState(EUOSuspectState::Fleeing);
+			EnterState(bHuntsPlayer ? EUOSuspectState::Hunting : EUOSuspectState::Fleeing);
+
+			const FText DefaultTitle = FText::FromString(bHuntsPlayer ? TEXT("YOU'VE BEEN MADE") : TEXT("HE'S RUNNING"));
+			const FText DefaultBody = bHuntsPlayer
+				? FText::Format(FText::FromString(TEXT("{0} is coming for you. Sprint.")), DisplayName)
+				: FText::Format(FText::FromString(TEXT("{0} bolts. Hold Shift or RB to sprint and run him down.")), DisplayName);
 			PlayerController->ShowMessage(
-				FText::FromString(TEXT("HE'S RUNNING")),
-				FText::Format(FText::FromString(TEXT("{0} bolts. Hold Shift to sprint and run him down.")), DisplayName),
-				6.0f);
-			UE_LOG(LogUnderOath, Log, TEXT("Suspect %s started fleeing."), *GetName());
+				AlertTitle.IsEmpty() ? DefaultTitle : AlertTitle,
+				AlertBody.IsEmpty() ? DefaultBody : AlertBody,
+				7.0f);
+			UE_LOG(LogUnderOath, Log, TEXT("Suspect %s started %s."), *GetName(), bHuntsPlayer ? TEXT("hunting") : TEXT("fleeing"));
+		}
+		break;
+
+	case EUOSuspectState::Hunting:
+		if (Distance <= CatchDistance)
+		{
+			SetFlag(CaughtDiscovery);
+			SetFlag(ResolvedDiscovery);
+			EnterState(EUOSuspectState::Gone);
+			UE_LOG(LogUnderOath, Log, TEXT("Hunter %s reached the player."), *GetName());
+			PlayerController->ShowMessage(
+				HunterCaughtTitle.IsEmpty() ? FText::FromString(TEXT("THEY CAUGHT UP WITH YOU")) : HunterCaughtTitle,
+				HunterCaughtBody.IsEmpty() ? FText::FromString(TEXT("You take a beating before they scatter.")) : HunterCaughtBody,
+				10.0f);
+		}
+		else
+		{
+			FVector ToPlayer = PlayerLocation - GetActorLocation();
+			ToPlayer.Z = 0.0;
+			AddMovementInput(ToPlayer.GetSafeNormal(), 1.0f);
 		}
 		break;
 

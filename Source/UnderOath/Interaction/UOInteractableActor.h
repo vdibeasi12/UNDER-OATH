@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Core/UOStateRules.h"
 #include "Interaction/UOInteractable.h"
 #include "UOInteractableActor.generated.h"
 
@@ -35,9 +36,23 @@ public:
 	 */
 	void ConfigurePlaceholder(EUOPlaceholderShape Shape, const FVector& Size, const FLinearColor& Color);
 
+	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
+
 	virtual FText GetInteractionPrompt_Implementation() const override;
 	virtual bool CanInteract_Implementation(AActor* Interactor) const override;
 	virtual void Interact_Implementation(AActor* Interactor) override;
+
+	/**
+	 * The actor is only in the scene while all of these pass, so characters
+	 * and props can come and go with the story. Empty = always present.
+	 */
+	void SetPresentWhen(const TArray<FUOStateCondition>& Conditions);
+
+	/** Shows or hides the actor to match the persistent state right now. */
+	void UpdatePresence();
+
+	bool IsPresent() const { return bPresent; }
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Under Oath|Interaction")
 	FText Prompt;
@@ -61,6 +76,9 @@ public:
 	FName DiscoveryId;
 
 protected:
+	/** Subclasses add their own reasons to be absent (for example, already collected). */
+	virtual bool ShouldBePresent(const FUOPersistentState& State) const;
+
 	UPROPERTY(VisibleAnywhere, Category = "Under Oath")
 	TObjectPtr<USceneComponent> SceneRoot;
 
@@ -71,6 +89,10 @@ protected:
 	TObjectPtr<UStaticMeshComponent> HeadMesh;
 
 private:
+	TArray<FUOStateCondition> PresentWhen;
+	float PresenceCountdown = 0.0f;
+	bool bPresent = true;
+
 	UPROPERTY()
 	TObjectPtr<UStaticMesh> CubeMesh;
 
@@ -106,4 +128,5 @@ public:
 private:
 	FVector ClosedLocation = FVector::ZeroVector;
 	bool bOpen = false;
+	bool bMoving = false;
 };

@@ -1,0 +1,212 @@
+{
+  "id": "m04_moretti",
+  "start": "hello",
+  "starts": [
+    {
+      "node": "after_money",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_took_money"
+        }
+      ]
+    },
+    {
+      "node": "burned_again",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_burned"
+        }
+      ]
+    },
+    {
+      "node": "offer",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_met_moretti"
+        },
+        {
+          "type": "discovery",
+          "id": "m04_has_proof"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m04_resolved"
+        }
+      ]
+    },
+    {
+      "node": "again",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_met_moretti"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Anthony Moretti",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m04_spoke_moretti"
+        }
+      ],
+      "text": "Welcome, welcome. Coffee's inside, price lists are on the table. I don't think we've met. Who are you building for?",
+      "choices": [
+        {
+          "text": "Small outfit, east side. I need a supplier who doesn't ask about my permits.",
+          "next": "cover_good",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m04_met_moretti"
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "text": "Blackridge PD. I have questions about a shipment to Harbor Street.",
+          "next": "badge",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m04_burned"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -2
+            }
+          ]
+        },
+        {
+          "text": "I'm looking for Sal Brenner. I hear he gets things done.",
+          "next": "cover_risky",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m04_met_moretti"
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cover_good",
+      "speaker": "Anthony Moretti",
+      "text": "Then you've come to the right yard. We're a family business. We look after people who look after us. Have a look around. Dana in the office can open an account."
+    },
+    {
+      "id": "cover_risky",
+      "speaker": "Anthony Moretti",
+      "text": "Sal's a busy man. But a friend of Sal's gets my attention. Look around. Talk to Dana in the office. And be careful who you say that name to."
+    },
+    {
+      "id": "badge",
+      "speaker": "Anthony Moretti",
+      "text": "A detective. At my open house. Everything here is public, Detective, so help yourself. My lawyer's number is on the door. I'll be using it the moment you leave."
+    },
+    {
+      "id": "burned_again",
+      "speaker": "Anthony Moretti",
+      "text": "We have nothing further to discuss without counsel, Detective."
+    },
+    {
+      "id": "again",
+      "speaker": "Anthony Moretti",
+      "text": "Still browsing? Dana's in the office. Take your time."
+    },
+    {
+      "id": "offer",
+      "speaker": "Anthony Moretti",
+      "text": "You've been in my office a long while for a man buying lumber. Let's not waste each other's time. Whatever you think you saw in there, there's ten thousand in this envelope that says you saw a tidy little family business.",
+      "choices": [
+        {
+          "text": "Take the envelope.",
+          "next": "took",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m04_took_money"
+            },
+            {
+              "type": "discovery",
+              "id": "m04_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 12
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -12
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 8
+            },
+            {
+              "type": "decision",
+              "mission": "M04",
+              "decision": "M04_Approach",
+              "choice": "TookMoney"
+            }
+          ]
+        },
+        {
+          "text": "Keep it. I'm not for sale.",
+          "next": "refused",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 4
+            },
+            {
+              "type": "discovery",
+              "id": "m04_refused_money"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "took",
+      "speaker": "Anthony Moretti",
+      "text": "Smart. You'll find this city gets a lot easier with friends. Tell your captain the open house was boring. I'll remember your face, and I mean that kindly."
+    },
+    {
+      "id": "refused",
+      "speaker": "Anthony Moretti",
+      "text": "Everybody says that the first time. Enjoy the rest of the open house. I'd walk straight back to your precinct if I were you."
+    },
+    {
+      "id": "after_money",
+      "speaker": "Anthony Moretti",
+      "text": "We're square, friend. Don't be seen talking to me twice in one day."
+    }
+  ]
+}

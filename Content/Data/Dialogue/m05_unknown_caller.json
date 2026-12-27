@@ -1,0 +1,38 @@
+{
+  "id": "m05_unknown_caller",
+  "start": "ring",
+  "nodes": [
+    {
+      "id": "ring",
+      "speaker": "Desk Phone",
+      "text": "The line is open. Someone is breathing on the other end.",
+      "next": "call"
+    },
+    {
+      "id": "call",
+      "speaker": "Unknown Caller",
+      "text": "Detective, you're looking in the wrong direction. The Morettis are just one piece of the puzzle.",
+      "choices": [
+        {
+          "text": "Who is this?",
+          "next": "end"
+        },
+        {
+          "text": "Then point me in the right one.",
+          "next": "end"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "speaker": "Unknown Caller",
+      "text": "Not yet. Watch who gets nervous when you say the word 'Crown'. We'll speak again.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m05_call"
+        }
+      ]
+    }
+  ]
+}

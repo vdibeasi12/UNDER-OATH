@@ -3,6 +3,32 @@
   "start": "hello",
   "starts": [
     {
+      "node": "m05_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M04"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m05_started"
+        }
+      ]
+    },
+    {
+      "node": "m03_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M02"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m03_started"
+        }
+      ]
+    },
+    {
       "node": "again",
       "conditions": [
         {
@@ -96,6 +122,34 @@
       "id": "again",
       "speaker": "Detective Sarah Mitchell",
       "text": "Briefing is soon. Until then, learn the building. You'll want to know where the exits are."
+    },
+    {
+      "id": "m03_lead",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "Your night guard, Walt Kessler. He was due in at nine to sign his statement. He didn't show and his phone goes straight to voicemail.",
+      "next": "m03_lead_2"
+    },
+    {
+      "id": "m03_lead_2",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "He rents on Carver Street. West along the road, past the warehouse, brick building. Go now. I'll keep the Captain off your back.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m03_started"
+        }
+      ]
+    },
+    {
+      "id": "m05_lead",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "Someone called the front desk asking for you by name. Eddie Russo. Small-time driver, knows everybody. He's at Lucky's Diner across the street and he won't talk to anyone else.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m05_started"
+        }
+      ]
     }
   ]
 }

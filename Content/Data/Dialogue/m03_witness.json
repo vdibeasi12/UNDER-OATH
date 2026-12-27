@@ -1,0 +1,182 @@
+{
+  "id": "m03_witness",
+  "start": "trusting",
+  "starts": [
+    {
+      "node": "hostile",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "guard_refused"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "trusting",
+      "speaker": "Walt Kessler",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m03_witness_found"
+        }
+      ],
+      "text": "Detective. I was going to come in, I swear. Then the note came under the door. Then the phone started ringing. They know where I live.",
+      "choices": [
+        {
+          "text": "You're coming with me. Protective custody, starting now.",
+          "next": "protect",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M03",
+              "decision": "M03_Witness",
+              "choice": "Protect"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "text": "Stay out of sight. I was never here.",
+          "next": "left",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M03",
+              "decision": "M03_Witness",
+              "choice": "LeftAlone"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -5
+            }
+          ]
+        },
+        {
+          "text": "Tell me who is doing this. After that, you're on your own.",
+          "next": "used",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M03",
+              "decision": "M03_Witness",
+              "choice": "UsedAndLeft"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -8
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hostile",
+      "speaker": "Walt Kessler",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m03_witness_found"
+        }
+      ],
+      "text": "You. You were going to arrest me for being scared. Now look. A note under my door and a phone that won't stop. Is this what talking to the police gets a man?",
+      "choices": [
+        {
+          "text": "I was wrong. Let me fix it. Protective custody, right now.",
+          "next": "protect_grudging",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M03",
+              "decision": "M03_Witness",
+              "choice": "Protect"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "text": "Suit yourself.",
+          "next": "left",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M03",
+              "decision": "M03_Witness",
+              "choice": "LeftAlone"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protect",
+      "speaker": "Walt Kessler",
+      "text": "All right. All right. Let me get my coat. ...Detective, there's a man across the street. He's been there since noon.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m03_ambush"
+        }
+      ]
+    },
+    {
+      "id": "protect_grudging",
+      "speaker": "Walt Kessler",
+      "text": "I don't trust you. I trust them less. Fine. ...There's a man across the street. He's been there since noon.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m03_ambush"
+        }
+      ]
+    },
+    {
+      "id": "left",
+      "speaker": "Walt Kessler",
+      "text": "Then go. And Detective, don't use the front. There's a man across the street. He's been there since noon.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m03_ambush"
+        }
+      ]
+    },
+    {
+      "id": "used",
+      "speaker": "Walt Kessler",
+      "text": "The calls come from the Moretti yard. That's all I know. So that's it? You just leave? ...There's a man across the street. He's been there since noon. Good luck with him.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m03_ambush"
+        }
+      ]
+    }
+  ]
+}

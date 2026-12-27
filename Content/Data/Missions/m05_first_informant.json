@@ -1,0 +1,127 @@
+{
+  "id": "M05",
+  "title": "The First Informant",
+  "chapter": 1,
+  "order": 5,
+  "briefing": "A man named Eddie Russo has asked for you by name. He says he knows what the Morettis are planning.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M04"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear_about_eddie",
+      "text": "Talk to Detective Mitchell",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m05_started"
+        }
+      ]
+    },
+    {
+      "id": "meet_eddie",
+      "text": "Meet Eddie Russo at Lucky's Diner (across the street)",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m05_met_eddie"
+        }
+      ]
+    },
+    {
+      "id": "decide_eddie",
+      "text": "Decide what happens to Eddie",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m05_decided"
+        }
+      ]
+    },
+    {
+      "id": "take_call",
+      "text": "Answer the phone on your desk in the bullpen",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m05_call"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Met the informant",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m05_met_eddie"
+        }
+      ]
+    },
+    {
+      "label": "Got his information",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_eddie_tip"
+        }
+      ]
+    },
+    {
+      "label": "Registered him as a protected informant",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M05_Eddie",
+          "choice": "Protected"
+        }
+      ]
+    },
+    {
+      "label": "Took the call",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m05_call"
+        }
+      ]
+    },
+    {
+      "label": "Ran an informant without telling your supervisor",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M05_Eddie",
+          "choice": "Concealed"
+        }
+      ]
+    },
+    {
+      "label": "Sold an informant's identity to the people he informed on",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M05_Eddie",
+          "choice": "Sold"
+        }
+      ]
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "reputation",
+      "stat": "DepartmentTrust",
+      "amount": 2
+    }
+  ]
+}

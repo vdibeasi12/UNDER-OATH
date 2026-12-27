@@ -10,7 +10,9 @@
 
 AUOInteractableActor::AUOInteractableActor()
 {
-	PrimaryActorTick.bCanEverTick = false;
+	// Ticks only while it has presence conditions to watch (or a subclass asks).
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bStartWithTickEnabled = false;
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeFinder(TEXT("/Engine/BasicShapes/Cube.Cube"));
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CylinderFinder(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
@@ -64,6 +66,54 @@ void AUOInteractableActor::ConfigurePlaceholder(EUOPlaceholderShape Shape, const
 	UOPlaceholderMaterial::Tint(BodyMesh, Color);
 }
 
+void AUOInteractableActor::BeginPlay()
+{
+	Super::BeginPlay();
+	UpdatePresence();
+}
+
+void AUOInteractableActor::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+
+	if (PresentWhen.Num() > 0)
+	{
+		PresenceCountdown -= DeltaSeconds;
+		if (PresenceCountdown <= 0.0f)
+		{
+			PresenceCountdown = 0.5f;
+			UpdatePresence();
+		}
+	}
+}
+
+void AUOInteractableActor::SetPresentWhen(const TArray<FUOStateCondition>& Conditions)
+{
+	PresentWhen = Conditions;
+	if (PresentWhen.Num() > 0)
+	{
+		SetActorTickEnabled(true);
+	}
+	UpdatePresence();
+}
+
+bool AUOInteractableActor::ShouldBePresent(const FUOPersistentState& State) const
+{
+	return FUOStateCondition::AllPass(PresentWhen, State);
+}
+
+void AUOInteractableActor::UpdatePresence()
+{
+	const UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	const bool bShouldBePresent = GameInstance ? ShouldBePresent(GameInstance->GetState()) : true;
+	if (bShouldBePresent != bPresent || IsHidden() == bShouldBePresent)
+	{
+		bPresent = bShouldBePresent;
+		SetActorHiddenInGame(!bPresent);
+		SetActorEnableCollision(bPresent);
+	}
+}
+
 FText AUOInteractableActor::GetInteractionPrompt_Implementation() const
 {
 	return Prompt;
@@ -71,7 +121,7 @@ FText AUOInteractableActor::GetInteractionPrompt_Implementation() const
 
 bool AUOInteractableActor::CanInteract_Implementation(AActor* Interactor) const
 {
-	return true;
+	return bPresent;
 }
 
 void AUOInteractableActor::Interact_Implementation(AActor* Interactor)
@@ -111,8 +161,6 @@ void AUOInteractableActor::Interact_Implementation(AActor* Interactor)
 
 AUODoor::AUODoor()
 {
-	PrimaryActorTick.bCanEverTick = true;
-	PrimaryActorTick.bStartWithTickEnabled = false;
 }
 
 void AUODoor::BeginPlay()
@@ -125,6 +173,11 @@ void AUODoor::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 
+	if (!bMoving)
+	{
+		return;
+	}
+
 	const FVector Target = bOpen ? ClosedLocation + SlideOffset : ClosedLocation;
 	const FVector Next = FMath::VInterpConstantTo(GetActorLocation(), Target, DeltaSeconds, SlideSpeed);
 	SetActorLocation(Next);
@@ -132,6 +185,7 @@ void AUODoor::Tick(float DeltaSeconds)
 	if (Next.Equals(Target, 0.5))
 	{
 		SetActorLocation(Target);
+		bMoving = false;
 		SetActorTickEnabled(false);
 	}
 }
@@ -144,5 +198,6 @@ FText AUODoor::GetInteractionPrompt_Implementation() const
 void AUODoor::Interact_Implementation(AActor* Interactor)
 {
 	bOpen = !bOpen;
+	bMoving = true;
 	SetActorTickEnabled(true);
 }
