@@ -14,6 +14,14 @@ so the Verified column stays "No" until each feature has been tried in game.
 `Config/DefaultEngine.ini`). Systems work is fine on this machine; art-heavy
 phases and packaging need a dedicated GPU and 32 GB or more.
 
+## How changes are verified
+
+1. Work lands on a branch with a pull request.
+2. `Tools\Test.ps1` compiles the branch and runs the automated tests headless.
+3. A branch that compiles and passes is merged.
+4. The project owner play-tests at milestones (a finished mission, a new system),
+   not every change. "Verified" in the tables below means played, not just tested.
+
 ## Phase 1 - Foundation
 
 | Feature | Written | Verified | Notes |
