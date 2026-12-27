@@ -1,5 +1,26 @@
 # Roadmap
 
+## Title and series
+
+The game is titled **Blackridge: Under Oath** (tagline: "What is the price of
+justice?"). "Under Oath" alone is already used by a mobile RPG and is the name
+of a rock band, so the distinctive city name leads.
+
+Blackridge is planned as a series:
+
+| Game | Working title |
+| --- | --- |
+| 1 | Blackridge: Under Oath |
+| 2 | Blackridge: City of Betrayal |
+| 3 | Blackridge: The Last Badge |
+| 4 | Blackridge: Empire of Corruption |
+
+Consequences for this project: the city, its districts, the organizations and
+the recurring characters are series assets, so they are defined in data and
+documented as canon rather than written into one game's code. Note that an
+unrelated horror game, "Whispers of Blackridge", has a Steam page; check the
+store and trademark listings again before the store page goes up.
+
 ## Scope reality check
 
 The design brief describes a game the size of a large studio release: a
@@ -113,5 +134,5 @@ pieces of evidence, interview one witness, and see the case file fill in.
 - Whether the first release is Early Access (recommended) or a full launch
 - Text-first dialogue confirmed, or a voice budget
 - Controller support at launch (the input layer already has gamepad bindings)
-- Confirm the title is clear to use: check Steam and trademark listings for
-  "Under Oath" before any store page or marketing work
+- Re-check Steam and trademark listings for "Blackridge" before any store page
+  or marketing work (owner's search on 2026-12-27 found no trademark listing)

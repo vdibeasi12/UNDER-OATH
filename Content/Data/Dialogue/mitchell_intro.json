@@ -1,0 +1,62 @@
+{
+  "id": "mitchell_intro",
+  "start": "hello",
+  "starts": [
+    { "node": "again", "conditions": [ { "type": "discovery", "id": "mitchell_met" } ] }
+  ],
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "So you're my new partner. I read your file. Here's how this works: I notice things, you notice things, and we tell each other. All of it.",
+      "effects": [ { "type": "discovery", "id": "mitchell_met" } ],
+      "choices": [
+        {
+          "text": "Works for me. No secrets.",
+          "effects": [ { "type": "reputation", "stat": "PartnerLoyalty", "amount": 5 } ],
+          "next": "good"
+        },
+        {
+          "text": "I'll tell you what you need to know.",
+          "effects": [ { "type": "reputation", "stat": "PartnerLoyalty", "amount": -5 } ],
+          "next": "guarded"
+        },
+        {
+          "text": "What did the Captain say about me?",
+          "conditions": [ { "type": "no_decision", "decision": "M01_Attitude" } ],
+          "next": "not_yet"
+        },
+        {
+          "text": "The Captain already gave me the speech.",
+          "conditions": [ { "type": "discovery", "id": "captain_reed" } ],
+          "next": "speech"
+        }
+      ]
+    },
+    {
+      "id": "good",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "Then we'll get along. Have a look at the case terminal on my desk when you get a minute."
+    },
+    {
+      "id": "guarded",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "That's what the last one said. He isn't here anymore. Case terminal is on my desk."
+    },
+    {
+      "id": "not_yet",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "Nothing yet. You haven't seen him? First door on the left from reception. Go. He hates waiting."
+    },
+    {
+      "id": "speech",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "People disappear, evidence goes missing? He gives everyone that one. The trouble is, it's true."
+    },
+    {
+      "id": "again",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "Briefing is soon. Until then, learn the building. You'll want to know where the exits are."
+    }
+  ]
+}

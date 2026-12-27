@@ -2,6 +2,7 @@
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "Player/UOPlayerController.h"
+#include "UI/SUODialoguePanel.h"
 #include "UI/SUOHudOverlay.h"
 #include "UI/SUOMainMenu.h"
 
@@ -25,17 +26,22 @@ void AUOHUD::EndPlay(const EEndPlayReason::Type EndPlayReason)
 			{
 				Viewport->RemoveViewportWidgetContent(Menu.ToSharedRef());
 			}
+			if (DialoguePanel.IsValid())
+			{
+				Viewport->RemoveViewportWidgetContent(DialoguePanel.ToSharedRef());
+			}
 		}
 	}
 	Overlay.Reset();
 	Menu.Reset();
+	DialoguePanel.Reset();
 
 	Super::EndPlay(EndPlayReason);
 }
 
 void AUOHUD::EnsureWidgets()
 {
-	if (Overlay.IsValid() && Menu.IsValid())
+	if (Overlay.IsValid() && Menu.IsValid() && DialoguePanel.IsValid())
 	{
 		return;
 	}
@@ -51,6 +57,14 @@ void AUOHUD::EnsureWidgets()
 	{
 		SAssignNew(Overlay, SUOHudOverlay);
 		Viewport->AddViewportWidgetContent(Overlay.ToSharedRef(), 0);
+	}
+
+	if (!DialoguePanel.IsValid())
+	{
+		TWeakObjectPtr<AUOPlayerController> PanelOwner = Cast<AUOPlayerController>(GetOwningPlayerController());
+		SAssignNew(DialoguePanel, SUODialoguePanel).OwnerController(PanelOwner);
+		DialoguePanel->SetVisibility(EVisibility::Collapsed);
+		Viewport->AddViewportWidgetContent(DialoguePanel.ToSharedRef(), 5);
 	}
 
 	if (!Menu.IsValid())
@@ -86,6 +100,30 @@ void AUOHUD::HideMenu()
 	{
 		Overlay->SetVisibility(EVisibility::HitTestInvisible);
 	}
+}
+
+void AUOHUD::ShowDialogue(const FText& Speaker, const FText& Body, const TArray<FText>& Responses)
+{
+	EnsureWidgets();
+	if (DialoguePanel.IsValid())
+	{
+		DialoguePanel->SetView(Speaker, Body, Responses);
+		DialoguePanel->SetVisibility(EVisibility::Visible);
+	}
+}
+
+void AUOHUD::HideDialogue()
+{
+	if (DialoguePanel.IsValid())
+	{
+		DialoguePanel->SetVisibility(EVisibility::Collapsed);
+	}
+}
+
+TSharedPtr<SWidget> AUOHUD::GetDialogueWidget()
+{
+	EnsureWidgets();
+	return DialoguePanel;
 }
 
 TSharedPtr<SWidget> AUOHUD::GetMenuWidget()

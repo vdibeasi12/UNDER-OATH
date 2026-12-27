@@ -1,8 +1,11 @@
-# UNDER OATH: The Price of Justice
+# Blackridge: Under Oath
 
 Third-person crime-action RPG for Windows PC, built in Unreal Engine 5 (C++).
 You are a detective on an organized-crime task force in Blackridge City. The
 question the game asks is: what is the price of justice?
+
+The first game in the planned Blackridge series. The repository, Unreal module
+and class names keep the original working name, `UnderOath` / `UO`.
 
 **Current state: Phase 1 foundation, version 0.1.0.** Everything on screen is
 greybox placeholder geometry spawned from code. See `Docs/PROGRESS.md` for
@@ -65,12 +68,15 @@ and run the three tests (reputation, decision history, save round trip).
 
 ```
 Config/                 Project settings
+Content/Data/           Base game story data (JSON)
+Mods/                   Player mods, loaded after the base game
 Docs/                   Architecture, roadmap, progress tracker
 Source/UnderOath/
   Core/                 Game mode, game instance, persistent state, save game
   Player/               Character and player controller
   Interaction/          Interactable interface, focus component, placeholder actors
   World/                Greybox precinct builder
+  Dialogue/             Dialogue data model, parser and library
   UI/                   HUD host and Slate widgets
   Tests/                Automation tests
 ```

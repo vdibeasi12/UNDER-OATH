@@ -31,6 +31,22 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Greybox street, warehouse shell, residential row | Yes | No | |
 | Automation tests | Yes | No | 3 tests. |
 
+## Phase 2 - Core police gameplay
+
+| Feature | Written | Verified | Notes |
+| --- | --- | --- | --- |
+| State rules (conditions and effects from data) | Yes | No | Shared by dialogue now, missions later. |
+| Dialogue system: branching, choices, conditions, effects | Yes | No | JSON files, moddable. See `MODDING.md`. |
+| Dialogue UI (mouse, number keys) | Yes | No | |
+| Mod loading for dialogue (`Mods/<Name>/Dialogue`) | Yes | No | |
+| Mission 1 attitude decision with Captain Reed | Yes | No | Recorded in decision history; Reed remembers it. |
+| Conversations: Reed, Mitchell, desk sergeant, resident | Yes | No | |
+| Placeholder colours | Yes | No | Searches engine materials for a colour parameter; result is logged. |
+| Evidence collection | No | No | Next pull request. |
+| Case file and terminal UI | No | No | Next pull request. |
+| NPC behaviour (idle, look-at) | No | No | |
+| Character creation | No | No | Blocked on a character art decision. |
+
 ## Incomplete (in the Phase 1 brief, not delivered)
 
 - **Health and armor on the HUD.** No damage system exists yet; arrives with combat in Phase 3.
@@ -55,7 +71,9 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 - Placeholder colours assume the engine's BasicShapeMaterial exposes a `Color`
   parameter. If shapes appear white, that assumption is wrong and a project
   material is needed.
-- NPC lines are single messages, not dialogue.
+- The terminal, briefing board, evidence locker, interrogation glass and
+  warehouse crate still show single messages rather than dialogue.
+- Nothing shows the player their reputation values yet (dashboard is planned).
 - Doors do not check for the player in the doorway.
 - One save slot, no autosave.
 

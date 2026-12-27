@@ -33,6 +33,18 @@ public:
 
 	UUOInteractionComponent* GetInteractionComponent() const { return Interaction; }
 
+	/**
+	 * Clears held-key state. Call whenever input is taken away from the pawn
+	 * (menu, dialogue), because the key-release events never arrive.
+	 */
+	void ResetInputState();
+
+	/**
+	 * Ignores Interact for a moment. Used when a conversation closes, so the
+	 * key press that closed it cannot immediately start it again.
+	 */
+	void BlockInteractBriefly(float Seconds = 0.75f);
+
 	UPROPERTY(EditAnywhere, Category = "Under Oath|Movement")
 	float WalkSpeed = 170.0f;
 
@@ -121,4 +133,6 @@ private:
 	bool bCrouchDown = false;
 	bool bInteractDown = false;
 	bool bPauseDown = false;
+
+	double InteractBlockedUntil = 0.0;
 };

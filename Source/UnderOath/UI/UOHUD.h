@@ -4,6 +4,7 @@
 #include "GameFramework/HUD.h"
 #include "UOHUD.generated.h"
 
+class SUODialoguePanel;
 class SUOHudOverlay;
 class SUOMainMenu;
 class SWidget;
@@ -25,6 +26,10 @@ public:
 	void HideMenu();
 	TSharedPtr<SWidget> GetMenuWidget();
 
+	void ShowDialogue(const FText& Speaker, const FText& Body, const TArray<FText>& Responses);
+	void HideDialogue();
+	TSharedPtr<SWidget> GetDialogueWidget();
+
 	void SetPrompt(const FText& Text);
 	void SetObjective(const FText& Text);
 	void ShowMessage(const FText& Title, const FText& Body);
@@ -35,4 +40,5 @@ private:
 
 	TSharedPtr<SUOHudOverlay> Overlay;
 	TSharedPtr<SUOMainMenu> Menu;
+	TSharedPtr<SUODialoguePanel> DialoguePanel;
 };

@@ -2,6 +2,7 @@
 #include "Camera/PlayerCameraManager.h"
 #include "Core/UOGameInstance.h"
 #include "Core/UOGameMode.h"
+#include "Dialogue/UODialogueLibrary.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "Interaction/UOInteractionComponent.h"
@@ -53,7 +54,10 @@ void AUOPlayerController::Tick(float DeltaSeconds)
 
 	if (!bMenuOpen)
 	{
-		RefreshPrompt();
+		if (!IsInDialogue())
+		{
+			RefreshPrompt();
+		}
 		RefreshObjective(false);
 	}
 }
@@ -71,6 +75,11 @@ void AUOPlayerController::ShowMenuInternal(bool bPauseMode)
 		return;
 	}
 
+	if (IsInDialogue())
+	{
+		EndDialogue();
+	}
+
 	bMenuOpen = true;
 	HUD->SetPrompt(FText::GetEmpty());
 	HUD->ShowMenu(bPauseMode, HasSaveGame());
@@ -81,9 +90,144 @@ void AUOPlayerController::ShowMenuInternal(bool bPauseMode)
 	SetInputMode(InputMode);
 	bShowMouseCursor = true;
 
+	ReleasePawnInput();
+}
+
+void AUOPlayerController::ReleasePawnInput()
+{
+	if (AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(GetPawn()))
+	{
+		PlayerCharacter->ResetInputState();
+	}
 	if (APawn* ControlledPawn = GetPawn())
 	{
 		ControlledPawn->DisableInput(this);
+	}
+}
+
+bool AUOPlayerController::StartDialogue(FName DialogueId)
+{
+	AUOHUD* HUD = GetUOHUD();
+	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	if (!HUD || !GameInstance || bMenuOpen || IsInDialogue())
+	{
+		return false;
+	}
+
+	const UUODialogueLibrary* Library = GameInstance->GetSubsystem<UUODialogueLibrary>();
+	const FUODialogue* Dialogue = Library ? Library->FindDialogue(DialogueId) : nullptr;
+	if (!Dialogue)
+	{
+		UE_LOG(LogUnderOath, Warning, TEXT("Dialogue \"%s\" was not found in the library."), *DialogueId.ToString());
+		return false;
+	}
+
+	ActiveDialogue = Dialogue;
+	HideMessage();
+	HUD->SetPrompt(FText::GetEmpty());
+
+	FInputModeUIOnly InputMode;
+	InputMode.SetWidgetToFocus(HUD->GetDialogueWidget());
+	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+	SetInputMode(InputMode);
+	bShowMouseCursor = true;
+	ReleasePawnInput();
+
+	PresentDialogueNode(Dialogue->ResolveStart(GameInstance->GetState()));
+	return true;
+}
+
+void AUOPlayerController::PresentDialogueNode(FName NodeId)
+{
+	AUOHUD* HUD = GetUOHUD();
+	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	const FUODialogueNode* Node = ActiveDialogue ? ActiveDialogue->FindNode(NodeId) : nullptr;
+	if (!HUD || !GameInstance || !Node)
+	{
+		EndDialogue();
+		return;
+	}
+
+	ActiveDialogueNode = NodeId;
+	FUOStateEffect::ApplyAll(Node->Effects, GameInstance->GetMutableState());
+
+	VisibleChoiceIndices.Reset();
+	TArray<FText> Responses;
+	for (int32 Index = 0; Index < Node->Choices.Num(); ++Index)
+	{
+		const FUODialogueChoice& Choice = Node->Choices[Index];
+		if (FUOStateCondition::AllPass(Choice.Conditions, GameInstance->GetState()))
+		{
+			VisibleChoiceIndices.Add(Index);
+			Responses.Add(Choice.Text);
+		}
+	}
+
+	if (Responses.Num() == 0)
+	{
+		Responses.Add(FText::FromString(Node->Next.IsNone() ? TEXT("Leave") : TEXT("Continue")));
+	}
+
+	HUD->ShowDialogue(Node->Speaker, Node->Text, Responses);
+}
+
+void AUOPlayerController::SelectDialogueResponse(int32 VisibleIndex)
+{
+	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	const FUODialogueNode* Node = ActiveDialogue ? ActiveDialogue->FindNode(ActiveDialogueNode) : nullptr;
+	if (!GameInstance || !Node)
+	{
+		EndDialogue();
+		return;
+	}
+
+	// No selectable choices: the single response on screen is Continue or Leave.
+	if (VisibleChoiceIndices.Num() == 0)
+	{
+		PresentDialogueNode(Node->Next);
+		return;
+	}
+
+	if (!VisibleChoiceIndices.IsValidIndex(VisibleIndex))
+	{
+		return;
+	}
+
+	// Copy what is needed first: presenting the next node rebuilds the list.
+	const FUODialogueChoice& Choice = Node->Choices[VisibleChoiceIndices[VisibleIndex]];
+	const FName NextNode = Choice.Next;
+	FUOStateEffect::ApplyAll(Choice.Effects, GameInstance->GetMutableState());
+	PresentDialogueNode(NextNode);
+}
+
+void AUOPlayerController::EndDialogue()
+{
+	if (!ActiveDialogue)
+	{
+		return;
+	}
+
+	ActiveDialogue = nullptr;
+	ActiveDialogueNode = NAME_None;
+	VisibleChoiceIndices.Reset();
+
+	if (AUOHUD* HUD = GetUOHUD())
+	{
+		HUD->HideDialogue();
+	}
+
+	if (!bMenuOpen)
+	{
+		SetInputMode(FInputModeGameOnly());
+		bShowMouseCursor = false;
+		if (APawn* ControlledPawn = GetPawn())
+		{
+			ControlledPawn->EnableInput(this);
+		}
+		if (AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(GetPawn()))
+		{
+			PlayerCharacter->BlockInteractBriefly();
+		}
 	}
 }
 

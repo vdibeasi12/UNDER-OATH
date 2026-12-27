@@ -48,6 +48,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Under Oath|Interaction", meta = (MultiLine = "true"))
 	FText MessageBody;
 
+	/** Dialogue to run when used. See Content/Data/Dialogue. None = show the message instead. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Under Oath|Interaction")
+	FName DialogueId;
+
 	/** Recorded in the persistent state the first time this is used. None = not tracked. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Under Oath|Interaction")
 	FName DiscoveryId;

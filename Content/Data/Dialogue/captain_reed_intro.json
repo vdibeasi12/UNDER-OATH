@@ -1,0 +1,84 @@
+{
+  "id": "captain_reed_intro",
+  "start": "welcome",
+  "starts": [
+    { "node": "back_book",    "conditions": [ { "type": "decision", "decision": "M01_Attitude", "choice": "ByTheBook" } ] },
+    { "node": "back_steady",  "conditions": [ { "type": "decision", "decision": "M01_Attitude", "choice": "Confident" } ] },
+    { "node": "back_results", "conditions": [ { "type": "decision", "decision": "M01_Attitude", "choice": "ResultsFirst" } ] }
+  ],
+  "nodes": [
+    {
+      "id": "welcome",
+      "speaker": "Captain Marcus Reed",
+      "text": "Welcome to Blackridge. I don't care what your last department told you. Around here, the job is different. People disappear. Witnesses change their stories. Evidence goes missing.",
+      "next": "welcome_2"
+    },
+    {
+      "id": "welcome_2",
+      "speaker": "Captain Marcus Reed",
+      "text": "And sometimes the people we're investigating know more about this department than we do. So tell me, Detective. Why are you here?",
+      "choices": [
+        {
+          "text": "I'm here to do the job the right way.",
+          "effects": [
+            { "type": "decision", "mission": "M01", "decision": "M01_Attitude", "choice": "ByTheBook" },
+            { "type": "reputation", "stat": "PoliceIntegrity", "amount": 5 },
+            { "type": "reputation", "stat": "DepartmentTrust", "amount": 3 }
+          ],
+          "next": "reply_book"
+        },
+        {
+          "text": "I can handle whatever this city throws at me.",
+          "effects": [
+            { "type": "decision", "mission": "M01", "decision": "M01_Attitude", "choice": "Confident" },
+            { "type": "reputation", "stat": "DepartmentTrust", "amount": 2 },
+            { "type": "reputation", "stat": "PartnerLoyalty", "amount": 2 }
+          ],
+          "next": "reply_steady"
+        },
+        {
+          "text": "I'm here to get results. However we have to get them.",
+          "effects": [
+            { "type": "decision", "mission": "M01", "decision": "M01_Attitude", "choice": "ResultsFirst" },
+            { "type": "reputation", "stat": "PoliceIntegrity", "amount": -5 },
+            { "type": "reputation", "stat": "InternalAffairsSuspicion", "amount": 3 }
+          ],
+          "next": "reply_results"
+        }
+      ]
+    },
+    {
+      "id": "reply_book",
+      "speaker": "Captain Marcus Reed",
+      "text": "The right way. I used to say that too. Hold on to it as long as you can. Go meet your partner. Mitchell is in the bullpen.",
+      "effects": [ { "type": "discovery", "id": "captain_reed" } ]
+    },
+    {
+      "id": "reply_steady",
+      "speaker": "Captain Marcus Reed",
+      "text": "Confidence is cheap on day one. Show me on day thirty. Go meet your partner. Mitchell is in the bullpen.",
+      "effects": [ { "type": "discovery", "id": "captain_reed" } ]
+    },
+    {
+      "id": "reply_results",
+      "speaker": "Captain Marcus Reed",
+      "text": "Results. Careful with that word in this building. The wrong people like hearing it. Go meet your partner. Mitchell is in the bullpen.",
+      "effects": [ { "type": "discovery", "id": "captain_reed" } ]
+    },
+    {
+      "id": "back_book",
+      "speaker": "Captain Marcus Reed",
+      "text": "Still doing it the right way, Detective? Good. Briefing room when you're ready."
+    },
+    {
+      "id": "back_steady",
+      "speaker": "Captain Marcus Reed",
+      "text": "The city hasn't thrown anything at you yet. Briefing room when you're ready."
+    },
+    {
+      "id": "back_results",
+      "speaker": "Captain Marcus Reed",
+      "text": "I haven't forgotten what you said. Neither will anyone else who was listening. Briefing room when you're ready."
+    }
+  ]
+}
