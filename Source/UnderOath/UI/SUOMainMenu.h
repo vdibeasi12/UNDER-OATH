@@ -8,6 +8,7 @@
 
 class AUOPlayerController;
 class STextBlock;
+class SVerticalBox;
 
 /**
  * Main menu and pause menu in one widget. SetMode switches which buttons show.
@@ -43,11 +44,15 @@ private:
 	FReply OnQuitToMainMenu();
 	FReply OnCredits();
 	FReply OnExit();
+	FReply OnJumpToMission(int32 MissionIndex);
+	void RebuildMissionList();
 
 	void SetStatus(const FText& Text);
 
 	TWeakObjectPtr<AUOPlayerController> OwnerController;
 	TSharedPtr<STextBlock> StatusText;
+	TSharedPtr<SVerticalBox> MissionBox;
+	int32 MissionCount = 0;
 	bool bPauseMode = false;
 	bool bHasSave = false;
 	bool bShowCredits = false;

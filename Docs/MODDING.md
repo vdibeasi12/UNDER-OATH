@@ -126,6 +126,9 @@ required objective is complete. Drive it with dialogue effects and evidence.
 }
 ```
 
+- `skip_effects` (optional) is applied instead of playing the mission when a
+  player starts at a later mission from the menu. It should set what a normal
+  play-through of your mission would set.
 - Missions play in `chapter` then `order`. The active mission is the first one
   whose `requires` pass and which is not finished.
 - `rating` lines without `"conduct": true` are performance: the points earned

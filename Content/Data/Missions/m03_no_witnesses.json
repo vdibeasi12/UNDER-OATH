@@ -138,5 +138,41 @@
         }
       ]
     }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m03_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m03_witness_found"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_threat_note"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_burner_phone"
+    },
+    {
+      "type": "decision",
+      "mission": "M03",
+      "decision": "M03_Witness",
+      "choice": "Protect"
+    },
+    {
+      "type": "discovery",
+      "id": "m03_ambush"
+    },
+    {
+      "type": "discovery",
+      "id": "m03_witness_safe"
+    },
+    {
+      "type": "discovery",
+      "id": "m03_escape_done"
+    }
   ]
 }

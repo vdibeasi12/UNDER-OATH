@@ -103,4 +103,54 @@ bool FUOBaseMissionFilesTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOMissionSkipTest,
+	"UnderOath.Missions.StartAtAnyMission",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOMissionSkipTest::RunTest(const FString& Parameters)
+{
+	TArray<UODataFiles::FLoadedFile> Files;
+	UODataFiles::LoadJsonFiles(TEXT("Missions"), Files);
+
+	TArray<FUOMissionDef> Missions;
+	for (const UODataFiles::FLoadedFile& File : Files)
+	{
+		FUOMissionDef Mission;
+		FString Error;
+		if (FUOMissionDef::ParseJson(File.Text, Mission, Error))
+		{
+			Missions.Add(MoveTemp(Mission));
+		}
+	}
+	Missions.StableSort([](const FUOMissionDef& A, const FUOMissionDef& B)
+	{
+		return A.Chapter != B.Chapter ? A.Chapter < B.Chapter : A.Order < B.Order;
+	});
+
+	// Jumping to mission N must leave N available, unfinished, and every earlier
+	// mission's objectives satisfied (so the skip matches a real play-through).
+	for (int32 Target = 0; Target < Missions.Num(); ++Target)
+	{
+		FUOPersistentState State;
+		for (int32 Index = 0; Index < Target; ++Index)
+		{
+			FUOStateEffect::ApplyAll(Missions[Index].SkipEffects, State);
+			TestTrue(
+				*FString::Printf(TEXT("Skip effects of %s satisfy its own objectives"), *Missions[Index].Id.ToString()),
+				Missions[Index].AreRequiredObjectivesComplete(State));
+
+			FUOMissionResult Result;
+			Result.MissionId = Missions[Index].Id;
+			State.CompleteMission(Result);
+		}
+
+		const FString Name = Missions[Target].Id.ToString();
+		TestTrue(*FString::Printf(TEXT("%s is available after skipping to it"), *Name), Missions[Target].IsAvailable(State));
+		TestFalse(*FString::Printf(TEXT("%s is not already finished after skipping to it"), *Name), Missions[Target].AreRequiredObjectivesComplete(State));
+	}
+
+	return true;
+}
+
 #endif // WITH_DEV_AUTOMATION_TESTS

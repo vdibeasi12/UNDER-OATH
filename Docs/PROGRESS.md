@@ -77,6 +77,7 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Chapter 1 playable start to finish | Yes | No | Five missions. Milestone: needs a full play-through. |
 | Characters and props that appear and leave with the story | Yes | No | Presence conditions on world actors. |
 | Hunter (an enemy who chases the player) | Yes | No | Runs straight at the player; no pathfinding. Not covered by automated tests. |
+| Start at any mission from the main menu | Yes | No | Earlier missions are filled in from each mission's `skip_effects`. Covered by an automated test. |
 | Opening cinematics | No | No | Needs camera and animation assets. |
 | Multiple save slots, load screen | No | No | |
 

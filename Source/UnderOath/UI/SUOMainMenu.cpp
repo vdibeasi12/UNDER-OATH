@@ -141,6 +141,20 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 			]
 		]
 
+		// Mission list, right-hand side of the main menu.
+		+ SOverlay::Slot()
+		.HAlign(HAlign_Right)
+		.VAlign(VAlign_Center)
+		.Padding(FMargin(0.0f, 0.0f, 120.0f, 0.0f))
+		[
+			SNew(SBox)
+			.WidthOverride(420.0f)
+			.Visibility(MainOnly)
+			[
+				SAssignNew(MissionBox, SVerticalBox)
+			]
+		]
+
 		+ SOverlay::Slot()
 		.HAlign(HAlign_Right)
 		.VAlign(VAlign_Bottom)
@@ -181,6 +195,73 @@ void SUOMainMenu::SetMode(bool bInPauseMode, bool bInHasSave)
 	bHasSave = bInHasSave;
 	bShowCredits = false;
 	SetStatus(FText::GetEmpty());
+	RebuildMissionList();
+}
+
+void SUOMainMenu::RebuildMissionList()
+{
+	if (!MissionBox.IsValid())
+	{
+		return;
+	}
+
+	MissionBox->ClearChildren();
+	MissionCount = 0;
+
+	TArray<FText> Titles;
+	if (const AUOPlayerController* Controller = OwnerController.Get())
+	{
+		Controller->GetMissionTitles(Titles);
+	}
+	if (Titles.Num() == 0)
+	{
+		return;
+	}
+	MissionCount = Titles.Num();
+
+	MissionBox->AddSlot().AutoHeight().Padding(FMargin(4.0f, 0.0f, 0.0f, 2.0f))
+	[
+		SNew(STextBlock)
+		.Text(MenuLabel(TEXT("START AT A MISSION")))
+		.Font(FCoreStyle::GetDefaultFontStyle("Bold", 13))
+		.ColorAndOpacity(MenuAccentColor)
+	];
+	MissionBox->AddSlot().AutoHeight().Padding(FMargin(4.0f, 0.0f, 0.0f, 10.0f))
+	[
+		SNew(STextBlock)
+		.Text(MenuLabel(TEXT("Earlier missions are filled in for you. Press the number key or click.")))
+		.Font(FCoreStyle::GetDefaultFontStyle("Regular", 10))
+		.ColorAndOpacity(MenuMutedColor)
+		.WrapTextAt(400.0f)
+	];
+
+	for (int32 Index = 0; Index < Titles.Num(); ++Index)
+	{
+		const FText ButtonLabel = FText::Format(FText::FromString(TEXT("[{0}]   {1}")), FText::AsNumber(Index + 1), Titles[Index]);
+		MissionBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 3.0f))
+		[
+			SNew(SButton)
+			.HAlign(HAlign_Left)
+			.ContentPadding(FMargin(16.0f, 8.0f))
+			.ButtonColorAndOpacity(MenuButtonColor)
+			.OnClicked(FOnClicked::CreateSP(this, &SUOMainMenu::OnJumpToMission, Index))
+			[
+				SNew(STextBlock)
+				.Text(ButtonLabel)
+				.Font(FCoreStyle::GetDefaultFontStyle("Regular", 13))
+				.ColorAndOpacity(MenuTextColor)
+			]
+		];
+	}
+}
+
+FReply SUOMainMenu::OnJumpToMission(int32 MissionIndex)
+{
+	if (AUOPlayerController* Controller = OwnerController.Get())
+	{
+		Controller->StartAtMission(MissionIndex);
+	}
+	return FReply::Handled();
 }
 
 FReply SUOMainMenu::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
@@ -207,6 +288,16 @@ FReply SUOMainMenu::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKe
 			return OnQuitToMainMenu();
 		}
 		return FReply::Unhandled();
+	}
+
+	const FKey NumberKeys[] = { EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine };
+	const int32 NumberKeyCount = static_cast<int32>(UE_ARRAY_COUNT(NumberKeys));
+	for (int32 Index = 0; Index < NumberKeyCount && Index < MissionCount; ++Index)
+	{
+		if (Key == NumberKeys[Index])
+		{
+			return OnJumpToMission(Index);
+		}
 	}
 
 	if (Key == EKeys::Gamepad_FaceButton_Bottom)

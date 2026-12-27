@@ -132,5 +132,49 @@
         }
       ]
     }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m04_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m04_spoke_moretti"
+    },
+    {
+      "type": "discovery",
+      "id": "m04_met_moretti"
+    },
+    {
+      "type": "discovery",
+      "id": "m04_met_dana"
+    },
+    {
+      "type": "discovery",
+      "id": "m04_has_proof"
+    },
+    {
+      "type": "discovery",
+      "id": "m04_reported"
+    },
+    {
+      "type": "discovery",
+      "id": "m04_resolved"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_delivery_log"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_permit_filings"
+    },
+    {
+      "type": "decision",
+      "mission": "M04",
+      "decision": "M04_Approach",
+      "choice": "Legal"
+    }
   ]
 }

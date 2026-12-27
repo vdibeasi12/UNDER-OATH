@@ -396,9 +396,53 @@ void AUOPlayerController::CloseMenu()
 
 void AUOPlayerController::StartNewGame()
 {
-	if (UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>())
+	StartAtMission(0);
+}
+
+void AUOPlayerController::GetMissionTitles(TArray<FText>& OutTitles) const
+{
+	OutTitles.Reset();
+	const UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	const UUOMissionLibrary* Library = GameInstance ? GameInstance->GetSubsystem<UUOMissionLibrary>() : nullptr;
+	if (Library)
+	{
+		for (const FUOMissionDef& Mission : Library->GetMissions())
+		{
+			OutTitles.Add(Mission.Title);
+		}
+	}
+}
+
+void AUOPlayerController::StartAtMission(int32 MissionIndex)
+{
+	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	FText SkippedTo;
+
+	if (GameInstance)
 	{
 		GameInstance->StartNewGame();
+
+		const UUOMissionLibrary* Library = GameInstance->GetSubsystem<UUOMissionLibrary>();
+		if (Library && MissionIndex > 0)
+		{
+			const TArray<FUOMissionDef>& Missions = Library->GetMissions();
+			const int32 SkipCount = FMath::Min(MissionIndex, Missions.Num());
+			for (int32 Index = 0; Index < SkipCount; ++Index)
+			{
+				const FUOMissionDef& Skipped = Missions[Index];
+				FUOStateEffect::ApplyAll(Skipped.SkipEffects, GameInstance->GetMutableState());
+
+				FUOMissionResult Result;
+				Result.MissionId = Skipped.Id;
+				Result.Grade = TEXT("-");
+				GameInstance->GetMutableState().CompleteMission(Result);
+			}
+			if (Missions.IsValidIndex(MissionIndex))
+			{
+				SkippedTo = Missions[MissionIndex].Title;
+			}
+			UE_LOG(LogUnderOath, Log, TEXT("New game started at mission index %d (%d missions skipped)."), MissionIndex, SkipCount);
+		}
 	}
 
 	FTransform Start(FRotator::ZeroRotator, FVector(0.0, 0.0, 120.0));
@@ -416,10 +460,20 @@ void AUOPlayerController::StartNewGame()
 
 	CloseMenu();
 
-	ShowMessage(
-		FText::FromString(TEXT("BLACKRIDGE POLICE DEPARTMENT - 14TH PRECINCT")),
-		FText::FromString(TEXT("First day on the Organized Crime Task Force. Head inside and get to know the building. Press E to interact.")),
-		10.0f);
+	if (MissionIndex > 0)
+	{
+		ShowMessage(
+			FText::Format(FText::FromString(TEXT("JUMPED TO: {0}")), SkippedTo.ToUpper()),
+			FText::FromString(TEXT("Earlier missions were filled in as a by-the-book play-through. Follow the objective list.")),
+			9.0f);
+	}
+	else
+	{
+		ShowMessage(
+			FText::FromString(TEXT("BLACKRIDGE POLICE DEPARTMENT - 14TH PRECINCT")),
+			FText::FromString(TEXT("First day on the Organized Crime Task Force. Head inside and follow the objective list. Press E or X to interact.")),
+			10.0f);
+	}
 }
 
 bool AUOPlayerController::ContinueGame()

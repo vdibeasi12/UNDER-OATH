@@ -56,6 +56,12 @@ struct UNDEROATH_API FUOMissionDef
 	TArray<FUOObjectiveDef> Objectives;
 	TArray<FUORatingLineDef> Rating;
 	TArray<FUOStateEffect> OnComplete;
+	/**
+	 * Applied in place of playing the mission when the player jumps past it
+	 * from the mission list. It should leave the state as a typical, by-the-book
+	 * play-through would, so that later missions have what they depend on.
+	 */
+	TArray<FUOStateEffect> SkipEffects;
 
 	bool IsAvailable(const FUOPersistentState& State) const;
 	bool AreRequiredObjectivesComplete(const FUOPersistentState& State) const;

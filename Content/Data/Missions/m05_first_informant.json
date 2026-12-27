@@ -123,5 +123,33 @@
       "stat": "DepartmentTrust",
       "amount": 2
     }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m05_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m05_met_eddie"
+    },
+    {
+      "type": "discovery",
+      "id": "m05_decided"
+    },
+    {
+      "type": "discovery",
+      "id": "m05_call"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_eddie_tip"
+    },
+    {
+      "type": "decision",
+      "mission": "M05",
+      "decision": "M05_Eddie",
+      "choice": "Protected"
+    }
   ]
 }
