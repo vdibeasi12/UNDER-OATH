@@ -1,0 +1,17 @@
+{
+  "id": "m08_gate",
+  "start": "hello",
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Harbor Gate Guard",
+      "text": "Whoa, slow down! ...I see him. Hey! Port security, I've called it in! ...He's backing off. You all right? Whatever that was, it's over.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m08_escape_done"
+        }
+      ]
+    }
+  ]
+}

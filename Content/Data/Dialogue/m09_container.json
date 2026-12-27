@@ -1,0 +1,25 @@
+{
+  "id": "m09_container",
+  "start": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "speaker": "Container 7",
+      "text": "A chair bolted to the floor. Cut zip ties. A detective's shield, face down. Whoever was here was moved while you were at the Anchor. There is blood, and not a little.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m09_alvarez_lost"
+        },
+        {
+          "type": "discovery",
+          "id": "m09_corruption_lead"
+        },
+        {
+          "type": "discovery",
+          "id": "m09_resolved"
+        }
+      ]
+    }
+  ]
+}

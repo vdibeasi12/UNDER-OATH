@@ -1,0 +1,33 @@
+{
+  "id": "ironport_shipments",
+  "title": "Ironport Shipments",
+  "summary": "Containers at Ironport that do not match their paperwork, and two organizations sharing one dock.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m06_started"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_volkov_seal",
+      "name": "Swapped customs seal",
+      "description": "A cut customs seal with a second, forged one fitted over it. The container was opened after inspection and closed again."
+    },
+    {
+      "id": "ev_moretti_pallets",
+      "name": "Moretti pallets in a Volkov container",
+      "description": "Pallet wrap stamped Moretti Construction Supply, inside a container leased by a Volkov shipping agent. The two are trading."
+    },
+    {
+      "id": "ev_port_ledger",
+      "name": "Gate log",
+      "description": "The harbor gate log. The same unmarked box truck enters on the nights the container numbers are changed."
+    },
+    {
+      "id": "ev_dropped_phone",
+      "name": "Dropped phone",
+      "description": "Lost by one of the Kingsley men. One text, received an hour before the meeting: 'New detective, task force. Pier 4, tonight.' It was sent from inside the 14th Precinct."
+    }
+  ]
+}

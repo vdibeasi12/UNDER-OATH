@@ -93,6 +93,12 @@ struct UNDEROATH_API FUOPersistentState
 
 	bool HasEvidence(FName EvidenceId) const;
 
+	/** The player's standing with one criminal organization, 0 to 100. Unknown organizations read as 0. */
+	int32 GetOrgTrust(FName OrgId) const;
+
+	/** Adds Delta, clamps to [0,100], returns the new value. */
+	int32 ModifyOrgTrust(FName OrgId, int32 Delta);
+
 	bool IsMissionComplete(FName MissionId) const;
 
 	/** Stores the result. A mission can only be completed once; a repeat returns false. */
@@ -117,6 +123,10 @@ struct UNDEROATH_API FUOPersistentState
 
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
 	TArray<FUOMissionResult> CompletedMissions;
+
+	/** Trust with each criminal organization, keyed by organization id. Independent of each other. */
+	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
+	TMap<FName, int32> OrgTrust;
 
 	/** Ids of collected evidence. Definitions live in the case library. */
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")

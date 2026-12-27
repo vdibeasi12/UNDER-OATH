@@ -1,0 +1,149 @@
+{
+  "id": "M10",
+  "title": "Blood Money",
+  "chapter": 2,
+  "order": 5,
+  "briefing": "The Morettis and the Volkovs are about to fight over Ironport. What happens to the port is up to you.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M09"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "assignment",
+      "text": "Report to Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m10_started"
+        }
+      ]
+    },
+    {
+      "id": "brenner",
+      "text": "Hear the Moretti side: Sal Brenner, in the shed north of the container yard",
+      "optional": true,
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m10_spoke_brenner"
+        }
+      ]
+    },
+    {
+      "id": "orlov",
+      "text": "Hear the Volkov side: Pavel Orlov, at The Anchor",
+      "optional": true,
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m10_spoke_orlov"
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "text": "Make the call from the phone on the harbor gate hut",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m10_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Heard the Moretti side",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m10_spoke_brenner"
+        }
+      ]
+    },
+    {
+      "label": "Heard the Volkov side",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m10_spoke_orlov"
+        }
+      ]
+    },
+    {
+      "label": "Made the call",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m10_resolved"
+        }
+      ]
+    },
+    {
+      "label": "Stopped the violence before it started",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M10_Port",
+          "choice": "ArrestBoth"
+        }
+      ]
+    },
+    {
+      "label": "Helped one criminal organization against another",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m10_took_a_side"
+        }
+      ]
+    },
+    {
+      "label": "Allowed a gang war to proceed",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M10_Port",
+          "choice": "UseConflict"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m10_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m10_spoke_brenner"
+    },
+    {
+      "type": "discovery",
+      "id": "m10_spoke_orlov"
+    },
+    {
+      "type": "decision",
+      "mission": "M10",
+      "decision": "M10_Port",
+      "choice": "ArrestBoth"
+    },
+    {
+      "type": "discovery",
+      "id": "port_police"
+    },
+    {
+      "type": "discovery",
+      "id": "m10_resolved"
+    }
+  ]
+}

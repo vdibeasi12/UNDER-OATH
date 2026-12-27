@@ -3,8 +3,7 @@
 Blackridge: Under Oath loads its story content from plain text files. The base game uses
 the same files and the same format that mods do.
 
-Status: dialogue, cases, evidence and missions are moddable now.
-Organizations will follow the same pattern when that system is built.
+Status: dialogue, cases, evidence, missions and organizations are moddable now.
 
 ## Where files go
 
@@ -14,6 +13,7 @@ Organizations will follow the same pattern when that system is built.
 <game folder>/Mods/<YourModName>/Dialogue/   your dialogue files
 <game folder>/Mods/<YourModName>/Cases/      your case files
 <game folder>/Mods/<YourModName>/Missions/   your mission files
+<game folder>/Mods/<YourModName>/Organizations/   your organization files
 ```
 
 Every `.json` file in those folders is loaded when the game starts. Mods load
@@ -138,6 +138,26 @@ required objective is complete. Drive it with dialogue effects and evidence.
   conditions are true when the mission ends, the label is listed under Conduct
   Review. Use them to record how the player got the result.
 
+## Organization file format
+
+```json
+{
+  "id": "mymod_dockers",
+  "order": 6,
+  "name": "The Dockers' Union Local",
+  "kind": "Labor racketeering",
+  "leader": "Shown on the intelligence screen",
+  "business": "What they do",
+  "territory": "Where they operate",
+  "summary": "One line of character.",
+  "known_when": [ { "type": "discovery", "id": "mymod_met_dockers" } ]
+}
+```
+
+The organization appears on the terminal's intelligence list once `known_when`
+passes. The player's standing with it is changed with `org_trust` effects and
+tested with `org_trust_min` / `org_trust_max` conditions, using the `id`.
+
 ## Conditions
 
 | Type | Fields | Passes when |
@@ -150,6 +170,8 @@ required objective is complete. Drive it with dialogue effects and evidence.
 | `no_evidence` | `id` | The player does not hold that evidence. |
 | `mission_complete` | `mission` | That mission is finished. |
 | `mission_not_complete` | `mission` | That mission is not finished. |
+| `org_trust_min` | `org`, `amount` | Standing with that organization is at least `amount`. |
+| `org_trust_max` | `org`, `amount` | Standing with that organization is at most `amount`. |
 | `reputation_min` | `stat`, `amount` | The stat is at least `amount`. |
 | `reputation_max` | `stat`, `amount` | The stat is at most `amount`. |
 
@@ -161,6 +183,7 @@ required objective is complete. Drive it with dialogue effects and evidence.
 | `decision` | `mission` (optional), `decision`, `choice` | Records a permanent decision. A decision can only be recorded once. |
 | `discovery` | `id` | Sets a discovery flag. Use these as your own memory flags. |
 | `evidence` | `id` | Gives the player that evidence (for example a witness statement). |
+| `org_trust` | `org`, `amount` | Adds `amount` to the player's standing with that organization (0-100). |
 
 ## Reputation stats
 

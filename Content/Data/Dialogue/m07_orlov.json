@@ -1,0 +1,111 @@
+{
+  "id": "m07_orlov",
+  "start": "hello",
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Pavel Orlov",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m07_met_orlov"
+        }
+      ],
+      "text": "You have been asking for me at the yard. That is either very stupid or very deliberate. Sit. What do you want moved?",
+      "choices": [
+        {
+          "text": "Machine parts in, nothing on paper. I pay on delivery and I don't ask how.",
+          "next": "good",
+          "effects": [
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": 15
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "text": "Sal Brenner's driver said you were the man to see.",
+          "next": "brenner",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_driver_lead"
+            }
+          ],
+          "effects": [
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": 20
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "Whatever you've got. I'm new in town and I want in on everything.",
+          "next": "eager",
+          "effects": [
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "good",
+      "speaker": "Pavel Orlov",
+      "text": "A man who knows what he wants and does not explain himself. Good. There is a meeting, east end of the container yard. Come alone. If I see a second shadow, there is no second meeting.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m07_invited"
+        }
+      ]
+    },
+    {
+      "id": "brenner",
+      "speaker": "Pavel Orlov",
+      "text": "Brenner's people. So the Morettis send customers to me now. Interesting, and useful. East end of the container yard. Come alone.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m07_invited"
+        }
+      ]
+    },
+    {
+      "id": "eager",
+      "speaker": "Pavel Orlov",
+      "text": "Everything. Men who want everything are usually police or fools. I will find out which. East end of the container yard. Come alone, and bring less enthusiasm.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m07_invited"
+        }
+      ]
+    }
+  ]
+}

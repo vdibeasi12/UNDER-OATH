@@ -1,0 +1,116 @@
+{
+  "id": "m09_car",
+  "start": "search",
+  "nodes": [
+    {
+      "id": "search",
+      "speaker": "Alvarez's Car",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m09_car_searched"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_alvarez_note"
+        }
+      ],
+      "text": "Unlocked. Keys gone. Coffee still in the holder, two days cold. A note is folded into the sun visor: 'If I'm gone: container 7. File is in the Anchor, behind the cooler. Trust nobody above sergeant.'",
+      "choices": [
+        {
+          "text": "Container 7. Alvarez first. The file can wait.",
+          "next": "rescue",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M09",
+              "decision": "M09_Priority",
+              "choice": "Rescue"
+            },
+            {
+              "type": "discovery",
+              "id": "m09_acted"
+            },
+            {
+              "type": "reputation",
+              "stat": "PartnerLoyalty",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "The file first. If it disappears, he was taken for nothing.",
+          "next": "file",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M09",
+              "decision": "M09_Priority",
+              "choice": "EvidenceFirst"
+            },
+            {
+              "type": "discovery",
+              "id": "m09_acted"
+            },
+            {
+              "type": "reputation",
+              "stat": "PartnerLoyalty",
+              "amount": -4
+            }
+          ]
+        },
+        {
+          "text": "Walk away. Whoever took a detective can take two.",
+          "next": "abandon",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M09",
+              "decision": "M09_Priority",
+              "choice": "Abandon"
+            },
+            {
+              "type": "discovery",
+              "id": "m09_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -10
+            },
+            {
+              "type": "reputation",
+              "stat": "PartnerLoyalty",
+              "amount": -10
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rescue",
+      "speaker": "Alvarez's Car",
+      "text": "Container 7 is at the north end of the yard, the last one before the shed."
+    },
+    {
+      "id": "file",
+      "speaker": "Alvarez's Car",
+      "text": "The Anchor is the bar beside the road. Behind the cooler, he wrote. Then container 7, at the north end of the yard."
+    },
+    {
+      "id": "abandon",
+      "speaker": "Alvarez's Car",
+      "text": "You close the door quietly and put the note back where you found it. Nobody saw you here."
+    }
+  ]
+}

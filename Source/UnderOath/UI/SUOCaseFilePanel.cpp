@@ -123,7 +123,7 @@ void SUOCaseFilePanel::Construct(const FArguments& InArgs)
 	];
 }
 
-void SUOCaseFilePanel::SetContent(const TArray<FUOCaseView>& Cases, const TArray<FUOStatView>& Stats, int32 DecisionCount)
+void SUOCaseFilePanel::SetContent(const TArray<FUOCaseView>& Cases, const TArray<FUOStatView>& Stats, const TArray<FUOOrgView>& Organizations, int32 DecisionCount)
 {
 	if (!CaseBox.IsValid() || !RecordBox.IsValid())
 	{
@@ -217,6 +217,45 @@ void SUOCaseFilePanel::SetContent(const TArray<FUOCaseView>& Cases, const TArray
 	[
 		CaseMakeText(DecisionText, TEXT("Regular"), 12, CaseMutedColor, 0.0f)
 	];
+
+	RecordBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 26.0f, 0.0f, 10.0f))
+	[
+		CaseMakeText(FText::FromString(TEXT("ORGANIZED CRIME INTELLIGENCE")), TEXT("Bold"), 12, CaseAccentColor, 0.0f)
+	];
+
+	if (Organizations.Num() == 0)
+	{
+		RecordBox->AddSlot().AutoHeight()
+		[
+			CaseMakeText(FText::FromString(TEXT("No organizations identified yet.")), TEXT("Regular"), 12, CaseMutedColor, 340.0f)
+		];
+	}
+
+	for (const FUOOrgView& Org : Organizations)
+	{
+		RecordBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 6.0f, 0.0f, 0.0f))
+		[
+			CaseMakeText(Org.Name, TEXT("Bold"), 14, CaseTextColor, 340.0f)
+		];
+		RecordBox->AddSlot().AutoHeight()
+		[
+			CaseMakeText(Org.Kind, TEXT("Italic"), 11, CaseMutedColor, 340.0f)
+		];
+
+		const FText Details = FText::Format(
+			FText::FromString(TEXT("Leader: {0}\nBusiness: {1}\nTerritory: {2}")),
+			Org.Leader, Org.Business, Org.Territory);
+		RecordBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 2.0f, 0.0f, 0.0f))
+		[
+			CaseMakeText(Details, TEXT("Regular"), 11, CaseMutedColor, 340.0f)
+		];
+
+		const FText Standing = FText::Format(FText::FromString(TEXT("Your standing with them: {0}")), FText::AsNumber(Org.Trust));
+		RecordBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 2.0f, 0.0f, 8.0f))
+		[
+			CaseMakeText(Standing, TEXT("Bold"), 11, CaseAccentColor, 340.0f)
+		];
+	}
 }
 
 FReply SUOCaseFilePanel::OnCloseClicked()

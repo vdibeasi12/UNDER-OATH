@@ -1,0 +1,16 @@
+{
+  "id": "volkov",
+  "order": 2,
+  "name": "The Volkov Organization",
+  "kind": "International smuggling network",
+  "leader": "Irina Volkov. Pavel Orlov brokers her business on the docks.",
+  "business": "Illegal imports, stolen goods, underground finance",
+  "territory": "Ironport container yard",
+  "summary": "Calculating and distrustful.",
+  "known_when": [
+    {
+      "type": "discovery",
+      "id": "m06_volkov_named"
+    }
+  ]
+}

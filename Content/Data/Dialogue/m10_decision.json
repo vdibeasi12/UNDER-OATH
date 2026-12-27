@@ -1,0 +1,238 @@
+{
+  "id": "m10_decision",
+  "start": "phone",
+  "nodes": [
+    {
+      "id": "phone",
+      "speaker": "Gate Phone",
+      "text": "One call decides who holds Ironport in the morning. Whoever you dial, you will not be able to take it back.",
+      "choices": [
+        {
+          "text": "Dispatch: send every unit to Pier 4. Arrest both crews before a shot is fired.",
+          "next": "arrest",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M10",
+              "decision": "M10_Port",
+              "choice": "ArrestBoth"
+            },
+            {
+              "type": "discovery",
+              "id": "port_police"
+            },
+            {
+              "type": "discovery",
+              "id": "m10_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 6
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 5
+            },
+            {
+              "type": "org_trust",
+              "org": "moretti",
+              "amount": -20
+            },
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": -20
+            }
+          ]
+        },
+        {
+          "text": "Brenner: Orlov's men will be at the east gate.",
+          "next": "moretti",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m10_spoke_brenner"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M10",
+              "decision": "M10_Port",
+              "choice": "HelpMoretti"
+            },
+            {
+              "type": "discovery",
+              "id": "port_moretti"
+            },
+            {
+              "type": "discovery",
+              "id": "m10_took_a_side"
+            },
+            {
+              "type": "discovery",
+              "id": "m10_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 10
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -8
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 5
+            },
+            {
+              "type": "org_trust",
+              "org": "moretti",
+              "amount": 25
+            },
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": -30
+            }
+          ]
+        },
+        {
+          "text": "Orlov: Brenner is coming through the north gate with twenty men.",
+          "next": "volkov",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m10_spoke_orlov"
+            },
+            {
+              "type": "org_trust_min",
+              "org": "volkov",
+              "amount": 15
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M10",
+              "decision": "M10_Port",
+              "choice": "HelpVolkov"
+            },
+            {
+              "type": "discovery",
+              "id": "port_volkov"
+            },
+            {
+              "type": "discovery",
+              "id": "m10_took_a_side"
+            },
+            {
+              "type": "discovery",
+              "id": "m10_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 10
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -8
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 5
+            },
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": 25
+            },
+            {
+              "type": "org_trust",
+              "org": "moretti",
+              "amount": -30
+            }
+          ]
+        },
+        {
+          "text": "Hang up. Let it happen, and watch who steps in to stop it.",
+          "next": "burn",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m05_call"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M10",
+              "decision": "M10_Port",
+              "choice": "UseConflict"
+            },
+            {
+              "type": "discovery",
+              "id": "port_contested"
+            },
+            {
+              "type": "discovery",
+              "id": "crown_noticed"
+            },
+            {
+              "type": "discovery",
+              "id": "m10_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -8
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 4
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrest",
+      "speaker": "Dispatch",
+      "text": "Copy, Detective. All units, Pier 4. ...By sunrise there are thirty-one men in holding from both families and not one casualty. The port belongs to the city tonight. Neither family will forget who made the call."
+    },
+    {
+      "id": "moretti",
+      "speaker": "Sal Brenner",
+      "text": "East gate. I knew you were a practical man. ...It is over in six minutes. By morning the Volkov containers have Moretti locks on them. You have a friend at the yard now, Detective, whether you want one or not."
+    },
+    {
+      "id": "volkov",
+      "speaker": "Pavel Orlov",
+      "text": "North gate. Thank you, buyer. ...Brenner's men walk into an empty pier and a great many headlights. By morning the Morettis have lost Ironport. Irina Volkov would like to know your name."
+    },
+    {
+      "id": "burn",
+      "speaker": "Gate Phone",
+      "text": "You put the receiver down. The shooting starts at two and stops at ten past, far too suddenly. Both crews pull back at the same moment, as if somebody told them to. Somebody did. And now that somebody knows you were watching."
+    }
+  ]
+}

@@ -81,6 +81,20 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Opening cinematics | No | No | Needs camera and animation assets. |
 | Multiple save slots, load screen | No | No | |
 
+## Phase 5 - Story and branching (started early)
+
+| Feature | Written | Verified | Notes |
+| --- | --- | --- | --- |
+| Criminal organizations defined in data | Yes | No | Six files: five families plus the unidentified "Crown". Revealed by the story, none known at the start. |
+| Per-organization trust | Yes | No | Independent values in the persistent state, with conditions and effects for data files. |
+| Organized crime intelligence on the terminal | Yes | No | Known organizations, leaders, business, territory, your standing. |
+| Chapter 2, Missions 6 to 10 | Yes | No | Ironport, Undercover Introduction, The Wrong Place, The Missing Detective, Blood Money. |
+| Ironport district (greybox) | Yes | No | Container yard, The Anchor, Brenner's shed, harbor gate. Reached by Ironport Road. |
+| Chapter 1 choices carried forward | Partly | No | Selling Eddie Russo gets him killed before Mission 6; the driver's lead opens a line with Orlov; a blown cover changes how Orlov receives you. Kessler's fate is not yet used. |
+| Who controls the port | Yes | No | Mission 10 records police, Moretti, Volkov or contested. Nothing reads it yet. |
+| Chapters 3 to 5, endings, career rating | No | No | |
+| Undercover system: suspicion, exposure, extraction | No | No | Only trust per organization and cover choices in dialogue exist. |
+
 ## Incomplete (in the Phase 1 brief, not delivered)
 
 - **Health and armor on the HUD.** No damage system exists yet; arrives with combat in Phase 3.
@@ -109,6 +123,10 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   warehouse crate still show single messages rather than dialogue.
 - Reputation values are visible only on the terminal's service record.
 - Evidence is collected by walking up to it; there is no examine or photo step yet.
+- Chapter 2 is written without combat or vehicles, like Chapter 1. The port
+  fight in Mission 10 happens off screen and is described in text.
+- The mission list on the main menu has number keys for the first nine only;
+  later missions are click-only.
 - A protected witness is described as coming with you but is not shown following.
 - Later consequences of Chapter 1 choices (the witness's fate, Eddie's fate) are
   recorded in the decision history but nothing in the game reads them yet; that

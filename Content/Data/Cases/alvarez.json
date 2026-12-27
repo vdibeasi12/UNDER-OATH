@@ -1,0 +1,28 @@
+{
+  "id": "alvarez",
+  "title": "Detective Ray Alvarez",
+  "summary": "A detective working the Volkov Organization alone has not reported in for two days.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m09_started"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_alvarez_note",
+      "name": "Note from Alvarez's car",
+      "description": "Folded in the visor: 'If I'm gone: container 7. File is in the Anchor, behind the cooler. Trust nobody above sergeant.'"
+    },
+    {
+      "id": "ev_alvarez_file",
+      "name": "Alvarez's file",
+      "description": "Bank slips showing monthly payments from a Volkov shell company to a Blackridge officer. The name is cut out. The rank line reads 'Lieutenant'."
+    },
+    {
+      "id": "ev_alvarez_word",
+      "name": "What Alvarez told you",
+      "description": "Before the ambulance took him: 'It's one of ours. A lieutenant. I had it on paper.' His file was gone when he woke."
+    }
+  ]
+}

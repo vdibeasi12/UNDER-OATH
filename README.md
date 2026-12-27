@@ -96,6 +96,7 @@ Source/UnderOath/
   Dialogue/             Dialogue data model, parser and library
   Investigation/        Cases, evidence definitions and evidence actors
   Missions/             Mission definitions, objectives and rating
+  Organizations/        Criminal organization definitions
   UI/                   HUD host and Slate widgets
   Tests/                Automation tests
 ```

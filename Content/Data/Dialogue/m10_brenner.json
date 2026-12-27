@@ -1,0 +1,39 @@
+{
+  "id": "m10_brenner",
+  "start": "hello",
+  "starts": [
+    {
+      "node": "again",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m10_spoke_brenner"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Sal Brenner",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m10_spoke_brenner"
+        }
+      ],
+      "text": "I know your face. You're the cop from the Harbor Street thing. Relax, I'm not armed and you're not arresting me in my own shed. You're here because of tonight.",
+      "next": "pitch"
+    },
+    {
+      "id": "pitch",
+      "speaker": "Sal Brenner",
+      "text": "Orlov's been skimming our containers and blaming customs. Tonight we take the pier back. Twenty men. Unless a friendly detective happened to tell us where Orlov's boys will be standing, in which case it's quick and nobody's cousin gets hurt. Think about it. The gate phone works."
+    },
+    {
+      "id": "again",
+      "speaker": "Sal Brenner",
+      "text": "You know where the phone is. Don't take all night."
+    }
+  ]
+}

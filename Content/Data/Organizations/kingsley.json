@@ -1,0 +1,16 @@
+{
+  "id": "kingsley",
+  "order": 3,
+  "name": "The Kingsley Crew",
+  "kind": "Street-level criminal empire",
+  "leader": "Marcus Kingsley, called 'King'",
+  "business": "Intimidation, illegal gambling, a network of street crews",
+  "territory": "East Borough; pushing into Ironport",
+  "summary": "They hit first and ask who you were afterwards.",
+  "known_when": [
+    {
+      "type": "discovery",
+      "id": "m08_meeting"
+    }
+  ]
+}

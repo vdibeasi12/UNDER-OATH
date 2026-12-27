@@ -31,6 +31,17 @@ struct FUOStatView
 	int32 Value = 0;
 };
 
+/** One known criminal organization on the intelligence list. */
+struct FUOOrgView
+{
+	FText Name;
+	FText Kind;
+	FText Leader;
+	FText Business;
+	FText Territory;
+	int32 Trust = 0;
+};
+
 /**
  * The detective's terminal: open cases with collected evidence on the left,
  * the service record (the eight reputation values) on the right.
@@ -45,7 +56,7 @@ public:
 
 	void Construct(const FArguments& InArgs);
 
-	void SetContent(const TArray<FUOCaseView>& Cases, const TArray<FUOStatView>& Stats, int32 DecisionCount);
+	void SetContent(const TArray<FUOCaseView>& Cases, const TArray<FUOStatView>& Stats, const TArray<FUOOrgView>& Organizations, int32 DecisionCount);
 
 	virtual bool SupportsKeyboardFocus() const override { return true; }
 	virtual FReply OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent) override;

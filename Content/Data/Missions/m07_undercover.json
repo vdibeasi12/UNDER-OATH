@@ -1,0 +1,142 @@
+{
+  "id": "M07",
+  "title": "Undercover Introduction",
+  "chapter": 2,
+  "order": 2,
+  "briefing": "Captain Reed wants someone inside the Volkov operation. You will pose as a buyer.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M06"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "offer",
+      "text": "Hear the Captain's offer",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m07_started"
+        }
+      ]
+    },
+    {
+      "id": "meet_orlov",
+      "text": "Meet Pavel Orlov at The Anchor, the bar beside Ironport Road",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m07_met_orlov"
+        }
+      ]
+    },
+    {
+      "id": "invited",
+      "text": "Get invited to do business",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m07_invited"
+        }
+      ]
+    },
+    {
+      "id": "debrief",
+      "text": "Debrief with Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m07_debriefed"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Cover story held",
+      "points": 40,
+      "conditions": [
+        {
+          "type": "org_trust_min",
+          "org": "volkov",
+          "amount": 15
+        }
+      ]
+    },
+    {
+      "label": "Invited to a meeting",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m07_invited"
+        }
+      ]
+    },
+    {
+      "label": "Gave your supervisor the full picture",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m07_debriefed_full"
+        }
+      ]
+    },
+    {
+      "label": "Used a police operation to build personal criminal contacts",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M07_Oversight",
+          "choice": "Personal"
+        }
+      ]
+    },
+    {
+      "label": "Withheld operational details from your supervisor",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m07_hid_invite"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m07_started"
+    },
+    {
+      "type": "decision",
+      "mission": "M07",
+      "decision": "M07_Oversight",
+      "choice": "Official"
+    },
+    {
+      "type": "discovery",
+      "id": "m07_met_orlov"
+    },
+    {
+      "type": "discovery",
+      "id": "m07_invited"
+    },
+    {
+      "type": "org_trust",
+      "org": "volkov",
+      "amount": 20
+    },
+    {
+      "type": "discovery",
+      "id": "m07_debriefed"
+    },
+    {
+      "type": "discovery",
+      "id": "m07_debriefed_full"
+    }
+  ]
+}

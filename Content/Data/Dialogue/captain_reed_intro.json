@@ -3,6 +3,85 @@
   "start": "welcome",
   "starts": [
     {
+      "node": "ch2_closed",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M10"
+        }
+      ]
+    },
+    {
+      "node": "m10_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M09"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m10_started"
+        }
+      ]
+    },
+    {
+      "node": "m07_debrief",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m07_invited"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m07_debriefed"
+        }
+      ]
+    },
+    {
+      "node": "m07_offer",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M06"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m07_started"
+        }
+      ]
+    },
+    {
+      "node": "m06_lead_sold",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M05"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m06_started"
+        },
+        {
+          "type": "decision",
+          "decision": "M05_Eddie",
+          "choice": "Sold"
+        }
+      ]
+    },
+    {
+      "node": "m06_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M05"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m06_started"
+        }
+      ]
+    },
+    {
       "node": "m04_took_report",
       "conditions": [
         {
@@ -543,6 +622,208 @@
       "id": "m04_closed",
       "speaker": "Captain Marcus Reed",
       "text": "The Moretti file is open on my desk. Whatever you did out there is in it. Mitchell was looking for you."
+    },
+    {
+      "id": "m06_lead",
+      "speaker": "Captain Marcus Reed",
+      "text": "Your informant says the warehouse was a rehearsal and the real thing goes through Ironport. I want to know what is on those docks. Take Ironport Road, north past the west side of this building. Start with the container yard.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m06_started"
+        }
+      ]
+    },
+    {
+      "id": "m06_lead_sold",
+      "speaker": "Captain Marcus Reed",
+      "text": "Eddie Russo was pulled out of the harbor at six this morning. Someone gave the Morettis his name. Before he died he told you the real job goes through Ironport, so that's where you're going. North, up Ironport Road. And Detective, if you hear who sold him, I want to be the first to know.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m06_started"
+        },
+        {
+          "type": "discovery",
+          "id": "eddie_dead"
+        },
+        {
+          "type": "reputation",
+          "stat": "WitnessConfidence",
+          "amount": -5
+        }
+      ]
+    },
+    {
+      "id": "m07_offer",
+      "speaker": "Captain Marcus Reed",
+      "text": "Pavel Orlov, Volkov's broker. He doesn't know your face. I want you across a table from him as a buyer. How do you want to run it?",
+      "choices": [
+        {
+          "text": "By the book. Full supervision, logged, with backup on call.",
+          "next": "m07_go",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M07",
+              "decision": "M07_Oversight",
+              "choice": "Official"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 2
+            },
+            {
+              "type": "discovery",
+              "id": "m07_started"
+            }
+          ]
+        },
+        {
+          "text": "Light oversight. The fewer people who know, the longer I live.",
+          "next": "m07_go",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M07",
+              "decision": "M07_Oversight",
+              "choice": "Limited"
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 3
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -2
+            },
+            {
+              "type": "discovery",
+              "id": "m07_started"
+            }
+          ]
+        },
+        {
+          "text": "(Agree to everything. What you build with Orlov will be yours, not the department's.)",
+          "next": "m07_go",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M07",
+              "decision": "M07_Oversight",
+              "choice": "Personal"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 6
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -5
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 4
+            },
+            {
+              "type": "discovery",
+              "id": "m07_started"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_go",
+      "speaker": "Captain Marcus Reed",
+      "text": "He drinks at the Anchor, the bar beside Ironport Road. You're a buyer with money and no questions. Get an invitation, then come straight back to me."
+    },
+    {
+      "id": "m07_debrief",
+      "speaker": "Captain Marcus Reed",
+      "text": "You met Orlov. Tell me.",
+      "choices": [
+        {
+          "text": "He bought it. There's a meeting at the east end of the container yard. I'm to come alone.",
+          "next": "m07_debrief_full",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m07_debriefed"
+            },
+            {
+              "type": "discovery",
+              "id": "m07_debriefed_full"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "text": "He's cautious. Nothing firm yet. I'll keep working him.",
+          "next": "m07_debrief_hid",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m07_debriefed"
+            },
+            {
+              "type": "discovery",
+              "id": "m07_hid_invite"
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 3
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m07_debrief_full",
+      "speaker": "Captain Marcus Reed",
+      "text": "Alone. I don't like it, and we'll do it anyway. I'll have a car two streets back. Nobody outside this room knows the time or the place."
+    },
+    {
+      "id": "m07_debrief_hid",
+      "speaker": "Captain Marcus Reed",
+      "text": "Nothing firm. All right. Keep me posted, Detective. I mean that."
+    },
+    {
+      "id": "m10_lead",
+      "speaker": "Captain Marcus Reed",
+      "text": "It's coming apart at Ironport. The Morettis think the Volkovs are skimming them, the Volkovs think the Morettis set up that meeting. Both are moving men to the pier tonight. Go up there. Hear what you can. There's a phone on the harbor gate hut that reaches dispatch, and I'll back whatever call you make.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m10_started"
+        }
+      ]
+    },
+    {
+      "id": "ch2_closed",
+      "speaker": "Captain Marcus Reed",
+      "text": "Ironport is quiet this morning. I've read what you did up there. One thing bothers me more than any of it: someone in this building told the Kingsley Crew where you would be. Until we know who, trust me, trust Mitchell, and nobody else."
     }
   ]
 }

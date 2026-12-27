@@ -15,6 +15,18 @@ namespace
 		return false;
 	}
 
+	bool RulesReadOrgAndAmount(const TSharedPtr<FJsonObject>& Json, FName& OutOrg, int32& OutAmount, FString& OutError)
+	{
+		double Number = 0.0;
+		if (!RulesReadName(Json, TEXT("org"), OutOrg) || !Json->TryGetNumberField(TEXT("amount"), Number))
+		{
+			OutError = TEXT("organization rules need \"org\" and a numeric \"amount\"");
+			return false;
+		}
+		OutAmount = FMath::RoundToInt32(Number);
+		return true;
+	}
+
 	bool RulesReadStatAndAmount(const TSharedPtr<FJsonObject>& Json, EUOReputationStat& OutStat, int32& OutAmount, FString& OutError)
 	{
 		FString StatName;
@@ -83,6 +95,8 @@ bool FUOStateCondition::Evaluate(const FUOPersistentState& State) const
 	case EUOConditionType::NoEvidence:    return !State.HasEvidence(Id);
 	case EUOConditionType::MissionComplete:    return State.IsMissionComplete(Id);
 	case EUOConditionType::MissionNotComplete: return !State.IsMissionComplete(Id);
+	case EUOConditionType::OrgTrustMin:        return State.GetOrgTrust(Id) >= Amount;
+	case EUOConditionType::OrgTrustMax:        return State.GetOrgTrust(Id) <= Amount;
 	case EUOConditionType::ReputationMin: return State.GetReputation(Stat) >= Amount;
 	case EUOConditionType::ReputationMax: return State.GetReputation(Stat) <= Amount;
 	default:                              return false;
@@ -169,6 +183,11 @@ bool FUOStateCondition::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateCondi
 		}
 		return true;
 	}
+	if (TypeName == TEXT("org_trust_min") || TypeName == TEXT("org_trust_max"))
+	{
+		Out.Type = TypeName == TEXT("org_trust_min") ? EUOConditionType::OrgTrustMin : EUOConditionType::OrgTrustMax;
+		return RulesReadOrgAndAmount(Json, Out.Id, Out.Amount, OutError);
+	}
 	if (TypeName == TEXT("reputation_min") || TypeName == TEXT("reputation_max"))
 	{
 		Out.Type = TypeName == TEXT("reputation_min") ? EUOConditionType::ReputationMin : EUOConditionType::ReputationMax;
@@ -194,6 +213,9 @@ void FUOStateEffect::Apply(FUOPersistentState& State) const
 		break;
 	case EUOEffectType::Evidence:
 		State.AddEvidence(Id);
+		break;
+	case EUOEffectType::OrgTrust:
+		State.ModifyOrgTrust(Id, Amount);
 		break;
 	default:
 		break;
@@ -244,6 +266,11 @@ bool FUOStateEffect::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateEffect& 
 		return true;
 	}
 
+	if (TypeName == TEXT("org_trust"))
+	{
+		Out.Type = EUOEffectType::OrgTrust;
+		return RulesReadOrgAndAmount(Json, Out.Id, Out.Amount, OutError);
+	}
 	if (TypeName == TEXT("evidence"))
 	{
 		Out.Type = EUOEffectType::Evidence;
