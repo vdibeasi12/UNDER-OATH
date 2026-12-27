@@ -27,6 +27,11 @@
       "id": "ev_guard_statement",
       "name": "Night guard's statement",
       "description": "The guard saw two men and a truck with no plates. One of them called the other by name before they noticed him."
+    },
+    {
+      "id": "ev_driver_lead",
+      "name": "The driver's lead",
+      "description": "The truck's driver named Sal Brenner, who runs a crew out of the Moretti yard on Ironport Road, as the man who hired him."
     }
   ]
 }

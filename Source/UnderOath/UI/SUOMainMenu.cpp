@@ -78,19 +78,19 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 
 				+ SVerticalBox::Slot().AutoHeight()
 				[
-					MakeButton(MenuLabel(TEXT("RESUME")), FOnClicked::CreateSP(this, &SUOMainMenu::OnResume), PauseOnly, Enabled)
+					MakeButton(MenuLabel(TEXT("RESUME   [A]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnResume), PauseOnly, Enabled)
 				]
 				+ SVerticalBox::Slot().AutoHeight()
 				[
-					MakeButton(MenuLabel(TEXT("SAVE GAME")), FOnClicked::CreateSP(this, &SUOMainMenu::OnSave), PauseOnly, Enabled)
+					MakeButton(MenuLabel(TEXT("SAVE GAME   [X]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnSave), PauseOnly, Enabled)
 				]
 				+ SVerticalBox::Slot().AutoHeight()
 				[
-					MakeButton(MenuLabel(TEXT("NEW GAME")), FOnClicked::CreateSP(this, &SUOMainMenu::OnNewGame), MainOnly, Enabled)
+					MakeButton(MenuLabel(TEXT("NEW GAME   [A]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnNewGame), MainOnly, Enabled)
 				]
 				+ SVerticalBox::Slot().AutoHeight()
 				[
-					MakeButton(MenuLabel(TEXT("CONTINUE")), FOnClicked::CreateSP(this, &SUOMainMenu::OnContinue), MainOnly, ContinueEnabled)
+					MakeButton(MenuLabel(TEXT("CONTINUE   [X]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnContinue), MainOnly, ContinueEnabled)
 				]
 				+ SVerticalBox::Slot().AutoHeight()
 				[
@@ -110,7 +110,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 				]
 				+ SVerticalBox::Slot().AutoHeight()
 				[
-					MakeButton(MenuLabel(TEXT("QUIT TO MAIN MENU")), FOnClicked::CreateSP(this, &SUOMainMenu::OnQuitToMainMenu), PauseOnly, Enabled)
+					MakeButton(MenuLabel(TEXT("QUIT TO MAIN MENU   [Y]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnQuitToMainMenu), PauseOnly, Enabled)
 				]
 				+ SVerticalBox::Slot().AutoHeight()
 				[
@@ -185,9 +185,37 @@ void SUOMainMenu::SetMode(bool bInPauseMode, bool bInHasSave)
 
 FReply SUOMainMenu::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
 {
-	if (bPauseMode && (InKeyEvent.GetKey() == EKeys::Escape || InKeyEvent.GetKey() == EKeys::Tab))
+	const FKey Key = InKeyEvent.GetKey();
+	if (InKeyEvent.IsRepeat())
 	{
-		return OnResume();
+		return FReply::Unhandled();
+	}
+
+	if (bPauseMode)
+	{
+		if (Key == EKeys::Escape || Key == EKeys::Tab || Key == EKeys::Gamepad_FaceButton_Bottom
+			|| Key == EKeys::Gamepad_FaceButton_Right || Key == EKeys::Gamepad_Special_Right)
+		{
+			return OnResume();
+		}
+		if (Key == EKeys::Gamepad_FaceButton_Left)
+		{
+			return OnSave();
+		}
+		if (Key == EKeys::Gamepad_FaceButton_Top)
+		{
+			return OnQuitToMainMenu();
+		}
+		return FReply::Unhandled();
+	}
+
+	if (Key == EKeys::Gamepad_FaceButton_Bottom)
+	{
+		return OnNewGame();
+	}
+	if (Key == EKeys::Gamepad_FaceButton_Left && bHasSave)
+	{
+		return OnContinue();
 	}
 	return FReply::Unhandled();
 }

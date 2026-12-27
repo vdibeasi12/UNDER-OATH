@@ -89,7 +89,12 @@ void SUODialoguePanel::SetView(const FText& Speaker, const FText& Body, const TA
 
 	for (int32 Index = 0; Index < Responses.Num(); ++Index)
 	{
-		const FText Label = FText::Format(FText::FromString(TEXT("{0}.   {1}")), FText::AsNumber(Index + 1), Responses[Index]);
+		// Keyboard number and controller face button for this response.
+		static const TCHAR* PadNames[] = { TEXT("A"), TEXT("B"), TEXT("X"), TEXT("Y") };
+		const FString KeyHint = Index < 4
+			? FString::Printf(TEXT("%d / %s"), Index + 1, PadNames[Index])
+			: FString::Printf(TEXT("%d"), Index + 1);
+		const FText Label = FText::Format(FText::FromString(TEXT("[{0}]   {1}")), FText::FromString(KeyHint), Responses[Index]);
 
 		ResponseBox->AddSlot()
 		.AutoHeight()
@@ -129,6 +134,16 @@ FReply SUODialoguePanel::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent&
 	for (int32 Index = 0; Index < NumberKeyCount && Index < ResponseCount; ++Index)
 	{
 		if (Key == NumberKeys[Index])
+		{
+			return OnResponseClicked(Index);
+		}
+	}
+
+	const FKey PadKeys[] = { EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_FaceButton_Right, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Top };
+	const int32 PadKeyCount = static_cast<int32>(UE_ARRAY_COUNT(PadKeys));
+	for (int32 Index = 0; Index < PadKeyCount && Index < ResponseCount; ++Index)
+	{
+		if (Key == PadKeys[Index])
 		{
 			return OnResponseClicked(Index);
 		}

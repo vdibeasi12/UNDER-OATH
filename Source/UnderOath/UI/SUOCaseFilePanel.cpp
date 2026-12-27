@@ -116,7 +116,7 @@ void SUOCaseFilePanel::Construct(const FArguments& InArgs)
 				.ButtonColorAndOpacity(CaseButtonColor)
 				.OnClicked(FOnClicked::CreateSP(this, &SUOCaseFilePanel::OnCloseClicked))
 				[
-					CaseMakeText(FText::FromString(TEXT("LOG OFF   [Esc]")), TEXT("Bold"), 13, CaseTextColor, 0.0f)
+					CaseMakeText(FText::FromString(TEXT("LOG OFF   [Esc / B]")), TEXT("Bold"), 13, CaseTextColor, 0.0f)
 				]
 			]
 		]
@@ -231,7 +231,8 @@ FReply SUOCaseFilePanel::OnCloseClicked()
 FReply SUOCaseFilePanel::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
 {
 	const FKey Key = InKeyEvent.GetKey();
-	if (!InKeyEvent.IsRepeat() && (Key == EKeys::Escape || Key == EKeys::Tab || Key == EKeys::E))
+	if (!InKeyEvent.IsRepeat() && (Key == EKeys::Escape || Key == EKeys::Tab || Key == EKeys::E
+		|| Key == EKeys::Gamepad_FaceButton_Right || Key == EKeys::Gamepad_FaceButton_Bottom || Key == EKeys::Gamepad_Special_Right))
 	{
 		return OnCloseClicked();
 	}

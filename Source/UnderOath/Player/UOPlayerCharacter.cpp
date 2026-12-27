@@ -168,6 +168,8 @@ void AUOPlayerCharacter::BuildInputAssets()
 	Context->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);
 	Context->MapKey(SprintAction, EKeys::LeftShift);
 	Context->MapKey(SprintAction, EKeys::Gamepad_LeftThumbstick);
+	Context->MapKey(SprintAction, EKeys::Gamepad_RightShoulder);
+	Context->MapKey(SprintAction, EKeys::Gamepad_RightTrigger);
 	Context->MapKey(WalkAction, EKeys::LeftAlt);
 	Context->MapKey(CrouchAction, EKeys::C);
 	Context->MapKey(CrouchAction, EKeys::LeftControl);
