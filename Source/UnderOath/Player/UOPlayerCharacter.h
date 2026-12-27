@@ -77,9 +77,12 @@ private:
 	void HandleSprintCompleted();
 	void HandleWalkStarted();
 	void HandleWalkCompleted();
-	void HandleCrouchToggle();
-	void HandleInteract();
-	void HandlePause();
+	void HandleCrouchPressed();
+	void HandleCrouchReleased();
+	void HandleInteractPressed();
+	void HandleInteractReleased();
+	void HandlePausePressed();
+	void HandlePauseReleased();
 
 	UPROPERTY(Transient)
 	TObjectPtr<UInputMappingContext> MappingContext;
@@ -110,4 +113,12 @@ private:
 
 	bool bSprinting = false;
 	bool bWalking = false;
+
+	// Press actions are bound to both Started and Triggered and de-duplicated
+	// with these flags, so one key press runs the action exactly once however
+	// the engine reports it.
+	bool bJumpDown = false;
+	bool bCrouchDown = false;
+	bool bInteractDown = false;
+	bool bPauseDown = false;
 };
