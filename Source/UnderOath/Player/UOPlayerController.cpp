@@ -12,6 +12,7 @@
 #include "Investigation/UOSuspectCharacter.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Missions/UOMissionLibrary.h"
+#include "Organizations/UOOrganizationLibrary.h"
 #include "Player/UOPlayerCharacter.h"
 #include "TimerManager.h"
 #include "UI/SUOCaseFilePanel.h"
@@ -319,10 +320,30 @@ void AUOPlayerController::OpenCaseFile()
 		StatViews.Add(StatView);
 	}
 
+	TArray<FUOOrgView> OrgViews;
+	if (const UUOOrganizationLibrary* OrgLibrary = GameInstance->GetSubsystem<UUOOrganizationLibrary>())
+	{
+		for (const FUOOrganizationDef& Org : OrgLibrary->GetOrganizations())
+		{
+			if (!Org.IsKnown(State))
+			{
+				continue;
+			}
+			FUOOrgView OrgView;
+			OrgView.Name = Org.Name;
+			OrgView.Kind = Org.Kind;
+			OrgView.Leader = Org.Leader;
+			OrgView.Business = Org.Business;
+			OrgView.Territory = Org.Territory;
+			OrgView.Trust = State.GetOrgTrust(Org.Id);
+			OrgViews.Add(OrgView);
+		}
+	}
+
 	bCaseFileOpen = true;
 	HideMessage();
 	HUD->SetPrompt(FText::GetEmpty());
-	HUD->ShowCaseFile(CaseViews, StatViews, State.DecisionHistory.Num());
+	HUD->ShowCaseFile(CaseViews, StatViews, OrgViews, State.DecisionHistory.Num());
 
 	FInputModeUIOnly InputMode;
 	InputMode.SetWidgetToFocus(HUD->GetCaseFileWidget());

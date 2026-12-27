@@ -1,0 +1,16 @@
+{
+  "id": "black_crown",
+  "order": 9,
+  "name": "\"Crown\" (unidentified)",
+  "kind": "Unknown. A name from an anonymous caller.",
+  "leader": "Unknown",
+  "business": "Unknown. Possibly directing more than one organization.",
+  "territory": "Unknown",
+  "summary": "Watch who gets nervous when you say the word.",
+  "known_when": [
+    {
+      "type": "discovery",
+      "id": "m05_call"
+    }
+  ]
+}

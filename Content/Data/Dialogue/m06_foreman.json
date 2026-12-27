@@ -1,0 +1,96 @@
+{
+  "id": "m06_foreman",
+  "start": "hello",
+  "starts": [
+    {
+      "node": "after",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m06_volkov_named"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Dock Foreman",
+      "text": "Yard's closed to the public. You lost, or you buying?",
+      "choices": [
+        {
+          "text": "Blackridge PD. Who leases the blue containers on row one?",
+          "next": "badge"
+        },
+        {
+          "text": "Your gate log has the same truck in it every time a seal gets changed. Want to explain that to customs, or to me?",
+          "next": "leverage",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_port_ledger"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m06_volkov_named"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "(Slide him a fifty.) I'm just curious who rents row one.",
+          "next": "paid",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m06_volkov_named"
+            },
+            {
+              "type": "discovery",
+              "id": "m06_paid_foreman"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -3
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "text": "My mistake."
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "speaker": "Dock Foreman",
+      "text": "Then you'll have a warrant. No? Then I've got a ship to unload. Read the gate log if you're so interested, it's on the crate, I can't stop you."
+    },
+    {
+      "id": "leverage",
+      "speaker": "Dock Foreman",
+      "text": "...Okay. Okay. Row one is leased by a shipping agent, Orlov. Pavel Orlov. He works for a woman named Volkov and I have never once asked what's in the boxes. He drinks at the Anchor."
+    },
+    {
+      "id": "paid",
+      "speaker": "Dock Foreman",
+      "text": "Curious costs fifty, sure. Orlov. Pavel Orlov, works for the Volkov woman. Drinks at the Anchor. And you and me never spoke."
+    },
+    {
+      "id": "after",
+      "speaker": "Dock Foreman",
+      "text": "I told you what I know. Go bother Orlov."
+    }
+  ]
+}

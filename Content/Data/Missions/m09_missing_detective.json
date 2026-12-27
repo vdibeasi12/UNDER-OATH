@@ -1,0 +1,149 @@
+{
+  "id": "M09",
+  "title": "The Missing Detective",
+  "chapter": 2,
+  "order": 4,
+  "briefing": "Detective Ray Alvarez was working the Volkovs alone. His car has been found at Ironport.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M08"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Detective Mitchell",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m09_started"
+        }
+      ]
+    },
+    {
+      "id": "car",
+      "text": "Search Alvarez's car at the north end of Ironport Road",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m09_car_searched"
+        }
+      ]
+    },
+    {
+      "id": "resolve",
+      "text": "Act on what you found",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m09_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Found his car and his note",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m09_car_searched"
+        }
+      ]
+    },
+    {
+      "label": "Did not walk away",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m09_acted"
+        }
+      ]
+    },
+    {
+      "label": "Brought Alvarez home alive",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m09_alvarez_saved"
+        }
+      ]
+    },
+    {
+      "label": "Secured a lead on the corrupt officer",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m09_corruption_lead"
+        }
+      ]
+    },
+    {
+      "label": "Left a fellow officer in danger to recover documents",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M09_Priority",
+          "choice": "EvidenceFirst"
+        }
+      ]
+    },
+    {
+      "label": "Abandoned a fellow officer",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M09_Priority",
+          "choice": "Abandon"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m09_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m09_car_searched"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_alvarez_note"
+    },
+    {
+      "type": "decision",
+      "mission": "M09",
+      "decision": "M09_Priority",
+      "choice": "Rescue"
+    },
+    {
+      "type": "discovery",
+      "id": "m09_acted"
+    },
+    {
+      "type": "discovery",
+      "id": "m09_alvarez_saved"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_alvarez_word"
+    },
+    {
+      "type": "discovery",
+      "id": "m09_corruption_lead"
+    },
+    {
+      "type": "discovery",
+      "id": "m09_resolved"
+    }
+  ]
+}

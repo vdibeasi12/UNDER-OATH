@@ -45,6 +45,7 @@ void FUOPersistentState::Reset()
 	Discoveries.Reset();
 	Evidence.Reset();
 	CompletedMissions.Reset();
+	OrgTrust.Reset();
 }
 
 void FUOPersistentState::EnsureValid()
@@ -109,6 +110,23 @@ bool FUOPersistentState::AddEvidence(FName EvidenceId)
 bool FUOPersistentState::HasEvidence(FName EvidenceId) const
 {
 	return Evidence.Contains(EvidenceId);
+}
+
+int32 FUOPersistentState::GetOrgTrust(FName OrgId) const
+{
+	const int32* Found = OrgTrust.Find(OrgId);
+	return Found ? *Found : 0;
+}
+
+int32 FUOPersistentState::ModifyOrgTrust(FName OrgId, int32 Delta)
+{
+	if (OrgId.IsNone())
+	{
+		return 0;
+	}
+	const int32 NewValue = FMath::Clamp(GetOrgTrust(OrgId) + Delta, MinReputation, MaxReputation);
+	OrgTrust.Add(OrgId, NewValue);
+	return NewValue;
 }
 
 bool FUOPersistentState::IsMissionComplete(FName MissionId) const

@@ -3,6 +3,19 @@
   "start": "hello",
   "starts": [
     {
+      "node": "m09_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M08"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m09_started"
+        }
+      ]
+    },
+    {
       "node": "m05_lead",
       "conditions": [
         {
@@ -148,6 +161,17 @@
         {
           "type": "discovery",
           "id": "m05_started"
+        }
+      ]
+    },
+    {
+      "id": "m09_lead",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "Ray Alvarez. Narcotics, on loan, working the Volkovs by himself because he didn't trust anyone to work them with him. He hasn't called in for two days. Port security just found his car at the north end of Ironport Road. I'm telling you, not the Captain's office. After that phone you found, I'm not sure who reads the Captain's mail.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m09_started"
         }
       ]
     }

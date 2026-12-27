@@ -1,0 +1,16 @@
+{
+  "id": "varela",
+  "order": 4,
+  "name": "The Varela Syndicate",
+  "kind": "Financial and corporate crime",
+  "leader": "Elena Varela",
+  "business": "Shell companies, fraud, laundering through legitimate businesses",
+  "territory": "Downtown Blackridge",
+  "summary": "Hides criminal profit behind clean paperwork.",
+  "known_when": [
+    {
+      "type": "discovery",
+      "id": "varela_identified"
+    }
+  ]
+}

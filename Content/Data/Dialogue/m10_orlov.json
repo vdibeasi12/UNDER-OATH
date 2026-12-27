@@ -1,0 +1,74 @@
+{
+  "id": "m10_orlov",
+  "start": "stranger",
+  "starts": [
+    {
+      "node": "again",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m10_spoke_orlov"
+        }
+      ]
+    },
+    {
+      "node": "blown",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m08_cover_blown"
+        }
+      ]
+    },
+    {
+      "node": "friend",
+      "conditions": [
+        {
+          "type": "org_trust_min",
+          "org": "volkov",
+          "amount": 15
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "friend",
+      "speaker": "Pavel Orlov",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m10_spoke_orlov"
+        }
+      ],
+      "text": "The buyer who ran well. Sit. The Morettis come for the pier tonight; Brenner thinks I do not know. I know. What I do not know is which gate. A man who told me that would have a friend in Irina Volkov's house. Think. The phone at the gate works."
+    },
+    {
+      "id": "blown",
+      "speaker": "Pavel Orlov",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m10_spoke_orlov"
+        }
+      ],
+      "text": "The policeman. You have courage, coming here. Sit, I will not waste a bullet in my own bar. Brenner comes for the pier tonight. You can stop it, or you can watch. I am curious which kind of policeman you are."
+    },
+    {
+      "id": "stranger",
+      "speaker": "Pavel Orlov",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m10_spoke_orlov"
+        }
+      ],
+      "text": "I do not know you, and tonight is a bad night to meet strangers. The Morettis are coming for the pier. That is all anyone in this bar will tell you."
+    },
+    {
+      "id": "again",
+      "speaker": "Pavel Orlov",
+      "text": "The night is short. Decide."
+    }
+  ]
+}

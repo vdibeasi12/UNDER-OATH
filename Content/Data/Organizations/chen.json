@@ -1,0 +1,16 @@
+{
+  "id": "chen",
+  "order": 5,
+  "name": "The Chen Organization",
+  "kind": "Cybercrime and information brokerage",
+  "leader": "Victor Chen",
+  "business": "Blackmail, stolen identities, data theft",
+  "territory": "No fixed territory",
+  "summary": "Sells information to the highest bidder.",
+  "known_when": [
+    {
+      "type": "discovery",
+      "id": "chen_identified"
+    }
+  ]
+}

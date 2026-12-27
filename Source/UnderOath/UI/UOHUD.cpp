@@ -154,12 +154,12 @@ TSharedPtr<SWidget> AUOHUD::GetDialogueWidget()
 	return DialoguePanel;
 }
 
-void AUOHUD::ShowCaseFile(const TArray<FUOCaseView>& Cases, const TArray<FUOStatView>& Stats, int32 DecisionCount)
+void AUOHUD::ShowCaseFile(const TArray<FUOCaseView>& Cases, const TArray<FUOStatView>& Stats, const TArray<FUOOrgView>& Organizations, int32 DecisionCount)
 {
 	EnsureWidgets();
 	if (CaseFilePanel.IsValid())
 	{
-		CaseFilePanel->SetContent(Cases, Stats, DecisionCount);
+		CaseFilePanel->SetContent(Cases, Stats, Organizations, DecisionCount);
 		CaseFilePanel->SetVisibility(EVisibility::Visible);
 	}
 	if (Overlay.IsValid())

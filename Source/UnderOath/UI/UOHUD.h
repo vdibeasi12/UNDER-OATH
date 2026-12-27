@@ -7,6 +7,7 @@
 class SUOCaseFilePanel;
 class SUODialoguePanel;
 struct FUOCaseView;
+struct FUOOrgView;
 struct FUOStatView;
 class SUOHudOverlay;
 class SUOMainMenu;
@@ -35,7 +36,7 @@ public:
 	void HideDialogue();
 	TSharedPtr<SWidget> GetDialogueWidget();
 
-	void ShowCaseFile(const TArray<FUOCaseView>& Cases, const TArray<FUOStatView>& Stats, int32 DecisionCount);
+	void ShowCaseFile(const TArray<FUOCaseView>& Cases, const TArray<FUOStatView>& Stats, const TArray<FUOOrgView>& Organizations, int32 DecisionCount);
 	void HideCaseFile();
 	TSharedPtr<SWidget> GetCaseFileWidget();
 

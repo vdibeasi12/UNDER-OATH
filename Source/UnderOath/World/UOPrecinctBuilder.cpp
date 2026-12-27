@@ -392,6 +392,120 @@ namespace
 				EUOPlaceholderShape::Box, FVector(22.0, 22.0, 12.0));
 		}
 
+		void BuildIronport()
+		{
+			const auto Found = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::Discovery, Id); };
+			const auto NotFound = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::NoDiscovery, Id); };
+			const auto Done = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::MissionComplete, Id); };
+			const auto NotDone = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::MissionNotComplete, Id); };
+			const auto Chose = [](const TCHAR* Decision, const TCHAR* Choice) { return FUOStateCondition::Make(EUOConditionType::Decision, Decision, Choice); };
+			const auto Has = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::Evidence, Id); };
+
+			const FLinearColor ColDock(0.12f, 0.13f, 0.15f);
+			const FLinearColor ColContainerA(0.1f, 0.25f, 0.45f);
+			const FLinearColor ColContainerB(0.5f, 0.2f, 0.1f);
+			const FLinearColor ColBar(0.1f, 0.2f, 0.18f);
+			const FLinearColor ColShed(0.4f, 0.36f, 0.3f);
+			const FLinearColor ColCoat(0.15f, 0.15f, 0.2f);
+
+			// Ironport Road runs north from the main street, along the west side of the precinct.
+			Box(FVector(3300.0, -2100.0, 1.0), FVector(8200.0, 500.0, 2.0), ColAsphalt);
+			Box(FVector(-700.0, -2100.0, 150.0), FVector(30.0, 520.0, 60.0), ColAccent);
+
+			// The docks: X 4200..7400, north of the precinct.
+			Box(FVector(5800.0, 600.0, 1.0), FVector(3200.0, 5000.0, 2.0), ColDock);
+
+			// Container yard.
+			const FVector ContainerSize(600.0, 240.0, 260.0);
+			Prop(FVector(5700.0, -600.0, 0.0), ContainerSize, ColContainerA);
+			Prop(FVector(6500.0, -600.0, 0.0), ContainerSize, ColContainerB);
+			Prop(FVector(5700.0, 200.0, 0.0), ContainerSize, ColContainerB);
+			Prop(FVector(6500.0, 200.0, 0.0), ContainerSize, ColContainerA);
+			Prop(FVector(5700.0, 1000.0, 0.0), ContainerSize, ColContainerA);
+			Prop(FVector(6500.0, 1000.0, 0.0), ContainerSize, ColContainerB);
+			Prop(FVector(6900.0, 1900.0, 0.0), ContainerSize, ColContainerB);
+			Prop(FVector(5000.0, 300.0, 0.0), FVector(120.0, 120.0, 60.0), ColFurniture);
+
+			// Harbor gate hut, at the yard entrance beside the road.
+			Prop(FVector(4500.0, -1250.0, 0.0), FVector(400.0, 500.0, 260.0), ColMetal);
+
+			// The Anchor, a bar west of the road. Footprint X 4400..5200, Y -3600..-2700. Door faces the road.
+			Box(FVector(4800.0, -3150.0, 2.5), FVector(800.0, 900.0, 3.0), ColFloor);
+			Wall(4400.0f, -2700.0f, 4700.0f, -2700.0f, ColBar);
+			Wall(4900.0f, -2700.0f, 5200.0f, -2700.0f, ColBar);
+			Wall(4400.0f, -3600.0f, 5200.0f, -3600.0f, ColBar);
+			Wall(4400.0f, -3600.0f, 4400.0f, -2700.0f, ColBar);
+			Wall(5200.0f, -3600.0f, 5200.0f, -2700.0f, ColBar);
+			Prop(FVector(5050.0, -3200.0, 0.0), FVector(90.0, 500.0, 105.0), ColFurniture);
+			Prop(FVector(4500.0, -3480.0, 0.0), FVector(120.0, 90.0, 180.0), ColMetal);
+
+			// Brenner's shed, the Moretti depot. Footprint X 5400..6200, Y 1900..2700. Door faces south.
+			Box(FVector(5800.0, 2300.0, 2.5), FVector(800.0, 800.0, 3.0), ColFloor);
+			Wall(5400.0f, 1900.0f, 5400.0f, 2200.0f, ColShed);
+			Wall(5400.0f, 2400.0f, 5400.0f, 2700.0f, ColShed);
+			Wall(6200.0f, 1900.0f, 6200.0f, 2700.0f, ColShed);
+			Wall(5400.0f, 1900.0f, 6200.0f, 1900.0f, ColShed);
+			Wall(5400.0f, 2700.0f, 6200.0f, 2700.0f, ColShed);
+
+			// ---- Mission 6: Ironport
+			const TArray<FUOStateCondition> DuringM06 = { Done(TEXT("M05")), Found(TEXT("m06_started")), NotDone(TEXT("M06")) };
+			EvidenceWhen(FVector(5700.0, -790.0, 0.0), FVector(26.0, 20.0, 12.0), TEXT("ev_volkov_seal"), DuringM06);
+			EvidenceWhen(FVector(6500.0, 10.0, 0.0), FVector(60.0, 40.0, 30.0), TEXT("ev_moretti_pallets"), DuringM06);
+			EvidenceWhen(FVector(5000.0, 300.0, 60.0), FVector(36.0, 28.0, 6.0), TEXT("ev_port_ledger"), DuringM06);
+			StoryCharacter(FVector(5050.0, 520.0, 0.0), ColWarehouse, TEXT("Talk to the dock foreman"), TEXT("m06_foreman"), DuringM06);
+
+			// ---- Mission 7: Pavel Orlov at The Anchor
+			StoryCharacter(FVector(4800.0, -3200.0, 0.0), ColCoat, TEXT("Talk to Pavel Orlov"), TEXT("m07_orlov"),
+				{ Done(TEXT("M06")), Found(TEXT("m07_started")), NotFound(TEXT("m07_invited")) });
+
+			// ---- Mission 8: the meeting at the far end of the yard
+			StoryCharacter(FVector(7200.0, -600.0, 0.0), ColCoat, TEXT("Approach Orlov's man"), TEXT("m08_lookout"),
+				{ Done(TEXT("M07")), NotFound(TEXT("m08_meeting")) });
+			StoryCharacter(FVector(4500.0, -940.0, 0.0), ColPolice, TEXT("Get behind the gate guard"), TEXT("m08_gate"),
+				{ Found(TEXT("m08_ambush")), NotFound(TEXT("m08_escape_done")) });
+			EvidenceWhen(FVector(7200.0, -420.0, 0.0), FVector(16.0, 10.0, 6.0), TEXT("ev_dropped_phone"),
+				{ Found(TEXT("m08_escape_done")), NotDone(TEXT("M08")) });
+
+			if (AUOSuspectCharacter* Gunman = World->SpawnActor<AUOSuspectCharacter>(
+				AUOSuspectCharacter::StaticClass(),
+				FTransform(FRotator(0.0, 180.0, 0.0), FVector(7300.0, 1400.0, 100.0)),
+				SpawnParams()))
+			{
+				Gunman->bHuntsPlayer = true;
+				Gunman->DisplayName = FText::FromString(TEXT("A Kingsley Crew gunman"));
+				Gunman->ActivateDiscovery = TEXT("m08_ambush");
+				Gunman->CaughtDiscovery = TEXT("m08_caught");
+				Gunman->ResolvedDiscovery = TEXT("m08_escape_done");
+				Gunman->NoticeDistance = 20000.0f;
+				Gunman->CatchDistance = 140.0f;
+				Gunman->FleeSpeed = 610.0f;
+				Gunman->AlertTitle = FText::FromString(TEXT("IT'S A SETUP"));
+				Gunman->AlertBody = FText::FromString(TEXT("The Kingsley Crew has crashed the meeting. Sprint back through the yard to the harbor gate."));
+				Gunman->HunterCaughtTitle = FText::FromString(TEXT("THEY RAN YOU DOWN"));
+				Gunman->HunterCaughtBody = FText::FromString(TEXT("You are thrown against a container and left there as a message. Port security finds you an hour later."));
+			}
+
+			// ---- Mission 9: Detective Alvarez
+			Prop(FVector(6900.0, -2620.0, 0.0), FVector(200.0, 440.0, 85.0), ColCivilian);
+			StoryCharacter(FVector(6760.0, -2620.0, 0.0), ColAccent, TEXT("Search Alvarez's car"), TEXT("m09_car"),
+				{ Done(TEXT("M08")), Found(TEXT("m09_started")), NotFound(TEXT("m09_car_searched")) },
+				EUOPlaceholderShape::Box, FVector(40.0, 120.0, 90.0));
+			StoryCharacter(FVector(6900.0, 1650.0, 0.0), ColPolice, TEXT("Cut Alvarez loose"), TEXT("m09_alvarez"),
+				{ Chose(TEXT("M09_Priority"), TEXT("Rescue")), NotFound(TEXT("m09_resolved")) });
+			StoryCharacter(FVector(6900.0, 1700.0, 0.0), ColAccent, TEXT("Open container 7"), TEXT("m09_container"),
+				{ Chose(TEXT("M09_Priority"), TEXT("EvidenceFirst")), Has(TEXT("ev_alvarez_file")), NotFound(TEXT("m09_resolved")) },
+				EUOPlaceholderShape::Box, FVector(40.0, 40.0, 120.0));
+			EvidenceWhen(FVector(4500.0, -3380.0, 0.0), FVector(30.0, 24.0, 8.0), TEXT("ev_alvarez_file"),
+				{ Chose(TEXT("M09_Priority"), TEXT("EvidenceFirst")), NotDone(TEXT("M09")) });
+
+			// ---- Mission 10: both sides, and the phone at the gate
+			const TArray<FUOStateCondition> DuringM10 = { Done(TEXT("M09")), Found(TEXT("m10_started")), NotDone(TEXT("M10")) };
+			StoryCharacter(FVector(5900.0, 2300.0, 0.0), ColWarehouse, TEXT("Talk to Sal Brenner"), TEXT("m10_brenner"), DuringM10);
+			StoryCharacter(FVector(4800.0, -3200.0, 0.0), ColCoat, TEXT("Talk to Pavel Orlov"), TEXT("m10_orlov"), DuringM10);
+			StoryCharacter(FVector(4270.0, -1250.0, 90.0), ColAccent, TEXT("Use the gate phone"), TEXT("m10_decision"), DuringM10,
+				EUOPlaceholderShape::Box, FVector(20.0, 30.0, 40.0));
+		}
+
 		void BuildPrecinct()
 		{
 			// Floor slab.
@@ -524,6 +638,7 @@ FUOBuildResult FUOPrecinctBuilder::Build(UWorld* World)
 	Builder.BuildExterior();
 	Builder.BuildPrecinct();
 	Builder.BuildChapterOneLocations();
+	Builder.BuildIronport();
 
 	// Player starts on the plaza facing the entrance (+X).
 	Result.PlayerStart = World->SpawnActor<APlayerStart>(

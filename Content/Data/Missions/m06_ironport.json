@@ -1,0 +1,142 @@
+{
+  "id": "M06",
+  "title": "Ironport",
+  "chapter": 2,
+  "order": 1,
+  "briefing": "Eddie Russo's tip points to the docks. Find out what is moving through Ironport and who is moving it.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M05"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "assignment",
+      "text": "Report to Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m06_started"
+        }
+      ]
+    },
+    {
+      "id": "containers",
+      "text": "Inspect the container yard at Ironport (north, up Ironport Road west of the precinct)",
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_volkov_seal"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_moretti_pallets"
+        }
+      ]
+    },
+    {
+      "id": "gate_log",
+      "text": "Find the gate log",
+      "optional": true,
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_port_ledger"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "text": "Find out who leases the containers",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m06_volkov_named"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Both containers documented",
+      "points": 40,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_volkov_seal"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_moretti_pallets"
+        }
+      ]
+    },
+    {
+      "label": "Gate log recovered",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_port_ledger"
+        }
+      ]
+    },
+    {
+      "label": "Identified the Volkov Organization",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m06_volkov_named"
+        }
+      ]
+    },
+    {
+      "label": "Got the name without paying for it",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m06_volkov_named"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m06_paid_foreman"
+        }
+      ]
+    },
+    {
+      "label": "Paid a dock foreman for information",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m06_paid_foreman"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m06_started"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_volkov_seal"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_moretti_pallets"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_port_ledger"
+    },
+    {
+      "type": "discovery",
+      "id": "m06_volkov_named"
+    }
+  ]
+}

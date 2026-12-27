@@ -1,0 +1,40 @@
+{
+  "id": "m09_alvarez",
+  "start": "found",
+  "nodes": [
+    {
+      "id": "found",
+      "speaker": "Detective Ray Alvarez",
+      "text": "...Who? Task force. Good. Good. Two days. They wanted the file. I didn't tell them where.",
+      "next": "found_2"
+    },
+    {
+      "id": "found_2",
+      "speaker": "Detective Ray Alvarez",
+      "text": "It doesn't matter now, they'll have turned the Anchor over. Listen. It's one of ours. A lieutenant. I had it on paper. Don't put my name on the radio. Drive me in yourself.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m09_alvarez_saved"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_alvarez_word"
+        },
+        {
+          "type": "discovery",
+          "id": "m09_corruption_lead"
+        },
+        {
+          "type": "discovery",
+          "id": "m09_resolved"
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 5
+        }
+      ]
+    }
+  ]
+}

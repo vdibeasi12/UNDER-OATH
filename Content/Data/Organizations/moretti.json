@@ -1,0 +1,16 @@
+{
+  "id": "moretti",
+  "order": 1,
+  "name": "The Moretti Family",
+  "kind": "Traditional organized crime",
+  "leader": "Don Carlo Moretti. His son Anthony runs the construction front; Sal Brenner runs the crews.",
+  "business": "Extortion, illegal gambling, construction kickbacks, political influence",
+  "territory": "Downtown contracts, the Ironport Road yard",
+  "summary": "Values loyalty above everything.",
+  "known_when": [
+    {
+      "type": "discovery",
+      "id": "m04_started"
+    }
+  ]
+}

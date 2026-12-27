@@ -51,7 +51,7 @@ Status: BUILT = in the repository and exercised by Phase 1. PLANNED = designed, 
 | Missions | BUILT | `Missions/`, `UI/SUOMissionResultPanel` | JSON missions. Objectives and completion are pure functions of the persistent state; the player controller polls four times a second. |
 | Rating | BUILT | `Missions/UOMissionTypes` | Performance lines give S-F. Conduct lines are reported separately and never change the grade. Campaign career rating is PLANNED. |
 | Undercover manager | PLANNED (Phase 3) | `Undercover/` | Per-organization trust and suspicion. |
-| Criminal organization manager | PLANNED (Phase 5) | `Organizations/` | Five families + Black Crown; territory and status. |
+| Organizations | BUILT (data and trust) | `Organizations/` | JSON definitions revealed by conditions; trust per organization in the persistent state. Territory control and organization-specific activities are PLANNED. |
 | Suspects and hunters | BUILT (on foot only) | `Investigation/UOSuspectCharacter` | Flee a route or chase the player. Outcomes are written to the persistent state as flags. |
 | Story presence | BUILT | `Interaction/UOInteractableActor` | World actors take a list of conditions and are only in the scene while they pass. Placement is still in C++ (`World/UOPrecinctBuilder`); moving it to data is PLANNED. |
 | Combat | PLANNED (Phase 3) | `Combat/` | Aim, cover, reload, use-of-force tracking. |
@@ -85,6 +85,7 @@ Engine start
   PartnerLoyalty, WitnessConfidence.
 - `DecisionHistory` - append-only list of (MissionId, DecisionId, ChoiceId).
   A decision id can be recorded once and never rewritten.
+- `OrgTrust` - the player's standing with each criminal organization, 0 to 100.
 - `CompletedMissions` - mission id, points and grade for each finished mission.
 - `Evidence` - ids of collected evidence. Names and descriptions come from the
   case library, never from the save.

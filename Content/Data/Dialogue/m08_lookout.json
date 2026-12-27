@@ -1,0 +1,88 @@
+{
+  "id": "m08_lookout",
+  "start": "hello",
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Orlov's Man",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m08_meeting"
+        }
+      ],
+      "text": "You're the buyer. Orlov's late. He's never late. ...Somebody's been asking questions about tonight. You hear that? Engines.",
+      "next": "crash"
+    },
+    {
+      "id": "crash",
+      "speaker": "Orlov's Man",
+      "text": "That's King's people. Kingsley Crew. They knew where we'd be. Who did you tell? WHO DID YOU TELL?",
+      "choices": [
+        {
+          "text": "Nobody. I'm a buyer, same as I told Orlov. Now move!",
+          "next": "run",
+          "effects": [
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": 10
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "Police! Get down and stay down!",
+          "next": "run_badge",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m08_cover_blown"
+            },
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": -100
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": -15
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "speaker": "Orlov's Man",
+      "text": "Then run, buyer. The gate. Go!",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m08_ambush"
+        }
+      ]
+    },
+    {
+      "id": "run_badge",
+      "speaker": "Orlov's Man",
+      "text": "A cop. Orlov will love that. If either of us lives. Run!",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m08_ambush"
+        }
+      ]
+    }
+  ]
+}
