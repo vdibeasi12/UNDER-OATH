@@ -29,11 +29,13 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Unreal project, module, Windows target | Yes | Compiles | UE 5.9. |
 | Folder structure | Yes | n/a | |
 | Central persistent state (8 reputation stats, decision history) | Yes | No | Covered by automation tests. |
-| Save and load, single slot | Yes | No | Covered by an automation test. |
+| Save and load, three manual slots plus an autosave slot | Yes | No | Load and save screens show time and current mission. Slot naming covered by a test. |
 | Third-person movement: walk, run, sprint, crouch, jump | Yes | No | |
 | Over-the-shoulder camera | Yes | No | Look sensitivity may need tuning. |
 | Interaction system | Yes | No | |
-| Main menu and pause menu | Yes | No | Load Game, Customization, Settings shown disabled. |
+| Main menu and pause menu | Yes | No | Load, save and settings pages. Customization shown disabled. |
+| Settings (look sensitivity, invert look, mouse and stick separately) | Yes | No | Stored apart from saves, so they apply to every save. |
+| On-screen controls guide | Yes | No | On the settings page. |
 | HUD: objective, prompt, message box, reticle | Yes | No | |
 | Greybox police precinct (6 rooms) | Yes | No | No roof, so the sun lights the interior. |
 | Greybox street, warehouse shell, residential row | Yes | No | |
@@ -67,7 +69,7 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Objective list on the HUD | Yes | No | Replaces the orientation counter. |
 | Mission rating S-F, with conduct tracked separately | Yes | No | |
 | Mission review screen | Yes | No | |
-| Autosave on mission completion | Yes | No | Single slot. |
+| Autosave on mission completion | Yes | No | Own slot; never overwrites a manual save. |
 | Mission 1 "First Day" | Yes | No | Complete: report in, meet partner, review case, briefing. No opening cinematic. |
 | Mission 2 "The Warehouse" | Yes | No | Scene, witness, report, foot pursuit of the driver, and the arrest / keep investigating / unofficial deal decision. The suspect can escape. No vehicle pursuit and no combat. |
 | Fleeing suspect (foot pursuit) | Yes | No | Waypoint route, no pathfinding. Not covered by automated tests; needs a play-test. |
@@ -79,7 +81,6 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Hunter (an enemy who chases the player) | Yes | No | Runs straight at the player; no pathfinding. Not covered by automated tests. |
 | Start at any mission from the main menu | Yes | No | Earlier missions are filled in from each mission's `skip_effects`. Covered by an automated test. |
 | Opening cinematics | No | No | Needs camera and animation assets. |
-| Multiple save slots, load screen | No | No | |
 
 ## Phase 5 - Story and branching (started early)
 
@@ -100,7 +101,6 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 - **Health and armor on the HUD.** No damage system exists yet; arrives with combat in Phase 3.
 - **Police status on the HUD.** Arrives with the police systems in Phase 2.
 - **Entering and exiting vehicles, cover.** Listed under movement in the brief; scheduled for Phase 3.
-- **Settings screen.** Button is present and disabled.
 - **A saved project map.** The world is built in code because map files are
   binary and can only be authored inside the Unreal Editor.
 - **Precinct rooms not yet present:** Internal Affairs, locker rooms, garage,
@@ -134,10 +134,12 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 - Suspects run a fixed route and stop when touched. There is no arrest animation,
   no struggle, and no use-of-force system yet.
 - Doors do not check for the player in the doorway.
-- One save slot, no autosave.
 
 ## Changelog
 
 - 0.1.0 (2026-12-27): Phase 1 foundation written. First successful compile on UE 5.9
   after two fixes (module include path, shadowed variable). Low-spec render profile.
   Mod support adopted as a design goal.
+- 0.3.0 (2026-12-27): Chapters 1 and 2 compiled and passed 13 automated tests on
+  `main`. Demo basics written: three save slots plus autosave, load and save
+  screens, settings (sensitivity and invert for mouse and stick), controls guide.

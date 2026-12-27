@@ -54,9 +54,9 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Under Oath|Movement")
 	float SprintSpeed = 680.0f;
 
-	/** Flip if mouse-up looks down on your setup. */
+	/** Degrees per second at full stick deflection, before the player's sensitivity setting. */
 	UPROPERTY(EditAnywhere, Category = "Under Oath|Camera")
-	bool bInvertLookY = false;
+	float StickTurnRate = 60.0f;
 
 protected:
 	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Camera")
@@ -83,6 +83,7 @@ private:
 
 	void HandleMove(const FInputActionValue& Value);
 	void HandleLook(const FInputActionValue& Value);
+	void HandleLookStick(const FInputActionValue& Value);
 	void HandleJumpStarted();
 	void HandleJumpCompleted();
 	void HandleSprintStarted();
@@ -104,6 +105,9 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> LookAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> LookStickAction;
 
 	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> JumpAction;

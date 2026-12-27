@@ -1,4 +1,5 @@
 #include "CoreMinimal.h"
+#include "Core/UOGameInstance.h"
 #include "Core/UOGameTypes.h"
 #include "Core/UOSaveGame.h"
 #include "Kismet/GameplayStatics.h"
@@ -102,6 +103,37 @@ bool FUOSaveRoundTripTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Discovery survives"), Loaded->State.HasDiscovery(TEXT("briefing_board")));
 	TestTrue(TEXT("Player location survives"), Loaded->PlayerTransform.GetLocation().Equals(FVector(1500.0, -1000.0, 98.0), 0.01));
 	TestTrue(TEXT("Control rotation survives"), Loaded->ControlRotation.Equals(FRotator(-10.0, 45.0, 0.0), 0.01));
+
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOSaveSlotsAndSettingsTest,
+	"UnderOath.Save.SlotsAndSettings",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOSaveSlotsAndSettingsTest::RunTest(const FString& Parameters)
+{
+	// Every slot has its own file name.
+	TSet<FString> Names;
+	for (int32 SlotIndex = 0; SlotIndex < UUOGameInstance::TotalSlotCount; ++SlotIndex)
+	{
+		Names.Add(UUOGameInstance::GetSlotName(SlotIndex));
+	}
+	TestEqual(TEXT("Slot names are unique"), Names.Num(), static_cast<int32>(UUOGameInstance::TotalSlotCount));
+
+	// Saves made before slots existed used this name; it must stay slot 1.
+	TestTrue(TEXT("Slot 1 keeps the original file name"), UUOGameInstance::GetSlotName(0) == TEXT("UnderOath_Slot1"));
+
+	FUOUserSettings Settings;
+	TestEqual(TEXT("Default mouse sensitivity"), Settings.MouseSensitivity, 1.0f);
+	TestFalse(TEXT("Stick is not inverted by default"), Settings.bInvertStickY);
+
+	Settings.MouseSensitivity = 99.0f;
+	Settings.StickSensitivity = -5.0f;
+	Settings.Clamp();
+	TestEqual(TEXT("Mouse sensitivity is capped"), Settings.MouseSensitivity, FUOUserSettings::MaxSensitivity);
+	TestEqual(TEXT("Stick sensitivity has a floor"), Settings.StickSensitivity, FUOUserSettings::MinSensitivity);
 
 	return true;
 }

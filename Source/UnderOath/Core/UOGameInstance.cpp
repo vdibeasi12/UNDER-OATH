@@ -6,11 +6,41 @@
 namespace
 {
 	const int32 SaveUserIndex = 0;
+	const TCHAR* SettingsSlotName = TEXT("UnderOath_Settings");
 }
 
-FString UUOGameInstance::GetDefaultSaveSlot()
+FString UUOGameInstance::GetSlotName(int32 SlotIndex)
 {
-	return TEXT("UnderOath_Slot1");
+	if (SlotIndex == AutoSlotIndex)
+	{
+		return TEXT("UnderOath_Auto");
+	}
+	return FString::Printf(TEXT("UnderOath_Slot%d"), FMath::Clamp(SlotIndex, 0, ManualSlotCount - 1) + 1);
+}
+
+void UUOGameInstance::Init()
+{
+	Super::Init();
+
+	if (UGameplayStatics::DoesSaveGameExist(SettingsSlotName, SaveUserIndex))
+	{
+		if (const UUOSettingsSave* Saved = Cast<UUOSettingsSave>(UGameplayStatics::LoadGameFromSlot(SettingsSlotName, SaveUserIndex)))
+		{
+			UserSettings = Saved->Settings;
+			UserSettings.Clamp();
+		}
+	}
+}
+
+void UUOGameInstance::SaveUserSettings()
+{
+	UserSettings.Clamp();
+	UUOSettingsSave* Save = Cast<UUOSettingsSave>(UGameplayStatics::CreateSaveGameObject(UUOSettingsSave::StaticClass()));
+	if (Save)
+	{
+		Save->Settings = UserSettings;
+		UGameplayStatics::SaveGameToSlot(Save, SettingsSlotName, SaveUserIndex);
+	}
 }
 
 void UUOGameInstance::StartNewGame()
@@ -21,11 +51,23 @@ void UUOGameInstance::StartNewGame()
 
 bool UUOGameInstance::HasSaveGame() const
 {
-	return UGameplayStatics::DoesSaveGameExist(GetDefaultSaveSlot(), SaveUserIndex);
+	for (int32 SlotIndex = 0; SlotIndex < TotalSlotCount; ++SlotIndex)
+	{
+		if (UGameplayStatics::DoesSaveGameExist(GetSlotName(SlotIndex), SaveUserIndex))
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
-bool UUOGameInstance::SaveToSlot(const FTransform& PlayerTransform, const FRotator& ControlRotation)
+bool UUOGameInstance::SaveToSlot(int32 SlotIndex, const FTransform& PlayerTransform, const FRotator& ControlRotation, const FString& Summary)
 {
+	if (SlotIndex < 0 || SlotIndex >= TotalSlotCount)
+	{
+		return false;
+	}
+
 	UUOSaveGame* Save = Cast<UUOSaveGame>(UGameplayStatics::CreateSaveGameObject(UUOSaveGame::StaticClass()));
 	if (!Save)
 	{
@@ -37,18 +79,26 @@ bool UUOGameInstance::SaveToSlot(const FTransform& PlayerTransform, const FRotat
 	Save->PlayerTransform = PlayerTransform;
 	Save->ControlRotation = ControlRotation;
 	Save->SavedAtUtc = FDateTime::UtcNow();
+	Save->Summary = Summary;
 
-	const bool bSaved = UGameplayStatics::SaveGameToSlot(Save, GetDefaultSaveSlot(), SaveUserIndex);
-	UE_LOG(LogUnderOath, Log, TEXT("Save to slot %s: %s"), *GetDefaultSaveSlot(), bSaved ? TEXT("ok") : TEXT("FAILED"));
+	const FString SlotName = GetSlotName(SlotIndex);
+	const bool bSaved = UGameplayStatics::SaveGameToSlot(Save, SlotName, SaveUserIndex);
+	UE_LOG(LogUnderOath, Log, TEXT("Save to slot %s: %s"), *SlotName, bSaved ? TEXT("ok") : TEXT("FAILED"));
 	return bSaved;
 }
 
-bool UUOGameInstance::LoadFromSlot(FTransform& OutPlayerTransform, FRotator& OutControlRotation)
+bool UUOGameInstance::LoadFromSlot(int32 SlotIndex, FTransform& OutPlayerTransform, FRotator& OutControlRotation)
 {
-	UUOSaveGame* Save = Cast<UUOSaveGame>(UGameplayStatics::LoadGameFromSlot(GetDefaultSaveSlot(), SaveUserIndex));
+	if (SlotIndex < 0 || SlotIndex >= TotalSlotCount)
+	{
+		return false;
+	}
+
+	const FString SlotName = GetSlotName(SlotIndex);
+	UUOSaveGame* Save = Cast<UUOSaveGame>(UGameplayStatics::LoadGameFromSlot(SlotName, SaveUserIndex));
 	if (!Save)
 	{
-		UE_LOG(LogUnderOath, Warning, TEXT("No readable save in slot %s."), *GetDefaultSaveSlot());
+		UE_LOG(LogUnderOath, Warning, TEXT("No readable save in slot %s."), *SlotName);
 		return false;
 	}
 
@@ -57,6 +107,45 @@ bool UUOGameInstance::LoadFromSlot(FTransform& OutPlayerTransform, FRotator& Out
 	OutPlayerTransform = Save->PlayerTransform;
 	OutControlRotation = Save->ControlRotation;
 	return true;
+}
+
+FUOSaveSlotInfo UUOGameInstance::GetSlotInfo(int32 SlotIndex) const
+{
+	FUOSaveSlotInfo Info;
+	if (SlotIndex < 0 || SlotIndex >= TotalSlotCount)
+	{
+		return Info;
+	}
+
+	const FString SlotName = GetSlotName(SlotIndex);
+	if (!UGameplayStatics::DoesSaveGameExist(SlotName, SaveUserIndex))
+	{
+		return Info;
+	}
+
+	if (const UUOSaveGame* Save = Cast<UUOSaveGame>(UGameplayStatics::LoadGameFromSlot(SlotName, SaveUserIndex)))
+	{
+		Info.bExists = true;
+		Info.Summary = Save->Summary.IsEmpty() ? FString(TEXT("Saved game")) : Save->Summary;
+		Info.SavedAtUtc = Save->SavedAtUtc;
+	}
+	return Info;
+}
+
+int32 UUOGameInstance::FindMostRecentSlot() const
+{
+	int32 BestSlot = INDEX_NONE;
+	FDateTime BestTime = FDateTime::MinValue();
+	for (int32 SlotIndex = 0; SlotIndex < TotalSlotCount; ++SlotIndex)
+	{
+		const FUOSaveSlotInfo Info = GetSlotInfo(SlotIndex);
+		if (Info.bExists && (BestSlot == INDEX_NONE || Info.SavedAtUtc > BestTime))
+		{
+			BestSlot = SlotIndex;
+			BestTime = Info.SavedAtUtc;
+		}
+	}
+	return BestSlot;
 }
 
 bool UUOGameInstance::RecordDiscovery(FName DiscoveryId)

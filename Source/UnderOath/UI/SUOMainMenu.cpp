@@ -1,4 +1,5 @@
 #include "UI/SUOMainMenu.h"
+#include "Core/UOGameInstance.h"
 #include "Input/Events.h"
 #include "InputCoreTypes.h"
 #include "Player/UOPlayerController.h"
@@ -22,6 +23,16 @@ namespace
 	{
 		return FText::FromString(Text);
 	}
+
+	UUOGameInstance* MenuGameInstance(const TWeakObjectPtr<AUOPlayerController>& Controller)
+	{
+		return Controller.IsValid() ? Controller->GetGameInstance<UUOGameInstance>() : nullptr;
+	}
+
+	bool IsMenuBackKey(const FKey& Key)
+	{
+		return Key == EKeys::Escape || Key == EKeys::BackSpace || Key == EKeys::Gamepad_FaceButton_Right;
+	}
 }
 
 void SUOMainMenu::Construct(const FArguments& InArgs)
@@ -29,13 +40,6 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 	OwnerController = InArgs._OwnerController;
 
 	const FSlateBrush* WhiteBrush = FCoreStyle::Get().GetBrush("WhiteBrush");
-
-	const TAttribute<EVisibility> Always(EVisibility::Visible);
-	const TAttribute<EVisibility> MainOnly = TAttribute<EVisibility>::Create(TAttribute<EVisibility>::FGetter::CreateSP(this, &SUOMainMenu::GetMainOnlyVisibility));
-	const TAttribute<EVisibility> PauseOnly = TAttribute<EVisibility>::Create(TAttribute<EVisibility>::FGetter::CreateSP(this, &SUOMainMenu::GetPauseOnlyVisibility));
-	const TAttribute<bool> Enabled(true);
-	const TAttribute<bool> Disabled(false);
-	const TAttribute<bool> ContinueEnabled = TAttribute<bool>::Create(TAttribute<bool>::FGetter::CreateSP(this, &SUOMainMenu::CanContinue));
 
 	ChildSlot
 	[
@@ -54,7 +58,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 		.Padding(FMargin(120.0f, 0.0f, 0.0f, 0.0f))
 		[
 			SNew(SBox)
-			.WidthOverride(480.0f)
+			.WidthOverride(500.0f)
 			[
 				SNew(SVerticalBox)
 
@@ -68,7 +72,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 				]
 				+ SVerticalBox::Slot()
 				.AutoHeight()
-				.Padding(FMargin(4.0f, 0.0f, 0.0f, 36.0f))
+				.Padding(FMargin(4.0f, 0.0f, 0.0f, 30.0f))
 				[
 					SNew(STextBlock)
 					.Text(MenuLabel(TEXT("UNDER OATH")))
@@ -76,45 +80,10 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 					.ColorAndOpacity(MenuAccentColor)
 				]
 
-				+ SVerticalBox::Slot().AutoHeight()
+				+ SVerticalBox::Slot()
+				.AutoHeight()
 				[
-					MakeButton(MenuLabel(TEXT("RESUME   [A]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnResume), PauseOnly, Enabled)
-				]
-				+ SVerticalBox::Slot().AutoHeight()
-				[
-					MakeButton(MenuLabel(TEXT("SAVE GAME   [X]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnSave), PauseOnly, Enabled)
-				]
-				+ SVerticalBox::Slot().AutoHeight()
-				[
-					MakeButton(MenuLabel(TEXT("NEW GAME   [A]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnNewGame), MainOnly, Enabled)
-				]
-				+ SVerticalBox::Slot().AutoHeight()
-				[
-					MakeButton(MenuLabel(TEXT("CONTINUE   [X]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnContinue), MainOnly, ContinueEnabled)
-				]
-				+ SVerticalBox::Slot().AutoHeight()
-				[
-					MakeButton(MenuLabel(TEXT("LOAD GAME  (Phase 4)")), FOnClicked(), MainOnly, Disabled)
-				]
-				+ SVerticalBox::Slot().AutoHeight()
-				[
-					MakeButton(MenuLabel(TEXT("CHARACTER CUSTOMIZATION  (Phase 2)")), FOnClicked(), MainOnly, Disabled)
-				]
-				+ SVerticalBox::Slot().AutoHeight()
-				[
-					MakeButton(MenuLabel(TEXT("SETTINGS  (Phase 2)")), FOnClicked(), Always, Disabled)
-				]
-				+ SVerticalBox::Slot().AutoHeight()
-				[
-					MakeButton(MenuLabel(TEXT("CREDITS")), FOnClicked::CreateSP(this, &SUOMainMenu::OnCredits), MainOnly, Enabled)
-				]
-				+ SVerticalBox::Slot().AutoHeight()
-				[
-					MakeButton(MenuLabel(TEXT("QUIT TO MAIN MENU   [Y]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnQuitToMainMenu), PauseOnly, Enabled)
-				]
-				+ SVerticalBox::Slot().AutoHeight()
-				[
-					MakeButton(MenuLabel(TEXT("EXIT")), FOnClicked::CreateSP(this, &SUOMainMenu::OnExit), Always, Enabled)
+					SAssignNew(PageBox, SVerticalBox)
 				]
 
 				+ SVerticalBox::Slot()
@@ -124,24 +93,12 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 					SAssignNew(StatusText, STextBlock)
 					.Font(FCoreStyle::GetDefaultFontStyle("Regular", 12))
 					.ColorAndOpacity(MenuAccentColor)
-					.WrapTextAt(460.0f)
-				]
-
-				+ SVerticalBox::Slot()
-				.AutoHeight()
-				.Padding(FMargin(4.0f, 12.0f, 0.0f, 0.0f))
-				[
-					SNew(STextBlock)
-					.Visibility(TAttribute<EVisibility>::Create(TAttribute<EVisibility>::FGetter::CreateSP(this, &SUOMainMenu::GetCreditsVisibility)))
-					.Text(MenuLabel(TEXT("BLACKRIDGE: Under Oath\nWhat is the price of justice?\nConcept and direction: the project owner\nBuilt with Unreal Engine 5")))
-					.Font(FCoreStyle::GetDefaultFontStyle("Regular", 12))
-					.ColorAndOpacity(MenuMutedColor)
-					.WrapTextAt(460.0f)
+					.WrapTextAt(480.0f)
 				]
 			]
 		]
 
-		// Mission list, right-hand side of the main menu.
+		// Right-hand side: the mission list on the main menu, the controls guide on the options page.
 		+ SOverlay::Slot()
 		.HAlign(HAlign_Right)
 		.VAlign(VAlign_Center)
@@ -149,9 +106,8 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 		[
 			SNew(SBox)
 			.WidthOverride(420.0f)
-			.Visibility(MainOnly)
 			[
-				SAssignNew(MissionBox, SVerticalBox)
+				SAssignNew(SideBox, SVerticalBox)
 			]
 		]
 
@@ -161,21 +117,23 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 		.Padding(FMargin(0.0f, 0.0f, 32.0f, 24.0f))
 		[
 			SNew(STextBlock)
-			.Text(MenuLabel(TEXT("v0.1.0  Phase 1 foundation  -  greybox placeholders")))
+			.Text(MenuLabel(TEXT("v0.3.0  Chapters 1 and 2  -  greybox placeholders")))
 			.Font(FCoreStyle::GetDefaultFontStyle("Regular", 10))
 			.ColorAndOpacity(MenuMutedColor)
 		]
 	];
+
+	RebuildPage();
 }
 
-TSharedRef<SWidget> SUOMainMenu::MakeButton(const FText& InLabel, const FOnClicked& OnClicked, const TAttribute<EVisibility>& InVisibility, const TAttribute<bool>& InEnabled)
+TSharedRef<SWidget> SUOMainMenu::MakeButton(const FText& InLabel, const FOnClicked& OnClicked, bool bEnabled)
 {
 	return SNew(SBox)
-		.Visibility(InVisibility)
 		.Padding(FMargin(0.0f, 4.0f))
 		[
 			SNew(SButton)
-			.IsEnabled(InEnabled)
+			.IsEnabled(bEnabled)
+			.IsFocusable(false)
 			.OnClicked(OnClicked)
 			.HAlign(HAlign_Left)
 			.ContentPadding(FMargin(20.0f, 10.0f))
@@ -189,25 +147,296 @@ TSharedRef<SWidget> SUOMainMenu::MakeButton(const FText& InLabel, const FOnClick
 		];
 }
 
+TSharedRef<SWidget> SUOMainMenu::MakeNote(const FText& Text)
+{
+	return SNew(SBox)
+		.Padding(FMargin(4.0f, 2.0f, 0.0f, 10.0f))
+		[
+			SNew(STextBlock)
+			.Text(Text)
+			.Font(FCoreStyle::GetDefaultFontStyle("Regular", 11))
+			.ColorAndOpacity(MenuMutedColor)
+			.WrapTextAt(480.0f)
+		];
+}
+
 void SUOMainMenu::SetMode(bool bInPauseMode, bool bInHasSave)
 {
 	bPauseMode = bInPauseMode;
 	bHasSave = bInHasSave;
 	bShowCredits = false;
+	Page = EUOMenuPage::Root;
 	SetStatus(FText::GetEmpty());
-	RebuildMissionList();
+	RebuildPage();
 }
 
-void SUOMainMenu::RebuildMissionList()
+void SUOMainMenu::ShowPage(EUOMenuPage NewPage)
 {
-	if (!MissionBox.IsValid())
+	Page = NewPage;
+	bShowCredits = false;
+	SetStatus(FText::GetEmpty());
+	RebuildPage();
+}
+
+void SUOMainMenu::RebuildPage()
+{
+	if (!PageBox.IsValid() || !SideBox.IsValid())
 	{
 		return;
 	}
 
-	MissionBox->ClearChildren();
+	PageBox->ClearChildren();
+	SideBox->ClearChildren();
 	MissionCount = 0;
 
+	switch (Page)
+	{
+	case EUOMenuPage::Load:
+		BuildSlotPage(false);
+		break;
+	case EUOMenuPage::Save:
+		BuildSlotPage(true);
+		break;
+	case EUOMenuPage::Settings:
+		BuildSettingsPage();
+		BuildControlsGuide();
+		break;
+	default:
+		BuildRootPage();
+		if (!bPauseMode)
+		{
+			BuildMissionList();
+		}
+		break;
+	}
+}
+
+void SUOMainMenu::BuildRootPage()
+{
+	if (bPauseMode)
+	{
+		PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("RESUME   [A]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnResume)) ];
+		PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("SAVE GAME   [X]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnOpenPage, EUOMenuPage::Save)) ];
+		PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("LOAD GAME")), FOnClicked::CreateSP(this, &SUOMainMenu::OnOpenPage, EUOMenuPage::Load), bHasSave) ];
+		PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("SETTINGS AND CONTROLS   [View]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnOpenPage, EUOMenuPage::Settings)) ];
+		PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("QUIT TO MAIN MENU   [Y]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnQuitToMainMenu)) ];
+		PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("EXIT")), FOnClicked::CreateSP(this, &SUOMainMenu::OnExit)) ];
+		return;
+	}
+
+	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("NEW GAME   [A]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnNewGame)) ];
+	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("CONTINUE   [X]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnContinue), bHasSave) ];
+	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("LOAD GAME   [Y]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnOpenPage, EUOMenuPage::Load), bHasSave) ];
+	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("CHARACTER CUSTOMIZATION  (not built yet)")), FOnClicked(), false) ];
+	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("SETTINGS AND CONTROLS   [View]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnOpenPage, EUOMenuPage::Settings)) ];
+	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("CREDITS")), FOnClicked::CreateSP(this, &SUOMainMenu::OnCredits)) ];
+	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("EXIT")), FOnClicked::CreateSP(this, &SUOMainMenu::OnExit)) ];
+
+	if (bShowCredits)
+	{
+		PageBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 12.0f, 0.0f, 0.0f))
+		[
+			MakeNote(MenuLabel(TEXT("BLACKRIDGE: Under Oath\nWhat is the price of justice?\nConcept and direction: the project owner\nBuilt with Unreal Engine 5")))
+		];
+	}
+}
+
+FText SUOMainMenu::DescribeSlot(int32 SlotIndex) const
+{
+	const bool bAuto = SlotIndex == UUOGameInstance::AutoSlotIndex;
+	const FString Name = bAuto ? FString(TEXT("AUTOSAVE")) : FString::Printf(TEXT("SLOT %d"), SlotIndex + 1);
+
+	FUOSaveSlotInfo Info;
+	if (const UUOGameInstance* GameInstance = MenuGameInstance(OwnerController))
+	{
+		Info = GameInstance->GetSlotInfo(SlotIndex);
+	}
+	if (!Info.bExists)
+	{
+		return FText::FromString(FString::Printf(TEXT("[%d]   %s   -   empty"), SlotIndex + 1, *Name));
+	}
+
+	const FDateTime LocalTime = Info.SavedAtUtc + (FDateTime::Now() - FDateTime::UtcNow());
+	return FText::FromString(FString::Printf(TEXT("[%d]   %s   -   %s\n        %s"),
+		SlotIndex + 1, *Name, *LocalTime.ToString(TEXT("%Y-%m-%d %H:%M")), *Info.Summary));
+}
+
+void SUOMainMenu::BuildSlotPage(bool bSaving)
+{
+	const UUOGameInstance* GameInstance = MenuGameInstance(OwnerController);
+
+	PageBox->AddSlot().AutoHeight()
+	[
+		MakeNote(MenuLabel(bSaving
+			? TEXT("SAVE GAME\nPick a slot. Saving over a used slot replaces it.  Keys 1-3, or controller A / X / Y.")
+			: TEXT("LOAD GAME\nPick a save.  Keys 1-4, or controller A / X / Y for slots 1-3.")))
+	];
+
+	const int32 SlotCount = bSaving ? UUOGameInstance::ManualSlotCount : UUOGameInstance::TotalSlotCount;
+	for (int32 SlotIndex = 0; SlotIndex < SlotCount; ++SlotIndex)
+	{
+		const bool bExists = GameInstance && GameInstance->GetSlotInfo(SlotIndex).bExists;
+		const FOnClicked Click = bSaving
+			? FOnClicked::CreateSP(this, &SUOMainMenu::OnSaveSlot, SlotIndex)
+			: FOnClicked::CreateSP(this, &SUOMainMenu::OnLoadSlot, SlotIndex);
+		PageBox->AddSlot().AutoHeight()[ MakeButton(DescribeSlot(SlotIndex), Click, bSaving || bExists) ];
+	}
+
+	PageBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 10.0f, 0.0f, 0.0f))
+	[
+		MakeButton(MenuLabel(TEXT("BACK   [B]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnOpenPage, EUOMenuPage::Root))
+	];
+}
+
+FText SUOMainMenu::DescribeSetting(int32 Row) const
+{
+	FUOUserSettings Settings;
+	if (const UUOGameInstance* GameInstance = MenuGameInstance(OwnerController))
+	{
+		Settings = GameInstance->GetUserSettings();
+	}
+
+	FString Line;
+	switch (Row)
+	{
+	case 0: Line = FString::Printf(TEXT("Mouse sensitivity:   %.1f"), Settings.MouseSensitivity); break;
+	case 1: Line = FString::Printf(TEXT("Controller stick sensitivity:   %.1f"), Settings.StickSensitivity); break;
+	case 2: Line = FString::Printf(TEXT("Invert mouse up/down:   %s"), Settings.bInvertMouseY ? TEXT("ON") : TEXT("OFF")); break;
+	default: Line = FString::Printf(TEXT("Invert stick up/down:   %s"), Settings.bInvertStickY ? TEXT("ON") : TEXT("OFF")); break;
+	}
+
+	return FText::FromString((Row == SelectedSettingsRow ? TEXT(">  ") : TEXT("    ")) + Line);
+}
+
+void SUOMainMenu::BuildSettingsPage()
+{
+	PageBox->AddSlot().AutoHeight()
+	[
+		MakeNote(MenuLabel(TEXT("SETTINGS\nClick - or +, or use up/down to pick a line and left/right to change it (arrow keys, D-pad or left stick). Changes are saved straight away.")))
+	];
+
+	for (int32 Row = 0; Row < SettingsRowCount; ++Row)
+	{
+		PageBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 4.0f))
+		[
+			SNew(SHorizontalBox)
+
+			+ SHorizontalBox::Slot()
+			.FillWidth(1.0f)
+			.VAlign(VAlign_Center)
+			[
+				SNew(STextBlock)
+				.Text(DescribeSetting(Row))
+				.Font(FCoreStyle::GetDefaultFontStyle("Bold", 14))
+				.ColorAndOpacity(Row == SelectedSettingsRow ? MenuAccentColor : MenuTextColor)
+			]
+
+			+ SHorizontalBox::Slot()
+			.AutoWidth()
+			.Padding(FMargin(6.0f, 0.0f))
+			[
+				SNew(SButton)
+				.IsFocusable(false)
+				.ContentPadding(FMargin(14.0f, 6.0f))
+				.ButtonColorAndOpacity(MenuButtonColor)
+				.OnClicked(FOnClicked::CreateSP(this, &SUOMainMenu::OnAdjustSetting, Row, -1))
+				[
+					SNew(STextBlock)
+					.Text(MenuLabel(TEXT("-")))
+					.Font(FCoreStyle::GetDefaultFontStyle("Bold", 15))
+					.ColorAndOpacity(MenuTextColor)
+				]
+			]
+
+			+ SHorizontalBox::Slot()
+			.AutoWidth()
+			[
+				SNew(SButton)
+				.IsFocusable(false)
+				.ContentPadding(FMargin(14.0f, 6.0f))
+				.ButtonColorAndOpacity(MenuButtonColor)
+				.OnClicked(FOnClicked::CreateSP(this, &SUOMainMenu::OnAdjustSetting, Row, 1))
+				[
+					SNew(STextBlock)
+					.Text(MenuLabel(TEXT("+")))
+					.Font(FCoreStyle::GetDefaultFontStyle("Bold", 15))
+					.ColorAndOpacity(MenuTextColor)
+				]
+			]
+		];
+	}
+
+	PageBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 14.0f, 0.0f, 0.0f))
+	[
+		MakeButton(MenuLabel(TEXT("BACK   [B]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnOpenPage, EUOMenuPage::Root))
+	];
+}
+
+void SUOMainMenu::AdjustSetting(int32 Row, int32 Direction)
+{
+	UUOGameInstance* GameInstance = MenuGameInstance(OwnerController);
+	if (!GameInstance || Direction == 0)
+	{
+		return;
+	}
+
+	FUOUserSettings& Settings = GameInstance->GetMutableUserSettings();
+	const float Step = 0.1f * static_cast<float>(Direction);
+	switch (Row)
+	{
+	case 0: Settings.MouseSensitivity = FMath::RoundToFloat((Settings.MouseSensitivity + Step) * 10.0f) / 10.0f; break;
+	case 1: Settings.StickSensitivity = FMath::RoundToFloat((Settings.StickSensitivity + Step) * 10.0f) / 10.0f; break;
+	case 2: Settings.bInvertMouseY = !Settings.bInvertMouseY; break;
+	default: Settings.bInvertStickY = !Settings.bInvertStickY; break;
+	}
+
+	GameInstance->SaveUserSettings();
+	SelectedSettingsRow = FMath::Clamp(Row, 0, SettingsRowCount - 1);
+	RebuildPage();
+}
+
+void SUOMainMenu::BuildControlsGuide()
+{
+	SideBox->AddSlot().AutoHeight().Padding(FMargin(4.0f, 0.0f, 0.0f, 8.0f))
+	[
+		SNew(STextBlock)
+		.Text(MenuLabel(TEXT("CONTROLS")))
+		.Font(FCoreStyle::GetDefaultFontStyle("Bold", 13))
+		.ColorAndOpacity(MenuAccentColor)
+	];
+
+	const TCHAR* Lines[] =
+	{
+		TEXT("ACTION                KEYBOARD            CONTROLLER"),
+		TEXT("Move                  W A S D             Left stick"),
+		TEXT("Look                  Mouse               Right stick"),
+		TEXT("Sprint                Shift               Click left stick, RB or RT"),
+		TEXT("Crouch                C or Ctrl           B"),
+		TEXT("Jump                  Space               A"),
+		TEXT("Interact / talk       E                   X"),
+		TEXT("Pause menu            Tab or Esc          Menu button"),
+		TEXT(""),
+		TEXT("IN A CONVERSATION"),
+		TEXT("Pick a reply          1 2 3 4             A  B  X  Y"),
+		TEXT(""),
+		TEXT("IN MENUS"),
+		TEXT("Back                  Esc                 B"),
+	};
+
+	for (const TCHAR* Line : Lines)
+	{
+		SideBox->AddSlot().AutoHeight().Padding(FMargin(4.0f, 2.0f))
+		[
+			SNew(STextBlock)
+			.Text(MenuLabel(Line))
+			.Font(FCoreStyle::GetDefaultFontStyle("Mono", 9))
+			.ColorAndOpacity(MenuTextColor)
+		];
+	}
+}
+
+void SUOMainMenu::BuildMissionList()
+{
 	TArray<FText> Titles;
 	if (const AUOPlayerController* Controller = OwnerController.Get())
 	{
@@ -219,14 +448,14 @@ void SUOMainMenu::RebuildMissionList()
 	}
 	MissionCount = Titles.Num();
 
-	MissionBox->AddSlot().AutoHeight().Padding(FMargin(4.0f, 0.0f, 0.0f, 2.0f))
+	SideBox->AddSlot().AutoHeight().Padding(FMargin(4.0f, 0.0f, 0.0f, 2.0f))
 	[
 		SNew(STextBlock)
 		.Text(MenuLabel(TEXT("START AT A MISSION")))
 		.Font(FCoreStyle::GetDefaultFontStyle("Bold", 13))
 		.ColorAndOpacity(MenuAccentColor)
 	];
-	MissionBox->AddSlot().AutoHeight().Padding(FMargin(4.0f, 0.0f, 0.0f, 10.0f))
+	SideBox->AddSlot().AutoHeight().Padding(FMargin(4.0f, 0.0f, 0.0f, 10.0f))
 	[
 		SNew(STextBlock)
 		.Text(MenuLabel(TEXT("Earlier missions are filled in for you. Press the number key or click.")))
@@ -238,9 +467,10 @@ void SUOMainMenu::RebuildMissionList()
 	for (int32 Index = 0; Index < Titles.Num(); ++Index)
 	{
 		const FText ButtonLabel = FText::Format(FText::FromString(TEXT("[{0}]   {1}")), FText::AsNumber(Index + 1), Titles[Index]);
-		MissionBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 3.0f))
+		SideBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 3.0f))
 		[
 			SNew(SButton)
+			.IsFocusable(false)
 			.HAlign(HAlign_Left)
 			.ContentPadding(FMargin(16.0f, 8.0f))
 			.ButtonColorAndOpacity(MenuButtonColor)
@@ -255,15 +485,6 @@ void SUOMainMenu::RebuildMissionList()
 	}
 }
 
-FReply SUOMainMenu::OnJumpToMission(int32 MissionIndex)
-{
-	if (AUOPlayerController* Controller = OwnerController.Get())
-	{
-		Controller->StartAtMission(MissionIndex);
-	}
-	return FReply::Handled();
-}
-
 FReply SUOMainMenu::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
 {
 	const FKey Key = InKeyEvent.GetKey();
@@ -272,16 +493,81 @@ FReply SUOMainMenu::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKe
 		return FReply::Unhandled();
 	}
 
+	const FKey NumberKeys[] = { EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine };
+	const int32 NumberKeyCount = static_cast<int32>(UE_ARRAY_COUNT(NumberKeys));
+	int32 NumberPressed = INDEX_NONE;
+	for (int32 Index = 0; Index < NumberKeyCount; ++Index)
+	{
+		if (Key == NumberKeys[Index])
+		{
+			NumberPressed = Index;
+			break;
+		}
+	}
+
+	if (Page == EUOMenuPage::Load || Page == EUOMenuPage::Save)
+	{
+		const bool bSaving = Page == EUOMenuPage::Save;
+		int32 SlotIndex = NumberPressed;
+		if (Key == EKeys::Gamepad_FaceButton_Bottom) { SlotIndex = 0; }
+		else if (Key == EKeys::Gamepad_FaceButton_Left) { SlotIndex = 1; }
+		else if (Key == EKeys::Gamepad_FaceButton_Top) { SlotIndex = 2; }
+
+		const int32 SlotCount = bSaving ? UUOGameInstance::ManualSlotCount : UUOGameInstance::TotalSlotCount;
+		if (SlotIndex != INDEX_NONE && SlotIndex < SlotCount)
+		{
+			return bSaving ? OnSaveSlot(SlotIndex) : OnLoadSlot(SlotIndex);
+		}
+		if (IsMenuBackKey(Key) || Key == EKeys::Tab)
+		{
+			return OnOpenPage(EUOMenuPage::Root);
+		}
+		return FReply::Handled();
+	}
+
+	if (Page == EUOMenuPage::Settings)
+	{
+		if (Key == EKeys::Up || Key == EKeys::Gamepad_DPad_Up || Key == EKeys::Gamepad_LeftStick_Up)
+		{
+			SelectedSettingsRow = (SelectedSettingsRow + SettingsRowCount - 1) % SettingsRowCount;
+			RebuildPage();
+		}
+		else if (Key == EKeys::Down || Key == EKeys::Gamepad_DPad_Down || Key == EKeys::Gamepad_LeftStick_Down)
+		{
+			SelectedSettingsRow = (SelectedSettingsRow + 1) % SettingsRowCount;
+			RebuildPage();
+		}
+		else if (Key == EKeys::Left || Key == EKeys::Gamepad_DPad_Left || Key == EKeys::Gamepad_LeftStick_Left)
+		{
+			AdjustSetting(SelectedSettingsRow, -1);
+		}
+		else if (Key == EKeys::Right || Key == EKeys::Gamepad_DPad_Right || Key == EKeys::Gamepad_LeftStick_Right
+			|| Key == EKeys::Enter || Key == EKeys::Gamepad_FaceButton_Bottom)
+		{
+			AdjustSetting(SelectedSettingsRow, 1);
+		}
+		else if (IsMenuBackKey(Key) || Key == EKeys::Tab || Key == EKeys::Gamepad_Special_Left)
+		{
+			return OnOpenPage(EUOMenuPage::Root);
+		}
+		return FReply::Handled();
+	}
+
+	// Root page.
+	if (Key == EKeys::Gamepad_Special_Left)
+	{
+		return OnOpenPage(EUOMenuPage::Settings);
+	}
+
 	if (bPauseMode)
 	{
-		if (Key == EKeys::Escape || Key == EKeys::Tab || Key == EKeys::Gamepad_FaceButton_Bottom
-			|| Key == EKeys::Gamepad_FaceButton_Right || Key == EKeys::Gamepad_Special_Right)
+		if (IsMenuBackKey(Key) || Key == EKeys::Tab || Key == EKeys::Gamepad_FaceButton_Bottom || Key == EKeys::Gamepad_Special_Right)
 		{
 			return OnResume();
 		}
 		if (Key == EKeys::Gamepad_FaceButton_Left)
 		{
-			return OnSave();
+			return OnOpenPage(EUOMenuPage::Save);
 		}
 		if (Key == EKeys::Gamepad_FaceButton_Top)
 		{
@@ -290,16 +576,10 @@ FReply SUOMainMenu::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKe
 		return FReply::Unhandled();
 	}
 
-	const FKey NumberKeys[] = { EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine };
-	const int32 NumberKeyCount = static_cast<int32>(UE_ARRAY_COUNT(NumberKeys));
-	for (int32 Index = 0; Index < NumberKeyCount && Index < MissionCount; ++Index)
+	if (NumberPressed != INDEX_NONE && NumberPressed < MissionCount)
 	{
-		if (Key == NumberKeys[Index])
-		{
-			return OnJumpToMission(Index);
-		}
+		return OnJumpToMission(NumberPressed);
 	}
-
 	if (Key == EKeys::Gamepad_FaceButton_Bottom)
 	{
 		return OnNewGame();
@@ -308,27 +588,58 @@ FReply SUOMainMenu::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKe
 	{
 		return OnContinue();
 	}
+	if (Key == EKeys::Gamepad_FaceButton_Top && bHasSave)
+	{
+		return OnOpenPage(EUOMenuPage::Load);
+	}
 	return FReply::Unhandled();
 }
 
-EVisibility SUOMainMenu::GetMainOnlyVisibility() const
+FReply SUOMainMenu::OnOpenPage(EUOMenuPage NewPage)
 {
-	return bPauseMode ? EVisibility::Collapsed : EVisibility::Visible;
+	ShowPage(NewPage);
+	return FReply::Handled();
 }
 
-EVisibility SUOMainMenu::GetPauseOnlyVisibility() const
+FReply SUOMainMenu::OnLoadSlot(int32 SlotIndex)
 {
-	return bPauseMode ? EVisibility::Visible : EVisibility::Collapsed;
+	if (AUOPlayerController* Controller = OwnerController.Get())
+	{
+		if (!Controller->LoadGameFromSlot(SlotIndex))
+		{
+			SetStatus(MenuLabel(TEXT("That slot is empty or could not be loaded.")));
+		}
+	}
+	return FReply::Handled();
 }
 
-EVisibility SUOMainMenu::GetCreditsVisibility() const
+FReply SUOMainMenu::OnSaveSlot(int32 SlotIndex)
 {
-	return (bShowCredits && !bPauseMode) ? EVisibility::Visible : EVisibility::Collapsed;
+	if (AUOPlayerController* Controller = OwnerController.Get())
+	{
+		const bool bSaved = Controller->SaveCurrentGame(SlotIndex);
+		bHasSave = bHasSave || bSaved;
+		RebuildPage();
+		SetStatus(bSaved
+			? FText::FromString(FString::Printf(TEXT("Saved to slot %d."), SlotIndex + 1))
+			: MenuLabel(TEXT("Save failed. See the output log.")));
+	}
+	return FReply::Handled();
 }
 
-bool SUOMainMenu::CanContinue() const
+FReply SUOMainMenu::OnAdjustSetting(int32 Row, int32 Direction)
 {
-	return bHasSave;
+	AdjustSetting(Row, Direction);
+	return FReply::Handled();
+}
+
+FReply SUOMainMenu::OnJumpToMission(int32 MissionIndex)
+{
+	if (AUOPlayerController* Controller = OwnerController.Get())
+	{
+		Controller->StartAtMission(MissionIndex);
+	}
+	return FReply::Handled();
 }
 
 FReply SUOMainMenu::OnNewGame()
@@ -361,17 +672,6 @@ FReply SUOMainMenu::OnResume()
 	return FReply::Handled();
 }
 
-FReply SUOMainMenu::OnSave()
-{
-	if (AUOPlayerController* Controller = OwnerController.Get())
-	{
-		const bool bSaved = Controller->SaveCurrentGame();
-		bHasSave = bHasSave || bSaved;
-		SetStatus(MenuLabel(bSaved ? TEXT("Game saved.") : TEXT("Save failed. See the output log.")));
-	}
-	return FReply::Handled();
-}
-
 FReply SUOMainMenu::OnQuitToMainMenu()
 {
 	if (AUOPlayerController* Controller = OwnerController.Get())
@@ -384,6 +684,7 @@ FReply SUOMainMenu::OnQuitToMainMenu()
 FReply SUOMainMenu::OnCredits()
 {
 	bShowCredits = !bShowCredits;
+	RebuildPage();
 	return FReply::Handled();
 }
 

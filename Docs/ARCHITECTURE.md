@@ -96,6 +96,10 @@ Still to add as their systems arrive: character appearance, mission states,
 per-organization trust and status, relationships, evidence inventory, undercover
 status, ending eligibility.
 
+Saves live in four slots owned by `UUOGameInstance`: three manual slots and one
+autosave slot written when a mission completes. Player options
+(`FUOUserSettings`) are stored in their own slot, separate from progress.
+
 `UUOSaveGame` wraps the state with a `SaveVersion`. When the state layout
 changes, bump `CurrentSaveVersion` and add migration in
 `UUOGameInstance::LoadFromSlot`.
