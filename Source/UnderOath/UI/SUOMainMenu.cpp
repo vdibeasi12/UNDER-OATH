@@ -62,7 +62,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 				.AutoHeight()
 				[
 					SNew(STextBlock)
-					.Text(MenuLabel(TEXT("UNDER OATH")))
+					.Text(MenuLabel(TEXT("BLACKRIDGE")))
 					.Font(FCoreStyle::GetDefaultFontStyle("Bold", 54))
 					.ColorAndOpacity(MenuTextColor)
 				]
@@ -71,8 +71,8 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 				.Padding(FMargin(4.0f, 0.0f, 0.0f, 36.0f))
 				[
 					SNew(STextBlock)
-					.Text(MenuLabel(TEXT("THE PRICE OF JUSTICE")))
-					.Font(FCoreStyle::GetDefaultFontStyle("Regular", 16))
+					.Text(MenuLabel(TEXT("UNDER OATH")))
+					.Font(FCoreStyle::GetDefaultFontStyle("Bold", 24))
 					.ColorAndOpacity(MenuAccentColor)
 				]
 
@@ -133,7 +133,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 				[
 					SNew(STextBlock)
 					.Visibility(TAttribute<EVisibility>::Create(TAttribute<EVisibility>::FGetter::CreateSP(this, &SUOMainMenu::GetCreditsVisibility)))
-					.Text(MenuLabel(TEXT("UNDER OATH: The Price of Justice\nConcept and direction: the project owner\nBuilt with Unreal Engine 5")))
+					.Text(MenuLabel(TEXT("BLACKRIDGE: Under Oath\nWhat is the price of justice?\nConcept and direction: the project owner\nBuilt with Unreal Engine 5")))
 					.Font(FCoreStyle::GetDefaultFontStyle("Regular", 12))
 					.ColorAndOpacity(MenuMutedColor)
 					.WrapTextAt(460.0f)
