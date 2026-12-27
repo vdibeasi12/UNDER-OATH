@@ -59,6 +59,18 @@ In the editor, Esc stops Play-In-Editor, so use Tab there.
 - Open and close two sliding doors.
 - Pause, save, quit to the main menu, and continue from the save.
 
+## One-command build and test
+
+From the repository folder:
+
+```
+powershell -ExecutionPolicy Bypass -File .\Tools\Test.ps1 -Branch <branch>
+```
+
+It switches to the branch, compiles, runs the automated tests without opening
+the game, and ends with `RESULT: PASS` or `RESULT: FAIL`. Add `-Play` to open
+the editor afterwards. Output is also saved under `Saved\TestRun\`.
+
 ## Tests
 
 In the editor: **Tools > Session Frontend > Automation**, filter for `UnderOath`,
@@ -78,6 +90,7 @@ Source/UnderOath/
   World/                Greybox precinct builder
   Dialogue/             Dialogue data model, parser and library
   Investigation/        Cases, evidence definitions and evidence actors
+  Missions/             Mission definitions, objectives and rating
   UI/                   HUD host and Slate widgets
   Tests/                Automation tests
 ```

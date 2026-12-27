@@ -19,6 +19,8 @@ class FJsonValue;
  *     { "type": "no_discovery",   "id": "captain_reed" }
  *     { "type": "evidence",       "id": "ev_cut_padlock" }
  *     { "type": "no_evidence",    "id": "ev_cut_padlock" }
+ *     { "type": "mission_complete",     "mission": "M01" }
+ *     { "type": "mission_not_complete", "mission": "M01" }
  *     { "type": "reputation_min", "stat": "PoliceIntegrity", "amount": 60 }
  *     { "type": "reputation_max", "stat": "PoliceIntegrity", "amount": 40 }
  *   Effects
@@ -36,6 +38,8 @@ enum class EUOConditionType : uint8
 	NoDiscovery,
 	Evidence,
 	NoEvidence,
+	MissionComplete,
+	MissionNotComplete,
 	ReputationMin,
 	ReputationMax
 };

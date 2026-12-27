@@ -1,0 +1,56 @@
+{
+  "id": "M02",
+  "title": "The Warehouse",
+  "chapter": 1,
+  "order": 2,
+  "briefing": "A late-night robbery at the Harbor Street warehouse left several people injured. Patrol called it a simple break-in. Work the scene yourself.",
+  "requires": [ { "type": "mission_complete", "mission": "M01" } ],
+  "objectives": [
+    {
+      "id": "process_scene",
+      "text": "Process the scene at the Harbor Street warehouse",
+      "complete": [
+        { "type": "evidence", "id": "ev_shipping_manifest" },
+        { "type": "evidence", "id": "ev_cut_padlock" },
+        { "type": "evidence", "id": "ev_shell_casing" },
+        { "type": "evidence", "id": "ev_tire_tracks" }
+      ]
+    },
+    {
+      "id": "interview_guard",
+      "text": "Interview the night guard",
+      "complete": [ { "type": "discovery", "id": "warehouse_guard" } ]
+    },
+    {
+      "id": "guard_statement",
+      "text": "Get the guard's statement on record",
+      "optional": true,
+      "complete": [ { "type": "evidence", "id": "ev_guard_statement" } ]
+    },
+    {
+      "id": "report_findings",
+      "text": "Report your findings to Captain Reed",
+      "complete": [ { "type": "discovery", "id": "m02_reported" } ]
+    },
+    {
+      "id": "pursue_lead",
+      "text": "Follow the lead on the truck (not playable yet: arrives with the pursuit update)",
+      "complete": [ { "type": "discovery", "id": "m02_suspect_resolved" } ]
+    }
+  ],
+  "rating": [
+    { "label": "Scene fully processed", "points": 40,
+      "conditions": [
+        { "type": "evidence", "id": "ev_shipping_manifest" },
+        { "type": "evidence", "id": "ev_cut_padlock" },
+        { "type": "evidence", "id": "ev_shell_casing" },
+        { "type": "evidence", "id": "ev_tire_tracks" }
+      ] },
+    { "label": "Witness statement obtained", "points": 30,
+      "conditions": [ { "type": "evidence", "id": "ev_guard_statement" } ] },
+    { "label": "Findings reported to your supervisor", "points": 30,
+      "conditions": [ { "type": "discovery", "id": "m02_reported" } ] },
+    { "label": "Threatened a witness with arrest", "conduct": true,
+      "conditions": [ { "type": "discovery", "id": "guard_refused" } ] }
+  ]
+}

@@ -5,6 +5,7 @@
 #include "UOPlayerController.generated.h"
 
 class AUOHUD;
+struct FUOMissionDef;
 struct FUODialogue;
 
 /**
@@ -50,6 +51,11 @@ public:
 	void CloseCaseFile();
 	bool IsCaseFileOpen() const { return bCaseFileOpen; }
 
+	void CloseMissionResult();
+
+	/** True while any full-screen or modal UI has taken input from the pawn. */
+	bool IsModalOpen() const { return bMenuOpen || bCaseFileOpen || bMissionResultOpen || IsInDialogue(); }
+
 	/** Shows a titled line of text on the HUD for Duration seconds. */
 	UFUNCTION(BlueprintCallable, Category = "Under Oath|HUD")
 	void ShowMessage(const FText& Title, const FText& Body, float Duration = 8.0f);
@@ -60,7 +66,8 @@ public:
 private:
 	AUOHUD* GetUOHUD() const;
 	void ShowMenuInternal(bool bPauseMode);
-	void RefreshObjective(bool bForce);
+	void UpdateMissions(bool bForce);
+	void CompleteMission(const FUOMissionDef& Mission);
 	void RefreshPrompt();
 	void PresentDialogueNode(FName NodeId);
 	void ReleasePawnInput();
@@ -77,6 +84,8 @@ private:
 
 	bool bMenuOpen = false;
 	bool bPendingMainMenu = false;
-	int32 LastDiscoveryCount = -1;
+	bool bMissionResultOpen = false;
+	float MissionCheckCountdown = 0.0f;
+	FString LastObjectiveText;
 	FTimerHandle MessageTimer;
 };

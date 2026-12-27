@@ -324,9 +324,10 @@ namespace
 			PointOfInterest(
 				FVector(2975.0, -1000.0, 90.0), EUOPlaceholderShape::Box, FVector(14.0, 520.0, 180.0), FLinearColor(0.85f, 0.85f, 0.8f),
 				TEXT("briefing_board"),
-				TEXT("Read the briefing board"),
+				TEXT("Attend the briefing"),
 				TEXT("MORNING BRIEFING"),
-				TEXT("Organized Crime Task Force. Open item: overnight robbery at a Harbor Street warehouse. The full briefing scene arrives with Mission 1 in Phase 4."));
+				TEXT("Organized Crime Task Force. Open item: overnight robbery at a Harbor Street warehouse."),
+				TEXT("morning_briefing"));
 
 			// Evidence room.
 			Prop(FVector(1250.0, 1350.0, 0.0), FVector(400.0, 60.0, 240.0), ColMetal);

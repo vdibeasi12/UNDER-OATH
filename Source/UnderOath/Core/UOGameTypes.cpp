@@ -44,6 +44,7 @@ void FUOPersistentState::Reset()
 	DecisionHistory.Reset();
 	Discoveries.Reset();
 	Evidence.Reset();
+	CompletedMissions.Reset();
 }
 
 void FUOPersistentState::EnsureValid()
@@ -108,6 +109,28 @@ bool FUOPersistentState::AddEvidence(FName EvidenceId)
 bool FUOPersistentState::HasEvidence(FName EvidenceId) const
 {
 	return Evidence.Contains(EvidenceId);
+}
+
+bool FUOPersistentState::IsMissionComplete(FName MissionId) const
+{
+	for (const FUOMissionResult& Result : CompletedMissions)
+	{
+		if (Result.MissionId == MissionId)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+bool FUOPersistentState::CompleteMission(const FUOMissionResult& Result)
+{
+	if (Result.MissionId.IsNone() || IsMissionComplete(Result.MissionId))
+	{
+		return false;
+	}
+	CompletedMissions.Add(Result);
+	return true;
 }
 
 bool FUOPersistentState::RecordDecision(FName MissionId, FName DecisionId, FName ChoiceId)

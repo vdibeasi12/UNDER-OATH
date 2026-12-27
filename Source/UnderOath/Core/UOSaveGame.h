@@ -12,7 +12,7 @@ class UNDEROATH_API UUOSaveGame : public USaveGame
 	GENERATED_BODY()
 
 public:
-	static constexpr int32 CurrentSaveVersion = 2;
+	static constexpr int32 CurrentSaveVersion = 3;
 
 	UPROPERTY()
 	int32 SaveVersion = CurrentSaveVersion;
