@@ -1,0 +1,101 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "Interaction/UOInteractable.h"
+#include "UOInteractableActor.generated.h"
+
+class USceneComponent;
+class UStaticMesh;
+class UStaticMeshComponent;
+
+UENUM(BlueprintType)
+enum class EUOPlaceholderShape : uint8
+{
+	Box,
+	Person
+};
+
+/**
+ * Greybox interactable. Shows a title and a body line on the HUD when used
+ * and records a discovery id in the persistent state. Stands in for NPCs,
+ * terminals and props until real assets and the dialogue system exist.
+ */
+UCLASS()
+class UNDEROATH_API AUOInteractableActor : public AActor, public IUOInteractable
+{
+	GENERATED_BODY()
+
+public:
+	AUOInteractableActor();
+
+	/**
+	 * Set the placeholder look. The actor location is the centre of the base.
+	 * Size is in centimetres and is ignored for the Person shape.
+	 */
+	void ConfigurePlaceholder(EUOPlaceholderShape Shape, const FVector& Size, const FLinearColor& Color);
+
+	virtual FText GetInteractionPrompt_Implementation() const override;
+	virtual bool CanInteract_Implementation(AActor* Interactor) const override;
+	virtual void Interact_Implementation(AActor* Interactor) override;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Under Oath|Interaction")
+	FText Prompt;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Under Oath|Interaction")
+	FText MessageTitle;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Under Oath|Interaction", meta = (MultiLine = "true"))
+	FText MessageBody;
+
+	/** Recorded in the persistent state the first time this is used. None = not tracked. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Under Oath|Interaction")
+	FName DiscoveryId;
+
+protected:
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath")
+	TObjectPtr<USceneComponent> SceneRoot;
+
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath")
+	TObjectPtr<UStaticMeshComponent> BodyMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath")
+	TObjectPtr<UStaticMeshComponent> HeadMesh;
+
+private:
+	UPROPERTY()
+	TObjectPtr<UStaticMesh> CubeMesh;
+
+	UPROPERTY()
+	TObjectPtr<UStaticMesh> CylinderMesh;
+
+	UPROPERTY()
+	TObjectPtr<UStaticMesh> SphereMesh;
+};
+
+/** Sliding door. Interact toggles it between closed and open. */
+UCLASS()
+class UNDEROATH_API AUODoor : public AUOInteractableActor
+{
+	GENERATED_BODY()
+
+public:
+	AUODoor();
+
+	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
+
+	virtual FText GetInteractionPrompt_Implementation() const override;
+	virtual void Interact_Implementation(AActor* Interactor) override;
+
+	/** World-space offset from the closed position to the open position. */
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Door")
+	FVector SlideOffset = FVector(190.0, 0.0, 0.0);
+
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Door")
+	float SlideSpeed = 420.0f;
+
+private:
+	FVector ClosedLocation = FVector::ZeroVector;
+	bool bOpen = false;
+};

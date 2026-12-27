@@ -1,0 +1,113 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "UOPlayerCharacter.generated.h"
+
+class UCameraComponent;
+class UInputAction;
+class UInputMappingContext;
+class USpringArmComponent;
+class UStaticMeshComponent;
+class UUOInteractionComponent;
+struct FInputActionValue;
+
+/**
+ * Third-person detective pawn. Movement, over-the-shoulder camera and input.
+ * The body is a primitive placeholder until a skeletal character exists.
+ *
+ * Input actions and the mapping context are created in code so the project
+ * runs without any .uasset files. Phase 2 can replace them with assets.
+ */
+UCLASS()
+class UNDEROATH_API AUOPlayerCharacter : public ACharacter
+{
+	GENERATED_BODY()
+
+public:
+	AUOPlayerCharacter();
+
+	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+	virtual void OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
+	virtual void OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
+
+	UUOInteractionComponent* GetInteractionComponent() const { return Interaction; }
+
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Movement")
+	float WalkSpeed = 170.0f;
+
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Movement")
+	float RunSpeed = 420.0f;
+
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Movement")
+	float SprintSpeed = 680.0f;
+
+	/** Flip if mouse-up looks down on your setup. */
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Camera")
+	bool bInvertLookY = false;
+
+protected:
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Camera")
+	TObjectPtr<USpringArmComponent> CameraBoom;
+
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Camera")
+	TObjectPtr<UCameraComponent> FollowCamera;
+
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Interaction")
+	TObjectPtr<UUOInteractionComponent> Interaction;
+
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Placeholder")
+	TObjectPtr<UStaticMeshComponent> BodyMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Placeholder")
+	TObjectPtr<UStaticMeshComponent> HeadMesh;
+
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Placeholder")
+	TObjectPtr<UStaticMeshComponent> FacingMarker;
+
+private:
+	void BuildInputAssets();
+	void UpdateMoveSpeed();
+
+	void HandleMove(const FInputActionValue& Value);
+	void HandleLook(const FInputActionValue& Value);
+	void HandleJumpStarted();
+	void HandleJumpCompleted();
+	void HandleSprintStarted();
+	void HandleSprintCompleted();
+	void HandleWalkStarted();
+	void HandleWalkCompleted();
+	void HandleCrouchToggle();
+	void HandleInteract();
+	void HandlePause();
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputMappingContext> MappingContext;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> MoveAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> LookAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> JumpAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> SprintAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> WalkAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> CrouchAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> InteractAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> PauseAction;
+
+	bool bSprinting = false;
+	bool bWalking = false;
+};

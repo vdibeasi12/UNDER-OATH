@@ -1,0 +1,88 @@
+# Roadmap
+
+## Scope reality check
+
+The design brief describes a game the size of a large studio release: a
+25 to 40 hour campaign, six open-world districts, 25 hand-authored missions with
+cinematics, full voice acting, vehicles, combat, undercover play and seven
+endings. Games of that size are made by teams of dozens to hundreds over several
+years.
+
+This project targets a **commercial Steam release by a very small team**, so the
+plan below keeps what makes the concept distinctive and cuts what costs the most
+for the least return.
+
+What is cheap to build and is the actual selling point:
+
+- Eight independent reputation variables and a permanent decision history
+- Internal Affairs that reacts to accumulated behaviour
+- Undercover trust and suspicion per organization
+- Mission ratings separate from integrity
+- Endings calculated from the whole campaign
+
+These are code and data. They can be built and tested fully.
+
+What is expensive and should be cut down or bought:
+
+- Art, animation and level dressing. This is the largest cost in the brief.
+  Plan on purchased asset packs and a consistent stylised or grounded-but-simple look.
+- Full voice acting for a branching script. Ship text-first; add voice for key
+  scenes only if budget allows.
+- An open world. A dense hub (precinct plus one or two districts) with mission
+  locations reached from it gives the same story at a fraction of the cost.
+- Cinematics. Use in-engine staged conversations and simple camera cuts.
+
+## Recommended release shape
+
+**First release (Early Access candidate): "Chapter 1 and 2"**
+
+- Precinct hub plus two districts (Downtown/Old Quarter block, Ironport)
+- Missions 1 to 10, covering the Moretti and Volkov arcs and the first undercover job
+- All eight reputation variables live, Internal Affairs reactive
+- Investigation loop: evidence, interviews, case file, evidence board
+- On-foot combat with arrest options; driving limited to patrol and one pursuit type
+- Text dialogue with portraits or simple staged shots
+- A chapter-end outcome screen instead of the seven final endings
+
+**Later updates:** Chapters 3 to 5, remaining three organizations, the Black
+Crown, the seven endings, more districts and side activities.
+
+This keeps the full 25-mission design as the destination while giving a version
+that can ship and earn.
+
+## Phases
+
+| Phase | Goal | Deliverable | Status |
+| --- | --- | --- | --- |
+| 1 Foundation | Project, movement, camera, interaction, menu, greybox precinct | Playable character exploring a basic police environment | Code written; first compile on the dev PC pending |
+| 2 Core police gameplay | Dialogue, evidence, investigation UI, terminals, basic NPC AI, character creation | One playable investigation scenario | Not started |
+| 3 Gameplay systems | Combat, vehicles, pursuit, undercover, reputation reactions, ratings | Functional prototype | Not started |
+| 4 First complete missions | Missions 1 and 2 end to end, multi-slot save, autosave | Playable opening segment | Not started |
+| 5 Story and branching | Mission and decision data for the campaign, organizations, endings | Campaign framework | Not started |
+| 6 World | Hand-built levels replace the greybox; side activities | Expanded world | Not started |
+| 7 Polish and ship | Audio, optimisation, bug fixing, Steam build | Release candidate | Not started |
+
+## Minimum playable prototype (the first thing worth showing anyone)
+
+End of Phase 2: start a new game, talk to Reed and Mitchell through a real
+dialogue UI with choices, pick the Mission 1 attitude line (recorded in the
+decision history and moving reputation), walk to the warehouse, collect three
+pieces of evidence, interview one witness, and see the case file fill in.
+
+## Order of work inside Phase 2
+
+1. Dialogue data format and dialogue UI (choices, conditions, effects on state)
+2. Evidence items and inventory in the persistent state
+3. Case file and terminal UI
+4. NPC base class with idle and look-at behaviour
+5. Character art pipeline decision (MetaHuman vs modular pack), then customization
+6. A first hand-built map to replace the code-built greybox
+
+## Decisions needed from the project owner
+
+- Art direction and budget for asset packs
+- Whether the first release is Early Access (recommended) or a full launch
+- Text-first dialogue confirmed, or a voice budget
+- Controller support at launch (the input layer already has gamepad bindings)
+- Confirm the title is clear to use: check Steam and trademark listings for
+  "Under Oath" before any store page or marketing work
