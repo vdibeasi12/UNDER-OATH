@@ -55,8 +55,8 @@ void AUOHUD::EnsureWidgets()
 
 	if (!Menu.IsValid())
 	{
-		TWeakObjectPtr<AUOPlayerController> Owner = Cast<AUOPlayerController>(GetOwningPlayerController());
-		SAssignNew(Menu, SUOMainMenu).OwnerController(Owner);
+		TWeakObjectPtr<AUOPlayerController> MenuOwner = Cast<AUOPlayerController>(GetOwningPlayerController());
+		SAssignNew(Menu, SUOMainMenu).OwnerController(MenuOwner);
 		Menu->SetVisibility(EVisibility::Collapsed);
 		Viewport->AddViewportWidgetContent(Menu.ToSharedRef(), 10);
 	}
