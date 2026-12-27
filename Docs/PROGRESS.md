@@ -3,14 +3,22 @@
 Last updated: 2026-12-27. Version 0.1.0.
 
 "Written" means the code is in the repository. "Verified" means it has been
-compiled and played in Unreal Engine. Nothing is marked verified until that
-has happened on a real machine.
+played in Unreal Engine on a real machine.
+
+**Compile status:** the module compiles and links on Unreal Engine 5.9 with
+Visual Studio 18 (MSVC 14.52), as of 2026-12-27. Play-testing is still pending,
+so the Verified column stays "No" until each feature has been tried in game.
+
+**Dev hardware:** the current dev PC has Intel UHD integrated graphics and
+16 GB RAM. The project uses a low-spec rendering profile (see
+`Config/DefaultEngine.ini`). Systems work is fine on this machine; art-heavy
+phases and packaging need a dedicated GPU and 32 GB or more.
 
 ## Phase 1 - Foundation
 
 | Feature | Written | Verified | Notes |
 | --- | --- | --- | --- |
-| Unreal project, module, Windows DX12 target | Yes | No | Targets UE 5.6; switch engine version if newer. |
+| Unreal project, module, Windows target | Yes | Compiles | UE 5.9. |
 | Folder structure | Yes | n/a | |
 | Central persistent state (8 reputation stats, decision history) | Yes | No | Covered by automation tests. |
 | Save and load, single slot | Yes | No | Covered by an automation test. |
@@ -36,9 +44,7 @@ has happened on a real machine.
 
 ## Blocked
 
-- **Compile verification.** The code was written without access to Unreal
-  Engine, so it has not been compiled. Expect a small number of compile errors
-  on the first build; send the error list and they will be fixed.
+- **Play-test verification.** Compiled on the dev PC; in-game behaviour not yet confirmed.
 - **All art, animation, audio and voice.** These cannot be generated as text.
   Each needs purchased or commissioned assets (see `ARCHITECTURE.md`).
 - **Packaged Windows build.** Needs the dev PC.
@@ -57,4 +63,6 @@ has happened on a real machine.
 
 ## Changelog
 
-- 0.1.0 (2026-12-27): Phase 1 foundation written.
+- 0.1.0 (2026-12-27): Phase 1 foundation written. First successful compile on UE 5.9
+  after two fixes (module include path, shadowed variable). Low-spec render profile.
+  Mod support adopted as a design goal.

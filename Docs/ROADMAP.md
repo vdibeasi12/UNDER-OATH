@@ -32,6 +32,35 @@ What is expensive and should be cut down or bought:
   locations reached from it gives the same story at a fraction of the cost.
 - Cinematics. Use in-engine staged conversations and simple camera cuts.
 
+## Ambition: GTA-scale play time, and mods
+
+The owner's stated goal is as much gameplay as a Grand Theft Auto title, with
+mod support.
+
+Matching a GTA game's hand-made content is not achievable for a small team:
+those games are built by thousands of people over most of a decade. What a
+small team can do is build a game whose systems generate play time and whose
+community adds content. That is the strategy here:
+
+1. **Systemic replayability.** Eight reputation variables, per-organization
+   trust, Internal Affairs and seven endings mean one campaign plays very
+   differently on a second and third run.
+2. **Generated side work.** Dispatch calls, cold cases and surveillance jobs
+   assembled from templates give open-ended play between story missions.
+3. **Mods as the content multiplier.** Cases, dialogue, missions and whole
+   criminal organizations are data files. Players can write new ones with a
+   text editor, and share them (Steam Workshop at release). Asset mods
+   (maps, characters, vehicles) come later through Unreal's plugin/pak system.
+
+Mod support levels, in delivery order:
+
+| Level | What players can add | Needs | Target |
+| --- | --- | --- | --- |
+| 1 | Dialogue, cases, evidence, side jobs via data files | Text editor | Built into Phase 2 formats |
+| 2 | Full missions and organizations via data files | Text editor | Phase 4-5 |
+| 3 | Steam Workshop browsing and install | Steamworks integration | Phase 7 |
+| 4 | New maps, models, vehicles | Unreal Editor + a published mod kit | After first release |
+
 ## Recommended release shape
 
 **First release (Early Access candidate): "Chapter 1 and 2"**

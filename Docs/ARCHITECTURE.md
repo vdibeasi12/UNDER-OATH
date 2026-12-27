@@ -18,6 +18,11 @@ boundaries change.
 5. **Code first, assets replaceable.** Gameplay is C++. Anything visual is a
    placeholder behind a class boundary so real assets drop in without touching
    logic.
+6. **Moddable by design.** Story content (dialogue, cases, evidence, missions,
+   side jobs, organizations) is defined in plain data files that the game loads
+   at startup, first from the base game and then from a `Mods` folder. The base
+   campaign is authored in the same format mods use. Anything a mod can change
+   must therefore never be hardcoded in C++.
 
 ## Module
 

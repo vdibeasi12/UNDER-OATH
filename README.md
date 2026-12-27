@@ -11,14 +11,14 @@ what is done, not done and blocked.
 ## Requirements
 
 - Windows 10 or 11
-- Unreal Engine 5.6 or newer (Epic Games Launcher)
+- Unreal Engine 5.9 (Epic Games Launcher)
 - Visual Studio 2022 with the "Game development with C++" workload
 
 ## First build
 
 1. Clone the repository.
 2. Right-click `UnderOath.uproject` and choose **Generate Visual Studio project files**.
-   If you run a newer engine than 5.6, first choose **Switch Unreal Engine version**
+   If you run a different engine version, first choose **Switch Unreal Engine version**
    and pick your installed version.
 3. Double-click `UnderOath.uproject`. When asked to rebuild missing modules, choose **Yes**.
    The first compile takes a few minutes.
