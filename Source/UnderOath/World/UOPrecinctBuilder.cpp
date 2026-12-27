@@ -124,6 +124,35 @@ namespace
 			}
 		}
 
+		/** Evidence that only exists while the given conditions pass. Optionally sets a discovery flag when collected. */
+		void EvidenceWhen(const FVector& Base, const FVector& Size, const TCHAR* EvidenceId, const TArray<FUOStateCondition>& Conditions, const TCHAR* DiscoveryId = nullptr) const
+		{
+			AUOEvidenceActor* Actor = World->SpawnActor<AUOEvidenceActor>(AUOEvidenceActor::StaticClass(), FTransform(Base), SpawnParams());
+			if (Actor)
+			{
+				Actor->ConfigurePlaceholder(EUOPlaceholderShape::Box, Size, ColEvidence);
+				Actor->EvidenceId = FName(EvidenceId);
+				if (DiscoveryId)
+				{
+					Actor->DiscoveryId = FName(DiscoveryId);
+				}
+				Actor->SetPresentWhen(Conditions);
+			}
+		}
+
+		/** A character who is in the scene only while the conditions pass. Not counted as a point of interest. */
+		void StoryCharacter(const FVector& Base, const FLinearColor& Color, const TCHAR* Prompt, const TCHAR* DialogueId, const TArray<FUOStateCondition>& Conditions, EUOPlaceholderShape Shape = EUOPlaceholderShape::Person, const FVector& Size = FVector::ZeroVector) const
+		{
+			AUOInteractableActor* Actor = World->SpawnActor<AUOInteractableActor>(AUOInteractableActor::StaticClass(), FTransform(Base), SpawnParams());
+			if (Actor)
+			{
+				Actor->ConfigurePlaceholder(Shape, Size, Color);
+				Actor->Prompt = FText::FromString(Prompt);
+				Actor->DialogueId = FName(DialogueId);
+				Actor->SetPresentWhen(Conditions);
+			}
+		}
+
 		void Door(const FVector& Base, const FVector& Size, const FVector& SlideOffset) const
 		{
 			AUODoor* DoorActor = World->SpawnActor<AUODoor>(AUODoor::StaticClass(), FTransform(Base), SpawnParams());
@@ -215,13 +244,17 @@ namespace
 			Evidence(FVector(-3300.0, -2850.0, 0.0), FVector(14.0, 14.0, 14.0), TEXT("ev_shell_casing"));
 			Evidence(FVector(-1800.0, -2600.0, 2.0), FVector(120.0, 220.0, 3.0), TEXT("ev_tire_tracks"));
 
-			PointOfInterest(
+			AUOInteractableActor* Guard = PointOfInterest(
 				FVector(-1880.0, -2150.0, 0.0), EUOPlaceholderShape::Person, FVector::ZeroVector, ColMetal,
 				TEXT("warehouse_guard"),
 				TEXT("Talk to the night guard"),
 				TEXT("NIGHT GUARD"),
 				TEXT("I already told the uniforms. I didn't see much."),
 				TEXT("warehouse_guard"));
+			if (Guard)
+			{
+				Guard->SetPresentWhen({ FUOStateCondition::Make(EUOConditionType::MissionNotComplete, TEXT("M02")) });
+			}
 
 			// Residential row east of the plaza, south of the street.
 			for (int32 Index = 0; Index < 3; ++Index)
@@ -262,6 +295,101 @@ namespace
 				Driver->FleeWaypoints.Add(FVector(-1750.0, 5350.0, 0.0));
 				Driver->FleeWaypoints.Add(FVector(-1150.0, 6600.0, 0.0));
 			}
+		}
+
+		void BuildChapterOneLocations()
+		{
+			const auto Found = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::Discovery, Id); };
+			const auto NotFound = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::NoDiscovery, Id); };
+			const auto Done = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::MissionComplete, Id); };
+			const auto NotDone = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::MissionNotComplete, Id); };
+
+			const FLinearColor ColBrick(0.35f, 0.16f, 0.12f);
+			const FLinearColor ColDiner(0.55f, 0.12f, 0.12f);
+			const FLinearColor ColOffice(0.5f, 0.52f, 0.48f);
+			const FLinearColor ColSuit(0.08f, 0.08f, 0.1f);
+
+			// ---- Mission 3: Carver Street apartment, west along the street past the warehouse.
+			// Footprint X -3000..-1800, Y -6000..-4800. Door on the street side.
+			Box(FVector(-2400.0, -5400.0, 1.5), FVector(1200.0, 1200.0, 3.0), ColFloor);
+			Wall(-1800.0f, -6000.0f, -1800.0f, -5500.0f, ColBrick);
+			Wall(-1800.0f, -5300.0f, -1800.0f, -4800.0f, ColBrick);
+			Wall(-3000.0f, -6000.0f, -3000.0f, -4800.0f, ColBrick);
+			Wall(-3000.0f, -6000.0f, -1800.0f, -6000.0f, ColBrick);
+			Wall(-3000.0f, -4800.0f, -1800.0f, -4800.0f, ColBrick);
+			Wall(-2400.0f, -6000.0f, -2400.0f, -5100.0f, ColInnerWall);
+			Wall(-2400.0f, -4900.0f, -2400.0f, -4800.0f, ColInnerWall);
+			Prop(FVector(-2100.0, -5750.0, 0.0), FVector(160.0, 90.0, 75.0), ColFurniture);
+			Prop(FVector(-2850.0, -5850.0, 0.0), FVector(200.0, 90.0, 45.0), ColCivilian);
+
+			const TArray<FUOStateCondition> DuringM03 = { Done(TEXT("M02")), Found(TEXT("m03_started")), NotDone(TEXT("M03")) };
+			EvidenceWhen(FVector(-2100.0, -5750.0, 75.0), FVector(30.0, 22.0, 4.0), TEXT("ev_threat_note"), DuringM03);
+			EvidenceWhen(FVector(-2850.0, -5850.0, 45.0), FVector(16.0, 10.0, 6.0), TEXT("ev_burner_phone"), DuringM03);
+
+			// The witness hides in the back room until the player has spoken to him.
+			StoryCharacter(FVector(-2750.0, -5200.0, 0.0), ColMetal, TEXT("Talk to Walt Kessler"), TEXT("m03_witness"),
+				{ Done(TEXT("M02")), Found(TEXT("m03_started")), NotFound(TEXT("m03_ambush")) });
+
+			// The man watching the building. He comes after the player once the ambush starts.
+			if (AUOSuspectCharacter* Enforcer = World->SpawnActor<AUOSuspectCharacter>(
+				AUOSuspectCharacter::StaticClass(),
+				FTransform(FRotator(0.0, 90.0, 0.0), FVector(-2000.0, -6500.0, 100.0)),
+				SpawnParams()))
+			{
+				Enforcer->bHuntsPlayer = true;
+				Enforcer->DisplayName = FText::FromString(TEXT("A Moretti enforcer"));
+				Enforcer->ActivateDiscovery = TEXT("m03_ambush");
+				Enforcer->CaughtDiscovery = TEXT("m03_ambush_caught");
+				Enforcer->ResolvedDiscovery = TEXT("m03_escape_done");
+				Enforcer->NoticeDistance = 20000.0f;
+				Enforcer->CatchDistance = 140.0f;
+				Enforcer->FleeSpeed = 600.0f;
+				Enforcer->AlertTitle = FText::FromString(TEXT("THEY WERE WATCHING THE BUILDING"));
+				Enforcer->AlertBody = FText::FromString(TEXT("A Moretti enforcer is coming for you. Sprint for the precinct and get to the front desk."));
+				Enforcer->HunterCaughtTitle = FText::FromString(TEXT("THEY CAUGHT UP WITH YOU"));
+				Enforcer->HunterCaughtBody = FText::FromString(TEXT("He gets a few hard hits in before a patrol car scares him off. Anyone with you was not so lucky."));
+			}
+
+			// ---- Mission 4: Moretti Construction Supply, east of the precinct.
+			// Office footprint X 1400..2200, Y 2400..3400. Door faces the street.
+			Box(FVector(1200.0, 3400.0, 1.0), FVector(2000.0, 2000.0, 2.0), ColSidewalk);
+			Box(FVector(1800.0, 2900.0, 2.5), FVector(800.0, 1000.0, 3.0), ColFloor);
+			Wall(1400.0f, 2400.0f, 1400.0f, 2800.0f, ColOffice);
+			Wall(1400.0f, 3000.0f, 1400.0f, 3400.0f, ColOffice);
+			Wall(2200.0f, 2400.0f, 2200.0f, 3400.0f, ColOffice);
+			Wall(1400.0f, 2400.0f, 2200.0f, 2400.0f, ColOffice);
+			Wall(1400.0f, 3400.0f, 2200.0f, 3400.0f, ColOffice);
+			Box(FVector(1380.0, 2900.0, 400.0), FVector(40.0, 700.0, 100.0), ColAccent);
+			Prop(FVector(1800.0, 3150.0, 0.0), FVector(100.0, 200.0, 75.0), ColFurniture);
+			Prop(FVector(2100.0, 2520.0, 0.0), FVector(90.0, 120.0, 60.0), ColMetal);
+			Prop(FVector(600.0, 3900.0, 0.0), FVector(300.0, 300.0, 140.0), ColFurniture);
+			Prop(FVector(950.0, 4050.0, 0.0), FVector(300.0, 300.0, 220.0), ColFurniture);
+			Prop(FVector(500.0, 2700.0, 0.0), FVector(240.0, 120.0, 90.0), ColCivilian);
+
+			const TArray<FUOStateCondition> DuringM04 = { Done(TEXT("M03")), Found(TEXT("m04_started")), NotDone(TEXT("M04")) };
+			EvidenceWhen(FVector(1800.0, 3150.0, 75.0), FVector(34.0, 26.0, 5.0), TEXT("ev_delivery_log"), DuringM04, TEXT("m04_has_proof"));
+			EvidenceWhen(FVector(2100.0, 2520.0, 60.0), FVector(40.0, 30.0, 20.0), TEXT("ev_permit_filings"), DuringM04);
+			StoryCharacter(FVector(900.0, 3000.0, 0.0), ColSuit, TEXT("Talk to Anthony Moretti"), TEXT("m04_moretti"), DuringM04);
+			StoryCharacter(FVector(1950.0, 2750.0, 0.0), ColCivilian, TEXT("Talk to Dana Whitlock"), TEXT("m04_bookkeeper"), DuringM04);
+
+			// ---- Mission 5: Lucky's Diner, across the street from the precinct.
+			// Footprint X -2600..-1800, Y -500..500. Door faces the street.
+			Box(FVector(-2200.0, 0.0, 1.5), FVector(800.0, 1000.0, 3.0), ColFloor);
+			Wall(-1800.0f, -500.0f, -1800.0f, -100.0f, ColDiner);
+			Wall(-1800.0f, 100.0f, -1800.0f, 500.0f, ColDiner);
+			Wall(-2600.0f, -500.0f, -2600.0f, 500.0f, ColDiner);
+			Wall(-2600.0f, -500.0f, -1800.0f, -500.0f, ColDiner);
+			Wall(-2600.0f, 500.0f, -1800.0f, 500.0f, ColDiner);
+			Prop(FVector(-2450.0, -150.0, 0.0), FVector(90.0, 500.0, 105.0), ColMetal);
+			Prop(FVector(-2150.0, 330.0, 0.0), FVector(160.0, 90.0, 75.0), ColFurniture);
+
+			StoryCharacter(FVector(-2300.0, 330.0, 0.0), ColWarehouse, TEXT("Talk to Eddie Russo"), TEXT("m05_eddie"),
+				{ Done(TEXT("M04")), Found(TEXT("m05_started")), NotFound(TEXT("m05_decided")) });
+
+			// The call that ends the chapter comes in on a bullpen desk phone.
+			StoryCharacter(FVector(1700.0, -200.0, 75.0), ColAccent, TEXT("Answer the phone"), TEXT("m05_unknown_caller"),
+				{ Found(TEXT("m05_decided")), NotFound(TEXT("m05_call")) },
+				EUOPlaceholderShape::Box, FVector(22.0, 22.0, 12.0));
 		}
 
 		void BuildPrecinct()
@@ -395,6 +523,7 @@ FUOBuildResult FUOPrecinctBuilder::Build(UWorld* World)
 	Builder.BuildLighting();
 	Builder.BuildExterior();
 	Builder.BuildPrecinct();
+	Builder.BuildChapterOneLocations();
 
 	// Player starts on the plaza facing the entrance (+X).
 	Result.PlayerStart = World->SpawnActor<APlayerStart>(

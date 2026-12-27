@@ -7,14 +7,78 @@
       "speaker": "Desk Sergeant",
       "text": "Task force is through the doors behind me. Captain Reed's office is first on the left. Try not to get lost on day one.",
       "choices": [
-        { "text": "Anything I should know about this place?", "next": "advice" },
-        { "text": "Thanks, Sergeant." }
+        {
+          "text": "Anything I should know about this place?",
+          "next": "advice"
+        },
+        {
+          "text": "Thanks, Sergeant."
+        }
       ]
     },
     {
       "id": "advice",
       "speaker": "Desk Sergeant",
       "text": "Sign for everything you take out of Evidence. Every time. The sheet has gaps in it lately, and nobody wants their name next to one."
+    },
+    {
+      "id": "m03_safe_witness",
+      "speaker": "Desk Sergeant",
+      "text": "Whoa. Inside, both of you, behind the desk. I've got him, Detective. Nobody gets past this counter. Go catch your breath.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m03_witness_safe"
+        },
+        {
+          "type": "discovery",
+          "id": "m03_escape_done"
+        }
+      ]
+    },
+    {
+      "id": "m03_safe_alone",
+      "speaker": "Desk Sergeant",
+      "text": "You look like you ran the whole way. Somebody chasing you? ...He's turned around. Whoever he was, he didn't fancy following you in here.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m03_escape_done"
+        }
+      ]
+    }
+  ],
+  "starts": [
+    {
+      "node": "m03_safe_witness",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m03_ambush"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m03_escape_done"
+        },
+        {
+          "type": "decision",
+          "decision": "M03_Witness",
+          "choice": "Protect"
+        }
+      ]
+    },
+    {
+      "node": "m03_safe_alone",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m03_ambush"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m03_escape_done"
+        }
+      ]
     }
   ]
 }

@@ -133,7 +133,8 @@ bool FUOMissionDef::ParseJson(const FString& JsonText, FUOMissionDef& Out, FStri
 	Out.Order = MissionReadInt(Root, TEXT("order"), 0);
 
 	if (!UOStateRules::ParseConditions(Root, TEXT("requires"), Out.Requires, OutError)
-		|| !UOStateRules::ParseEffects(Root, TEXT("on_complete"), Out.OnComplete, OutError))
+		|| !UOStateRules::ParseEffects(Root, TEXT("on_complete"), Out.OnComplete, OutError)
+		|| !UOStateRules::ParseEffects(Root, TEXT("skip_effects"), Out.SkipEffects, OutError))
 	{
 		return false;
 	}

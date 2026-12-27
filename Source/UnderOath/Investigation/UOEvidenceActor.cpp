@@ -5,27 +5,20 @@
 #include "Player/UOPlayerController.h"
 #include "UnderOath.h"
 
-void AUOEvidenceActor::BeginPlay()
-{
-	Super::BeginPlay();
-	RefreshFromState();
-}
-
 bool AUOEvidenceActor::IsCollected() const
 {
 	const UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
 	return GameInstance && GameInstance->GetState().HasEvidence(EvidenceId);
 }
 
-void AUOEvidenceActor::SetPresentInWorld(bool bPresent)
+bool AUOEvidenceActor::ShouldBePresent(const FUOPersistentState& State) const
 {
-	SetActorHiddenInGame(!bPresent);
-	SetActorEnableCollision(bPresent);
+	return Super::ShouldBePresent(State) && !State.HasEvidence(EvidenceId);
 }
 
 void AUOEvidenceActor::RefreshFromState()
 {
-	SetPresentInWorld(!IsCollected());
+	UpdatePresence();
 }
 
 FText AUOEvidenceActor::GetInteractionPrompt_Implementation() const
@@ -42,7 +35,7 @@ FText AUOEvidenceActor::GetInteractionPrompt_Implementation() const
 
 bool AUOEvidenceActor::CanInteract_Implementation(AActor* Interactor) const
 {
-	return !EvidenceId.IsNone() && !IsCollected();
+	return IsPresent() && !EvidenceId.IsNone() && !IsCollected();
 }
 
 void AUOEvidenceActor::Interact_Implementation(AActor* Interactor)
@@ -57,7 +50,12 @@ void AUOEvidenceActor::Interact_Implementation(AActor* Interactor)
 	{
 		return;
 	}
-	SetPresentInWorld(false);
+	if (!DiscoveryId.IsNone())
+	{
+		// Lets a mission treat "found this item" as a story beat, not just an inventory entry.
+		GameInstance->RecordDiscovery(DiscoveryId);
+	}
+	UpdatePresence();
 
 	const UUOCaseLibrary* Library = GameInstance->GetSubsystem<UUOCaseLibrary>();
 	const FUOEvidenceDef* Def = Library ? Library->FindEvidence(EvidenceId) : nullptr;

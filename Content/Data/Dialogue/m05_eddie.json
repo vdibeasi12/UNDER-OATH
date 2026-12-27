@@ -1,0 +1,157 @@
+{
+  "id": "m05_eddie",
+  "start": "hello",
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Eddie Russo",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m05_met_eddie"
+        }
+      ],
+      "text": "You're the new one. Good. The old ones all know my face. Sit down, don't look at the door. I drive for people. I hear things in the front seat.",
+      "next": "pitch"
+    },
+    {
+      "id": "pitch",
+      "speaker": "Eddie Russo",
+      "text": "Harbor Street wasn't a robbery. It was a rehearsal. The Morettis are moving something through Ironport that makes that truck look like a lunch order. And here's what should worry you: they're taking instructions from somebody. Morettis don't take instructions.",
+      "effects": [
+        {
+          "type": "evidence",
+          "id": "ev_eddie_tip"
+        }
+      ],
+      "next": "ask"
+    },
+    {
+      "id": "ask",
+      "speaker": "Eddie Russo",
+      "text": "I want out before it happens. Protection, on paper, with your captain's name on it. So what am I to you, Detective?",
+      "choices": [
+        {
+          "text": "A protected informant. I'll register you today, by the book.",
+          "next": "protected",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M05",
+              "decision": "M05_Eddie",
+              "choice": "Protected"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 3
+            },
+            {
+              "type": "discovery",
+              "id": "m05_decided"
+            }
+          ]
+        },
+        {
+          "text": "Mine. Nobody at the precinct hears your name, and you report only to me.",
+          "next": "concealed",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M05",
+              "decision": "M05_Eddie",
+              "choice": "Concealed"
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -3
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 3
+            },
+            {
+              "type": "discovery",
+              "id": "m05_decided"
+            }
+          ]
+        },
+        {
+          "text": "(Say nothing. Anthony Moretti would pay well to know who's been talking.)",
+          "next": "sold",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 8
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M05",
+              "decision": "M05_Eddie",
+              "choice": "Sold"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 15
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -15
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 6
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -10
+            },
+            {
+              "type": "discovery",
+              "id": "m05_decided"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protected",
+      "speaker": "Eddie Russo",
+      "text": "On paper. Okay. Okay. First time a cop in this city ever did what he said. Go, I'll wait for your call."
+    },
+    {
+      "id": "concealed",
+      "speaker": "Eddie Russo",
+      "text": "Off the books. So if you get hit by a bus, nobody knows I exist. ...Fine. It's still better odds than I had this morning."
+    },
+    {
+      "id": "sold",
+      "speaker": "Eddie Russo",
+      "text": "You went quiet. Cops go quiet when they're doing arithmetic. ...I'll wait for your call, Detective. I hope I'm wrong about you."
+    }
+  ]
+}

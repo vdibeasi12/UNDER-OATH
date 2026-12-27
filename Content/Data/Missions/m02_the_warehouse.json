@@ -177,5 +177,49 @@
       "stat": "PublicReputation",
       "amount": 2
     }
+  ],
+  "skip_effects": [
+    {
+      "type": "evidence",
+      "id": "ev_shipping_manifest"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_cut_padlock"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_shell_casing"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_tire_tracks"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_guard_statement"
+    },
+    {
+      "type": "discovery",
+      "id": "warehouse_guard"
+    },
+    {
+      "type": "discovery",
+      "id": "m02_reported"
+    },
+    {
+      "type": "discovery",
+      "id": "m02_suspect_caught"
+    },
+    {
+      "type": "discovery",
+      "id": "m02_suspect_resolved"
+    },
+    {
+      "type": "decision",
+      "mission": "M02",
+      "decision": "M02_Suspect",
+      "choice": "ArrestNow"
+    }
   ]
 }

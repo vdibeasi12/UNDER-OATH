@@ -1,0 +1,23 @@
+{
+  "id": "witness_intimidation",
+  "title": "Witness Intimidation: Walt Kessler",
+  "summary": "The Harbor Street night guard failed to appear for his formal statement. Someone reached him first.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m03_started"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_threat_note",
+      "name": "Threatening note",
+      "description": "Block capitals on a torn delivery slip: 'YOU SAW A TRUCK. YOU DID NOT SEE FACES.' The slip is from Moretti Construction Supply."
+    },
+    {
+      "id": "ev_burner_phone",
+      "name": "Prepaid phone",
+      "description": "Left on the couch. Three missed calls from one number. The number is the front office line at the Moretti yard on Ironport Road."
+    }
+  ]
+}

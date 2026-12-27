@@ -54,6 +54,9 @@ struct UNDEROATH_API FUOStateCondition
 
 	bool Evaluate(const FUOPersistentState& State) const;
 
+	/** For code that needs a condition without a data file. Choice is only used by Decision. */
+	static FUOStateCondition Make(EUOConditionType InType, FName InId, FName InChoice = NAME_None);
+
 	static bool AllPass(const TArray<FUOStateCondition>& Conditions, const FUOPersistentState& State);
 	static bool Parse(const TSharedPtr<FJsonObject>& Json, FUOStateCondition& Out, FString& OutError);
 };

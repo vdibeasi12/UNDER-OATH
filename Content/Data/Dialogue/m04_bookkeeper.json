@@ -1,0 +1,106 @@
+{
+  "id": "m04_bookkeeper",
+  "start": "hello",
+  "starts": [
+    {
+      "node": "after_pressure",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_pressured"
+        }
+      ]
+    },
+    {
+      "node": "again",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_met_dana"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Dana Whitlock",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m04_met_dana"
+        }
+      ],
+      "text": "Accounts are at this desk. If you want a price list, they're outside. If you want anything else, I only keep the books.",
+      "choices": [
+        {
+          "text": "I'd like to see your delivery records.",
+          "next": "legal"
+        },
+        {
+          "text": "Forty pallets of 'building materials' that weigh nothing. You signed that manifest, Dana.",
+          "next": "pressure",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_shipping_manifest"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m04_pressured"
+            },
+            {
+              "type": "discovery",
+              "id": "m04_has_proof"
+            },
+            {
+              "type": "evidence",
+              "id": "ev_second_ledger"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -6
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -4
+            },
+            {
+              "type": "decision",
+              "mission": "M04",
+              "decision": "M04_Approach",
+              "choice": "Pressured"
+            }
+          ]
+        },
+        {
+          "text": "Just looking. Thanks."
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "speaker": "Dana Whitlock",
+      "text": "Not without a warrant, and I'd want that in writing. ...The log on that desk is open because I'm working in it, and the permit copies in the box are public record. I can't stop a person from reading what's in front of them."
+    },
+    {
+      "id": "pressure",
+      "speaker": "Dana Whitlock",
+      "text": "Keep your voice down. I have two kids. ...There's a second book. Bottom drawer. Take it and go, and if anyone asks, you broke the lock."
+    },
+    {
+      "id": "after_pressure",
+      "speaker": "Dana Whitlock",
+      "text": "You got what you wanted. Please leave before he sees us talking."
+    },
+    {
+      "id": "again",
+      "speaker": "Dana Whitlock",
+      "text": "I only keep the books. What's on the desk is on the desk."
+    }
+  ]
+}

@@ -71,6 +71,13 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Mission 1 "First Day" | Yes | No | Complete: report in, meet partner, review case, briefing. No opening cinematic. |
 | Mission 2 "The Warehouse" | Yes | No | Scene, witness, report, foot pursuit of the driver, and the arrest / keep investigating / unofficial deal decision. The suspect can escape. No vehicle pursuit and no combat. |
 | Fleeing suspect (foot pursuit) | Yes | No | Waypoint route, no pathfinding. Not covered by automated tests; needs a play-test. |
+| Mission 3 "No Witnesses" | Yes | No | Find the witness, search the apartment, protect / leave / use him, then run from an enforcer to the precinct. The design's ambush is an escape for now; it becomes a firefight when combat exists. The witness does not physically follow the player. |
+| Mission 4 "Family Business" | Yes | No | Open house at the Moretti yard. Lawful documents, pressuring the bookkeeper, or taking Moretti's money. Reed reacts to each, including being lied to. |
+| Mission 5 "The First Informant" | Yes | No | Eddie Russo: protect, conceal or sell. Ends with the anonymous call. |
+| Chapter 1 playable start to finish | Yes | No | Five missions. Milestone: needs a full play-through. |
+| Characters and props that appear and leave with the story | Yes | No | Presence conditions on world actors. |
+| Hunter (an enemy who chases the player) | Yes | No | Runs straight at the player; no pathfinding. Not covered by automated tests. |
+| Start at any mission from the main menu | Yes | No | Earlier missions are filled in from each mission's `skip_effects`. Covered by an automated test. |
 | Opening cinematics | No | No | Needs camera and animation assets. |
 | Multiple save slots, load screen | No | No | |
 
@@ -102,6 +109,10 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   warehouse crate still show single messages rather than dialogue.
 - Reputation values are visible only on the terminal's service record.
 - Evidence is collected by walking up to it; there is no examine or photo step yet.
+- A protected witness is described as coming with you but is not shown following.
+- Later consequences of Chapter 1 choices (the witness's fate, Eddie's fate) are
+  recorded in the decision history but nothing in the game reads them yet; that
+  comes with Chapters 2 to 4.
 - Suspects run a fixed route and stop when touched. There is no arrest animation,
   no struggle, and no use-of-force system yet.
 - Doors do not check for the player in the doorway.

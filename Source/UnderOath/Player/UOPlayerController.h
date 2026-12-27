@@ -29,6 +29,15 @@ public:
 	bool IsMenuOpen() const { return bMenuOpen; }
 
 	void StartNewGame();
+
+	/**
+	 * Starts a new game at the given mission (0 = the first). Earlier missions
+	 * are marked complete using their skip effects, as if played by the book.
+	 */
+	void StartAtMission(int32 MissionIndex);
+
+	/** Mission titles in story order, for the mission list on the main menu. */
+	void GetMissionTitles(TArray<FText>& OutTitles) const;
 	bool ContinueGame();
 	bool SaveCurrentGame();
 	bool HasSaveGame() const;

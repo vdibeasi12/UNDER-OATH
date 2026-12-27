@@ -3,6 +3,62 @@
   "start": "welcome",
   "starts": [
     {
+      "node": "m04_took_report",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_took_money"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m04_reported"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m04_lied"
+        }
+      ]
+    },
+    {
+      "node": "m04_report",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m04_started"
+        },
+        {
+          "type": "discovery",
+          "id": "m04_has_proof"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m04_resolved"
+        }
+      ]
+    },
+    {
+      "node": "m04_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M03"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m04_started"
+        }
+      ]
+    },
+    {
+      "node": "m04_closed",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M04"
+        }
+      ]
+    },
+    {
       "node": "m02_closed",
       "conditions": [
         {
@@ -296,6 +352,197 @@
       "id": "m02_closed",
       "speaker": "Captain Marcus Reed",
       "text": "I read your report on the driver. Whatever you decided out there, it's on the record now. Get some rest. Tomorrow we start on the people behind him."
+    },
+    {
+      "id": "m04_lead",
+      "speaker": "Captain Marcus Reed",
+      "text": "The threats on Kessler trace back to the Moretti yard. Their front is Moretti Construction Supply, east of us along the street. They're holding an open house for contractors today.",
+      "next": "m04_lead_2"
+    },
+    {
+      "id": "m04_lead_2",
+      "speaker": "Captain Marcus Reed",
+      "text": "Go as a buyer. Meet Anthony Moretti, look at how the money moves, and do not show a badge unless you want every door in that yard to close. Bring me something a judge will read.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m04_started"
+        }
+      ]
+    },
+    {
+      "id": "m04_report",
+      "speaker": "Captain Marcus Reed",
+      "text": "You've been to the yard. What did you bring me?",
+      "choices": [
+        {
+          "text": "Public filings and their own delivery log. All of it lawfully in plain view.",
+          "next": "m04_report_legal",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_delivery_log"
+            },
+            {
+              "type": "no_discovery",
+              "id": "m04_pressured"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M04",
+              "decision": "M04_Approach",
+              "choice": "Legal"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 3
+            },
+            {
+              "type": "discovery",
+              "id": "m04_reported"
+            },
+            {
+              "type": "discovery",
+              "id": "m04_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Their second ledger. The bookkeeper gave it up when I leaned on her.",
+          "next": "m04_report_pressure",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m04_pressured"
+            }
+          ],
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 2
+            },
+            {
+              "type": "discovery",
+              "id": "m04_reported"
+            },
+            {
+              "type": "discovery",
+              "id": "m04_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Moretti offered me ten thousand dollars to forget it. I said no.",
+          "next": "m04_report_bribe",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m04_refused_money"
+            }
+          ],
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 4
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 2
+            },
+            {
+              "type": "discovery",
+              "id": "m04_reported"
+            },
+            {
+              "type": "discovery",
+              "id": "m04_resolved"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04_report_legal",
+      "speaker": "Captain Marcus Reed",
+      "text": "Plain view and public record. No judge throws that out. It's slower than I'd like, and it's the only kind of case that survives in this city. Well done."
+    },
+    {
+      "id": "m04_report_pressure",
+      "speaker": "Captain Marcus Reed",
+      "text": "A ledger a scared woman handed over without a warrant. It tells us where to look, and a defense lawyer will have it thrown out before lunch. And now she's a witness with a target on her. Think about that."
+    },
+    {
+      "id": "m04_report_bribe",
+      "speaker": "Captain Marcus Reed",
+      "text": "Ten thousand, on a first meeting. That's not a bribe, that's an interview. Write it up exactly as it happened. That report protects you the day somebody says you took it."
+    },
+    {
+      "id": "m04_took_report",
+      "speaker": "Captain Marcus Reed",
+      "text": "You were at the Moretti yard a long time. Anything?",
+      "choices": [
+        {
+          "text": "Nothing. It's a lumber yard. The open house was boring.",
+          "next": "m04_took_lie",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m04_lied"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -3
+            }
+          ]
+        },
+        {
+          "text": "He handed me an envelope. I took it. I wanted to see what happened next.",
+          "next": "m04_took_truth",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m04_reported"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -4
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m04_took_lie",
+      "speaker": "Captain Marcus Reed",
+      "text": "Boring. All right. ...You look tired, Detective. Get some coffee."
+    },
+    {
+      "id": "m04_took_truth",
+      "speaker": "Captain Marcus Reed",
+      "text": "You took it. And you're telling me. I don't know yet if that makes you honest or just careful. That envelope goes in an evidence bag today, and Internal Affairs hears it from me before they hear it from anyone else."
+    },
+    {
+      "id": "m04_closed",
+      "speaker": "Captain Marcus Reed",
+      "text": "The Moretti file is open on my desk. Whatever you did out there is in it. Mitchell was looking for you."
     }
   ]
 }

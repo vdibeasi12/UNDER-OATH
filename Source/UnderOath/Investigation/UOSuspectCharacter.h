@@ -16,6 +16,8 @@ enum class EUOSuspectState : uint8
 	Waiting,
 	/** Running along the flee route. */
 	Fleeing,
+	/** Chasing the player (hunters only). */
+	Hunting,
 	/** Run down by the player. Talking to them starts the confrontation. */
 	Caught,
 	/** Dealt with or escaped. Removed from the scene. */
@@ -86,6 +88,29 @@ public:
 	/** The player sprints at 680 by default, so keep this below that. */
 	UPROPERTY(EditAnywhere, Category = "Under Oath|Suspect")
 	float FleeSpeed = 520.0f;
+
+	/**
+	 * When true this character chases the player instead of running away.
+	 * Reaching the player sets CaughtDiscovery and ResolvedDiscovery and removes
+	 * the hunter. Setting ResolvedDiscovery from elsewhere (the player reached
+	 * safety) also removes it. Hunters run straight at the player; walls stop them.
+	 */
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Suspect")
+	bool bHuntsPlayer = false;
+
+	/** Shown when the chase starts. Empty = a default line. */
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Suspect")
+	FText AlertTitle;
+
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Suspect")
+	FText AlertBody;
+
+	/** Hunters only: shown when the hunter reaches the player. */
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Suspect")
+	FText HunterCaughtTitle;
+
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Suspect")
+	FText HunterCaughtBody;
 
 	/** World-space points the suspect runs through in order. Reaching the last one is an escape. */
 	UPROPERTY(EditAnywhere, Category = "Under Oath|Suspect")

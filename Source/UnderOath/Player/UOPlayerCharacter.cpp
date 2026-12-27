@@ -154,15 +154,13 @@ void AUOPlayerCharacter::BuildInputAssets()
 	Context->MapKey(MoveAction, EKeys::D);
 	Context->MapKey(MoveAction, EKeys::Gamepad_Left2D);
 
-	// Look: mouse Y is negated, matching the stock third-person template.
+	// Look: mouse Y is negated so moving the mouse up looks up.
 	{
 		FEnhancedActionKeyMapping& Mouse = Context->MapKey(LookAction, EKeys::Mouse2D);
 		AddNegate(Mouse, false, true);
 	}
-	{
-		FEnhancedActionKeyMapping& Stick = Context->MapKey(LookAction, EKeys::Gamepad_Right2D);
-		AddNegate(Stick, false, true);
-	}
+	// The stick is not negated: pushing it up looks up.
+	Context->MapKey(LookAction, EKeys::Gamepad_Right2D);
 
 	Context->MapKey(JumpAction, EKeys::SpaceBar);
 	Context->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);

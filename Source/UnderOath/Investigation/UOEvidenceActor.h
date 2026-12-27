@@ -15,8 +15,6 @@ class UNDEROATH_API AUOEvidenceActor : public AUOInteractableActor
 	GENERATED_BODY()
 
 public:
-	virtual void BeginPlay() override;
-
 	virtual FText GetInteractionPrompt_Implementation() const override;
 	virtual bool CanInteract_Implementation(AActor* Interactor) const override;
 	virtual void Interact_Implementation(AActor* Interactor) override;
@@ -27,7 +25,9 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Under Oath|Evidence")
 	FName EvidenceId;
 
+protected:
+	virtual bool ShouldBePresent(const FUOPersistentState& State) const override;
+
 private:
 	bool IsCollected() const;
-	void SetPresentInWorld(bool bPresent);
 };
