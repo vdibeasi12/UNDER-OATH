@@ -3,6 +3,15 @@
   "start": "welcome",
   "starts": [
     {
+      "node": "m02_closed",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M02"
+        }
+      ]
+    },
+    {
       "node": "report",
       "conditions": [
         {
@@ -270,7 +279,7 @@
     {
       "id": "report_end",
       "speaker": "Captain Marcus Reed",
-      "text": "A box truck with dual rear wheels doesn't vanish. Find it. And Detective: good work.",
+      "text": "A box truck with dual rear wheels doesn't vanish. Patrol just called in one dumped behind the row houses, east along the street. Go, before whoever left it comes back for it. And Detective: good work.",
       "effects": [
         {
           "type": "discovery",
@@ -281,7 +290,12 @@
     {
       "id": "report_done",
       "speaker": "Captain Marcus Reed",
-      "text": "Find that truck. Everything else can wait."
+      "text": "The truck is behind the row houses east of here. Everything else can wait."
+    },
+    {
+      "id": "m02_closed",
+      "speaker": "Captain Marcus Reed",
+      "text": "I read your report on the driver. Whatever you decided out there, it's on the record now. Get some rest. Tomorrow we start on the people behind him."
     }
   ]
 }

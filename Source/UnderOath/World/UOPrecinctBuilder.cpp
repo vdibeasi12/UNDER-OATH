@@ -11,6 +11,7 @@
 #include "GameFramework/PlayerStart.h"
 #include "Interaction/UOInteractableActor.h"
 #include "Investigation/UOEvidenceActor.h"
+#include "Investigation/UOSuspectCharacter.h"
 #include "World/UOPlaceholderMaterial.h"
 #include "UnderOath.h"
 
@@ -238,6 +239,29 @@ namespace
 				TEXT("RESIDENT"),
 				TEXT("You the new detective? Folks around here stopped calling the 14th a long time ago. Maybe you can change that."),
 				TEXT("resident_intro"));
+
+			// The box truck from the warehouse job, dumped behind the row houses.
+			Prop(FVector(-3450.0, 2450.0, 0.0), FVector(620.0, 240.0, 60.0), ColAsphalt);
+			Box(FVector(-3520.0, 2450.0, 190.0), FVector(440.0, 236.0, 260.0), FLinearColor(0.75f, 0.75f, 0.72f));
+			Box(FVector(-3210.0, 2450.0, 140.0), FVector(140.0, 220.0, 160.0), FLinearColor(0.2f, 0.25f, 0.3f));
+
+			// The driver. He appears once Reed has been briefed, and runs east behind the houses.
+			if (AUOSuspectCharacter* Driver = World->SpawnActor<AUOSuspectCharacter>(
+				AUOSuspectCharacter::StaticClass(),
+				FTransform(FRotator(0.0, 90.0, 0.0), FVector(-3250.0, 2750.0, 100.0)),
+				SpawnParams()))
+			{
+				Driver->DisplayName = FText::FromString(TEXT("the driver"));
+				Driver->ActivateDiscovery = TEXT("m02_reported");
+				Driver->CaughtDiscovery = TEXT("m02_suspect_caught");
+				Driver->EscapedDiscovery = TEXT("m02_suspect_escaped");
+				Driver->ResolvedDiscovery = TEXT("m02_suspect_resolved");
+				Driver->CaughtDialogueId = TEXT("m02_driver");
+				Driver->FleeWaypoints.Add(FVector(-3400.0, 3600.0, 0.0));
+				Driver->FleeWaypoints.Add(FVector(-3400.0, 4950.0, 0.0));
+				Driver->FleeWaypoints.Add(FVector(-1750.0, 5350.0, 0.0));
+				Driver->FleeWaypoints.Add(FVector(-1150.0, 6600.0, 0.0));
+			}
 		}
 
 		void BuildPrecinct()

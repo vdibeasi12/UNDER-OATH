@@ -9,6 +9,7 @@
 #include "Interaction/UOInteractionComponent.h"
 #include "Investigation/UOCaseLibrary.h"
 #include "Investigation/UOEvidenceActor.h"
+#include "Investigation/UOSuspectCharacter.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Missions/UOMissionLibrary.h"
 #include "Player/UOPlayerCharacter.h"
@@ -353,6 +354,10 @@ void AUOPlayerController::RefreshWorldFromState()
 		for (TActorIterator<AUOEvidenceActor> It(World); It; ++It)
 		{
 			It->RefreshFromState();
+		}
+		for (TActorIterator<AUOSuspectCharacter> It(World); It; ++It)
+		{
+			It->ResetFromState();
 		}
 	}
 }

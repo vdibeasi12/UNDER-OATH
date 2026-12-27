@@ -1,0 +1,65 @@
+{
+  "id": "m02_driver",
+  "start": "caught",
+  "nodes": [
+    {
+      "id": "caught",
+      "speaker": "Driver",
+      "text": "All right! All right. I just drive, man. I got told where to park it and when to walk away. I don't know what was in the back.",
+      "choices": [
+        {
+          "text": "You're under arrest. Hands where I can see them.",
+          "effects": [
+            { "type": "decision", "mission": "M02", "decision": "M02_Suspect", "choice": "ArrestNow" },
+            { "type": "reputation", "stat": "DepartmentTrust", "amount": 4 },
+            { "type": "reputation", "stat": "PoliceIntegrity", "amount": 2 }
+          ],
+          "next": "arrest"
+        },
+        {
+          "text": "I don't want you. I want whoever told you where to park.",
+          "effects": [
+            { "type": "decision", "mission": "M02", "decision": "M02_Suspect", "choice": "KeepInvestigating" },
+            { "type": "reputation", "stat": "WitnessConfidence", "amount": 3 }
+          ],
+          "next": "investigate"
+        },
+        {
+          "text": "Nobody saw me catch you. Maybe we can help each other.",
+          "effects": [
+            { "type": "decision", "mission": "M02", "decision": "M02_Suspect", "choice": "UnofficialDeal" },
+            { "type": "reputation", "stat": "CriminalInfluence", "amount": 8 },
+            { "type": "reputation", "stat": "PoliceIntegrity", "amount": -8 },
+            { "type": "reputation", "stat": "InternalAffairsSuspicion", "amount": 5 }
+          ],
+          "next": "deal"
+        }
+      ]
+    },
+    {
+      "id": "arrest",
+      "speaker": "Driver",
+      "text": "Fine. Book me. I'll be out by Friday and you'll still have nothing. Ask your own people how that keeps happening.",
+      "effects": [ { "type": "discovery", "id": "m02_suspect_resolved" } ]
+    },
+    {
+      "id": "investigate",
+      "speaker": "Driver",
+      "text": "...Sal Brenner. He runs a crew out of the Moretti yard on Ironport Road. He hired me. He didn't say what for, and I didn't ask. You never heard that from me.",
+      "effects": [
+        { "type": "evidence", "id": "ev_driver_lead" },
+        { "type": "discovery", "id": "m02_suspect_resolved" }
+      ]
+    },
+    {
+      "id": "deal",
+      "speaker": "Driver",
+      "text": "Now that's a cop I can work with. Sal Brenner, Moretti yard, Ironport Road. He pays for quiet. I'll tell him there's a detective at the 14th who understands how things work.",
+      "effects": [
+        { "type": "evidence", "id": "ev_driver_lead" },
+        { "type": "discovery", "id": "m02_made_deal" },
+        { "type": "discovery", "id": "m02_suspect_resolved" }
+      ]
+    }
+  ]
+}

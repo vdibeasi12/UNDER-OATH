@@ -69,7 +69,8 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Mission review screen | Yes | No | |
 | Autosave on mission completion | Yes | No | Single slot. |
 | Mission 1 "First Day" | Yes | No | Complete: report in, meet partner, review case, briefing. No opening cinematic. |
-| Mission 2 "The Warehouse" | Partly | No | Scene, witness and report to Reed are playable. The suspect pursuit and the arrest / investigate / deal decision are NOT built, so the mission cannot be finished yet. |
+| Mission 2 "The Warehouse" | Yes | No | Scene, witness, report, foot pursuit of the driver, and the arrest / keep investigating / unofficial deal decision. The suspect can escape. No vehicle pursuit and no combat. |
+| Fleeing suspect (foot pursuit) | Yes | No | Waypoint route, no pathfinding. Not covered by automated tests; needs a play-test. |
 | Opening cinematics | No | No | Needs camera and animation assets. |
 | Multiple save slots, load screen | No | No | |
 
@@ -101,6 +102,8 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   warehouse crate still show single messages rather than dialogue.
 - Reputation values are visible only on the terminal's service record.
 - Evidence is collected by walking up to it; there is no examine or photo step yet.
+- Suspects run a fixed route and stop when touched. There is no arrest animation,
+  no struggle, and no use-of-force system yet.
 - Doors do not check for the player in the doorway.
 - One save slot, no autosave.
 

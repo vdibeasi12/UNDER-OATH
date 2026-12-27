@@ -52,6 +52,7 @@ Status: BUILT = in the repository and exercised by Phase 1. PLANNED = designed, 
 | Rating | BUILT | `Missions/UOMissionTypes` | Performance lines give S-F. Conduct lines are reported separately and never change the grade. Campaign career rating is PLANNED. |
 | Undercover manager | PLANNED (Phase 3) | `Undercover/` | Per-organization trust and suspicion. |
 | Criminal organization manager | PLANNED (Phase 5) | `Organizations/` | Five families + Black Crown; territory and status. |
+| Suspects | BUILT (foot pursuit only) | `Investigation/UOSuspectCharacter` | Flee route, caught / escaped flags written to the persistent state. |
 | Combat | PLANNED (Phase 3) | `Combat/` | Aim, cover, reload, use-of-force tracking. |
 | AI (police, civilian, enemy) | PLANNED (Phase 2-3) | `AI/` | Behavior Trees or State Trees. |
 | Vehicles | PLANNED (Phase 3) | `Vehicles/` | Chaos Vehicles plugin. |
