@@ -105,7 +105,7 @@ void SUOMissionResultPanel::Construct(const FArguments& InArgs)
 						.ButtonColorAndOpacity(ResultButtonColor)
 						.OnClicked(FOnClicked::CreateSP(this, &SUOMissionResultPanel::OnContinueClicked))
 						[
-							ResultMakeText(FText::FromString(TEXT("CONTINUE   [Enter]")), TEXT("Bold"), 13, ResultTextColor)
+							ResultMakeText(FText::FromString(TEXT("CONTINUE   [Enter / A]")), TEXT("Bold"), 13, ResultTextColor)
 						]
 					]
 				]
@@ -204,7 +204,8 @@ FReply SUOMissionResultPanel::OnContinueClicked()
 FReply SUOMissionResultPanel::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
 {
 	const FKey Key = InKeyEvent.GetKey();
-	if (!InKeyEvent.IsRepeat() && (Key == EKeys::Enter || Key == EKeys::SpaceBar || Key == EKeys::E || Key == EKeys::Escape))
+	if (!InKeyEvent.IsRepeat() && (Key == EKeys::Enter || Key == EKeys::SpaceBar || Key == EKeys::E || Key == EKeys::Escape
+		|| Key == EKeys::Gamepad_FaceButton_Bottom || Key == EKeys::Gamepad_FaceButton_Right))
 	{
 		return OnContinueClicked();
 	}

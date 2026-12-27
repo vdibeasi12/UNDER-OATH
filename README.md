@@ -40,7 +40,7 @@ editor asks, discard them.
 | --- | --- | --- |
 | Move | W A S D | Left stick |
 | Look | Mouse | Right stick |
-| Sprint (hold) | Left Shift | Left stick click |
+| Sprint (hold) | Left Shift | RB, RT or left stick click |
 | Walk (hold) | Left Alt | - |
 | Crouch (toggle) | C or Left Ctrl | B / Circle |
 | Jump | Space | A / Cross |
@@ -48,6 +48,11 @@ editor asks, discard them.
 | Pause menu | Tab (Esc also works in a packaged build) | Start |
 
 In the editor, Esc stops Play-In-Editor, so use Tab there.
+
+Controller button names are Xbox-style. In conversations, A / B / X / Y pick
+responses 1 to 4. On menus and screens the button for each action is shown in
+square brackets. Xbox controllers (USB or wireless) work without setup. A
+PlayStation controller needs Steam Input or similar to appear as an Xbox pad.
 
 ## What you can do in this build
 
