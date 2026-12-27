@@ -2,6 +2,7 @@
 #include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "Player/UOPlayerController.h"
+#include "UI/SUOCaseFilePanel.h"
 #include "UI/SUODialoguePanel.h"
 #include "UI/SUOHudOverlay.h"
 #include "UI/SUOMainMenu.h"
@@ -30,18 +31,23 @@ void AUOHUD::EndPlay(const EEndPlayReason::Type EndPlayReason)
 			{
 				Viewport->RemoveViewportWidgetContent(DialoguePanel.ToSharedRef());
 			}
+			if (CaseFilePanel.IsValid())
+			{
+				Viewport->RemoveViewportWidgetContent(CaseFilePanel.ToSharedRef());
+			}
 		}
 	}
 	Overlay.Reset();
 	Menu.Reset();
 	DialoguePanel.Reset();
+	CaseFilePanel.Reset();
 
 	Super::EndPlay(EndPlayReason);
 }
 
 void AUOHUD::EnsureWidgets()
 {
-	if (Overlay.IsValid() && Menu.IsValid() && DialoguePanel.IsValid())
+	if (Overlay.IsValid() && Menu.IsValid() && DialoguePanel.IsValid() && CaseFilePanel.IsValid())
 	{
 		return;
 	}
@@ -65,6 +71,14 @@ void AUOHUD::EnsureWidgets()
 		SAssignNew(DialoguePanel, SUODialoguePanel).OwnerController(PanelOwner);
 		DialoguePanel->SetVisibility(EVisibility::Collapsed);
 		Viewport->AddViewportWidgetContent(DialoguePanel.ToSharedRef(), 5);
+	}
+
+	if (!CaseFilePanel.IsValid())
+	{
+		TWeakObjectPtr<AUOPlayerController> CaseFileOwner = Cast<AUOPlayerController>(GetOwningPlayerController());
+		SAssignNew(CaseFilePanel, SUOCaseFilePanel).OwnerController(CaseFileOwner);
+		CaseFilePanel->SetVisibility(EVisibility::Collapsed);
+		Viewport->AddViewportWidgetContent(CaseFilePanel.ToSharedRef(), 6);
 	}
 
 	if (!Menu.IsValid())
@@ -124,6 +138,38 @@ TSharedPtr<SWidget> AUOHUD::GetDialogueWidget()
 {
 	EnsureWidgets();
 	return DialoguePanel;
+}
+
+void AUOHUD::ShowCaseFile(const TArray<FUOCaseView>& Cases, const TArray<FUOStatView>& Stats, int32 DecisionCount)
+{
+	EnsureWidgets();
+	if (CaseFilePanel.IsValid())
+	{
+		CaseFilePanel->SetContent(Cases, Stats, DecisionCount);
+		CaseFilePanel->SetVisibility(EVisibility::Visible);
+	}
+	if (Overlay.IsValid())
+	{
+		Overlay->SetVisibility(EVisibility::Collapsed);
+	}
+}
+
+void AUOHUD::HideCaseFile()
+{
+	if (CaseFilePanel.IsValid())
+	{
+		CaseFilePanel->SetVisibility(EVisibility::Collapsed);
+	}
+	if (Overlay.IsValid() && (!Menu.IsValid() || Menu->GetVisibility() != EVisibility::Visible))
+	{
+		Overlay->SetVisibility(EVisibility::HitTestInvisible);
+	}
+}
+
+TSharedPtr<SWidget> AUOHUD::GetCaseFileWidget()
+{
+	EnsureWidgets();
+	return CaseFilePanel;
 }
 
 TSharedPtr<SWidget> AUOHUD::GetMenuWidget()

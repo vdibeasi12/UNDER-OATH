@@ -43,6 +43,7 @@ void FUOPersistentState::Reset()
 	}
 	DecisionHistory.Reset();
 	Discoveries.Reset();
+	Evidence.Reset();
 }
 
 void FUOPersistentState::EnsureValid()
@@ -92,6 +93,21 @@ bool FUOPersistentState::AddDiscovery(FName DiscoveryId)
 bool FUOPersistentState::HasDiscovery(FName DiscoveryId) const
 {
 	return Discoveries.Contains(DiscoveryId);
+}
+
+bool FUOPersistentState::AddEvidence(FName EvidenceId)
+{
+	if (EvidenceId.IsNone() || Evidence.Contains(EvidenceId))
+	{
+		return false;
+	}
+	Evidence.Add(EvidenceId);
+	return true;
+}
+
+bool FUOPersistentState::HasEvidence(FName EvidenceId) const
+{
+	return Evidence.Contains(EvidenceId);
 }
 
 bool FUOPersistentState::RecordDecision(FName MissionId, FName DecisionId, FName ChoiceId)

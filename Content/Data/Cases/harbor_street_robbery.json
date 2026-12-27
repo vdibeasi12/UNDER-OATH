@@ -1,0 +1,32 @@
+{
+  "id": "harbor_street_robbery",
+  "title": "Harbor Street Warehouse Robbery",
+  "summary": "Overnight robbery at a freight warehouse across from the 14th Precinct. Several workers injured. Patrol wrote it up as a simple break-in. The shipment that was taken has not been identified.",
+  "evidence": [
+    {
+      "id": "ev_shipping_manifest",
+      "name": "Shipping manifest",
+      "description": "A manifest for forty pallets consigned to Moretti Construction Supply. The cargo line reads 'building materials'. The declared weight is far too low for that."
+    },
+    {
+      "id": "ev_cut_padlock",
+      "name": "Cut padlock",
+      "description": "The loading door padlock, cut clean with bolt cutters. Whoever did this brought the right tool and knew which door."
+    },
+    {
+      "id": "ev_shell_casing",
+      "name": "9mm shell casing",
+      "description": "One spent casing near the back wall. Patrol's report says no shots were fired."
+    },
+    {
+      "id": "ev_tire_tracks",
+      "name": "Tire tracks",
+      "description": "Dual rear wheels, a box truck or larger. It pulled up to the loading door and left heading east, away from the port."
+    },
+    {
+      "id": "ev_guard_statement",
+      "name": "Night guard's statement",
+      "description": "The guard saw two men and a truck with no plates. One of them called the other by name before they noticed him."
+    }
+  ]
+}

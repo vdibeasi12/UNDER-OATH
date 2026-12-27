@@ -77,6 +77,7 @@ Source/UnderOath/
   Interaction/          Interactable interface, focus component, placeholder actors
   World/                Greybox precinct builder
   Dialogue/             Dialogue data model, parser and library
+  Investigation/        Cases, evidence definitions and evidence actors
   UI/                   HUD host and Slate widgets
   Tests/                Automation tests
 ```

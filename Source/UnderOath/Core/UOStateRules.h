@@ -17,12 +17,15 @@ class FJsonValue;
  *     { "type": "no_decision",    "decision": "M01_Attitude" }
  *     { "type": "discovery",      "id": "captain_reed" }
  *     { "type": "no_discovery",   "id": "captain_reed" }
+ *     { "type": "evidence",       "id": "ev_cut_padlock" }
+ *     { "type": "no_evidence",    "id": "ev_cut_padlock" }
  *     { "type": "reputation_min", "stat": "PoliceIntegrity", "amount": 60 }
  *     { "type": "reputation_max", "stat": "PoliceIntegrity", "amount": 40 }
  *   Effects
  *     { "type": "reputation", "stat": "DepartmentTrust", "amount": 5 }
  *     { "type": "decision",   "mission": "M01", "decision": "M01_Attitude", "choice": "ByTheBook" }
  *     { "type": "discovery",  "id": "captain_reed" }
+ *     { "type": "evidence",   "id": "ev_guard_statement" }
  */
 
 enum class EUOConditionType : uint8
@@ -31,6 +34,8 @@ enum class EUOConditionType : uint8
 	NoDecision,
 	Discovery,
 	NoDiscovery,
+	Evidence,
+	NoEvidence,
 	ReputationMin,
 	ReputationMax
 };
@@ -53,7 +58,8 @@ enum class EUOEffectType : uint8
 {
 	Reputation,
 	Decision,
-	Discovery
+	Discovery,
+	Evidence
 };
 
 struct UNDEROATH_API FUOStateEffect

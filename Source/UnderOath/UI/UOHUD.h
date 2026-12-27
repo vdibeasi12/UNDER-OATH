@@ -4,7 +4,10 @@
 #include "GameFramework/HUD.h"
 #include "UOHUD.generated.h"
 
+class SUOCaseFilePanel;
 class SUODialoguePanel;
+struct FUOCaseView;
+struct FUOStatView;
 class SUOHudOverlay;
 class SUOMainMenu;
 class SWidget;
@@ -30,6 +33,10 @@ public:
 	void HideDialogue();
 	TSharedPtr<SWidget> GetDialogueWidget();
 
+	void ShowCaseFile(const TArray<FUOCaseView>& Cases, const TArray<FUOStatView>& Stats, int32 DecisionCount);
+	void HideCaseFile();
+	TSharedPtr<SWidget> GetCaseFileWidget();
+
 	void SetPrompt(const FText& Text);
 	void SetObjective(const FText& Text);
 	void ShowMessage(const FText& Title, const FText& Body);
@@ -41,4 +48,5 @@ private:
 	TSharedPtr<SUOHudOverlay> Overlay;
 	TSharedPtr<SUOMainMenu> Menu;
 	TSharedPtr<SUODialoguePanel> DialoguePanel;
+	TSharedPtr<SUOCaseFilePanel> CaseFilePanel;
 };
