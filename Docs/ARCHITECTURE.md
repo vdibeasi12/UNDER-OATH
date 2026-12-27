@@ -48,8 +48,8 @@ Status: BUILT = in the repository and exercised by Phase 1. PLANNED = designed, 
 | Data files | BUILT | `Core/UODataFiles` | Reads base-game then mod JSON for any content type. |
 | Cases and evidence | BUILT | `Investigation/`, `UI/SUOCaseFilePanel` | Cases defined in JSON; evidence ids held in the persistent state. Board links and warrants are PLANNED. |
 | Reputation manager | PARTIAL | `Core/` | Storage and clamping exist. Thresholds and reactions are PLANNED (Phase 3). |
-| Mission manager | PLANNED (Phase 4) | `Missions/` | Availability, objectives, branching, rating inputs. |
-| Rating system | PLANNED (Phase 3) | `Missions/` | S to F from weighted criteria per mission. |
+| Missions | BUILT | `Missions/`, `UI/SUOMissionResultPanel` | JSON missions. Objectives and completion are pure functions of the persistent state; the player controller polls four times a second. |
+| Rating | BUILT | `Missions/UOMissionTypes` | Performance lines give S-F. Conduct lines are reported separately and never change the grade. Campaign career rating is PLANNED. |
 | Undercover manager | PLANNED (Phase 3) | `Undercover/` | Per-organization trust and suspicion. |
 | Criminal organization manager | PLANNED (Phase 5) | `Organizations/` | Five families + Black Crown; territory and status. |
 | Combat | PLANNED (Phase 3) | `Combat/` | Aim, cover, reload, use-of-force tracking. |
@@ -83,6 +83,7 @@ Engine start
   PartnerLoyalty, WitnessConfidence.
 - `DecisionHistory` - append-only list of (MissionId, DecisionId, ChoiceId).
   A decision id can be recorded once and never rewritten.
+- `CompletedMissions` - mission id, points and grade for each finished mission.
 - `Evidence` - ids of collected evidence. Names and descriptions come from the
   case library, never from the save.
 - `Discoveries` - ids of things the player has found. Phase 1 uses it for the

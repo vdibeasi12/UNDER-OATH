@@ -1,0 +1,65 @@
+{
+  "id": "morning_briefing",
+  "start": "briefing",
+  "starts": [
+    { "node": "over",          "conditions": [ { "type": "discovery", "id": "briefing_attended" } ] },
+    { "node": "need_reed",     "conditions": [ { "type": "no_discovery", "id": "captain_reed" } ] },
+    { "node": "need_mitchell", "conditions": [ { "type": "no_discovery", "id": "mitchell_met" } ] },
+    { "node": "need_terminal", "conditions": [ { "type": "no_discovery", "id": "case_terminal" } ] }
+  ],
+  "nodes": [
+    {
+      "id": "need_reed",
+      "speaker": "Briefing Room",
+      "text": "The room is empty. The Captain will not start a briefing with a detective he has not met. His office is the first door on the left from reception."
+    },
+    {
+      "id": "need_mitchell",
+      "speaker": "Briefing Room",
+      "text": "The room is empty. Your partner should be here for this. Detective Mitchell is in the bullpen."
+    },
+    {
+      "id": "need_terminal",
+      "speaker": "Briefing Room",
+      "text": "The board lists a case number you have not read yet. Review it on the terminal in the bullpen first."
+    },
+    {
+      "id": "briefing",
+      "speaker": "Captain Marcus Reed",
+      "text": "Settle down. Overnight: Harbor Street warehouse, across from our own front door. Forced entry, several workers hurt, one truckload gone. Patrol wrote it up as a break-in.",
+      "next": "briefing_2"
+    },
+    {
+      "id": "briefing_2",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "A break-in where nobody can say what was taken. The freight company's paperwork runs back to Moretti Construction Supply.",
+      "next": "briefing_3"
+    },
+    {
+      "id": "briefing_3",
+      "speaker": "Captain Marcus Reed",
+      "text": "Which is why it is ours now. You two take the scene. I want to know what was on that truck before the Morettis decide what our witnesses remember.",
+      "choices": [
+        { "text": "We'll work it properly. Scene first, then the witness.", "next": "end_careful" },
+        { "text": "If the Morettis are involved, somebody in that warehouse already knows.", "next": "end_direct" }
+      ]
+    },
+    {
+      "id": "end_careful",
+      "speaker": "Captain Marcus Reed",
+      "text": "Good. Bring me what you find, not what you think. Dismissed.",
+      "effects": [ { "type": "discovery", "id": "briefing_attended" } ]
+    },
+    {
+      "id": "end_direct",
+      "speaker": "Captain Marcus Reed",
+      "text": "Probably. Knowing it and proving it are different jobs. Bring me what you find. Dismissed.",
+      "effects": [ { "type": "discovery", "id": "briefing_attended" } ]
+    },
+    {
+      "id": "over",
+      "speaker": "Briefing Room",
+      "text": "The briefing is over. The board still shows the Harbor Street case number."
+    }
+  ]
+}

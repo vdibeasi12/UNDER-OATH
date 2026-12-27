@@ -3,8 +3,8 @@
 Blackridge: Under Oath loads its story content from plain text files. The base game uses
 the same files and the same format that mods do.
 
-Status: dialogue, cases and evidence are moddable now. Missions and
-organizations will follow the same pattern as those systems are built.
+Status: dialogue, cases, evidence and missions are moddable now.
+Organizations will follow the same pattern when that system is built.
 
 ## Where files go
 
@@ -13,6 +13,7 @@ organizations will follow the same pattern as those systems are built.
 <game folder>/Content/Data/Cases/         base game cases (do not edit)
 <game folder>/Mods/<YourModName>/Dialogue/   your dialogue files
 <game folder>/Mods/<YourModName>/Cases/      your case files
+<game folder>/Mods/<YourModName>/Missions/   your mission files
 ```
 
 Every `.json` file in those folders is loaded when the game starts. Mods load
@@ -93,6 +94,47 @@ One file per case. The evidence that belongs to the case is listed inside it.
   with an `evidence` condition. Evidence objects placed in the world need a map
   edit, which arrives with the mod kit.
 
+## Mission file format
+
+A mission is a list of objectives. Nothing is scripted: each objective is
+complete when its conditions are true, and the mission ends when every
+required objective is complete. Drive it with dialogue effects and evidence.
+
+```json
+{
+  "id": "mymod_M01",
+  "title": "Smoke on the Water",
+  "chapter": 9,
+  "order": 1,
+  "briefing": "Shown in future mission lists.",
+  "requires": [ { "type": "mission_complete", "mission": "M02" } ],
+  "objectives": [
+    { "id": "scene", "text": "Search Pier 9",
+      "complete": [ { "type": "evidence", "id": "mymod_ev_gas_can" } ] },
+    { "id": "extra", "text": "Find the second can", "optional": true,
+      "complete": [ { "type": "evidence", "id": "mymod_ev_gas_can_2" } ] }
+  ],
+  "rating": [
+    { "label": "Scene searched", "points": 70,
+      "conditions": [ { "type": "evidence", "id": "mymod_ev_gas_can" } ] },
+    { "label": "Second can found", "points": 30,
+      "conditions": [ { "type": "evidence", "id": "mymod_ev_gas_can_2" } ] },
+    { "label": "Lied to the fire marshal", "conduct": true,
+      "conditions": [ { "type": "discovery", "id": "mymod_lied" } ] }
+  ],
+  "on_complete": [ { "type": "reputation", "stat": "DepartmentTrust", "amount": 3 } ]
+}
+```
+
+- Missions play in `chapter` then `order`. The active mission is the first one
+  whose `requires` pass and which is not finished.
+- `rating` lines without `"conduct": true` are performance: the points earned
+  out of the points available give the grade (S 95%+, A 85%+, B 70%+, C 55%+,
+  D 40%+, otherwise F).
+- `rating` lines with `"conduct": true` never change the grade. If their
+  conditions are true when the mission ends, the label is listed under Conduct
+  Review. Use them to record how the player got the result.
+
 ## Conditions
 
 | Type | Fields | Passes when |
@@ -103,6 +145,8 @@ One file per case. The evidence that belongs to the case is listed inside it.
 | `no_discovery` | `id` | That discovery flag is not set. |
 | `evidence` | `id` | The player holds that evidence. |
 | `no_evidence` | `id` | The player does not hold that evidence. |
+| `mission_complete` | `mission` | That mission is finished. |
+| `mission_not_complete` | `mission` | That mission is not finished. |
 | `reputation_min` | `stat`, `amount` | The stat is at least `amount`. |
 | `reputation_max` | `stat`, `amount` | The stat is at most `amount`. |
 

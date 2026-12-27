@@ -10,9 +10,11 @@
 #include "Investigation/UOCaseLibrary.h"
 #include "Investigation/UOEvidenceActor.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "Missions/UOMissionLibrary.h"
 #include "Player/UOPlayerCharacter.h"
 #include "TimerManager.h"
 #include "UI/SUOCaseFilePanel.h"
+#include "UI/SUOMissionResultPanel.h"
 #include "UI/UOHUD.h"
 #include "UnderOath.h"
 #include "Widgets/SWidget.h"
@@ -56,13 +58,17 @@ void AUOPlayerController::Tick(float DeltaSeconds)
 		OpenMainMenu();
 	}
 
-	if (!bMenuOpen)
+	if (!IsModalOpen())
 	{
-		if (!IsInDialogue() && !bCaseFileOpen)
+		RefreshPrompt();
+
+		// Missions are a pure function of the state, so a few checks a second is plenty.
+		MissionCheckCountdown -= DeltaSeconds;
+		if (MissionCheckCountdown <= 0.0f)
 		{
-			RefreshPrompt();
+			MissionCheckCountdown = 0.25f;
+			UpdateMissions(false);
 		}
-		RefreshObjective(false);
 	}
 }
 
@@ -86,6 +92,10 @@ void AUOPlayerController::ShowMenuInternal(bool bPauseMode)
 	if (bCaseFileOpen)
 	{
 		CloseCaseFile();
+	}
+	if (bMissionResultOpen)
+	{
+		CloseMissionResult();
 	}
 
 	bMenuOpen = true;
@@ -117,7 +127,7 @@ bool AUOPlayerController::StartDialogue(FName DialogueId)
 {
 	AUOHUD* HUD = GetUOHUD();
 	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
-	if (!HUD || !GameInstance || bMenuOpen || bCaseFileOpen || IsInDialogue())
+	if (!HUD || !GameInstance || IsModalOpen())
 	{
 		return false;
 	}
@@ -250,7 +260,7 @@ void AUOPlayerController::OpenCaseFile()
 {
 	AUOHUD* HUD = GetUOHUD();
 	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
-	if (!HUD || !GameInstance || bMenuOpen || bCaseFileOpen || IsInDialogue())
+	if (!HUD || !GameInstance || IsModalOpen())
 	{
 		return;
 	}
@@ -376,7 +386,7 @@ void AUOPlayerController::CloseMenu()
 		ControlledPawn->EnableInput(this);
 	}
 
-	RefreshObjective(true);
+	UpdateMissions(true);
 }
 
 void AUOPlayerController::StartNewGame()
@@ -505,37 +515,124 @@ void AUOPlayerController::RefreshPrompt()
 	HUD->SetPrompt(PromptText);
 }
 
-void AUOPlayerController::RefreshObjective(bool bForce)
+void AUOPlayerController::UpdateMissions(bool bForce)
 {
 	AUOHUD* HUD = GetUOHUD();
-	const UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	const UUOMissionLibrary* Library = GameInstance ? GameInstance->GetSubsystem<UUOMissionLibrary>() : nullptr;
+	if (!HUD || !Library)
+	{
+		return;
+	}
+
+	const FUOPersistentState& State = GameInstance->GetState();
+	const FUOMissionDef* Active = Library->FindActiveMission(State);
+
+	if (Active && Active->AreRequiredObjectivesComplete(State))
+	{
+		CompleteMission(*Active);
+		return;
+	}
+
+	FString Text;
+	if (Active)
+	{
+		Text = Active->Title.ToString().ToUpper();
+		for (const FUOObjectiveDef& Objective : Active->Objectives)
+		{
+			const bool bDone = Objective.IsComplete(State);
+			Text += FString::Printf(TEXT("\n%s %s%s"),
+				bDone ? TEXT("[x]") : TEXT("[  ]"),
+				*Objective.Text.ToString(),
+				Objective.bOptional ? TEXT("  (optional)") : TEXT(""));
+		}
+	}
+	else
+	{
+		Text = TEXT("No active assignment. You have reached the end of the story in this build.");
+	}
+
+	if (bForce || Text != LastObjectiveText)
+	{
+		LastObjectiveText = Text;
+		HUD->SetObjective(FText::FromString(Text));
+	}
+}
+
+void AUOPlayerController::CompleteMission(const FUOMissionDef& Mission)
+{
+	AUOHUD* HUD = GetUOHUD();
+	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
 	if (!HUD || !GameInstance)
 	{
 		return;
 	}
 
-	const int32 Found = GameInstance->GetState().Discoveries.Num();
-	if (!bForce && Found == LastDiscoveryCount)
+	// Score first: the rating reflects the state the mission was finished in.
+	const FUOMissionScore Score = Mission.Score(GameInstance->GetState());
+
+	FUOMissionResult Stored;
+	Stored.MissionId = Mission.Id;
+	Stored.Earned = Score.Earned;
+	Stored.Total = Score.Total;
+	Stored.Grade = Score.Grade;
+	if (!GameInstance->GetMutableState().CompleteMission(Stored))
 	{
 		return;
 	}
-	LastDiscoveryCount = Found;
+	FUOStateEffect::ApplyAll(Mission.OnComplete, GameInstance->GetMutableState());
 
-	int32 Total = 0;
-	if (const AUOGameMode* GameMode = GetWorld() ? GetWorld()->GetAuthGameMode<AUOGameMode>() : nullptr)
+	UE_LOG(LogUnderOath, Log, TEXT("Mission %s complete: grade %s (%d of %d), %d conduct flags."),
+		*Mission.Id.ToString(), *Score.Grade, Score.Earned, Score.Total, Score.ConductFlags.Num());
+
+	FUOMissionResultView View;
+	View.Title = Mission.Title;
+	View.Grade = Score.Grade;
+	View.Earned = Score.Earned;
+	View.Total = Score.Total;
+	View.ConductFlags = Score.ConductFlags;
+	View.bSaved = SaveCurrentGame();
+
+	int32 PerformanceIndex = 0;
+	for (const FUORatingLineDef& Line : Mission.Rating)
 	{
-		Total = GameMode->GetPointOfInterestCount();
+		if (Line.bConduct)
+		{
+			continue;
+		}
+		FUOResultLineView LineView;
+		LineView.Label = Line.Label;
+		LineView.Points = Line.Points;
+		LineView.bEarned = Score.PerformanceEarned.IsValidIndex(PerformanceIndex) && Score.PerformanceEarned[PerformanceIndex];
+		View.Performance.Add(LineView);
+		++PerformanceIndex;
 	}
 
-	if (Total > 0 && Found >= Total)
+	bMissionResultOpen = true;
+	HideMessage();
+	HUD->SetPrompt(FText::GetEmpty());
+	HUD->ShowMissionResult(View);
+
+	FInputModeUIOnly InputMode;
+	InputMode.SetWidgetToFocus(HUD->GetMissionResultWidget());
+	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+	SetInputMode(InputMode);
+	bShowMouseCursor = true;
+	ReleasePawnInput();
+}
+
+void AUOPlayerController::CloseMissionResult()
+{
+	if (!bMissionResultOpen)
 	{
-		HUD->SetObjective(FText::FromString(TEXT("Orientation complete. You have seen everything in this build.")));
+		return;
 	}
-	else
+
+	bMissionResultOpen = false;
+	if (AUOHUD* HUD = GetUOHUD())
 	{
-		HUD->SetObjective(FText::Format(
-			FText::FromString(TEXT("First day: get to know the precinct and the block ({0}/{1})")),
-			FText::AsNumber(Found),
-			FText::AsNumber(Total)));
+		HUD->HideMissionResult();
 	}
+	RestoreGameInput();
+	UpdateMissions(true);
 }

@@ -10,6 +10,8 @@ struct FUOCaseView;
 struct FUOStatView;
 class SUOHudOverlay;
 class SUOMainMenu;
+class SUOMissionResultPanel;
+struct FUOMissionResultView;
 class SWidget;
 
 /**
@@ -37,6 +39,10 @@ public:
 	void HideCaseFile();
 	TSharedPtr<SWidget> GetCaseFileWidget();
 
+	void ShowMissionResult(const FUOMissionResultView& View);
+	void HideMissionResult();
+	TSharedPtr<SWidget> GetMissionResultWidget();
+
 	void SetPrompt(const FText& Text);
 	void SetObjective(const FText& Text);
 	void ShowMessage(const FText& Title, const FText& Body);
@@ -49,4 +55,5 @@ private:
 	TSharedPtr<SUOMainMenu> Menu;
 	TSharedPtr<SUODialoguePanel> DialoguePanel;
 	TSharedPtr<SUOCaseFilePanel> CaseFilePanel;
+	TSharedPtr<SUOMissionResultPanel> MissionResultPanel;
 };

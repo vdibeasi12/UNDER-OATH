@@ -6,6 +6,7 @@
 #include "UI/SUODialoguePanel.h"
 #include "UI/SUOHudOverlay.h"
 #include "UI/SUOMainMenu.h"
+#include "UI/SUOMissionResultPanel.h"
 
 void AUOHUD::BeginPlay()
 {
@@ -35,19 +36,24 @@ void AUOHUD::EndPlay(const EEndPlayReason::Type EndPlayReason)
 			{
 				Viewport->RemoveViewportWidgetContent(CaseFilePanel.ToSharedRef());
 			}
+			if (MissionResultPanel.IsValid())
+			{
+				Viewport->RemoveViewportWidgetContent(MissionResultPanel.ToSharedRef());
+			}
 		}
 	}
 	Overlay.Reset();
 	Menu.Reset();
 	DialoguePanel.Reset();
 	CaseFilePanel.Reset();
+	MissionResultPanel.Reset();
 
 	Super::EndPlay(EndPlayReason);
 }
 
 void AUOHUD::EnsureWidgets()
 {
-	if (Overlay.IsValid() && Menu.IsValid() && DialoguePanel.IsValid() && CaseFilePanel.IsValid())
+	if (Overlay.IsValid() && Menu.IsValid() && DialoguePanel.IsValid() && CaseFilePanel.IsValid() && MissionResultPanel.IsValid())
 	{
 		return;
 	}
@@ -79,6 +85,14 @@ void AUOHUD::EnsureWidgets()
 		SAssignNew(CaseFilePanel, SUOCaseFilePanel).OwnerController(CaseFileOwner);
 		CaseFilePanel->SetVisibility(EVisibility::Collapsed);
 		Viewport->AddViewportWidgetContent(CaseFilePanel.ToSharedRef(), 6);
+	}
+
+	if (!MissionResultPanel.IsValid())
+	{
+		TWeakObjectPtr<AUOPlayerController> ResultOwner = Cast<AUOPlayerController>(GetOwningPlayerController());
+		SAssignNew(MissionResultPanel, SUOMissionResultPanel).OwnerController(ResultOwner);
+		MissionResultPanel->SetVisibility(EVisibility::Collapsed);
+		Viewport->AddViewportWidgetContent(MissionResultPanel.ToSharedRef(), 7);
 	}
 
 	if (!Menu.IsValid())
@@ -170,6 +184,30 @@ TSharedPtr<SWidget> AUOHUD::GetCaseFileWidget()
 {
 	EnsureWidgets();
 	return CaseFilePanel;
+}
+
+void AUOHUD::ShowMissionResult(const FUOMissionResultView& View)
+{
+	EnsureWidgets();
+	if (MissionResultPanel.IsValid())
+	{
+		MissionResultPanel->SetResult(View);
+		MissionResultPanel->SetVisibility(EVisibility::Visible);
+	}
+}
+
+void AUOHUD::HideMissionResult()
+{
+	if (MissionResultPanel.IsValid())
+	{
+		MissionResultPanel->SetVisibility(EVisibility::Collapsed);
+	}
+}
+
+TSharedPtr<SWidget> AUOHUD::GetMissionResultWidget()
+{
+	EnsureWidgets();
+	return MissionResultPanel;
 }
 
 TSharedPtr<SWidget> AUOHUD::GetMenuWidget()

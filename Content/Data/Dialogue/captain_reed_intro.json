@@ -2,9 +2,78 @@
   "id": "captain_reed_intro",
   "start": "welcome",
   "starts": [
-    { "node": "back_book",    "conditions": [ { "type": "decision", "decision": "M01_Attitude", "choice": "ByTheBook" } ] },
-    { "node": "back_steady",  "conditions": [ { "type": "decision", "decision": "M01_Attitude", "choice": "Confident" } ] },
-    { "node": "back_results", "conditions": [ { "type": "decision", "decision": "M01_Attitude", "choice": "ResultsFirst" } ] }
+    {
+      "node": "report",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M01"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m02_reported"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_shipping_manifest"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_cut_padlock"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_shell_casing"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_tire_tracks"
+        },
+        {
+          "type": "discovery",
+          "id": "warehouse_guard"
+        }
+      ]
+    },
+    {
+      "node": "report_done",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m02_reported"
+        }
+      ]
+    },
+    {
+      "node": "back_book",
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M01_Attitude",
+          "choice": "ByTheBook"
+        }
+      ]
+    },
+    {
+      "node": "back_steady",
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M01_Attitude",
+          "choice": "Confident"
+        }
+      ]
+    },
+    {
+      "node": "back_results",
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M01_Attitude",
+          "choice": "ResultsFirst"
+        }
+      ]
+    }
   ],
   "nodes": [
     {
@@ -21,27 +90,66 @@
         {
           "text": "I'm here to do the job the right way.",
           "effects": [
-            { "type": "decision", "mission": "M01", "decision": "M01_Attitude", "choice": "ByTheBook" },
-            { "type": "reputation", "stat": "PoliceIntegrity", "amount": 5 },
-            { "type": "reputation", "stat": "DepartmentTrust", "amount": 3 }
+            {
+              "type": "decision",
+              "mission": "M01",
+              "decision": "M01_Attitude",
+              "choice": "ByTheBook"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 3
+            }
           ],
           "next": "reply_book"
         },
         {
           "text": "I can handle whatever this city throws at me.",
           "effects": [
-            { "type": "decision", "mission": "M01", "decision": "M01_Attitude", "choice": "Confident" },
-            { "type": "reputation", "stat": "DepartmentTrust", "amount": 2 },
-            { "type": "reputation", "stat": "PartnerLoyalty", "amount": 2 }
+            {
+              "type": "decision",
+              "mission": "M01",
+              "decision": "M01_Attitude",
+              "choice": "Confident"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "PartnerLoyalty",
+              "amount": 2
+            }
           ],
           "next": "reply_steady"
         },
         {
           "text": "I'm here to get results. However we have to get them.",
           "effects": [
-            { "type": "decision", "mission": "M01", "decision": "M01_Attitude", "choice": "ResultsFirst" },
-            { "type": "reputation", "stat": "PoliceIntegrity", "amount": -5 },
-            { "type": "reputation", "stat": "InternalAffairsSuspicion", "amount": 3 }
+            {
+              "type": "decision",
+              "mission": "M01",
+              "decision": "M01_Attitude",
+              "choice": "ResultsFirst"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -5
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 3
+            }
           ],
           "next": "reply_results"
         }
@@ -51,19 +159,34 @@
       "id": "reply_book",
       "speaker": "Captain Marcus Reed",
       "text": "The right way. I used to say that too. Hold on to it as long as you can. Go meet your partner. Mitchell is in the bullpen.",
-      "effects": [ { "type": "discovery", "id": "captain_reed" } ]
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "captain_reed"
+        }
+      ]
     },
     {
       "id": "reply_steady",
       "speaker": "Captain Marcus Reed",
       "text": "Confidence is cheap on day one. Show me on day thirty. Go meet your partner. Mitchell is in the bullpen.",
-      "effects": [ { "type": "discovery", "id": "captain_reed" } ]
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "captain_reed"
+        }
+      ]
     },
     {
       "id": "reply_results",
       "speaker": "Captain Marcus Reed",
       "text": "Results. Careful with that word in this building. The wrong people like hearing it. Go meet your partner. Mitchell is in the bullpen.",
-      "effects": [ { "type": "discovery", "id": "captain_reed" } ]
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "captain_reed"
+        }
+      ]
     },
     {
       "id": "back_book",
@@ -79,6 +202,86 @@
       "id": "back_results",
       "speaker": "Captain Marcus Reed",
       "text": "I haven't forgotten what you said. Neither will anyone else who was listening. Briefing room when you're ready."
+    },
+    {
+      "id": "report",
+      "speaker": "Captain Marcus Reed",
+      "text": "You've been across the street. What have you got?",
+      "choices": [
+        {
+          "text": "Patrol's report says no shots were fired. I found a casing.",
+          "next": "report_casing",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "The manifest says building materials. The weight says otherwise.",
+          "next": "report_manifest",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "The guard heard a name. 'Sal.'",
+          "next": "report_sal",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_guard_statement"
+            }
+          ],
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "report_casing",
+      "speaker": "Captain Marcus Reed",
+      "text": "Then somebody on patrol wrote a report that isn't true, or somebody told them what to write. Log it and say nothing about it outside this office.",
+      "next": "report_end"
+    },
+    {
+      "id": "report_manifest",
+      "speaker": "Captain Marcus Reed",
+      "text": "So the Morettis were moving something they couldn't declare, and somebody knew exactly which night to take it. That's not a robbery. That's a message.",
+      "next": "report_end"
+    },
+    {
+      "id": "report_sal",
+      "speaker": "Captain Marcus Reed",
+      "text": "A name. That's more than patrol got in six hours. Keep that guard's identity out of the file until I say otherwise. Witnesses in this city have a short shelf life.",
+      "next": "report_end"
+    },
+    {
+      "id": "report_end",
+      "speaker": "Captain Marcus Reed",
+      "text": "A box truck with dual rear wheels doesn't vanish. Find it. And Detective: good work.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m02_reported"
+        }
+      ]
+    },
+    {
+      "id": "report_done",
+      "speaker": "Captain Marcus Reed",
+      "text": "Find that truck. Everything else can wait."
     }
   ]
 }

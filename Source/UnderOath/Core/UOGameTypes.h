@@ -37,6 +37,26 @@ struct UNDEROATH_API FUODecisionRecord
 	FName ChoiceId;
 };
 
+/** The stored outcome of a finished mission. */
+USTRUCT(BlueprintType)
+struct UNDEROATH_API FUOMissionResult
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
+	FName MissionId;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
+	int32 Earned = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
+	int32 Total = 0;
+
+	/** S, A, B, C, D or F. Performance only; conduct is tracked separately. */
+	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
+	FString Grade;
+};
+
 /**
  * Central persistent game state. Everything that must survive between
  * missions and across save/load lives here. Systems read and write this
@@ -73,6 +93,11 @@ struct UNDEROATH_API FUOPersistentState
 
 	bool HasEvidence(FName EvidenceId) const;
 
+	bool IsMissionComplete(FName MissionId) const;
+
+	/** Stores the result. A mission can only be completed once; a repeat returns false. */
+	bool CompleteMission(const FUOMissionResult& Result);
+
 	/** Appends to the history. A decision id can only be recorded once; a repeat is ignored and returns false. */
 	bool RecordDecision(FName MissionId, FName DecisionId, FName ChoiceId);
 
@@ -89,6 +114,9 @@ struct UNDEROATH_API FUOPersistentState
 
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
 	TArray<FName> Discoveries;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
+	TArray<FUOMissionResult> CompletedMissions;
 
 	/** Ids of collected evidence. Definitions live in the case library. */
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")

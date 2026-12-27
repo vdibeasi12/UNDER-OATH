@@ -51,6 +51,20 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | NPC behaviour (idle, look-at) | No | No | |
 | Character creation | No | No | Blocked on a character art decision. |
 
+## Phase 4 - First complete missions (started early)
+
+| Feature | Written | Verified | Notes |
+| --- | --- | --- | --- |
+| Mission system: data-defined, state-driven objectives | Yes | No | `Content/Data/Missions`, moddable. |
+| Objective list on the HUD | Yes | No | Replaces the orientation counter. |
+| Mission rating S-F, with conduct tracked separately | Yes | No | |
+| Mission review screen | Yes | No | |
+| Autosave on mission completion | Yes | No | Single slot. |
+| Mission 1 "First Day" | Yes | No | Complete: report in, meet partner, review case, briefing. No opening cinematic. |
+| Mission 2 "The Warehouse" | Partly | No | Scene, witness and report to Reed are playable. The suspect pursuit and the arrest / investigate / deal decision are NOT built, so the mission cannot be finished yet. |
+| Opening cinematics | No | No | Needs camera and animation assets. |
+| Multiple save slots, load screen | No | No | |
+
 ## Incomplete (in the Phase 1 brief, not delivered)
 
 - **Health and armor on the HUD.** No damage system exists yet; arrives with combat in Phase 3.

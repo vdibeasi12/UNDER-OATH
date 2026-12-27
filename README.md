@@ -78,6 +78,7 @@ Source/UnderOath/
   World/                Greybox precinct builder
   Dialogue/             Dialogue data model, parser and library
   Investigation/        Cases, evidence definitions and evidence actors
+  Missions/             Mission definitions, objectives and rating
   UI/                   HUD host and Slate widgets
   Tests/                Automation tests
 ```

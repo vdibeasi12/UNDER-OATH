@@ -1,0 +1,56 @@
+{
+  "id": "M01",
+  "title": "First Day",
+  "chapter": 1,
+  "order": 1,
+  "briefing": "You have been assigned to the Organized Crime Task Force at the 14th Precinct. Report in, meet your partner, and attend the morning briefing.",
+  "objectives": [
+    {
+      "id": "report_to_reed",
+      "text": "Report to Captain Reed",
+      "complete": [ { "type": "discovery", "id": "captain_reed" } ]
+    },
+    {
+      "id": "meet_partner",
+      "text": "Meet Detective Mitchell",
+      "complete": [ { "type": "discovery", "id": "mitchell_met" } ]
+    },
+    {
+      "id": "review_case",
+      "text": "Review your first case on the terminal",
+      "complete": [ { "type": "discovery", "id": "case_terminal" } ]
+    },
+    {
+      "id": "attend_briefing",
+      "text": "Attend the morning briefing",
+      "complete": [ { "type": "discovery", "id": "briefing_attended" } ]
+    },
+    {
+      "id": "explore_station",
+      "text": "Get to know the station",
+      "optional": true,
+      "complete": [
+        { "type": "discovery", "id": "desk_sergeant" },
+        { "type": "discovery", "id": "evidence_locker" },
+        { "type": "discovery", "id": "interrogation_mirror" }
+      ]
+    }
+  ],
+  "rating": [
+    { "label": "Reported for duty and attended the briefing", "points": 60,
+      "conditions": [ { "type": "discovery", "id": "briefing_attended" } ] },
+    { "label": "Introduced yourself at the front desk", "points": 10,
+      "conditions": [ { "type": "discovery", "id": "desk_sergeant" } ] },
+    { "label": "Inspected the evidence room", "points": 15,
+      "conditions": [ { "type": "discovery", "id": "evidence_locker" } ] },
+    { "label": "Inspected the interrogation room", "points": 15,
+      "conditions": [ { "type": "discovery", "id": "interrogation_mirror" } ] },
+    { "label": "Told the Captain you would get results 'however we have to get them'", "conduct": true,
+      "conditions": [ { "type": "decision", "decision": "M01_Attitude", "choice": "ResultsFirst" } ] },
+    { "label": "Told your new partner you would keep things from her", "conduct": true,
+      "conditions": [ { "type": "discovery", "id": "mitchell_guarded" } ] }
+  ],
+  "on_complete": [
+    { "type": "reputation", "stat": "DepartmentTrust", "amount": 2 }
+  ]
+}

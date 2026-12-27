@@ -81,6 +81,8 @@ bool FUOStateCondition::Evaluate(const FUOPersistentState& State) const
 	case EUOConditionType::NoDiscovery:   return !State.HasDiscovery(Id);
 	case EUOConditionType::Evidence:      return State.HasEvidence(Id);
 	case EUOConditionType::NoEvidence:    return !State.HasEvidence(Id);
+	case EUOConditionType::MissionComplete:    return State.IsMissionComplete(Id);
+	case EUOConditionType::MissionNotComplete: return !State.IsMissionComplete(Id);
 	case EUOConditionType::ReputationMin: return State.GetReputation(Stat) >= Amount;
 	case EUOConditionType::ReputationMax: return State.GetReputation(Stat) <= Amount;
 	default:                              return false;
@@ -144,6 +146,16 @@ bool FUOStateCondition::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateCondi
 		if (!RulesReadName(Json, TEXT("id"), Out.Id))
 		{
 			OutError = FString::Printf(TEXT("\"%s\" condition needs \"id\""), *TypeName);
+			return false;
+		}
+		return true;
+	}
+	if (TypeName == TEXT("mission_complete") || TypeName == TEXT("mission_not_complete"))
+	{
+		Out.Type = TypeName == TEXT("mission_complete") ? EUOConditionType::MissionComplete : EUOConditionType::MissionNotComplete;
+		if (!RulesReadName(Json, TEXT("mission"), Out.Id))
+		{
+			OutError = FString::Printf(TEXT("\"%s\" condition needs \"mission\""), *TypeName);
 			return false;
 		}
 		return true;
