@@ -52,6 +52,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Under Oath|Interaction")
 	FName DialogueId;
 
+	/** When true, using this opens the case file screen (police terminals). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Under Oath|Interaction")
+	bool bOpensCaseFile = false;
+
 	/** Recorded in the persistent state the first time this is used. None = not tracked. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Under Oath|Interaction")
 	FName DiscoveryId;

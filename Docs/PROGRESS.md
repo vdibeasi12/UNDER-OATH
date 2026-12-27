@@ -42,8 +42,12 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Mission 1 attitude decision with Captain Reed | Yes | No | Recorded in decision history; Reed remembers it. |
 | Conversations: Reed, Mitchell, desk sergeant, resident | Yes | No | |
 | Placeholder colours | Yes | No | Searches engine materials for a colour parameter; result is logged. |
-| Evidence collection | No | No | Next pull request. |
-| Case file and terminal UI | No | No | Next pull request. |
+| Evidence collection in the world | Yes | No | Yellow markers at the warehouse. Saved with the game. |
+| Cases and evidence defined in data, moddable | Yes | No | `Content/Data/Cases`, `Mods/<Name>/Cases`. |
+| Case file screen on the bullpen terminal | Yes | No | Cases, collected evidence, service record (8 reputation values). |
+| First investigation: Harbor Street robbery | Yes | No | 4 items at the scene plus a witness statement that depends on how you treat the guard. |
+| Evidence board (linking people, places, organizations) | No | No | Planned after missions exist to give it content. |
+| Photographing scenes, surveillance review, warrants | No | No | |
 | NPC behaviour (idle, look-at) | No | No | |
 | Character creation | No | No | Blocked on a character art decision. |
 
@@ -73,7 +77,8 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   material is needed.
 - The terminal, briefing board, evidence locker, interrogation glass and
   warehouse crate still show single messages rather than dialogue.
-- Nothing shows the player their reputation values yet (dashboard is planned).
+- Reputation values are visible only on the terminal's service record.
+- Evidence is collected by walking up to it; there is no examine or photo step yet.
 - Doors do not check for the player in the doorway.
 - One save slot, no autosave.
 

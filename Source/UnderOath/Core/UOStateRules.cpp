@@ -79,6 +79,8 @@ bool FUOStateCondition::Evaluate(const FUOPersistentState& State) const
 	case EUOConditionType::NoDecision:    return State.GetChoice(Id).IsNone();
 	case EUOConditionType::Discovery:     return State.HasDiscovery(Id);
 	case EUOConditionType::NoDiscovery:   return !State.HasDiscovery(Id);
+	case EUOConditionType::Evidence:      return State.HasEvidence(Id);
+	case EUOConditionType::NoEvidence:    return !State.HasEvidence(Id);
 	case EUOConditionType::ReputationMin: return State.GetReputation(Stat) >= Amount;
 	case EUOConditionType::ReputationMax: return State.GetReputation(Stat) <= Amount;
 	default:                              return false;
@@ -136,6 +138,16 @@ bool FUOStateCondition::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateCondi
 		}
 		return true;
 	}
+	if (TypeName == TEXT("evidence") || TypeName == TEXT("no_evidence"))
+	{
+		Out.Type = TypeName == TEXT("evidence") ? EUOConditionType::Evidence : EUOConditionType::NoEvidence;
+		if (!RulesReadName(Json, TEXT("id"), Out.Id))
+		{
+			OutError = FString::Printf(TEXT("\"%s\" condition needs \"id\""), *TypeName);
+			return false;
+		}
+		return true;
+	}
 	if (TypeName == TEXT("reputation_min") || TypeName == TEXT("reputation_max"))
 	{
 		Out.Type = TypeName == TEXT("reputation_min") ? EUOConditionType::ReputationMin : EUOConditionType::ReputationMax;
@@ -158,6 +170,9 @@ void FUOStateEffect::Apply(FUOPersistentState& State) const
 		break;
 	case EUOEffectType::Discovery:
 		State.AddDiscovery(Id);
+		break;
+	case EUOEffectType::Evidence:
+		State.AddEvidence(Id);
 		break;
 	default:
 		break;
@@ -203,6 +218,17 @@ bool FUOStateEffect::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateEffect& 
 		if (!RulesReadName(Json, TEXT("id"), Out.Id))
 		{
 			OutError = TEXT("\"discovery\" effect needs \"id\"");
+			return false;
+		}
+		return true;
+	}
+
+	if (TypeName == TEXT("evidence"))
+	{
+		Out.Type = EUOEffectType::Evidence;
+		if (!RulesReadName(Json, TEXT("id"), Out.Id))
+		{
+			OutError = TEXT("\"evidence\" effect needs \"id\"");
 			return false;
 		}
 		return true;

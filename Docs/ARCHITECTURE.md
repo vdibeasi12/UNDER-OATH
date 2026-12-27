@@ -45,7 +45,8 @@ Status: BUILT = in the repository and exercised by Phase 1. PLANNED = designed, 
 | Character customization | PLANNED (Phase 2) | `Player/` | Needs a character art pipeline decision first. |
 | State rules | BUILT | `Core/UOStateRules` | Conditions and effects parsed from JSON. The only way data touches the state. |
 | Dialogue | BUILT | `Dialogue/`, `UI/SUODialoguePanel` | JSON files in `Content/Data/Dialogue`, overridable from `Mods/`. Flow lives in the player controller. |
-| Evidence and investigation | PLANNED (Phase 2) | `Investigation/` | Evidence items, case files, board links, warrants. |
+| Data files | BUILT | `Core/UODataFiles` | Reads base-game then mod JSON for any content type. |
+| Cases and evidence | BUILT | `Investigation/`, `UI/SUOCaseFilePanel` | Cases defined in JSON; evidence ids held in the persistent state. Board links and warrants are PLANNED. |
 | Reputation manager | PARTIAL | `Core/` | Storage and clamping exist. Thresholds and reactions are PLANNED (Phase 3). |
 | Mission manager | PLANNED (Phase 4) | `Missions/` | Availability, objectives, branching, rating inputs. |
 | Rating system | PLANNED (Phase 3) | `Missions/` | S to F from weighted criteria per mission. |
@@ -82,6 +83,8 @@ Engine start
   PartnerLoyalty, WitnessConfidence.
 - `DecisionHistory` - append-only list of (MissionId, DecisionId, ChoiceId).
   A decision id can be recorded once and never rewritten.
+- `Evidence` - ids of collected evidence. Names and descriptions come from the
+  case library, never from the save.
 - `Discoveries` - ids of things the player has found. Phase 1 uses it for the
   orientation counter; later it backs evidence and intel flags.
 

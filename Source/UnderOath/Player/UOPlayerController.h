@@ -45,6 +45,11 @@ public:
 	void EndDialogue();
 	bool IsInDialogue() const { return ActiveDialogue != nullptr; }
 
+	/** Opens the terminal screen: cases, collected evidence and the service record. */
+	void OpenCaseFile();
+	void CloseCaseFile();
+	bool IsCaseFileOpen() const { return bCaseFileOpen; }
+
 	/** Shows a titled line of text on the HUD for Duration seconds. */
 	UFUNCTION(BlueprintCallable, Category = "Under Oath|HUD")
 	void ShowMessage(const FText& Title, const FText& Body, float Duration = 8.0f);
@@ -59,6 +64,10 @@ private:
 	void RefreshPrompt();
 	void PresentDialogueNode(FName NodeId);
 	void ReleasePawnInput();
+	void RestoreGameInput();
+	void RefreshWorldFromState();
+
+	bool bCaseFileOpen = false;
 
 	/** Points into the dialogue library, which outlives any conversation. */
 	const FUODialogue* ActiveDialogue = nullptr;

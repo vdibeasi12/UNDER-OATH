@@ -5,10 +5,14 @@
 #include "Dialogue/UODialogueLibrary.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
+#include "EngineUtils.h"
 #include "Interaction/UOInteractionComponent.h"
+#include "Investigation/UOCaseLibrary.h"
+#include "Investigation/UOEvidenceActor.h"
 #include "Kismet/KismetSystemLibrary.h"
 #include "Player/UOPlayerCharacter.h"
 #include "TimerManager.h"
+#include "UI/SUOCaseFilePanel.h"
 #include "UI/UOHUD.h"
 #include "UnderOath.h"
 #include "Widgets/SWidget.h"
@@ -54,7 +58,7 @@ void AUOPlayerController::Tick(float DeltaSeconds)
 
 	if (!bMenuOpen)
 	{
-		if (!IsInDialogue())
+		if (!IsInDialogue() && !bCaseFileOpen)
 		{
 			RefreshPrompt();
 		}
@@ -78,6 +82,10 @@ void AUOPlayerController::ShowMenuInternal(bool bPauseMode)
 	if (IsInDialogue())
 	{
 		EndDialogue();
+	}
+	if (bCaseFileOpen)
+	{
+		CloseCaseFile();
 	}
 
 	bMenuOpen = true;
@@ -109,7 +117,7 @@ bool AUOPlayerController::StartDialogue(FName DialogueId)
 {
 	AUOHUD* HUD = GetUOHUD();
 	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
-	if (!HUD || !GameInstance || bMenuOpen || IsInDialogue())
+	if (!HUD || !GameInstance || bMenuOpen || bCaseFileOpen || IsInDialogue())
 	{
 		return false;
 	}
@@ -216,17 +224,125 @@ void AUOPlayerController::EndDialogue()
 		HUD->HideDialogue();
 	}
 
-	if (!bMenuOpen)
+	RestoreGameInput();
+}
+
+void AUOPlayerController::RestoreGameInput()
+{
+	if (bMenuOpen)
 	{
-		SetInputMode(FInputModeGameOnly());
-		bShowMouseCursor = false;
-		if (APawn* ControlledPawn = GetPawn())
+		return;
+	}
+
+	SetInputMode(FInputModeGameOnly());
+	bShowMouseCursor = false;
+	if (APawn* ControlledPawn = GetPawn())
+	{
+		ControlledPawn->EnableInput(this);
+	}
+	if (AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(GetPawn()))
+	{
+		PlayerCharacter->BlockInteractBriefly();
+	}
+}
+
+void AUOPlayerController::OpenCaseFile()
+{
+	AUOHUD* HUD = GetUOHUD();
+	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	if (!HUD || !GameInstance || bMenuOpen || bCaseFileOpen || IsInDialogue())
+	{
+		return;
+	}
+
+	const FUOPersistentState& State = GameInstance->GetState();
+
+	TArray<FUOCaseView> CaseViews;
+	if (const UUOCaseLibrary* Library = GameInstance->GetSubsystem<UUOCaseLibrary>())
+	{
+		for (const FUOCaseDef& CaseDef : Library->GetCases())
 		{
-			ControlledPawn->EnableInput(this);
+			if (!FUOStateCondition::AllPass(CaseDef.Conditions, State))
+			{
+				continue;
+			}
+
+			FUOCaseView View;
+			View.Title = CaseDef.Title;
+			View.Summary = CaseDef.Summary;
+			View.TotalEvidence = CaseDef.Evidence.Num();
+			for (const FUOEvidenceDef& Item : CaseDef.Evidence)
+			{
+				if (State.HasEvidence(Item.Id))
+				{
+					FUOEvidenceView ItemView;
+					ItemView.Name = Item.Name;
+					ItemView.Description = Item.Description;
+					View.Collected.Add(ItemView);
+				}
+			}
+			CaseViews.Add(View);
 		}
-		if (AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(GetPawn()))
+	}
+
+	static const TCHAR* StatLabels[] =
+	{
+		TEXT("Police Integrity"),
+		TEXT("Criminal Influence"),
+		TEXT("Department Trust"),
+		TEXT("Public Reputation"),
+		TEXT("Internal Affairs Suspicion"),
+		TEXT("Undercover Trust"),
+		TEXT("Partner Loyalty"),
+		TEXT("Witness Confidence")
+	};
+	static_assert(UE_ARRAY_COUNT(StatLabels) == static_cast<int32>(EUOReputationStat::Count), "Keep the label table in step with EUOReputationStat.");
+
+	TArray<FUOStatView> StatViews;
+	const int32 StatCount = static_cast<int32>(EUOReputationStat::Count);
+	for (int32 Index = 0; Index < StatCount; ++Index)
+	{
+		FUOStatView StatView;
+		StatView.Label = FText::FromString(StatLabels[Index]);
+		StatView.Value = State.GetReputation(static_cast<EUOReputationStat>(Index));
+		StatViews.Add(StatView);
+	}
+
+	bCaseFileOpen = true;
+	HideMessage();
+	HUD->SetPrompt(FText::GetEmpty());
+	HUD->ShowCaseFile(CaseViews, StatViews, State.DecisionHistory.Num());
+
+	FInputModeUIOnly InputMode;
+	InputMode.SetWidgetToFocus(HUD->GetCaseFileWidget());
+	InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+	SetInputMode(InputMode);
+	bShowMouseCursor = true;
+	ReleasePawnInput();
+}
+
+void AUOPlayerController::CloseCaseFile()
+{
+	if (!bCaseFileOpen)
+	{
+		return;
+	}
+
+	bCaseFileOpen = false;
+	if (AUOHUD* HUD = GetUOHUD())
+	{
+		HUD->HideCaseFile();
+	}
+	RestoreGameInput();
+}
+
+void AUOPlayerController::RefreshWorldFromState()
+{
+	if (UWorld* World = GetWorld())
+	{
+		for (TActorIterator<AUOEvidenceActor> It(World); It; ++It)
 		{
-			PlayerCharacter->BlockInteractBriefly();
+			It->RefreshFromState();
 		}
 	}
 }
@@ -281,6 +397,7 @@ void AUOPlayerController::StartNewGame()
 		ControlledPawn->TeleportTo(Start.GetLocation(), Start.Rotator(), false, true);
 	}
 	SetControlRotation(Start.Rotator());
+	RefreshWorldFromState();
 
 	CloseMenu();
 
@@ -310,6 +427,7 @@ bool AUOPlayerController::ContinueGame()
 		ControlledPawn->TeleportTo(PlayerTransform.GetLocation(), PlayerTransform.Rotator(), false, true);
 	}
 	SetControlRotation(SavedControlRotation);
+	RefreshWorldFromState();
 
 	CloseMenu();
 	return true;

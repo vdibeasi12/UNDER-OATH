@@ -10,6 +10,7 @@
 #include "Engine/World.h"
 #include "GameFramework/PlayerStart.h"
 #include "Interaction/UOInteractableActor.h"
+#include "Investigation/UOEvidenceActor.h"
 #include "World/UOPlaceholderMaterial.h"
 #include "UnderOath.h"
 
@@ -32,6 +33,7 @@ namespace
 	const FLinearColor ColWarehouse(0.3f, 0.2f, 0.16f);
 	const FLinearColor ColHouse(0.55f, 0.5f, 0.42f);
 	const FLinearColor ColRoof(0.25f, 0.1f, 0.08f);
+	const FLinearColor ColEvidence(1.0f, 0.82f, 0.05f);
 
 	struct FGreyboxBuilder
 	{
@@ -108,6 +110,17 @@ namespace
 			}
 			++PointsOfInterest;
 			return Actor;
+		}
+
+		/** Collectable evidence. Bright yellow so it reads as an evidence marker in greybox. */
+		void Evidence(const FVector& Base, const FVector& Size, const TCHAR* EvidenceId) const
+		{
+			AUOEvidenceActor* Actor = World->SpawnActor<AUOEvidenceActor>(AUOEvidenceActor::StaticClass(), FTransform(Base), SpawnParams());
+			if (Actor)
+			{
+				Actor->ConfigurePlaceholder(EUOPlaceholderShape::Box, Size, ColEvidence);
+				Actor->EvidenceId = FName(EvidenceId);
+			}
 		}
 
 		void Door(const FVector& Base, const FVector& Size, const FVector& SlideOffset) const
@@ -193,7 +206,21 @@ namespace
 				TEXT("warehouse_dock"),
 				TEXT("Inspect shipping crate"),
 				TEXT("HARBOR STREET WAREHOUSE"),
-				TEXT("Shipping labels for a Moretti-linked freight company. This is where Mission 2 will take place. Nothing to investigate yet."));
+				TEXT("Shipping labels for a Moretti-linked freight company. Whatever was on these pallets left in a hurry."));
+
+			// Harbor Street robbery scene. Ids match Content/Data/Cases/harbor_street_robbery.json.
+			Evidence(FVector(-2600.0, -2000.0, 160.0), FVector(45.0, 32.0, 6.0), TEXT("ev_shipping_manifest"));
+			Evidence(FVector(-2080.0, -2850.0, 0.0), FVector(22.0, 16.0, 10.0), TEXT("ev_cut_padlock"));
+			Evidence(FVector(-3300.0, -2850.0, 0.0), FVector(14.0, 14.0, 14.0), TEXT("ev_shell_casing"));
+			Evidence(FVector(-1800.0, -2600.0, 2.0), FVector(120.0, 220.0, 3.0), TEXT("ev_tire_tracks"));
+
+			PointOfInterest(
+				FVector(-1880.0, -2150.0, 0.0), EUOPlaceholderShape::Person, FVector::ZeroVector, ColMetal,
+				TEXT("warehouse_guard"),
+				TEXT("Talk to the night guard"),
+				TEXT("NIGHT GUARD"),
+				TEXT("I already told the uniforms. I didn't see much."),
+				TEXT("warehouse_guard"));
 
 			// Residential row east of the plaza, south of the street.
 			for (int32 Index = 0; Index < 3; ++Index)
@@ -271,12 +298,16 @@ namespace
 				TEXT("DETECTIVE SARAH MITCHELL"),
 				TEXT("So you are my new partner. I read your file. Here is how this works: I notice things, you notice things, and we tell each other. All of it."),
 				TEXT("mitchell_intro"));
-			PointOfInterest(
+			AUOInteractableActor* Terminal = PointOfInterest(
 				FVector(2400.0, -200.0, 75.0), EUOPlaceholderShape::Box, FVector(12.0, 55.0, 40.0), FLinearColor(0.05f, 0.25f, 0.3f),
 				TEXT("case_terminal"),
 				TEXT("Use case terminal"),
 				TEXT("CASE MANAGEMENT TERMINAL"),
-				TEXT("Login accepted. The case system, evidence board and records search arrive in Phase 2."));
+				TEXT("The terminal is not responding."));
+			if (Terminal)
+			{
+				Terminal->bOpensCaseFile = true;
+			}
 
 			// Captain's office.
 			Prop(FVector(1600.0, -1100.0, 0.0), FVector(100.0, 220.0, 78.0), ColFurniture);

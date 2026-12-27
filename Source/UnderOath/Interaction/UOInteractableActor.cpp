@@ -91,6 +91,12 @@ void AUOInteractableActor::Interact_Implementation(AActor* Interactor)
 		return;
 	}
 
+	if (bOpensCaseFile)
+	{
+		Controller->OpenCaseFile();
+		return;
+	}
+
 	// A dialogue takes priority. The plain message is the fallback, so an
 	// actor still responds if its dialogue file is missing or broken.
 	if (!DialogueId.IsNone() && Controller->StartDialogue(DialogueId))

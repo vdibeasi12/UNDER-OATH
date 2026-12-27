@@ -1,0 +1,70 @@
+{
+  "id": "warehouse_guard",
+  "start": "hello",
+  "starts": [
+    { "node": "after", "conditions": [ { "type": "evidence", "id": "ev_guard_statement" } ] },
+    { "node": "shut",  "conditions": [ { "type": "discovery", "id": "guard_refused" } ] }
+  ],
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Night Guard",
+      "text": "I already told the uniforms. I didn't see much. I'd like to keep it that way.",
+      "choices": [
+        {
+          "text": "You found the padlock cut. You saw more than nothing.",
+          "conditions": [ { "type": "evidence", "id": "ev_cut_padlock" } ],
+          "next": "pressed"
+        },
+        {
+          "text": "Nobody's going to know you talked to me.",
+          "effects": [ { "type": "reputation", "stat": "WitnessConfidence", "amount": 5 } ],
+          "next": "reassured"
+        },
+        {
+          "text": "Talk, or I take you in for obstruction.",
+          "effects": [
+            { "type": "reputation", "stat": "WitnessConfidence", "amount": -10 },
+            { "type": "reputation", "stat": "PoliceIntegrity", "amount": -3 },
+            { "type": "discovery", "id": "guard_refused" }
+          ],
+          "next": "threatened"
+        },
+        { "text": "I'll come back." }
+      ]
+    },
+    {
+      "id": "pressed",
+      "speaker": "Night Guard",
+      "text": "...Fine. Two men. A box truck, no plates. They were loading before I even got to the door.",
+      "next": "statement"
+    },
+    {
+      "id": "reassured",
+      "speaker": "Night Guard",
+      "text": "That's what the last detective said to the last witness. But all right. Two men. A box truck, no plates.",
+      "next": "statement"
+    },
+    {
+      "id": "statement",
+      "speaker": "Night Guard",
+      "text": "One of them shouted a name when he saw me. 'Sal, we got company.' Then they were gone. That's all of it. Write it down and leave me out.",
+      "effects": [ { "type": "evidence", "id": "ev_guard_statement" } ]
+    },
+    {
+      "id": "threatened",
+      "speaker": "Night Guard",
+      "text": "Then take me in. I'll say the same nothing downtown that I'm saying here."
+    },
+    {
+      "id": "shut",
+      "speaker": "Night Guard",
+      "text": "I've got nothing for you, Detective. You made sure of that."
+    },
+    {
+      "id": "after",
+      "speaker": "Night Guard",
+      "text": "I told you everything. Please don't come back here in daylight."
+    }
+  ]
+}

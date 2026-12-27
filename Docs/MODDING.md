@@ -3,14 +3,16 @@
 Blackridge: Under Oath loads its story content from plain text files. The base game uses
 the same files and the same format that mods do.
 
-Status: dialogue is moddable now. Cases, evidence, missions and organizations
-will follow the same pattern as those systems are built.
+Status: dialogue, cases and evidence are moddable now. Missions and
+organizations will follow the same pattern as those systems are built.
 
 ## Where files go
 
 ```
 <game folder>/Content/Data/Dialogue/      base game dialogue (do not edit)
+<game folder>/Content/Data/Cases/         base game cases (do not edit)
 <game folder>/Mods/<YourModName>/Dialogue/   your dialogue files
+<game folder>/Mods/<YourModName>/Cases/      your case files
 ```
 
 Every `.json` file in those folders is loaded when the game starts. Mods load
@@ -69,6 +71,28 @@ Node fields:
 Choice fields: `text` (required), `conditions` (the choice is hidden unless all
 pass), `effects` (applied when picked), `next` (leave out to end the conversation).
 
+## Case file format
+
+One file per case. The evidence that belongs to the case is listed inside it.
+
+```json
+{
+  "id": "mymod_dock_fire",
+  "title": "Pier 9 Fire",
+  "summary": "Shown under the title in the case file.",
+  "conditions": [ { "type": "discovery", "id": "mymod_heard_about_fire" } ],
+  "evidence": [
+    { "id": "mymod_ev_gas_can", "name": "Gas can", "description": "Shown once collected." }
+  ]
+}
+```
+
+- `conditions` is optional. The case only appears on the terminal when they all pass.
+- Evidence ids must be unique across the whole game, so prefix them.
+- A dialogue can hand over evidence with an `evidence` effect, or react to it
+  with an `evidence` condition. Evidence objects placed in the world need a map
+  edit, which arrives with the mod kit.
+
 ## Conditions
 
 | Type | Fields | Passes when |
@@ -77,6 +101,8 @@ pass), `effects` (applied when picked), `next` (leave out to end the conversatio
 | `no_decision` | `decision` | That decision has not been made yet. |
 | `discovery` | `id` | That discovery flag is set. |
 | `no_discovery` | `id` | That discovery flag is not set. |
+| `evidence` | `id` | The player holds that evidence. |
+| `no_evidence` | `id` | The player does not hold that evidence. |
 | `reputation_min` | `stat`, `amount` | The stat is at least `amount`. |
 | `reputation_max` | `stat`, `amount` | The stat is at most `amount`. |
 
@@ -87,6 +113,7 @@ pass), `effects` (applied when picked), `next` (leave out to end the conversatio
 | `reputation` | `stat`, `amount` | Adds `amount` (can be negative). Stats are clamped to 0-100. |
 | `decision` | `mission` (optional), `decision`, `choice` | Records a permanent decision. A decision can only be recorded once. |
 | `discovery` | `id` | Sets a discovery flag. Use these as your own memory flags. |
+| `evidence` | `id` | Gives the player that evidence (for example a witness statement). |
 
 ## Reputation stats
 

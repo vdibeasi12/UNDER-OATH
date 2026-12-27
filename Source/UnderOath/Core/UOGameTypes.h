@@ -68,6 +68,11 @@ struct UNDEROATH_API FUOPersistentState
 
 	bool HasDiscovery(FName DiscoveryId) const;
 
+	/** Returns true if the evidence was not already held. */
+	bool AddEvidence(FName EvidenceId);
+
+	bool HasEvidence(FName EvidenceId) const;
+
 	/** Appends to the history. A decision id can only be recorded once; a repeat is ignored and returns false. */
 	bool RecordDecision(FName MissionId, FName DecisionId, FName ChoiceId);
 
@@ -84,4 +89,8 @@ struct UNDEROATH_API FUOPersistentState
 
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
 	TArray<FName> Discoveries;
+
+	/** Ids of collected evidence. Definitions live in the case library. */
+	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
+	TArray<FName> Evidence;
 };
