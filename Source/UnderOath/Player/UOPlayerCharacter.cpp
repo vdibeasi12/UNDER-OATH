@@ -16,6 +16,7 @@
 #include "InputModifiers.h"
 #include "Interaction/UOInteractionComponent.h"
 #include "Player/UOPlayerController.h"
+#include "UnderOath.h"
 #include "UObject/ConstructorHelpers.h"
 
 namespace
@@ -200,15 +201,28 @@ void AUOPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 
 	Input->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AUOPlayerCharacter::HandleMove);
 	Input->BindAction(LookAction, ETriggerEvent::Triggered, this, &AUOPlayerCharacter::HandleLook);
-	Input->BindAction(JumpAction, ETriggerEvent::Started, this, &AUOPlayerCharacter::HandleJumpStarted);
-	Input->BindAction(JumpAction, ETriggerEvent::Completed, this, &AUOPlayerCharacter::HandleJumpCompleted);
-	Input->BindAction(SprintAction, ETriggerEvent::Started, this, &AUOPlayerCharacter::HandleSprintStarted);
-	Input->BindAction(SprintAction, ETriggerEvent::Completed, this, &AUOPlayerCharacter::HandleSprintCompleted);
-	Input->BindAction(WalkAction, ETriggerEvent::Started, this, &AUOPlayerCharacter::HandleWalkStarted);
-	Input->BindAction(WalkAction, ETriggerEvent::Completed, this, &AUOPlayerCharacter::HandleWalkCompleted);
-	Input->BindAction(CrouchAction, ETriggerEvent::Started, this, &AUOPlayerCharacter::HandleCrouchToggle);
-	Input->BindAction(InteractAction, ETriggerEvent::Started, this, &AUOPlayerCharacter::HandleInteract);
-	Input->BindAction(PauseAction, ETriggerEvent::Started, this, &AUOPlayerCharacter::HandlePause);
+
+	const ETriggerEvent PressEvents[] = { ETriggerEvent::Started, ETriggerEvent::Triggered };
+	const ETriggerEvent ReleaseEvents[] = { ETriggerEvent::Completed, ETriggerEvent::Canceled };
+
+	for (const ETriggerEvent Event : PressEvents)
+	{
+		Input->BindAction(JumpAction, Event, this, &AUOPlayerCharacter::HandleJumpStarted);
+		Input->BindAction(SprintAction, Event, this, &AUOPlayerCharacter::HandleSprintStarted);
+		Input->BindAction(WalkAction, Event, this, &AUOPlayerCharacter::HandleWalkStarted);
+		Input->BindAction(CrouchAction, Event, this, &AUOPlayerCharacter::HandleCrouchPressed);
+		Input->BindAction(InteractAction, Event, this, &AUOPlayerCharacter::HandleInteractPressed);
+		Input->BindAction(PauseAction, Event, this, &AUOPlayerCharacter::HandlePausePressed);
+	}
+	for (const ETriggerEvent Event : ReleaseEvents)
+	{
+		Input->BindAction(JumpAction, Event, this, &AUOPlayerCharacter::HandleJumpCompleted);
+		Input->BindAction(SprintAction, Event, this, &AUOPlayerCharacter::HandleSprintCompleted);
+		Input->BindAction(WalkAction, Event, this, &AUOPlayerCharacter::HandleWalkCompleted);
+		Input->BindAction(CrouchAction, Event, this, &AUOPlayerCharacter::HandleCrouchReleased);
+		Input->BindAction(InteractAction, Event, this, &AUOPlayerCharacter::HandleInteractReleased);
+		Input->BindAction(PauseAction, Event, this, &AUOPlayerCharacter::HandlePauseReleased);
+	}
 }
 
 void AUOPlayerCharacter::OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust)
@@ -263,6 +277,12 @@ void AUOPlayerCharacter::HandleLook(const FInputActionValue& Value)
 
 void AUOPlayerCharacter::HandleJumpStarted()
 {
+	if (bJumpDown)
+	{
+		return;
+	}
+	bJumpDown = true;
+
 	if (bIsCrouched)
 	{
 		UnCrouch();
@@ -273,11 +293,16 @@ void AUOPlayerCharacter::HandleJumpStarted()
 
 void AUOPlayerCharacter::HandleJumpCompleted()
 {
+	bJumpDown = false;
 	StopJumping();
 }
 
 void AUOPlayerCharacter::HandleSprintStarted()
 {
+	if (bSprinting)
+	{
+		return;
+	}
 	bSprinting = true;
 	UpdateMoveSpeed();
 }
@@ -290,6 +315,10 @@ void AUOPlayerCharacter::HandleSprintCompleted()
 
 void AUOPlayerCharacter::HandleWalkStarted()
 {
+	if (bWalking)
+	{
+		return;
+	}
 	bWalking = true;
 	UpdateMoveSpeed();
 }
@@ -300,8 +329,14 @@ void AUOPlayerCharacter::HandleWalkCompleted()
 	UpdateMoveSpeed();
 }
 
-void AUOPlayerCharacter::HandleCrouchToggle()
+void AUOPlayerCharacter::HandleCrouchPressed()
 {
+	if (bCrouchDown)
+	{
+		return;
+	}
+	bCrouchDown = true;
+
 	if (bIsCrouched)
 	{
 		UnCrouch();
@@ -312,18 +347,51 @@ void AUOPlayerCharacter::HandleCrouchToggle()
 	}
 }
 
-void AUOPlayerCharacter::HandleInteract()
+void AUOPlayerCharacter::HandleCrouchReleased()
 {
-	if (Interaction)
+	bCrouchDown = false;
+}
+
+void AUOPlayerCharacter::HandleInteractPressed()
+{
+	if (bInteractDown)
 	{
-		Interaction->TryInteract();
+		return;
+	}
+	bInteractDown = true;
+
+	const bool bUsed = Interaction && Interaction->TryInteract();
+	UE_LOG(LogUnderOath, Log, TEXT("Interact pressed: %s"), bUsed ? TEXT("used the focused object") : TEXT("nothing in reach"));
+}
+
+void AUOPlayerCharacter::HandleInteractReleased()
+{
+	bInteractDown = false;
+}
+
+void AUOPlayerCharacter::HandlePausePressed()
+{
+	if (bPauseDown)
+	{
+		return;
+	}
+	bPauseDown = true;
+
+	if (AUOPlayerController* PlayerController = Cast<AUOPlayerController>(GetController()))
+	{
+		// The menu takes over input, so the release event never arrives.
+		bPauseDown = false;
+		bInteractDown = false;
+		bCrouchDown = false;
+		bJumpDown = false;
+		bSprinting = false;
+		bWalking = false;
+		UpdateMoveSpeed();
+		PlayerController->OpenPauseMenu();
 	}
 }
 
-void AUOPlayerCharacter::HandlePause()
+void AUOPlayerCharacter::HandlePauseReleased()
 {
-	if (AUOPlayerController* PlayerController = Cast<AUOPlayerController>(GetController()))
-	{
-		PlayerController->OpenPauseMenu();
-	}
+	bPauseDown = false;
 }

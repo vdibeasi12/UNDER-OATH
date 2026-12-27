@@ -58,8 +58,6 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 - NPC lines are single messages, not dialogue.
 - Doors do not check for the player in the doorway.
 - One save slot, no autosave.
-- If Left Shift is held while the pause menu opens, sprint can stay latched
-  until Shift is pressed again.
 
 ## Changelog
 

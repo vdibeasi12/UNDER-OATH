@@ -9,6 +9,7 @@
 #include "Player/UOPlayerCharacter.h"
 #include "TimerManager.h"
 #include "UI/UOHUD.h"
+#include "UnderOath.h"
 #include "Widgets/SWidget.h"
 
 AUOPlayerController::AUOPlayerController()
@@ -197,6 +198,10 @@ void AUOPlayerController::ShowMessage(const FText& Title, const FText& Body, flo
 	if (AUOHUD* HUD = GetUOHUD())
 	{
 		HUD->ShowMessage(Title, Body);
+	}
+	else
+	{
+		UE_LOG(LogUnderOath, Warning, TEXT("ShowMessage: no HUD to show '%s' on."), *Title.ToString());
 	}
 
 	GetWorldTimerManager().ClearTimer(MessageTimer);
