@@ -6,6 +6,10 @@ public class UnderOath : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
+		// Sources are grouped by system folder and included from the module
+		// root, for example "Core/UOGameInstance.h".
+		PublicIncludePaths.Add(ModuleDirectory);
+
 		PublicDependencyModuleNames.AddRange(new string[]
 		{
 			"Core",
