@@ -1,6 +1,6 @@
 # Modding guide
 
-UNDER OATH loads its story content from plain text files. The base game uses
+Blackridge: Under Oath loads its story content from plain text files. The base game uses
 the same files and the same format that mods do.
 
 Status: dialogue is moddable now. Cases, evidence, missions and organizations
