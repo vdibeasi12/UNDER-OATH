@@ -1016,7 +1016,7 @@
       "text": "You met Orlov. Tell me.",
       "choices": [
         {
-          "text": "He bought it. There's a meeting at the east end of the container yard. I'm to come alone.",
+          "text": "He bought it. There's a meeting at the far end of the container yard. I'm to come alone.",
           "next": "m07_debrief_full",
           "effects": [
             {
@@ -1089,7 +1089,7 @@
     {
       "id": "m11_lead_moretti",
       "speaker": "Captain Marcus Reed",
-      "text": "The Morettis hold Ironport now, and I notice nobody can tell me how they knew which gate to watch. That's for another day. With the Volkovs pushed off the water, the Kingsley Crew has lost its supplier and somebody over there is panicking. Three shootings in East Borough in a week, all on Kingsley blocks, and Marcus Kingsley doesn't shoot up his own blocks. Somebody under him is off the leash. Walk the scenes, north-east along the street past the Moretti office. I want the name of whoever is giving the orders, and I want somebody inside that crew who talks to us.",
+      "text": "The Morettis hold Ironport now, and I notice nobody can tell me how they knew which gate to watch. That's for another day. With the Volkovs pushed off the water, the Kingsley Crew has lost its supplier and somebody over there is panicking. Three shootings in East Borough in a week, all on Kingsley blocks, and Marcus Kingsley doesn't shoot up his own blocks. Somebody under him is off the leash. Walk the scenes, east along the street past the Moretti office. I want the name of whoever is giving the orders, and I want somebody inside that crew who talks to us.",
       "effects": [
         {
           "type": "discovery",
@@ -1105,7 +1105,7 @@
     {
       "id": "m11_lead_volkov",
       "speaker": "Captain Marcus Reed",
-      "text": "The Volkovs hold Ironport now, and I notice nobody can tell me how they knew which gate to watch. That's for another day. They've cut the Kingsley Crew's price in half to buy the street, and the crew is fighting over who gets the difference. Three shootings in East Borough in a week, all on Kingsley blocks, and Marcus Kingsley doesn't shoot up his own blocks. Somebody under him is off the leash. Walk the scenes, north-east along the street past the Moretti office. I want the name of whoever is giving the orders, and I want somebody inside that crew who talks to us.",
+      "text": "The Volkovs hold Ironport now, and I notice nobody can tell me how they knew which gate to watch. That's for another day. They've cut the Kingsley Crew's price in half to buy the street, and the crew is fighting over who gets the difference. Three shootings in East Borough in a week, all on Kingsley blocks, and Marcus Kingsley doesn't shoot up his own blocks. Somebody under him is off the leash. Walk the scenes, east along the street past the Moretti office. I want the name of whoever is giving the orders, and I want somebody inside that crew who talks to us.",
       "effects": [
         {
           "type": "discovery",
@@ -1121,7 +1121,7 @@
     {
       "id": "m11_lead_contested",
       "speaker": "Captain Marcus Reed",
-      "text": "Ironport is still burning, in the sense that matters, and every crew in the city thinks the rules are off. You let that happen. I'm not saying you were wrong. I'm saying this is what it costs. Three shootings in East Borough in a week, all on Kingsley blocks, and Marcus Kingsley doesn't shoot up his own blocks. Somebody under him is off the leash. Walk the scenes, north-east along the street past the Moretti office. I want the name of whoever is giving the orders, and I want somebody inside that crew who talks to us.",
+      "text": "Ironport is still burning, in the sense that matters, and every crew in the city thinks the rules are off. You let that happen. I'm not saying you were wrong. I'm saying this is what it costs. Three shootings in East Borough in a week, all on Kingsley blocks, and Marcus Kingsley doesn't shoot up his own blocks. Somebody under him is off the leash. Walk the scenes, east along the street past the Moretti office. I want the name of whoever is giving the orders, and I want somebody inside that crew who talks to us.",
       "effects": [
         {
           "type": "discovery",
@@ -1137,7 +1137,7 @@
     {
       "id": "m11_lead",
       "speaker": "Captain Marcus Reed",
-      "text": "The port settled one argument and started another. Thirty arrests on Pier 4 left a hole, and the Kingsley Crew is fighting over who fills it. Three shootings in East Borough in a week, all on Kingsley blocks, and Marcus Kingsley doesn't shoot up his own blocks. Somebody under him is off the leash. Walk the scenes, north-east along the street past the Moretti office. I want the name of whoever is giving the orders, and I want somebody inside that crew who talks to us.",
+      "text": "The port settled one argument and started another. Thirty arrests on Pier 4 left a hole, and the Kingsley Crew is fighting over who fills it. Three shootings in East Borough in a week, all on Kingsley blocks, and Marcus Kingsley doesn't shoot up his own blocks. Somebody under him is off the leash. Walk the scenes, east along the street past the Moretti office. I want the name of whoever is giving the orders, and I want somebody inside that crew who talks to us.",
       "effects": [
         {
           "type": "discovery",
@@ -1239,12 +1239,12 @@
     {
       "id": "m16_go",
       "speaker": "Captain Marcus Reed",
-      "text": "Go. When that's done, get to the other one, and then find me how they did it. The substation that feeds this district is downtown, east of the pool hall."
+      "text": "Go. When that's done, get to the other one, and then find me how they did it. The substation that feeds this district is downtown, north of the pool hall."
     },
     {
       "id": "m20_lead",
       "speaker": "Captain Marcus Reed",
-      "text": "Sit down. After what just happened in the street, the families want out, or want a new price, and they're meeting to decide which. All of them, one room, the Meridian Club, tonight. There's a side door on the north wall you can hear through. Confirm who's in there. Then it's your call, on the radio, and God help me I'll back it.",
+      "text": "Sit down. After what just happened in the street, the families want out, or want a new price, and they're meeting to decide which. All of them, one room, the Meridian Club, tonight. There's a side door beside the entrance you can hear through. Confirm who's in there. Then it's your call, on the radio, and God help me I'll back it.",
       "effects": [
         {
           "type": "discovery",

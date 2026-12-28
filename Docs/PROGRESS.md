@@ -94,6 +94,10 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Chapter 1 choices carried forward | Partly | No | Selling Eddie Russo gets him killed before Mission 6; the driver's lead opens a line with Orlov; a blown cover changes how Orlov receives you. Kessler's fate is not yet used. |
 | Who controls the port | Yes | No | Mission 10 records police, Moretti, Volkov or contested. Read by the Mission 11 briefing. |
 | Chapter 3, Missions 11 to 15 | Yes | No | Kingsley Territory, The Informant's Price, Dirty Hands, The Varela Account, The Betrayal. |
+| Compass on the HUD | Yes | No | Top centre. North is +X in the world, east is +Y. |
+| Automatic waypoint to the current objective | Yes | No | Worked out from the scene: whoever or whatever can advance the objective right now, nearest first. Shows name, distance and direction. No per-mission data needed, so mods get it too. |
+| Beacon over the waypoint | Yes | No | A tall yellow pillar visible across the map. |
+| Name signs on buildings and districts | Yes | No | Floating text; mirrored when read from behind. |
 | Chapter 5, Missions 21 to 25 | Yes | No | The Architect, The Evidence Room, The Last Deal, The City Falls, Under Oath. |
 | Seven endings chosen from the whole campaign | Yes | No | Data files in `Content/Data/Endings`. Each ending has several routes built from decisions, evidence, survivors and reputation. Two automated tests. |
 | Foot chase after Adrian Cross (Mission 24) | Yes | No | Only if you choose to go to Ironport yourself. |
@@ -177,3 +181,6 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   confirmed in play. Chapter 4 written: Missions 16 to 20 and the Downtown plaza.
 - 0.6.0 (2026-12-27): Chapter 4 compiled and passed 14 tests. Chapter 5 and the
   endings system written. The full 25-mission story now exists in greybox.
+- 0.7.0 (2026-12-27): Chapter 5 and endings compiled and passed 16 tests. Compass,
+  automatic waypoints, beacon and building signs written after the first demo
+  attempt showed the greybox city could not be navigated.

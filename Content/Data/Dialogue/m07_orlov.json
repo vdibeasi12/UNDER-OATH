@@ -77,7 +77,7 @@
     {
       "id": "good",
       "speaker": "Pavel Orlov",
-      "text": "A man who knows what he wants and does not explain himself. Good. There is a meeting, east end of the container yard. Come alone. If I see a second shadow, there is no second meeting.",
+      "text": "A man who knows what he wants and does not explain himself. Good. There is a meeting, far end of the container yard. Come alone. If I see a second shadow, there is no second meeting.",
       "effects": [
         {
           "type": "discovery",
@@ -88,7 +88,7 @@
     {
       "id": "brenner",
       "speaker": "Pavel Orlov",
-      "text": "Brenner's people. So the Morettis send customers to me now. Interesting, and useful. East end of the container yard. Come alone.",
+      "text": "Brenner's people. So the Morettis send customers to me now. Interesting, and useful. Far end of the container yard. Come alone.",
       "effects": [
         {
           "type": "discovery",
@@ -99,7 +99,7 @@
     {
       "id": "eager",
       "speaker": "Pavel Orlov",
-      "text": "Everything. Men who want everything are usually police or fools. I will find out which. East end of the container yard. Come alone, and bring less enthusiasm.",
+      "text": "Everything. Men who want everything are usually police or fools. I will find out which. Far end of the container yard. Come alone, and bring less enthusiasm.",
       "effects": [
         {
           "type": "discovery",

@@ -974,7 +974,7 @@
     {
       "id": "m17_lead",
       "speaker": "Inspector Ruth Calloway",
-      "text": "Shut the door. That padlock you bagged at the substation wasn't cut, it was opened. Keys for city infrastructure are signed out of one office: the Commissioner's. Richard Harlan. I can't walk into Headquarters without it being in his diary before I reach the lift. You can. His office is downtown, east of the pool hall. I need something with dates on it. Then decide what you do when he notices you.",
+      "text": "Shut the door. That padlock you bagged at the substation wasn't cut, it was opened. Keys for city infrastructure are signed out of one office: the Commissioner's. Richard Harlan. I can't walk into Headquarters without it being in his diary before I reach the lift. You can. His office is downtown, north of the pool hall. I need something with dates on it. Then decide what you do when he notices you.",
       "effects": [
         {
           "type": "discovery",

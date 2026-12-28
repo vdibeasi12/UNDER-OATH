@@ -67,7 +67,7 @@ void AUOHUD::EnsureWidgets()
 
 	if (!Overlay.IsValid())
 	{
-		SAssignNew(Overlay, SUOHudOverlay);
+		SAssignNew(Overlay, SUOHudOverlay).OwnerController(TWeakObjectPtr<APlayerController>(GetOwningPlayerController()));
 		Viewport->AddViewportWidgetContent(Overlay.ToSharedRef(), 0);
 	}
 

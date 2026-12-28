@@ -4,6 +4,7 @@
 #include "Widgets/DeclarativeSyntaxSupport.h"
 #include "Widgets/SCompoundWidget.h"
 
+class APlayerController;
 class STextBlock;
 class SBorder;
 
@@ -12,9 +13,12 @@ class SUOHudOverlay : public SCompoundWidget
 {
 public:
 	SLATE_BEGIN_ARGS(SUOHudOverlay) {}
+		SLATE_ARGUMENT(TWeakObjectPtr<APlayerController>, OwnerController)
 	SLATE_END_ARGS()
 
 	void Construct(const FArguments& InArgs);
+
+	virtual void Tick(const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime) override;
 
 	void SetObjective(const FText& Text);
 	void SetPrompt(const FText& Text);
@@ -22,6 +26,10 @@ public:
 	void HideMessage();
 
 private:
+	TWeakObjectPtr<APlayerController> OwnerController;
+	TSharedPtr<STextBlock> CompassRibbonText;
+	TSharedPtr<STextBlock> CompassMarkerText;
+	TSharedPtr<STextBlock> CompassTargetText;
 	TSharedPtr<STextBlock> ObjectiveText;
 	TSharedPtr<STextBlock> PromptText;
 	TSharedPtr<STextBlock> MessageTitleText;
