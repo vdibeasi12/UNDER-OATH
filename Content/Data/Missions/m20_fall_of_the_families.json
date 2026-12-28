@@ -1,0 +1,156 @@
+{
+  "id": "M20",
+  "title": "The Fall of the Families",
+  "chapter": 4,
+  "order": 5,
+  "briefing": "After the shootings the families are meeting, all of them, to decide whether the arrangement is finished.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M19"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m20_started"
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "text": "Listen at the side door of the Meridian Club",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m20_listened"
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "text": "Use your radio, by the club's north wall, and make the call",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m20_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Confirmed who was in the room",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m20_listened"
+        }
+      ]
+    },
+    {
+      "label": "Made the call",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m20_resolved"
+        }
+      ]
+    },
+    {
+      "label": "Used the law, not the families",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m20_clean"
+        }
+      ]
+    },
+    {
+      "label": "Every leader in custody",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "families_arrested"
+        }
+      ]
+    },
+    {
+      "label": "Started a war between criminal organizations",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M20_Families",
+          "choice": "Turned"
+        }
+      ]
+    },
+    {
+      "label": "Took control of organized crime in Blackridge",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M20_Families",
+          "choice": "TookControl"
+        }
+      ]
+    },
+    {
+      "label": "Arranged a massacre",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M20_Families",
+          "choice": "LetRival"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m20_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m20_listened"
+    },
+    {
+      "type": "discovery",
+      "id": "chen_identified"
+    },
+    {
+      "type": "discovery",
+      "id": "varela_identified"
+    },
+    {
+      "type": "decision",
+      "mission": "M20",
+      "decision": "M20_Families",
+      "choice": "Arrested"
+    },
+    {
+      "type": "discovery",
+      "id": "families_arrested"
+    },
+    {
+      "type": "discovery",
+      "id": "m20_clean"
+    },
+    {
+      "type": "discovery",
+      "id": "m20_resolved"
+    }
+  ]
+}

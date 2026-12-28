@@ -1,0 +1,82 @@
+{
+  "id": "m16_diner",
+  "start": "late",
+  "starts": [
+    {
+      "node": "after",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m16_diner_done"
+        }
+      ]
+    },
+    {
+      "node": "first",
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M16_Priority",
+          "choice": "Civilians"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "speaker": "Lucky's Diner",
+      "text": "No lights, no signals, and a delivery van has gone through the front window. Eleven people inside and the gas is still on. You shut the main, break the back door and bring them out two at a time. The last one out is the cook, carrying the till.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m16_diner_done"
+        },
+        {
+          "type": "discovery",
+          "id": "m16_civilians_safe"
+        },
+        {
+          "type": "reputation",
+          "stat": "PublicReputation",
+          "amount": 8
+        },
+        {
+          "type": "reputation",
+          "stat": "WitnessConfidence",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "id": "late",
+      "speaker": "Lucky's Diner",
+      "text": "By the time you get here the fire crews have done what could be done. Eleven people were inside. Nine came out. A woman on the kerb is asking every uniform she sees where the police were.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m16_diner_done"
+        },
+        {
+          "type": "discovery",
+          "id": "m16_civilians_hurt"
+        },
+        {
+          "type": "reputation",
+          "stat": "PublicReputation",
+          "amount": -10
+        },
+        {
+          "type": "reputation",
+          "stat": "WitnessConfidence",
+          "amount": -6
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "speaker": "Lucky's Diner",
+      "text": "The window is boarded. Someone has chalked the date on the boards."
+    }
+  ]
+}

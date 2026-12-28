@@ -1,0 +1,28 @@
+{
+  "id": "blackout",
+  "title": "The Blackout",
+  "summary": "Power, phones and traffic control across Blackridge failed inside four minutes. Someone used the dark to empty an evidence room.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m16_started"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_substation_lock",
+      "name": "Substation padlock",
+      "description": "Not cut. Opened with a key, and left hanging open. City infrastructure keys are signed out of the Commissioner's office."
+    },
+    {
+      "id": "ev_harlan_pass",
+      "name": "Courier's pass",
+      "description": "Taken from the man emptying the evidence room. Issued by the Commissioner's office and dated the day after the blackout."
+    },
+    {
+      "id": "ev_dumped_box",
+      "name": "Dumped evidence crate",
+      "description": "Found in the alley between the pool hall and Varela Capital. Half the bags are gone. The crate carries a Police Headquarters internal mail label."
+    }
+  ]
+}

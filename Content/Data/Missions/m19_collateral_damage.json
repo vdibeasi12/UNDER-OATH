@@ -1,0 +1,106 @@
+{
+  "id": "M19",
+  "title": "Collateral Damage",
+  "chapter": 4,
+  "order": 4,
+  "briefing": "The Black Crown answers. It does not come for you.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M18"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "call",
+      "text": "Answer the phone on your desk in the bullpen",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m19_started"
+        }
+      ]
+    },
+    {
+      "id": "reach",
+      "text": "Get to them. (Family: East Borough pavement. Witness: Carver Street. Otherwise: the front of the precinct.)",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m19_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Took the call",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m19_started"
+        }
+      ]
+    },
+    {
+      "label": "Got there",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m19_resolved"
+        }
+      ]
+    },
+    {
+      "label": "They lived",
+      "points": 50,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m19_victim_saved"
+        }
+      ]
+    },
+    {
+      "label": "Left a wounded person to pursue a suspect",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M19_Response",
+          "choice": "Pursued"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m19_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m19_target_witness"
+    },
+    {
+      "type": "decision",
+      "mission": "M19",
+      "decision": "M19_Response",
+      "choice": "Stayed"
+    },
+    {
+      "type": "discovery",
+      "id": "kessler_saved"
+    },
+    {
+      "type": "discovery",
+      "id": "m19_victim_saved"
+    },
+    {
+      "type": "discovery",
+      "id": "m19_resolved"
+    }
+  ]
+}

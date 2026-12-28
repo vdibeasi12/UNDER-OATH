@@ -1,0 +1,189 @@
+{
+  "id": "m18_door",
+  "start": "door",
+  "starts": [
+    {
+      "node": "after",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m18_inside"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "door",
+      "speaker": "Doorman",
+      "text": "Members and guests, sir. I don't have you as either.",
+      "choices": [
+        {
+          "text": "The Commissioner sent me.",
+          "next": "in_trusted",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "harlan_free"
+            },
+            {
+              "type": "no_discovery",
+              "id": "m17_clean"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m18_inside"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_trusted"
+            }
+          ]
+        },
+        {
+          "text": "The Commissioner sent me.",
+          "next": "in_trusted",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m17_double_agent"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m18_inside"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_trusted"
+            }
+          ]
+        },
+        {
+          "text": "Ask Pavel Orlov who I am.",
+          "next": "in_trusted",
+          "conditions": [
+            {
+              "type": "org_trust_min",
+              "org": "volkov",
+              "amount": 30
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m18_inside"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_trusted"
+            }
+          ]
+        },
+        {
+          "text": "Tell Ms. Varela the person holding her book is at the door.",
+          "next": "in_trusted",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "varela_controlled"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m18_inside"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_trusted"
+            }
+          ]
+        },
+        {
+          "text": "You know my name. Everyone on your list knows my name.",
+          "next": "in_trusted",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m18_inside"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_trusted"
+            }
+          ]
+        },
+        {
+          "text": "I have worked Ironport for months as someone else. Use that name.",
+          "next": "in_trusted",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "UndercoverTrust",
+              "amount": 65
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m18_inside"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_trusted"
+            }
+          ]
+        },
+        {
+          "text": "Show the card. 'Mr. Cross invited the police. Here they are.'",
+          "next": "in_watched",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m18_inside"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_watched"
+            }
+          ]
+        },
+        {
+          "text": "Step back from the door.",
+          "next": "leave"
+        }
+      ]
+    },
+    {
+      "id": "in_trusted",
+      "speaker": "Doorman",
+      "text": "...Of course. Straight through, the table at the back. He's expecting you."
+    },
+    {
+      "id": "in_watched",
+      "speaker": "Doorman",
+      "text": "One moment. (A telephone, a pause.) ...Straight through. Two gentlemen will walk with you. Please don't mind them."
+    },
+    {
+      "id": "leave",
+      "speaker": "Doorman",
+      "text": "Good evening, sir."
+    },
+    {
+      "id": "after",
+      "speaker": "Doorman",
+      "text": "Table at the back, sir."
+    }
+  ]
+}

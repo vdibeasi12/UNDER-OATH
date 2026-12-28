@@ -1,0 +1,117 @@
+{
+  "id": "M17",
+  "title": "The Inside Man",
+  "chapter": 4,
+  "order": 2,
+  "briefing": "The substation was opened with a key. Keys like that are signed for by one office.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M16"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Inspector Calloway",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m17_started"
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "text": "Find proof in the Commissioner's office at Police Headquarters (downtown, east of the pool hall)",
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_harlan_calendar"
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "confront",
+      "text": "Face Commissioner Harlan",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m17_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Found the Commissioner's calendar",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_harlan_calendar"
+        }
+      ]
+    },
+    {
+      "label": "Faced him",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m17_resolved"
+        }
+      ]
+    },
+    {
+      "label": "Did not take what he offered",
+      "points": 40,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m17_clean"
+        }
+      ]
+    },
+    {
+      "label": "Accepted a position in a criminal organization",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M17_Harlan",
+          "choice": "Joined"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m17_started"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_harlan_calendar"
+    },
+    {
+      "type": "decision",
+      "mission": "M17",
+      "decision": "M17_Harlan",
+      "choice": "Arrest"
+    },
+    {
+      "type": "discovery",
+      "id": "harlan_arrested"
+    },
+    {
+      "type": "discovery",
+      "id": "m17_clean"
+    },
+    {
+      "type": "discovery",
+      "id": "m17_resolved"
+    }
+  ]
+}

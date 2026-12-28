@@ -1,0 +1,25 @@
+{
+  "id": "m20_listen",
+  "start": "listen",
+  "nodes": [
+    {
+      "id": "listen",
+      "speaker": "Side Door, Meridian Club",
+      "text": "Through the door: Anthony Moretti, loud. Pavel Orlov, speaking for the Volkovs. Marcus Kingsley, who says almost nothing. A woman who talks only about percentages. And a speakerphone nobody introduces, which the others address as Mr. Chen. They are deciding whether to keep paying rent now that the people collecting it have started killing in the street.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m20_listened"
+        },
+        {
+          "type": "discovery",
+          "id": "chen_identified"
+        },
+        {
+          "type": "discovery",
+          "id": "varela_identified"
+        }
+      ]
+    }
+  ]
+}

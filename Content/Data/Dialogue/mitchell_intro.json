@@ -3,6 +3,15 @@
   "start": "hello",
   "starts": [
     {
+      "node": "after_shot",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "mitchell_saved"
+        }
+      ]
+    },
+    {
       "node": "estranged",
       "conditions": [
         {
@@ -303,6 +312,11 @@
       "id": "estranged",
       "speaker": "Detective Sarah Mitchell",
       "text": "Put it in a memo, Detective."
+    },
+    {
+      "id": "after_shot",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "(One arm strapped across her chest, typing with the other hand.) Don't hover. I'm slower, I'm not dead. Go and work."
     }
   ]
 }

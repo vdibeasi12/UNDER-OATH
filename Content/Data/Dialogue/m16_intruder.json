@@ -1,0 +1,40 @@
+{
+  "id": "m16_intruder",
+  "start": "caught",
+  "nodes": [
+    {
+      "id": "caught",
+      "speaker": "Man in a Courier Jacket",
+      "text": "(Torchlight, the evidence room door propped with a fire extinguisher, a man loading sealed bags into a mail crate.) Hey, hey, easy! I'm a courier! I've got a pass, look, signed and everything. Headquarters sends me, I carry the box, that's the whole job!",
+      "next": "caught_2",
+      "effects": [
+        {
+          "type": "evidence",
+          "id": "ev_harlan_pass"
+        },
+        {
+          "type": "discovery",
+          "id": "m16_intruder_caught"
+        },
+        {
+          "type": "discovery",
+          "id": "m16_evidence_done"
+        },
+        {
+          "type": "discovery",
+          "id": "m16_trail"
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "id": "caught_2",
+      "speaker": "Evidence Room",
+      "text": "The crate holds everything logged against the Varela book and the Ironport arrests. The pass in his pocket was issued by the Commissioner's office, dated tomorrow."
+    }
+  ]
+}

@@ -94,6 +94,10 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Chapter 1 choices carried forward | Partly | No | Selling Eddie Russo gets him killed before Mission 6; the driver's lead opens a line with Orlov; a blown cover changes how Orlov receives you. Kessler's fate is not yet used. |
 | Who controls the port | Yes | No | Mission 10 records police, Moretti, Volkov or contested. Read by the Mission 11 briefing. |
 | Chapter 3, Missions 11 to 15 | Yes | No | Kingsley Territory, The Informant's Price, Dirty Hands, The Varela Account, The Betrayal. |
+| Chapter 4, Missions 16 to 20 | Yes | No | Blackout, The Inside Man, The Final Undercover Operation, Collateral Damage, The Fall of the Families. |
+| Downtown greybox (substation, Meridian Club, Police Headquarters) | Yes | No | A plaza east of the pool hall. |
+| Reception at the Meridian Club depends on your history | Yes | No | Six ways in; an honest detective is admitted but watched. |
+| Who the Black Crown attacks depends on earlier play | Yes | No | Pike's sister, Walt Kessler, Mitchell or the desk sergeant. Mitchell and the sergeant leave the precinct if they die. |
 | East Borough greybox (corner shop, pool hall, Varela Capital) | Yes | No | North-east along the street, past the Moretti office. |
 | Internal Affairs interview that depends on your record | Yes | No | Mission 13 opens differently for a clean and a compromised detective. |
 | The leak's identity depends on earlier play | Yes | No | Hale if Alvarez's lead was secured in Mission 9, otherwise Brooks. Evidence in the precinct changes to match. |
@@ -128,6 +132,12 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   warehouse crate still show single messages rather than dialogue.
 - Reputation values are visible only on the terminal's service record.
 - Evidence is collected by walking up to it; there is no examine or photo step yet.
+- Chapter 4 is mostly conversation. The diner rescue, the grey-car pursuit in
+  Mission 19 and all four endings of Mission 20 are told in text. The only action
+  is the escape from the Meridian Club if you are caught photographing the page.
+- Chapter 4 outcomes that nothing reads yet: Harlan's fate, what you did at Cross's
+  table, who was shot and whether they lived, and what became of the families.
+  They feed Chapter 5 and the endings.
 - Chapter 3 outcomes that nothing reads yet: who is inside the Kingsley Crew and
   how, what happened to Pike's family, the Internal Affairs result, what became of
   the Varela book, and whether the leak was arrested, killed, bought or missed.
@@ -156,3 +166,5 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   screens, settings (sensitivity and invert for mouse and stick), controls guide.
 - 0.4.0 (2026-12-27): Demo basics compiled and passed 14 tests. Chapter 3 written:
   Missions 11 to 15, East Borough, three new task force characters.
+- 0.5.0 (2026-12-27): Chapter 3 compiled and passed 14 tests; stick direction
+  confirmed in play. Chapter 4 written: Missions 16 to 20 and the Downtown plaza.

@@ -1,0 +1,68 @@
+{
+  "id": "m18_invite",
+  "start": "plain",
+  "starts": [
+    {
+      "node": "joined",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m17_joined"
+        }
+      ]
+    },
+    {
+      "node": "joined",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m17_double_agent"
+        }
+      ]
+    },
+    {
+      "node": "arrested",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "harlan_arrested"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "joined",
+      "speaker": "Card on Your Desk",
+      "text": "A cream card, no stamp: 'The Meridian Club. Tonight. Ask for nobody.' Harlan's handwriting on the back: 'Don't be early.'",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m18_started"
+        }
+      ]
+    },
+    {
+      "id": "arrested",
+      "speaker": "Card on Your Desk",
+      "text": "A cream card, no stamp: 'The Meridian Club. Tonight. Ask for nobody.' On the back, in fountain pen: 'You have cost me a Commissioner. I should like to see what I got for him. A. Cross.'",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m18_started"
+        }
+      ]
+    },
+    {
+      "id": "plain",
+      "speaker": "Card on Your Desk",
+      "text": "A cream card, no stamp: 'The Meridian Club. Tonight. Ask for nobody.' On the back, in fountain pen: 'Richard tells me you turned him down. People rarely do. A. Cross.'",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m18_started"
+        }
+      ]
+    }
+  ]
+}

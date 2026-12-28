@@ -1,0 +1,398 @@
+{
+  "id": "m17_harlan",
+  "start": "threat",
+  "starts": [
+    {
+      "node": "after",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m17_resolved"
+        }
+      ]
+    },
+    {
+      "node": "recruit",
+      "conditions": [
+        {
+          "type": "reputation_min",
+          "stat": "CriminalInfluence",
+          "amount": 30
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "threat",
+      "speaker": "Commissioner Richard Harlan",
+      "text": "Detective. Sit. I know why you're in my building. A padlock and a courier. I've buried better cases than that before lunch, and the detectives who brought them are writing parking tickets in districts you've never heard of. But I read files, and yours interests me. Blackridge has been quiet for six years because five families pay rent to keep it quiet. I collect it. You could help me, or you could be a problem I solve.",
+      "choices": [
+        {
+          "text": "Richard Harlan, you're under arrest. The calendar is already in an evidence bag.",
+          "next": "arrest",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_harlan_calendar"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M17",
+              "decision": "M17_Harlan",
+              "choice": "Arrest"
+            },
+            {
+              "type": "discovery",
+              "id": "harlan_arrested"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_clean"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 10
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 10
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -5
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -10
+            }
+          ]
+        },
+        {
+          "text": "I'm not for sale. And I'm not finished.",
+          "next": "refuse",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M17",
+              "decision": "M17_Harlan",
+              "choice": "Refused"
+            },
+            {
+              "type": "discovery",
+              "id": "harlan_free"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_clean"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 6
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -10
+            }
+          ]
+        },
+        {
+          "text": "...What would the position be? (Mean it.)",
+          "next": "join",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M17",
+              "decision": "M17_Harlan",
+              "choice": "Joined"
+            },
+            {
+              "type": "discovery",
+              "id": "harlan_free"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_joined"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 15
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -20
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -10
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "...What would the position be? (Say yes. Then tell Reed everything tonight.)",
+          "next": "pretend",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M17",
+              "decision": "M17_Harlan",
+              "choice": "DoubleAgent"
+            },
+            {
+              "type": "discovery",
+              "id": "harlan_free"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_double_agent"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_clean"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 15
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recruit",
+      "speaker": "Commissioner Richard Harlan",
+      "text": "Detective. Sit. I wondered when you'd get here. Ironport, the envelopes, the people you've leaned on. You've been doing my job in miniature for months, and badly, because nobody was paying you properly. Blackridge is quiet because five families pay rent to keep it quiet. I collect it. There's a chair for someone who already understands that.",
+      "choices": [
+        {
+          "text": "Richard Harlan, you're under arrest. The calendar is already in an evidence bag.",
+          "next": "arrest",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_harlan_calendar"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M17",
+              "decision": "M17_Harlan",
+              "choice": "Arrest"
+            },
+            {
+              "type": "discovery",
+              "id": "harlan_arrested"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_clean"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 10
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 10
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -5
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -10
+            }
+          ]
+        },
+        {
+          "text": "I'm not for sale. And I'm not finished.",
+          "next": "refuse",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M17",
+              "decision": "M17_Harlan",
+              "choice": "Refused"
+            },
+            {
+              "type": "discovery",
+              "id": "harlan_free"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_clean"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 6
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -10
+            }
+          ]
+        },
+        {
+          "text": "...What would the position be? (Mean it.)",
+          "next": "join",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M17",
+              "decision": "M17_Harlan",
+              "choice": "Joined"
+            },
+            {
+              "type": "discovery",
+              "id": "harlan_free"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_joined"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 15
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -20
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -10
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "...What would the position be? (Say yes. Then tell Reed everything tonight.)",
+          "next": "pretend",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M17",
+              "decision": "M17_Harlan",
+              "choice": "DoubleAgent"
+            },
+            {
+              "type": "discovery",
+              "id": "harlan_free"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_double_agent"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_clean"
+            },
+            {
+              "type": "discovery",
+              "id": "m17_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 15
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrest",
+      "speaker": "Commissioner Richard Harlan",
+      "text": "...You'll want to be very sure about that calendar. (He holds his wrists out himself. By evening every news crew in the state is on the steps, and four deputy chiefs have stopped returning your calls.)"
+    },
+    {
+      "id": "refuse",
+      "speaker": "Commissioner Richard Harlan",
+      "text": "Then we know where we stand. Enjoy the task force while there is one. That will be all, Detective."
+    },
+    {
+      "id": "join",
+      "speaker": "Commissioner Richard Harlan",
+      "text": "Good. No speeches. You'll get a card on your desk with an address. Wear something that isn't that."
+    },
+    {
+      "id": "pretend",
+      "speaker": "Commissioner Richard Harlan",
+      "text": "Good. No speeches. You'll get a card on your desk with an address. Wear something that isn't that. (That night, with the door shut, Reed listens to all of it and says only: 'Then you'd better be very good at this.')"
+    },
+    {
+      "id": "after",
+      "speaker": "Commissioner Richard Harlan",
+      "text": "My assistant keeps my diary, Detective."
+    }
+  ]
+}

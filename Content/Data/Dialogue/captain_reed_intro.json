@@ -3,6 +3,50 @@
   "start": "welcome",
   "starts": [
     {
+      "node": "ch4_closed",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M20"
+        }
+      ]
+    },
+    {
+      "node": "m20_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M19"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m20_started"
+        }
+      ]
+    },
+    {
+      "node": "m16_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M15"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m16_started"
+        }
+      ]
+    },
+    {
+      "node": "ch4_working",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m16_started"
+        }
+      ]
+    },
+    {
       "node": "m15_alibi",
       "conditions": [
         {
@@ -1059,6 +1103,81 @@
       "id": "ch3_closed_cold",
       "speaker": "Captain Marcus Reed",
       "text": "Your assignments will be on the board, Detective. (Chapter 4 is not built yet.)"
+    },
+    {
+      "id": "m16_lead",
+      "speaker": "Captain Marcus Reed",
+      "text": "(The office is lit by a torch standing on its end.) Whole city's dark. Substations, the phone exchange, traffic control, all inside four minutes. That's not a storm. I have two calls and one detective I trust. A van has gone into Lucky's Diner across the street with people inside. And the alarm on our own evidence room just tripped, with the cameras down. Pick.",
+      "choices": [
+        {
+          "text": "The diner. People first.",
+          "next": "m16_go",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m16_started"
+            },
+            {
+              "type": "decision",
+              "mission": "M16",
+              "decision": "M16_Priority",
+              "choice": "Civilians"
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "The evidence room. That's what the blackout is for.",
+          "next": "m16_go",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m16_started"
+            },
+            {
+              "type": "decision",
+              "mission": "M16",
+              "decision": "M16_Priority",
+              "choice": "Evidence"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "m16_go",
+      "speaker": "Captain Marcus Reed",
+      "text": "Go. When that's done, get to the other one, and then find me how they did it. The substation that feeds this district is downtown, east of the pool hall."
+    },
+    {
+      "id": "m20_lead",
+      "speaker": "Captain Marcus Reed",
+      "text": "Sit down. After what just happened in the street, the families want out, or want a new price, and they're meeting to decide which. All of them, one room, the Meridian Club, tonight. There's a side door on the north wall you can hear through. Confirm who's in there. Then it's your call, on the radio, and God help me I'll back it.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m20_started"
+        }
+      ]
+    },
+    {
+      "id": "ch4_working",
+      "speaker": "Captain Marcus Reed",
+      "text": "No speeches. Go."
+    },
+    {
+      "id": "ch4_closed",
+      "speaker": "Captain Marcus Reed",
+      "text": "The families are finished as we knew them, one way or another, and I've read how. What's left is whoever was collecting from all of them. A man who builds hospitals. (Chapter 5 is not built yet.)"
     }
   ]
 }

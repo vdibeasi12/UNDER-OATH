@@ -1,0 +1,435 @@
+{
+  "id": "m20_call",
+  "start": "radio",
+  "nodes": [
+    {
+      "id": "radio",
+      "speaker": "Your Radio",
+      "text": "Every family in Blackridge is in one room, thirty metres away, for perhaps another ten minutes.",
+      "choices": [
+        {
+          "text": "Reed: all units, quietly, every exit. Arrest everyone at that table.",
+          "next": "arrest",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "reed_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "DepartmentTrust",
+              "amount": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M20",
+              "decision": "M20_Families",
+              "choice": "Arrested"
+            },
+            {
+              "type": "discovery",
+              "id": "families_arrested"
+            },
+            {
+              "type": "discovery",
+              "id": "m20_resolved"
+            },
+            {
+              "type": "discovery",
+              "id": "m20_clean"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 10
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 12
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 10
+            },
+            {
+              "type": "org_trust",
+              "org": "moretti",
+              "amount": -40
+            },
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": -40
+            },
+            {
+              "type": "org_trust",
+              "org": "kingsley",
+              "amount": -40
+            },
+            {
+              "type": "org_trust",
+              "org": "varela",
+              "amount": -40
+            }
+          ]
+        },
+        {
+          "text": "Call it in on the open channel and hope enough cars come.",
+          "next": "partial",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M20",
+              "decision": "M20_Families",
+              "choice": "PartialArrest"
+            },
+            {
+              "type": "discovery",
+              "id": "families_partly_arrested"
+            },
+            {
+              "type": "discovery",
+              "id": "m20_resolved"
+            },
+            {
+              "type": "discovery",
+              "id": "m20_clean"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 6
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 4
+            },
+            {
+              "type": "org_trust",
+              "org": "moretti",
+              "amount": -20
+            },
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": -20
+            }
+          ]
+        },
+        {
+          "text": "Get a message to Anthony Moretti: the other three have agreed to hand him to the police.",
+          "next": "turn_moretti",
+          "conditions": [
+            {
+              "type": "org_trust_min",
+              "org": "moretti",
+              "amount": 25
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M20",
+              "decision": "M20_Families",
+              "choice": "Turned"
+            },
+            {
+              "type": "discovery",
+              "id": "families_at_war"
+            },
+            {
+              "type": "discovery",
+              "id": "m20_resolved"
+            },
+            {
+              "type": "discovery",
+              "id": "m20_sided_moretti"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -6
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -6
+            },
+            {
+              "type": "org_trust",
+              "org": "moretti",
+              "amount": 15
+            }
+          ]
+        },
+        {
+          "text": "Get a message to Pavel Orlov: the other three have agreed to hand the Volkovs to the police.",
+          "next": "turn_volkov",
+          "conditions": [
+            {
+              "type": "org_trust_min",
+              "org": "volkov",
+              "amount": 25
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M20",
+              "decision": "M20_Families",
+              "choice": "Turned"
+            },
+            {
+              "type": "discovery",
+              "id": "families_at_war"
+            },
+            {
+              "type": "discovery",
+              "id": "m20_resolved"
+            },
+            {
+              "type": "discovery",
+              "id": "m20_sided_volkov"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -6
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -6
+            },
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": 15
+            }
+          ]
+        },
+        {
+          "text": "Walk in. Put the Varela book on the table. Tell them who they pay from now on.",
+          "next": "control",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "varela_controlled"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M20",
+              "decision": "M20_Families",
+              "choice": "TookControl"
+            },
+            {
+              "type": "discovery",
+              "id": "families_controlled"
+            },
+            {
+              "type": "discovery",
+              "id": "m20_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 25
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -25
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 10
+            },
+            {
+              "type": "org_trust",
+              "org": "moretti",
+              "amount": 20
+            },
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": 20
+            },
+            {
+              "type": "org_trust",
+              "org": "kingsley",
+              "amount": 20
+            },
+            {
+              "type": "org_trust",
+              "org": "varela",
+              "amount": 20
+            }
+          ]
+        },
+        {
+          "text": "Walk in. They all know what you are by now. Tell them who they pay from now on.",
+          "next": "control",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 40
+            },
+            {
+              "type": "no_discovery",
+              "id": "varela_controlled"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M20",
+              "decision": "M20_Families",
+              "choice": "TookControl"
+            },
+            {
+              "type": "discovery",
+              "id": "families_controlled"
+            },
+            {
+              "type": "discovery",
+              "id": "m20_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 25
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -25
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 10
+            },
+            {
+              "type": "org_trust",
+              "org": "moretti",
+              "amount": 20
+            },
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": 20
+            },
+            {
+              "type": "org_trust",
+              "org": "kingsley",
+              "amount": 20
+            },
+            {
+              "type": "org_trust",
+              "org": "varela",
+              "amount": 20
+            }
+          ]
+        },
+        {
+          "text": "Tell Deacon Vance where his old boss and everyone else is sitting. Then drive away.",
+          "next": "rival",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M20",
+              "decision": "M20_Families",
+              "choice": "LetRival"
+            },
+            {
+              "type": "discovery",
+              "id": "families_hit"
+            },
+            {
+              "type": "discovery",
+              "id": "m20_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -12
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -12
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 6
+            },
+            {
+              "type": "org_trust",
+              "org": "kingsley",
+              "amount": -30
+            }
+          ]
+        },
+        {
+          "text": "Not yet.",
+          "next": "wait"
+        }
+      ]
+    },
+    {
+      "id": "arrest",
+      "speaker": "Your Radio",
+      "text": "Reed doesn't use the radio. Eleven unmarked cars, no lights. The doors go in on all four sides at once, and for the first time in six years every family in Blackridge is in the same holding corridor, looking at each other."
+    },
+    {
+      "id": "partial",
+      "speaker": "Your Radio",
+      "text": "Two patrol cars and a van. Enough for the front door. Moretti and the woman from Varela are in cuffs on the pavement; Kingsley and Orlov are gone through the kitchen before the second car has stopped. Somebody heard that call who shouldn't have."
+    },
+    {
+      "id": "turn_moretti",
+      "speaker": "Your Radio",
+      "text": "A waiter carries it in on a folded napkin. There is a long silence in the room, and then there is a great deal of noise. By morning the Morettis are at war with everyone else in the city, and they believe you did them a favour."
+    },
+    {
+      "id": "turn_volkov",
+      "speaker": "Your Radio",
+      "text": "A waiter carries it in on a folded napkin. Orlov reads it, folds it, and leaves without his coat. By morning the Volkovs are at war with everyone else in the city, and they believe you did them a favour."
+    },
+    {
+      "id": "control",
+      "speaker": "Your Radio",
+      "text": "The room goes quiet when you open the door. It stays quiet for a long time. Then Marcus Kingsley pushes a chair out with his foot. You are a police detective, and as of tonight five criminal organizations answer to you."
+    },
+    {
+      "id": "rival",
+      "speaker": "Your Radio",
+      "text": "You are four streets away when it starts. It goes on for less than a minute. The morning papers call it the worst night in Blackridge since the war, and nobody at all is left to pay the rent."
+    },
+    {
+      "id": "wait",
+      "speaker": "Your Radio",
+      "text": "The radio hisses."
+    }
+  ]
+}
