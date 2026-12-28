@@ -19,6 +19,7 @@
 #include "UI/SUOCaseFilePanel.h"
 #include "UI/SUOMissionResultPanel.h"
 #include "UI/UOHUD.h"
+#include "Vehicles/UOVehicle.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/StaticMeshActor.h"
@@ -121,8 +122,92 @@ void AUOPlayerController::ShowMenuInternal(bool bPauseMode)
 	ReleasePawnInput();
 }
 
+void AUOPlayerController::EnterVehicle(AUOVehicle* Vehicle)
+{
+	APawn* Body = GetPawn();
+	if (!Vehicle || DrivenVehicle || !Body || Body == Vehicle || IsModalOpen())
+	{
+		return;
+	}
+
+	if (AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(Body))
+	{
+		PlayerCharacter->ResetInputState();
+	}
+
+	OnFootPawn = Body;
+	DrivenVehicle = Vehicle;
+
+	Body->SetActorEnableCollision(false);
+	Body->SetActorHiddenInGame(true);
+	Body->AttachToActor(Vehicle, FAttachmentTransformRules::KeepWorldTransform);
+
+	Possess(Vehicle);
+	UE_LOG(LogUnderOath, Log, TEXT("Entered a vehicle."));
+}
+
+void AUOPlayerController::ExitVehicle()
+{
+	AUOVehicle* Vehicle = DrivenVehicle;
+	APawn* Body = OnFootPawn;
+	if (!Vehicle || !Body)
+	{
+		DrivenVehicle = nullptr;
+		OnFootPawn = nullptr;
+		return;
+	}
+
+	Vehicle->StopDead();
+
+	// Step out on the driver's side; fall back to the other side, then the roof.
+	const FVector CarLocation = Vehicle->GetActorLocation();
+	const FRotator CarRotation(0.0, Vehicle->GetActorRotation().Yaw, 0.0);
+	const FVector Right = CarRotation.RotateVector(FVector::RightVector);
+	const FVector Candidates[] =
+	{
+		CarLocation - Right * 210.0 + FVector(0.0, 0.0, 40.0),
+		CarLocation + Right * 210.0 + FVector(0.0, 0.0, 40.0),
+		CarLocation + FVector(0.0, 0.0, 260.0)
+	};
+
+	DrivenVehicle = nullptr;
+	OnFootPawn = nullptr;
+
+	Body->DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
+	Body->SetActorEnableCollision(true);
+
+	bool bPlaced = false;
+	for (const FVector& Candidate : Candidates)
+	{
+		if (Body->TeleportTo(Candidate, CarRotation, false, false))
+		{
+			bPlaced = true;
+			break;
+		}
+	}
+	if (!bPlaced)
+	{
+		Body->TeleportTo(Candidates[2], CarRotation, false, true);
+	}
+
+	Body->SetActorHiddenInGame(false);
+	Possess(Body);
+	SetControlRotation(CarRotation);
+
+	if (AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(Body))
+	{
+		PlayerCharacter->ResetInputState();
+		PlayerCharacter->BlockInteractBriefly();
+	}
+	UE_LOG(LogUnderOath, Log, TEXT("Left the vehicle."));
+}
+
 void AUOPlayerController::ReleasePawnInput()
 {
+	if (DrivenVehicle)
+	{
+		DrivenVehicle->ClearInput();
+	}
 	if (AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(GetPawn()))
 	{
 		PlayerCharacter->ResetInputState();
@@ -393,6 +478,7 @@ void AUOPlayerController::RefreshWorldFromState()
 
 void AUOPlayerController::OpenMainMenu()
 {
+	ExitVehicle();
 	ShowMenuInternal(false);
 }
 
@@ -444,6 +530,8 @@ void AUOPlayerController::GetMissionTitles(TArray<FText>& OutTitles) const
 
 void AUOPlayerController::StartAtMission(int32 MissionIndex)
 {
+	ExitVehicle();
+
 	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
 	FText SkippedTo;
 
@@ -513,6 +601,8 @@ bool AUOPlayerController::ContinueGame()
 
 bool AUOPlayerController::LoadGameFromSlot(int32 SlotIndex)
 {
+	ExitVehicle();
+
 	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
 	if (!GameInstance)
 	{
@@ -608,7 +698,11 @@ void AUOPlayerController::RefreshPrompt()
 	}
 
 	FText PromptText;
-	if (const AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(GetPawn()))
+	if (DrivenVehicle)
+	{
+		PromptText = FText::FromString(FString::Printf(TEXT("%d km/h      [E] Get out      [Space] Handbrake"), DrivenVehicle->GetSpeedKph()));
+	}
+	else if (const AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(GetPawn()))
 	{
 		if (const UUOInteractionComponent* Interaction = PlayerCharacter->GetInteractionComponent())
 		{

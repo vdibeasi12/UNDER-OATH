@@ -66,6 +66,14 @@ public:
 	void CloseMissionResult();
 
 	/** True while any full-screen or modal UI has taken input from the pawn. */
+	/** Puts the player behind the wheel. The on-foot body is hidden and rides along. */
+	void EnterVehicle(class AUOVehicle* Vehicle);
+
+	/** Puts the player back on foot beside the car. Safe to call when not driving. */
+	void ExitVehicle();
+
+	bool IsDriving() const { return DrivenVehicle != nullptr; }
+
 	/** Where the current objective can be advanced, if anywhere. Updated a few times a second. */
 	bool GetWaypoint(FVector& OutLocation, FText& OutLabel) const;
 
@@ -101,6 +109,13 @@ private:
 	bool bPendingMainMenu = false;
 	bool bMissionResultOpen = false;
 	void UpdateWaypoint(const struct FUOMissionDef* Active);
+
+	UPROPERTY(Transient)
+	TObjectPtr<class AUOVehicle> DrivenVehicle;
+
+	/** The detective's own body while they are in a car. */
+	UPROPERTY(Transient)
+	TObjectPtr<APawn> OnFootPawn;
 
 	bool bHasWaypoint = false;
 	FVector WaypointLocation = FVector::ZeroVector;

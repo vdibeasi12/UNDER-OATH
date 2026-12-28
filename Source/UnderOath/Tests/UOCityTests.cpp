@@ -1,0 +1,94 @@
+#include "CoreMinimal.h"
+#include "Misc/AutomationTest.h"
+#include "World/UOCityBuilder.h"
+
+#if WITH_DEV_AUTOMATION_TESTS
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOCityRoadSplitTest,
+	"UnderOath.City.RoadsSplitAtJunctions",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOCityRoadSplitTest::RunTest(const FString& Parameters)
+{
+	// A crossroads: two roads that cross in the middle become four segments.
+	TArray<FUORoad> Roads;
+	FUORoad NorthSouth;
+	NorthSouth.bAlongX = true;
+	NorthSouth.Fixed = 0.0f;
+	NorthSouth.Min = -1000.0f;
+	NorthSouth.Max = 1000.0f;
+	Roads.Add(NorthSouth);
+
+	FUORoad EastWest;
+	EastWest.bAlongX = false;
+	EastWest.Fixed = 0.0f;
+	EastWest.Min = -1000.0f;
+	EastWest.Max = 1000.0f;
+	Roads.Add(EastWest);
+
+	TArray<FUORoadSegment> Segments;
+	FUOCityBuilder::SplitIntoSegments(Roads, Segments);
+	TestEqual(TEXT("A crossroads is four segments"), Segments.Num(), 4);
+
+	// A T-junction: the side road ends on the main road, which is cut in two.
+	Roads[1].Min = 0.0f;
+	FUOCityBuilder::SplitIntoSegments(Roads, Segments);
+	TestEqual(TEXT("A T-junction is three segments"), Segments.Num(), 3);
+
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOCityLayoutTest,
+	"UnderOath.City.LayoutIsConnected",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOCityLayoutTest::RunTest(const FString& Parameters)
+{
+	TArray<FUORoad> Roads;
+	FUOCityBuilder::LayOutRoads(Roads);
+	TArray<FUORoadSegment> Segments;
+	FUOCityBuilder::SplitIntoSegments(Roads, Segments);
+
+	TestTrue(TEXT("The city has a real road network"), Segments.Num() > 100);
+
+	// Every road must be reachable from the precinct's street, or a district is cut off.
+	const auto Key = [](const FVector2D& Point)
+	{
+		return FIntPoint(FMath::RoundToInt32(static_cast<float>(Point.X) / 100.0f), FMath::RoundToInt32(static_cast<float>(Point.Y) / 100.0f));
+	};
+
+	TMap<FIntPoint, TArray<int32>> Junctions;
+	for (int32 Index = 0; Index < Segments.Num(); ++Index)
+	{
+		Junctions.FindOrAdd(Key(Segments[Index].A)).Add(Index);
+		Junctions.FindOrAdd(Key(Segments[Index].B)).Add(Index);
+	}
+
+	TSet<int32> Reached;
+	TArray<int32> Queue;
+	Queue.Add(0);
+	Reached.Add(0);
+	while (Queue.Num() > 0)
+	{
+		const int32 Current = Queue.Pop();
+		const FIntPoint Ends[] = { Key(Segments[Current].A), Key(Segments[Current].B) };
+		for (const FIntPoint& End : Ends)
+		{
+			for (const int32 Next : Junctions.FindChecked(End))
+			{
+				if (!Reached.Contains(Next))
+				{
+					Reached.Add(Next);
+					Queue.Add(Next);
+				}
+			}
+		}
+	}
+	TestEqual(TEXT("Every road segment can be reached by road"), Reached.Num(), Segments.Num());
+
+	return true;
+}
+
+#endif // WITH_DEV_AUTOMATION_TESTS
