@@ -1,0 +1,341 @@
+{
+  "id": "m18_cross",
+  "start": "watched",
+  "starts": [
+    {
+      "node": "after",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m18_resolved"
+        }
+      ]
+    },
+    {
+      "node": "after",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m18_burned"
+        }
+      ]
+    },
+    {
+      "node": "trusted",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m18_trusted"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "trusted",
+      "speaker": "Adrian Cross",
+      "text": "Sit. I'm Adrian Cross, I build hospitals, you'll have seen the plaques. Everyone at this table pays into one account and takes instruction from one place, and tonight's page is there under the lamp. I'm told you understand how a city actually stays quiet. There is a chair. Excuse me one moment, the window.",
+      "choices": [
+        {
+          "text": "While his back is turned, photograph the page.",
+          "next": "copy_clean",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M18",
+              "decision": "M18_Circle",
+              "choice": "Copied"
+            },
+            {
+              "type": "evidence",
+              "id": "ev_crown_page"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_has_evidence"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_clean_exit"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "Say nothing. The wire Reed taped on you is already running.",
+          "next": "wire",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m17_double_agent"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M18",
+              "decision": "M18_Circle",
+              "choice": "Wired"
+            },
+            {
+              "type": "evidence",
+              "id": "ev_crown_recording"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_has_evidence"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_clean_exit"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 10
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "Take the chair he is offering.",
+          "next": "seat",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M18",
+              "decision": "M18_Circle",
+              "choice": "Seat"
+            },
+            {
+              "type": "discovery",
+              "id": "crown_seat"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 20
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -20
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "text": "Thank him for the drink and leave.",
+          "next": "withdraw",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M18",
+              "decision": "M18_Circle",
+              "choice": "Withdraw"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "watched",
+      "speaker": "Adrian Cross",
+      "text": "Detective. Adrian Cross. I build hospitals, you'll have seen the plaques. I wanted to look at you. An honest officer is a rare animal and I like to know where the rare animals are. There's a page under that lamp you would give a great deal to read. And there are two men behind you. Excuse me one moment, the window.",
+      "choices": [
+        {
+          "text": "It will never be this close again. Photograph the page.",
+          "next": "copy_burned",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M18",
+              "decision": "M18_Circle",
+              "choice": "Copied"
+            },
+            {
+              "type": "evidence",
+              "id": "ev_crown_page"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_has_evidence"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_burned"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "Don't touch it. Memorise the faces at the table instead, and go.",
+          "next": "faces",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M18",
+              "decision": "M18_Circle",
+              "choice": "Observed"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_clean_exit"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_faces"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "text": "Take the chair he is offering.",
+          "next": "seat",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M18",
+              "decision": "M18_Circle",
+              "choice": "Seat"
+            },
+            {
+              "type": "discovery",
+              "id": "crown_seat"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 20
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -20
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "text": "Thank him for the drink and leave.",
+          "next": "withdraw",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M18",
+              "decision": "M18_Circle",
+              "choice": "Withdraw"
+            },
+            {
+              "type": "discovery",
+              "id": "m18_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copy_clean",
+      "speaker": "Adrian Cross",
+      "text": "(Four seconds. The phone is back in your pocket before he turns.) ...Where was I. Yes. Think about the chair. (You walk out of the front door with the only page that names the account everything flows into.)"
+    },
+    {
+      "id": "wire",
+      "speaker": "Adrian Cross",
+      "text": "...Where was I. (He talks for forty minutes: names, percentages, the Commissioner, the rent. In a van two streets away, Reed and a sound technician do not move.)"
+    },
+    {
+      "id": "copy_burned",
+      "speaker": "Adrian Cross",
+      "text": "(The lamp. The page. A hand on your shoulder.) ...Oh, Detective. I did hope you'd be more interesting than that. See our guest out. Thoroughly."
+    },
+    {
+      "id": "faces",
+      "speaker": "Adrian Cross",
+      "text": "...Where was I. No, you're leaving, I can see it. Another time. (Six faces at that table. You can put names to four.)"
+    },
+    {
+      "id": "seat",
+      "speaker": "Adrian Cross",
+      "text": "Good. Then you're one of the people this city actually runs on. You'll find it's very much like police work, with better hours."
+    },
+    {
+      "id": "withdraw",
+      "speaker": "Adrian Cross",
+      "text": "As you like. The chair isn't going anywhere, Detective. Neither am I."
+    },
+    {
+      "id": "after",
+      "speaker": "Adrian Cross",
+      "text": "We've said what there is to say tonight."
+    }
+  ]
+}

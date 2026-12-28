@@ -1,0 +1,27 @@
+{
+  "id": "m16_tully",
+  "start": "first",
+  "nodes": [
+    {
+      "id": "first",
+      "speaker": "Grace Tully",
+      "text": "Lights went out and they came down the street trying doors inside ten minutes. Not kids. Men with a list. They went past me and straight to the laundry. ...You came to check on me? In the middle of this? Huh.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m16_tully_done"
+        },
+        {
+          "type": "reputation",
+          "stat": "PublicReputation",
+          "amount": 3
+        },
+        {
+          "type": "reputation",
+          "stat": "WitnessConfidence",
+          "amount": 4
+        }
+      ]
+    }
+  ]
+}

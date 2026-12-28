@@ -1,0 +1,18 @@
+{
+  "id": "commissioner",
+  "title": "Commissioner Harlan",
+  "summary": "The most senior police officer in Blackridge has been collecting from five criminal families.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m17_started"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_harlan_calendar",
+      "name": "The Commissioner's desk calendar",
+      "description": "The first Monday of every month, six years back: 'Rent. E.V.' The amounts match the unheaded column in the Varela book."
+    }
+  ]
+}

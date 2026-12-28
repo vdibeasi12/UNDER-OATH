@@ -1,0 +1,28 @@
+{
+  "id": "black_crown",
+  "title": "The Black Crown",
+  "summary": "The people the families pay. Adrian Cross receives them at the Meridian Club.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m18_started"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_crown_page",
+      "name": "Photograph of the page",
+      "description": "One night's instructions to five organizations, and the number of the account they all pay into."
+    },
+    {
+      "id": "ev_crown_recording",
+      "name": "Wire recording, Meridian Club",
+      "description": "Forty minutes of Adrian Cross explaining the arrangement in his own voice, including the Commissioner's share."
+    },
+    {
+      "id": "ev_crown_shooter",
+      "name": "Security pass from the grey car",
+      "description": "Cross Meridian Holdings, site security. The driver has not said a word since his arrest."
+    }
+  ]
+}

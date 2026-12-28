@@ -608,6 +608,114 @@ namespace
 				{ Found(TEXT("m14_hint")), NotDone(TEXT("M14")) });
 		}
 
+		void BuildChapterFour()
+		{
+			const auto Found = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::Discovery, Id); };
+			const auto NotFound = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::NoDiscovery, Id); };
+			const auto Done = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::MissionComplete, Id); };
+			const auto NotDone = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::MissionNotComplete, Id); };
+			const auto Chose = [](const TCHAR* Decision, const TCHAR* Choice) { return FUOStateCondition::Make(EUOConditionType::Decision, Decision, Choice); };
+
+			const FLinearColor ColStone(0.55f, 0.55f, 0.52f);
+			const FLinearColor ColClub(0.12f, 0.1f, 0.16f);
+			const FLinearColor ColSuitGrey(0.3f, 0.3f, 0.33f);
+			const FLinearColor ColSuitBlack(0.05f, 0.05f, 0.06f);
+
+			// ---- Downtown: a plaza east of the pool hall. Reach it past the south side of the pool hall.
+			Box(FVector(2350.0, 4800.0, 1.5), FVector(1500.0, 2300.0, 3.0), ColSidewalk);
+
+			// Substation, at the south-west corner of the plaza.
+			Prop(FVector(1750.0, 3800.0, 0.0), FVector(200.0, 300.0, 220.0), ColMetal);
+
+			// Meridian Club. Footprint X 1900..2900, Y 3800..4600. Door on the north wall, facing the plaza.
+			Box(FVector(2400.0, 4200.0, 2.5), FVector(1000.0, 800.0, 3.0), ColFloor);
+			Wall(1900.0f, 3800.0f, 2900.0f, 3800.0f, ColClub);
+			Wall(1900.0f, 3800.0f, 1900.0f, 4600.0f, ColClub);
+			Wall(2900.0f, 3800.0f, 2900.0f, 4600.0f, ColClub);
+			Wall(1900.0f, 4600.0f, 2300.0f, 4600.0f, ColClub);
+			Wall(2500.0f, 4600.0f, 2900.0f, 4600.0f, ColClub);
+			Prop(FVector(2400.0, 4080.0, 0.0), FVector(420.0, 160.0, 78.0), ColFurniture);
+
+			// Police Headquarters. Footprint X 2000..2900, Y 5000..5800. Door on the south wall, facing the plaza.
+			Box(FVector(2450.0, 5400.0, 2.5), FVector(900.0, 800.0, 3.0), ColFloor);
+			Wall(2000.0f, 5000.0f, 2350.0f, 5000.0f, ColStone);
+			Wall(2550.0f, 5000.0f, 2900.0f, 5000.0f, ColStone);
+			Wall(2000.0f, 5800.0f, 2900.0f, 5800.0f, ColStone);
+			Wall(2000.0f, 5000.0f, 2000.0f, 5800.0f, ColStone);
+			Wall(2900.0f, 5000.0f, 2900.0f, 5800.0f, ColStone);
+			Box(FVector(2450.0, 4980.0, 400.0), FVector(700.0, 40.0, 100.0), ColPolice);
+			Prop(FVector(2450.0, 5520.0, 0.0), FVector(240.0, 110.0, 78.0), ColFurniture);
+
+			// ---- Mission 16: Blackout
+			const TArray<FUOStateCondition> DuringM16 = { Found(TEXT("m16_started")), NotDone(TEXT("M16")) };
+			StoryCharacter(FVector(-1680.0, 0.0, 0.0), ColAccent, TEXT("Help at Lucky's Diner"), TEXT("m16_diner"), DuringM16,
+				EUOPlaceholderShape::Box, FVector(40.0, 160.0, 120.0));
+			StoryCharacter(FVector(1500.0, 780.0, 0.0), ColSuitGrey, TEXT("Stop the man in the evidence room"), TEXT("m16_intruder"),
+				{ Chose(TEXT("M16_Priority"), TEXT("Evidence")), NotFound(TEXT("m16_evidence_done")) });
+			EvidenceWhen(FVector(600.0, 5000.0, 0.0), FVector(70.0, 50.0, 40.0), TEXT("ev_dumped_box"),
+				{ Chose(TEXT("M16_Priority"), TEXT("Civilians")), Found(TEXT("m16_diner_done")), NotDone(TEXT("M16")) }, TEXT("m16_evidence_done"));
+			StoryCharacter(FVector(-620.0, 3850.0, 0.0), ColCivilian, TEXT("Check on Grace Tully"), TEXT("m16_tully"),
+				{ Found(TEXT("m16_started")), NotFound(TEXT("m16_tully_done")), NotDone(TEXT("M16")) });
+			EvidenceWhen(FVector(1750.0, 3990.0, 0.0), FVector(16.0, 12.0, 10.0), TEXT("ev_substation_lock"), DuringM16);
+
+			// ---- Mission 17: the Commissioner
+			const TArray<FUOStateCondition> DuringM17 = { Found(TEXT("m17_started")), NotDone(TEXT("M17")) };
+			StoryCharacter(FVector(2680.0, 5520.0, 0.0), ColPolice, TEXT("Talk to Commissioner Harlan"), TEXT("m17_harlan"), DuringM17);
+			EvidenceWhen(FVector(2540.0, 5490.0, 78.0), FVector(30.0, 22.0, 5.0), TEXT("ev_harlan_calendar"), DuringM17);
+
+			// ---- Mission 18: the Meridian Club
+			StoryCharacter(FVector(1700.0, -230.0, 78.0), ColAccent, TEXT("Read the card on your desk"), TEXT("m18_invite"),
+				{ Done(TEXT("M17")), NotFound(TEXT("m18_started")) },
+				EUOPlaceholderShape::Box, FVector(18.0, 12.0, 3.0));
+			const TArray<FUOStateCondition> DuringM18 = { Found(TEXT("m18_started")), NotDone(TEXT("M18")) };
+			StoryCharacter(FVector(2240.0, 4680.0, 0.0), ColSuitBlack, TEXT("Talk to the doorman"), TEXT("m18_door"), DuringM18);
+			StoryCharacter(FVector(2700.0, 4080.0, 0.0), ColSuitGrey, TEXT("Sit down with Adrian Cross"), TEXT("m18_cross"),
+				{ Found(TEXT("m18_inside")), NotDone(TEXT("M18")) });
+			StoryCharacter(FVector(1720.0, 4750.0, 0.0), ColAccent, TEXT("Get to your car"), TEXT("m18_car"),
+				{ Found(TEXT("m18_burned")), NotFound(TEXT("m18_resolved")) },
+				EUOPlaceholderShape::Box, FVector(200.0, 420.0, 130.0));
+
+			if (AUOSuspectCharacter* Minder = World->SpawnActor<AUOSuspectCharacter>(
+				AUOSuspectCharacter::StaticClass(),
+				FTransform(FRotator(0.0, 90.0, 0.0), FVector(2100.0, 3950.0, 100.0)),
+				SpawnParams()))
+			{
+				Minder->bHuntsPlayer = true;
+				Minder->DisplayName = FText::FromString(TEXT("One of Cross's men"));
+				Minder->ActivateDiscovery = TEXT("m18_burned");
+				Minder->CaughtDiscovery = TEXT("m18_caught");
+				Minder->ResolvedDiscovery = TEXT("m18_resolved");
+				Minder->NoticeDistance = 20000.0f;
+				Minder->CatchDistance = 140.0f;
+				Minder->FleeSpeed = 600.0f;
+				Minder->AlertTitle = FText::FromString(TEXT("YOU HAVE BEEN SEEN"));
+				Minder->AlertBody = FText::FromString(TEXT("Out of the club by the north door and sprint west across the plaza to your car."));
+				Minder->HunterCaughtTitle = FText::FromString(TEXT("THEY TOOK YOU OUTSIDE"));
+				Minder->HunterCaughtBody = FText::FromString(TEXT("You wake in the plaza with your phone broken beside you. They did not take the badge. That was the message."));
+			}
+
+			// ---- Mission 19: the phone, and wherever it sends you
+			StoryCharacter(FVector(1700.0, -200.0, 75.0), ColAccent, TEXT("Answer the phone"), TEXT("m19_call"),
+				{ Done(TEXT("M18")), NotFound(TEXT("m19_started")) },
+				EUOPlaceholderShape::Box, FVector(20.0, 30.0, 12.0));
+			StoryCharacter(FVector(-500.0, 5600.0, 0.0), ColCivilian, TEXT("Go to Lorraine Pike"), TEXT("m19_scene"),
+				{ Found(TEXT("m19_target_family")), NotFound(TEXT("m19_resolved")) });
+			StoryCharacter(FVector(-1650.0, -5400.0, 0.0), ColMetal, TEXT("Go to Walt Kessler"), TEXT("m19_scene"),
+				{ Found(TEXT("m19_target_witness")), NotFound(TEXT("m19_resolved")) });
+			StoryCharacter(FVector(-450.0, 420.0, 0.0), ColCivilian, TEXT("Go to Mitchell"), TEXT("m19_scene"),
+				{ Found(TEXT("m19_target_partner")), NotFound(TEXT("m19_resolved")) });
+			StoryCharacter(FVector(-250.0, -300.0, 0.0), ColPolice, TEXT("Go to the sergeant"), TEXT("m19_scene"),
+				{ Found(TEXT("m19_target_sergeant")), NotFound(TEXT("m19_resolved")) });
+
+			// ---- Mission 20: the side door and the radio
+			StoryCharacter(FVector(2700.0, 4640.0, 0.0), ColAccent, TEXT("Listen at the side door"), TEXT("m20_listen"),
+				{ Found(TEXT("m20_started")), NotFound(TEXT("m20_listened")), NotDone(TEXT("M20")) },
+				EUOPlaceholderShape::Box, FVector(90.0, 14.0, 210.0));
+			StoryCharacter(FVector(2050.0, 4700.0, 0.0), ColAccent, TEXT("Use your radio"), TEXT("m20_call"),
+				{ Found(TEXT("m20_listened")), NotFound(TEXT("m20_resolved")) },
+				EUOPlaceholderShape::Box, FVector(30.0, 30.0, 40.0));
+		}
+
 		void BuildPrecinct()
 		{
 			// Floor slab.
@@ -646,26 +754,34 @@ namespace
 			// Reception.
 			Prop(FVector(600.0, -650.0, 0.0), FVector(120.0, 520.0, 110.0), ColFurniture);
 			Prop(FVector(250.0, 900.0, 0.0), FVector(120.0, 500.0, 45.0), ColMetal);
-			PointOfInterest(
+			AUOInteractableActor* SergeantActor = PointOfInterest(
 				FVector(720.0, -650.0, 0.0), EUOPlaceholderShape::Person, FVector::ZeroVector, ColPolice,
 				TEXT("desk_sergeant"),
 				TEXT("Talk to the desk sergeant"),
 				TEXT("DESK SERGEANT"),
 				TEXT("Task force is through the doors behind me. Captain Reed's office is first on the left. Try not to get lost on day one."),
 				TEXT("desk_sergeant_intro"));
+			if (SergeantActor)
+			{
+				SergeantActor->SetPresentWhen({ FUOStateCondition::Make(EUOConditionType::NoDiscovery, TEXT("sergeant_dead")) });
+			}
 
 			// Bullpen.
 			Prop(FVector(1700.0, -200.0, 0.0), FVector(160.0, 90.0, 75.0), ColFurniture);
 			Prop(FVector(1700.0, 200.0, 0.0), FVector(160.0, 90.0, 75.0), ColFurniture);
 			Prop(FVector(2400.0, -200.0, 0.0), FVector(160.0, 90.0, 75.0), ColFurniture);
 			Prop(FVector(2400.0, 200.0, 0.0), FVector(160.0, 90.0, 75.0), ColFurniture);
-			PointOfInterest(
+			AUOInteractableActor* MitchellActor = PointOfInterest(
 				FVector(1850.0, 200.0, 0.0), EUOPlaceholderShape::Person, FVector::ZeroVector, ColCivilian,
 				TEXT("mitchell"),
 				TEXT("Talk to Detective Mitchell"),
 				TEXT("DETECTIVE SARAH MITCHELL"),
 				TEXT("So you are my new partner. I read your file. Here is how this works: I notice things, you notice things, and we tell each other. All of it."),
 				TEXT("mitchell_intro"));
+			if (MitchellActor)
+			{
+				MitchellActor->SetPresentWhen({ FUOStateCondition::Make(EUOConditionType::NoDiscovery, TEXT("mitchell_dead")) });
+			}
 			AUOInteractableActor* Terminal = PointOfInterest(
 				FVector(2400.0, -200.0, 75.0), EUOPlaceholderShape::Box, FVector(12.0, 55.0, 40.0), FLinearColor(0.05f, 0.25f, 0.3f),
 				TEXT("case_terminal"),
@@ -742,6 +858,7 @@ FUOBuildResult FUOPrecinctBuilder::Build(UWorld* World)
 	Builder.BuildChapterOneLocations();
 	Builder.BuildIronport();
 	Builder.BuildChapterThree();
+	Builder.BuildChapterFour();
 
 	// Player starts on the plaza facing the entrance (+X).
 	Result.PlayerStart = World->SpawnActor<APlayerStart>(

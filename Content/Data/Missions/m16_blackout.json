@@ -1,0 +1,168 @@
+{
+  "id": "M16",
+  "title": "Blackout",
+  "chapter": 4,
+  "order": 1,
+  "briefing": "The power is out across Blackridge. It is not an accident, and it is not only the lights.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M15"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m16_started"
+        }
+      ]
+    },
+    {
+      "id": "diner",
+      "text": "Get to Lucky's Diner, across the street from the precinct",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m16_diner_done"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "text": "Deal with the evidence room (in the precinct, or wherever its contents ended up)",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m16_evidence_done"
+        }
+      ]
+    },
+    {
+      "id": "tully",
+      "text": "Check on Grace Tully in East Borough",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m16_tully_done"
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "cause",
+      "text": "Find how the power was cut: the substation east of the pool hall",
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_substation_lock"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Everyone got out of the diner",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m16_civilians_safe"
+        }
+      ]
+    },
+    {
+      "label": "Recovered the evidence",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m16_evidence_done"
+        }
+      ]
+    },
+    {
+      "label": "Caught the man emptying the evidence room",
+      "points": 15,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m16_intruder_caught"
+        }
+      ]
+    },
+    {
+      "label": "Checked on a witness without being asked",
+      "points": 10,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m16_tully_done"
+        }
+      ]
+    },
+    {
+      "label": "Found how it was done",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_substation_lock"
+        }
+      ]
+    },
+    {
+      "label": "Civilians were hurt while you secured evidence",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m16_civilians_hurt"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m16_started"
+    },
+    {
+      "type": "decision",
+      "mission": "M16",
+      "decision": "M16_Priority",
+      "choice": "Civilians"
+    },
+    {
+      "type": "discovery",
+      "id": "m16_diner_done"
+    },
+    {
+      "type": "discovery",
+      "id": "m16_civilians_safe"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_dumped_box"
+    },
+    {
+      "type": "discovery",
+      "id": "m16_evidence_done"
+    },
+    {
+      "type": "discovery",
+      "id": "m16_trail"
+    },
+    {
+      "type": "discovery",
+      "id": "m16_tully_done"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_substation_lock"
+    }
+  ]
+}

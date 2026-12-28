@@ -1,0 +1,134 @@
+{
+  "id": "M18",
+  "title": "The Final Undercover Operation",
+  "chapter": 4,
+  "order": 3,
+  "briefing": "An invitation to the Meridian Club, downtown. Everything you have been, on both sides, decides how you are received.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M17"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "card",
+      "text": "Read the card on your desk in the bullpen",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m18_started"
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "text": "Get past the door of the Meridian Club (downtown, east of the pool hall)",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m18_inside"
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "text": "Sit down with Adrian Cross and get out again",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m18_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Got inside",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m18_inside"
+        }
+      ]
+    },
+    {
+      "label": "Was received as one of them",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m18_trusted"
+        }
+      ]
+    },
+    {
+      "label": "Brought out evidence",
+      "points": 35,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m18_has_evidence"
+        }
+      ]
+    },
+    {
+      "label": "Got out without being caught",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m18_resolved"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m18_caught"
+        }
+      ]
+    },
+    {
+      "label": "Took a seat in the Black Crown",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M18_Circle",
+          "choice": "Seat"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m18_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m18_inside"
+    },
+    {
+      "type": "discovery",
+      "id": "m18_watched"
+    },
+    {
+      "type": "decision",
+      "mission": "M18",
+      "decision": "M18_Circle",
+      "choice": "Observed"
+    },
+    {
+      "type": "discovery",
+      "id": "m18_clean_exit"
+    },
+    {
+      "type": "discovery",
+      "id": "m18_faces"
+    },
+    {
+      "type": "discovery",
+      "id": "m18_resolved"
+    }
+  ]
+}

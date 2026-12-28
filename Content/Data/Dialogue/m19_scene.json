@@ -1,0 +1,371 @@
+{
+  "id": "m19_scene",
+  "start": "sergeant",
+  "starts": [
+    {
+      "node": "lorraine",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m19_target_family"
+        }
+      ]
+    },
+    {
+      "node": "kessler",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m19_target_witness"
+        }
+      ]
+    },
+    {
+      "node": "mitchell",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m19_target_partner"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lorraine",
+      "speaker": "Lorraine Pike",
+      "text": "(On her own front step, hit twice, her son holding her hand and not making a sound.) ...You're the one. Jonah's detective.",
+      "choices": [
+        {
+          "text": "Stay. Keep pressure on it until the ambulance comes.",
+          "next": "lorraine_stay",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M19",
+              "decision": "M19_Response",
+              "choice": "Stayed"
+            },
+            {
+              "type": "discovery",
+              "id": "lorraine_saved"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_victim_saved"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 4
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "text": "The grey car is still at the end of the street. Go after it.",
+          "next": "lorraine_chase",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M19",
+              "decision": "M19_Response",
+              "choice": "Pursued"
+            },
+            {
+              "type": "discovery",
+              "id": "lorraine_dead"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_victim_dead"
+            },
+            {
+              "type": "evidence",
+              "id": "ev_crown_shooter"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lorraine_stay",
+      "speaker": "Blackridge",
+      "text": "Eleven minutes. She is alive when they load her. The boy rides in the front. Pike is at the hospital before you are, and for the first time he looks at you like a person."
+    },
+    {
+      "id": "lorraine_chase",
+      "speaker": "Blackridge",
+      "text": "You run the grey car into a hydrant four blocks on and drag the driver out through the window. When you get back to the step there is a blanket over her, and the boy is sitting beside it. In the wrecked car: a security pass for Cross Meridian Holdings."
+    },
+    {
+      "id": "kessler",
+      "speaker": "Walt Kessler",
+      "text": "(In his doorway, sitting down as if he had only got tired. There is a lot of blood.) ...Told you. Told you they'd come. Didn't I say.",
+      "choices": [
+        {
+          "text": "Stay. Keep pressure on it until the ambulance comes.",
+          "next": "kessler_stay",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M19",
+              "decision": "M19_Response",
+              "choice": "Stayed"
+            },
+            {
+              "type": "discovery",
+              "id": "kessler_saved"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_victim_saved"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 4
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "text": "The grey car is still at the end of the street. Go after it.",
+          "next": "kessler_chase",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M19",
+              "decision": "M19_Response",
+              "choice": "Pursued"
+            },
+            {
+              "type": "discovery",
+              "id": "kessler_dead"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_victim_dead"
+            },
+            {
+              "type": "evidence",
+              "id": "ev_crown_shooter"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kessler_stay",
+      "speaker": "Blackridge",
+      "text": "Eleven minutes. He is alive when they load him, and complaining about the driver. He'll testify, he says, just to spite them."
+    },
+    {
+      "id": "kessler_chase",
+      "speaker": "Blackridge",
+      "text": "You run the grey car into a hydrant four blocks on and drag the driver out through the window. When you get back, a neighbour has closed Walt Kessler's eyes. In the wrecked car: a security pass for Cross Meridian Holdings."
+    },
+    {
+      "id": "mitchell",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "(Half out of her car in front of the precinct, the windscreen gone.) ...Don't. Don't look like that. Did you see the plate. Tell me you saw the plate.",
+      "choices": [
+        {
+          "text": "Stay. Keep pressure on it until the ambulance comes.",
+          "next": "mitchell_stay",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M19",
+              "decision": "M19_Response",
+              "choice": "Stayed"
+            },
+            {
+              "type": "discovery",
+              "id": "mitchell_saved"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_victim_saved"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 4
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "text": "The grey car is still at the end of the street. Go after it.",
+          "next": "mitchell_chase",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M19",
+              "decision": "M19_Response",
+              "choice": "Pursued"
+            },
+            {
+              "type": "discovery",
+              "id": "mitchell_dead"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_victim_dead"
+            },
+            {
+              "type": "evidence",
+              "id": "ev_crown_shooter"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mitchell_stay",
+      "speaker": "Blackridge",
+      "text": "Eleven minutes. She is alive when they load her, and she has your wrist in a grip that leaves a mark. 'All of it,' she says. 'We tell each other all of it.'"
+    },
+    {
+      "id": "mitchell_chase",
+      "speaker": "Blackridge",
+      "text": "You run the grey car into a hydrant four blocks on and drag the driver out through the window. When you get back, the desk sergeant is kneeling by her car with his hat in his hands. In the wrecked car: a security pass for Cross Meridian Holdings."
+    },
+    {
+      "id": "sergeant",
+      "speaker": "Desk Sergeant",
+      "text": "(On the precinct steps, his cigarette still burning beside him.) ...Day one I told you not to get lost. Look at you. Found your way around.",
+      "choices": [
+        {
+          "text": "Stay. Keep pressure on it until the ambulance comes.",
+          "next": "sergeant_stay",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M19",
+              "decision": "M19_Response",
+              "choice": "Stayed"
+            },
+            {
+              "type": "discovery",
+              "id": "sergeant_saved"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_victim_saved"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 4
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "text": "The grey car is still at the end of the street. Go after it.",
+          "next": "sergeant_chase",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M19",
+              "decision": "M19_Response",
+              "choice": "Pursued"
+            },
+            {
+              "type": "discovery",
+              "id": "sergeant_dead"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_victim_dead"
+            },
+            {
+              "type": "evidence",
+              "id": "ev_crown_shooter"
+            },
+            {
+              "type": "discovery",
+              "id": "m19_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sergeant_stay",
+      "speaker": "Blackridge",
+      "text": "Eleven minutes. He is alive when they load him. The whole front desk stands in the street until the ambulance is out of sight."
+    },
+    {
+      "id": "sergeant_chase",
+      "speaker": "Blackridge",
+      "text": "You run the grey car into a hydrant four blocks on and drag the driver out through the window. When you get back, somebody has put his cap over his face. In the wrecked car: a security pass for Cross Meridian Holdings."
+    }
+  ]
+}

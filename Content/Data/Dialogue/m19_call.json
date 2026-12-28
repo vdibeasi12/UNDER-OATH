@@ -1,0 +1,105 @@
+{
+  "id": "m19_call",
+  "start": "sergeant",
+  "starts": [
+    {
+      "node": "family",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m12_family_exposed"
+        }
+      ]
+    },
+    {
+      "node": "family",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m12_request_leaked"
+        }
+      ]
+    },
+    {
+      "node": "witness",
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M03_Witness",
+          "choice": "Protect"
+        }
+      ]
+    },
+    {
+      "node": "partner",
+      "conditions": [
+        {
+          "type": "no_discovery",
+          "id": "mitchell_estranged"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "family",
+      "speaker": "Desk Phone",
+      "text": "Jonah Pike, whispering. 'They found where Lorraine went. A grey car, two men, they're on her street in East Borough right now. You said. You said.' The line goes dead.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m19_started"
+        },
+        {
+          "type": "discovery",
+          "id": "m19_target_family"
+        }
+      ]
+    },
+    {
+      "id": "witness",
+      "speaker": "Desk Phone",
+      "text": "Dispatch. 'Detective, shots fired on Carver Street, the old man you had a car on. The car was pulled off him at noon. Nobody here can find who signed that.'",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m19_started"
+        },
+        {
+          "type": "discovery",
+          "id": "m19_target_witness"
+        }
+      ]
+    },
+    {
+      "id": "partner",
+      "speaker": "Desk Phone",
+      "text": "The desk sergeant, not on the phone but shouting from the front doors: 'Mitchell's car! Out front! Get out here!'",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m19_started"
+        },
+        {
+          "type": "discovery",
+          "id": "m19_target_partner"
+        }
+      ]
+    },
+    {
+      "id": "sergeant",
+      "speaker": "Desk Phone",
+      "text": "A probationer you've never spoken to, very fast: 'Detective, it's the sergeant, he walked out for a smoke and a car went past. He's down. He's out front.'",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m19_started"
+        },
+        {
+          "type": "discovery",
+          "id": "m19_target_sergeant"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "m18_car",
+  "start": "car",
+  "nodes": [
+    {
+      "id": "car",
+      "speaker": "Your Car",
+      "text": "Door, key, engine. One of them gets a hand on the roof as you pull out and then he doesn't have one any more. The page is still in your pocket.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m18_resolved"
+        },
+        {
+          "type": "discovery",
+          "id": "m18_got_away"
+        }
+      ]
+    }
+  ]
+}
