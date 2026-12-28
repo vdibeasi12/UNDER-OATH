@@ -102,10 +102,10 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 		+ SOverlay::Slot()
 		.HAlign(HAlign_Right)
 		.VAlign(VAlign_Center)
-		.Padding(FMargin(0.0f, 0.0f, 120.0f, 0.0f))
+		.Padding(FMargin(0.0f, 0.0f, 60.0f, 0.0f))
 		[
 			SNew(SBox)
-			.WidthOverride(420.0f)
+			.WidthOverride(680.0f)
 			[
 				SAssignNew(SideBox, SVerticalBox)
 			]
@@ -117,7 +117,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 		.Padding(FMargin(0.0f, 0.0f, 32.0f, 24.0f))
 		[
 			SNew(STextBlock)
-			.Text(MenuLabel(TEXT("v0.5.0  Chapters 1 to 4  -  greybox placeholders")))
+			.Text(MenuLabel(TEXT("v0.6.0  All five chapters  -  greybox placeholders")))
 			.Font(FCoreStyle::GetDefaultFontStyle("Regular", 10))
 			.ColorAndOpacity(MenuMutedColor)
 		]
@@ -464,15 +464,31 @@ void SUOMainMenu::BuildMissionList()
 		.WrapTextAt(400.0f)
 	];
 
+	// Two columns, so twenty-five missions fit on one screen.
+	TSharedPtr<SVerticalBox> Columns[2];
+	SideBox->AddSlot().AutoHeight()
+	[
+		SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().FillWidth(1.0f).Padding(FMargin(0.0f, 0.0f, 8.0f, 0.0f))
+		[
+			SAssignNew(Columns[0], SVerticalBox)
+		]
+		+ SHorizontalBox::Slot().FillWidth(1.0f)
+		[
+			SAssignNew(Columns[1], SVerticalBox)
+		]
+	];
+
+	const int32 PerColumn = (Titles.Num() + 1) / 2;
 	for (int32 Index = 0; Index < Titles.Num(); ++Index)
 	{
-		const FText ButtonLabel = FText::Format(FText::FromString(TEXT("[{0}]   {1}")), FText::AsNumber(Index + 1), Titles[Index]);
-		SideBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 1.0f))
+		const FText ButtonLabel = FText::Format(FText::FromString(TEXT("{0}.  {1}")), FText::AsNumber(Index + 1), Titles[Index]);
+		Columns[Index < PerColumn ? 0 : 1]->AddSlot().AutoHeight().Padding(FMargin(0.0f, 1.0f))
 		[
 			SNew(SButton)
 			.IsFocusable(false)
 			.HAlign(HAlign_Left)
-			.ContentPadding(FMargin(14.0f, 2.0f))
+			.ContentPadding(FMargin(12.0f, 3.0f))
 			.ButtonColorAndOpacity(MenuButtonColor)
 			.OnClicked(FOnClicked::CreateSP(this, &SUOMainMenu::OnJumpToMission, Index))
 			[

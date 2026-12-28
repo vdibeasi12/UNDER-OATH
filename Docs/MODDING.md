@@ -14,6 +14,7 @@ Status: dialogue, cases, evidence, missions and organizations are moddable now.
 <game folder>/Mods/<YourModName>/Cases/      your case files
 <game folder>/Mods/<YourModName>/Missions/   your mission files
 <game folder>/Mods/<YourModName>/Organizations/   your organization files
+<game folder>/Mods/<YourModName>/Endings/         your ending files
 ```
 
 Every `.json` file in those folders is loaded when the game starts. Mods load
@@ -157,6 +158,30 @@ required objective is complete. Drive it with dialogue effects and evidence.
 The organization appears on the terminal's intelligence list once `known_when`
 passes. The player's standing with it is changed with `org_trust` effects and
 tested with `org_trust_min` / `org_trust_max` conditions, using the `id`.
+
+## Ending file format
+
+An ending is chosen once, when the last mission completes. Endings are checked
+in `order`, lowest first, and the first eligible one is used. An ending is
+eligible when every condition of at least one of its routes passes. Leave out
+`routes` to make a fallback that always applies; the base game has exactly one,
+checked last.
+
+```json
+{
+  "id": "my_ending",
+  "order": 3,
+  "title": "The Quiet Exit",
+  "outcome": "One line shown under the title.",
+  "text": "The closing paragraph.",
+  "routes": [
+    { "conditions": [ { "type": "decision", "decision": "M25_Final", "choice": "WalkAway" },
+                      { "type": "discovery", "id": "families_arrested" } ] }
+  ]
+}
+```
+
+A file with the same `id` as a base-game ending replaces it.
 
 ## Conditions
 

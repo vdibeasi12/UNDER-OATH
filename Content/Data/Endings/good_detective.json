@@ -1,0 +1,26 @@
+{
+  "id": "good_detective",
+  "order": 5,
+  "title": "The Good Detective",
+  "outcome": "The syndicate is dismantled. You are honoured.",
+  "text": "The originals hold, every page. Calloway, Cross and what was left of five families are tried in the same year. There is a ceremony you would have avoided if Reed had let you. Grace Tully has a new window. Somebody has chalked a date on the boards outside Lucky's, and under it, later, in a different hand: thank you.",
+  "routes": [
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Arrest"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_original_records"
+        },
+        {
+          "type": "discovery",
+          "id": "m24_precinct_held"
+        }
+      ]
+    }
+  ]
+}

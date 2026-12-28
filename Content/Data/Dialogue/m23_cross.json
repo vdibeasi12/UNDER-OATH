@@ -1,0 +1,189 @@
+{
+  "id": "m23_cross",
+  "start": "offer",
+  "starts": [
+    {
+      "node": "after",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m23_resolved"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "offer",
+      "speaker": "Adrian Cross",
+      "text": "Detective. She asked me to speak for her; she doesn't do rooms. Here it is. The box comes back. In return: Commissioner inside two years, the task force kept and funded, and the families, what's left of them, answer to you. Or you may refuse, and we find out which of us the city believes.",
+      "choices": [
+        {
+          "text": "The box is already with federal agents.",
+          "next": "federal",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m23_fed_met"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M23",
+              "decision": "M23_Deal",
+              "choice": "Federal"
+            },
+            {
+              "type": "discovery",
+              "id": "m23_resolved"
+            },
+            {
+              "type": "discovery",
+              "id": "m23_stood"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -6
+            }
+          ]
+        },
+        {
+          "text": "No. And tell her I'm coming.",
+          "next": "refuse",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M23",
+              "decision": "M23_Deal",
+              "choice": "Refused"
+            },
+            {
+              "type": "discovery",
+              "id": "m23_resolved"
+            },
+            {
+              "type": "discovery",
+              "id": "m23_stood"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 6
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "text": "Agreed. (Shake his hand. Keep the box, and keep listening.)",
+          "next": "pretend",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M23",
+              "decision": "M23_Deal",
+              "choice": "Pretended"
+            },
+            {
+              "type": "discovery",
+              "id": "m23_resolved"
+            },
+            {
+              "type": "discovery",
+              "id": "m23_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m23_wire"
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 12
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "text": "Agreed. (Mean it.)",
+          "next": "accept",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M23",
+              "decision": "M23_Deal",
+              "choice": "Accepted"
+            },
+            {
+              "type": "discovery",
+              "id": "m23_resolved"
+            },
+            {
+              "type": "discovery",
+              "id": "m23_betrayed"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 20
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -25
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "federal",
+      "speaker": "Adrian Cross",
+      "text": "...Federal. How very thorough of you. Then there's nothing to discuss, and a great deal for me to do before morning. Good night, Detective."
+    },
+    {
+      "id": "refuse",
+      "speaker": "Adrian Cross",
+      "text": "I'll tell her. She'll be pleased, I think. She does like it when people are consistent."
+    },
+    {
+      "id": "pretend",
+      "speaker": "Adrian Cross",
+      "text": "Sensible. You'll hear from us tomorrow about where and when. (His handshake is dry and brief. The recorder in your pocket has forty minutes left on it.)"
+    },
+    {
+      "id": "accept",
+      "speaker": "Adrian Cross",
+      "text": "Sensible. Bring the box to Headquarters tomorrow night. Welcome to the people who actually run things, Commissioner."
+    },
+    {
+      "id": "after",
+      "speaker": "Adrian Cross",
+      "text": "We've concluded our business."
+    }
+  ]
+}

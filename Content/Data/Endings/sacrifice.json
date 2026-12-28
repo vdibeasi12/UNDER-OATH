@@ -1,0 +1,35 @@
+{
+  "id": "sacrifice",
+  "order": 6,
+  "title": "The Sacrifice",
+  "outcome": "You save others and lose your career.",
+  "text": "You tell it all, in order, under oath, including the parts that were yours. It is enough to convict her and it is enough to end you: no pension, no badge, a quiet agreement that you will not be charged. The people in the safe house never learn your name. They are alive, and that was the trade.",
+  "routes": [
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Testify"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Arrest"
+        },
+        {
+          "type": "discovery",
+          "id": "m24_witnesses_safe"
+        },
+        {
+          "type": "discovery",
+          "id": "m24_self_witnesses"
+        }
+      ]
+    }
+  ]
+}

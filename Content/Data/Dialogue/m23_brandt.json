@@ -1,0 +1,33 @@
+{
+  "id": "m23_brandt",
+  "start": "hello",
+  "starts": [
+    {
+      "node": "after",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m23_fed_met"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Special Agent Leah Brandt",
+      "text": "Detective. Leah Brandt, federal task force. We've been outside this city for two years waiting for someone inside it to be worth talking to. If you bring me that box, the case leaves Blackridge tonight and nobody in this building can bury it. You'd be a witness, not the hero. Think about whether you can live with that.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m23_fed_met"
+        }
+      ]
+    },
+    {
+      "id": "after",
+      "speaker": "Special Agent Leah Brandt",
+      "text": "I'm at the front desk until midnight. After that it's out of my hands too."
+    }
+  ]
+}

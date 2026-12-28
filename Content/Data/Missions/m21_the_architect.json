@@ -1,0 +1,161 @@
+{
+  "id": "M21",
+  "title": "The Architect",
+  "chapter": 5,
+  "order": 1,
+  "briefing": "Every payment ends in one trust. Adrian Cross gives it money. Somebody else signs for it.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M20"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m21_started"
+        }
+      ]
+    },
+    {
+      "id": "filing",
+      "text": "Find the trust's filing in the Commissioner's office, Police Headquarters",
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_trust_filing"
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "text": "Find the signature card at Varela Capital",
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_signature_card"
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "text": "Check the Internal Affairs room in the precinct",
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_typed_note"
+        }
+      ]
+    },
+    {
+      "id": "board",
+      "text": "Lay the three out on the briefing room table",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m21_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Found the trust filing",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_trust_filing"
+        }
+      ]
+    },
+    {
+      "label": "Found the signature card",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_signature_card"
+        }
+      ]
+    },
+    {
+      "label": "Matched the typed note",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_typed_note"
+        }
+      ]
+    },
+    {
+      "label": "Identified the Architect",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m21_resolved"
+        }
+      ]
+    },
+    {
+      "label": "Shared it with your captain",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M21_Secret",
+          "choice": "ToldReed"
+        }
+      ]
+    },
+    {
+      "label": "Withheld the identity of the Architect from the department",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M21_Secret",
+          "choice": "KeptIt"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m21_started"
+    },
+    {
+      "type": "discovery",
+      "id": "calloway_gone"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_trust_filing"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_signature_card"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_typed_note"
+    },
+    {
+      "type": "decision",
+      "mission": "M21",
+      "decision": "M21_Secret",
+      "choice": "ToldReed"
+    },
+    {
+      "type": "discovery",
+      "id": "m21_resolved"
+    }
+  ]
+}

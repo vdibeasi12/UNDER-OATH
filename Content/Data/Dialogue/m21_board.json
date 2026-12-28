@@ -1,0 +1,121 @@
+{
+  "id": "m21_board",
+  "start": "board",
+  "nodes": [
+    {
+      "id": "board",
+      "speaker": "Briefing Table",
+      "text": "Three documents, side by side. The trust that every family pays into is signed for by one person, and it is not Adrian Cross; he is listed as a donor. The signature card at Varela Capital carries the same hand. And the unsigned note that sent you after the leak was typed on the same machine as the trust's filings: the one in the Internal Affairs office.",
+      "next": "board_2"
+    },
+    {
+      "id": "board_2",
+      "speaker": "Briefing Table",
+      "text": "Ruth Calloway. She has read every file in the department for six years. She pointed you at the leak, then at the Commissioner, then at the families, and each time you removed someone who knew her name. Cross is the face. She is the Architect. Her room has been empty since this morning.",
+      "choices": [
+        {
+          "text": "Take all of it to Captain Reed, now.",
+          "next": "tell",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M21",
+              "decision": "M21_Secret",
+              "choice": "ToldReed"
+            },
+            {
+              "type": "discovery",
+              "id": "m21_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "Tell nobody. Knowing this, alone, is worth more than any arrest.",
+          "next": "keep",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M21",
+              "decision": "M21_Secret",
+              "choice": "KeptIt"
+            },
+            {
+              "type": "discovery",
+              "id": "m21_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -6
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -4
+            }
+          ]
+        },
+        {
+          "text": "Ring the number on the trust filing. Let her hear your voice.",
+          "next": "confront",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M21",
+              "decision": "M21_Secret",
+              "choice": "Confronted"
+            },
+            {
+              "type": "discovery",
+              "id": "m21_resolved"
+            },
+            {
+              "type": "discovery",
+              "id": "calloway_warned"
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": -5
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tell",
+      "speaker": "Briefing Table",
+      "text": "Reed reads all three twice. 'She interviewed every one of us,' he says. 'She knows exactly what each of us will do.' He locks the door before he says anything else."
+    },
+    {
+      "id": "keep",
+      "speaker": "Briefing Table",
+      "text": "You square the three pages, fold them once, and put them inside your jacket. Nobody else in this building knows who they work for."
+    },
+    {
+      "id": "confront",
+      "speaker": "Briefing Table",
+      "text": "It rings four times. '...Detective. I wondered which of you it would be. You were always the thinnest folder.' The line closes."
+    }
+  ]
+}

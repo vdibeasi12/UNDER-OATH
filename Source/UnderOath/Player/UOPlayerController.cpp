@@ -3,6 +3,7 @@
 #include "Core/UOGameInstance.h"
 #include "Core/UOGameMode.h"
 #include "Dialogue/UODialogueLibrary.h"
+#include "Endings/UOEndingLibrary.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "EngineUtils.h"
@@ -681,6 +682,19 @@ void AUOPlayerController::CompleteMission(const FUOMissionDef& Mission)
 	}
 	FUOStateEffect::ApplyAll(Mission.OnComplete, GameInstance->GetMutableState());
 
+	// The last mission marks the campaign complete. The ending is worked out once,
+	// from the whole state, and stored so a reload shows the same one.
+	if (GameInstance->GetState().HasDiscovery(TEXT("campaign_complete")) && GameInstance->GetState().GetChoice(TEXT("Campaign_Ending")).IsNone())
+	{
+		const UUOEndingLibrary* EndingLibrary = GameInstance->GetSubsystem<UUOEndingLibrary>();
+		if (const FUOEndingDef* Ending = EndingLibrary ? EndingLibrary->ChooseEnding(GameInstance->GetState()) : nullptr)
+		{
+			GameInstance->GetMutableState().RecordDecision(Mission.Id, TEXT("Campaign_Ending"), Ending->Id);
+			bEndingPending = true;
+			UE_LOG(LogUnderOath, Log, TEXT("Campaign ending: %s"), *Ending->Id.ToString());
+		}
+	}
+
 	UE_LOG(LogUnderOath, Log, TEXT("Mission %s complete: grade %s (%d of %d), %d conduct flags."),
 		*Mission.Id.ToString(), *Score.Grade, Score.Earned, Score.Total, Score.ConductFlags.Num());
 
@@ -734,4 +748,18 @@ void AUOPlayerController::CloseMissionResult()
 	}
 	RestoreGameInput();
 	UpdateMissions(true);
+
+	if (bEndingPending)
+	{
+		bEndingPending = false;
+		const UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+		const UUOEndingLibrary* EndingLibrary = GameInstance ? GameInstance->GetSubsystem<UUOEndingLibrary>() : nullptr;
+		const FUOEndingDef* Ending = EndingLibrary ? EndingLibrary->FindEnding(GameInstance->GetState().GetChoice(TEXT("Campaign_Ending"))) : nullptr;
+		if (Ending)
+		{
+			const FText Title = FText::FromString(FString::Printf(TEXT("ENDING: %s"), *Ending->Title.ToString().ToUpper()));
+			const FText Body = FText::FromString(Ending->Outcome.ToString() + TEXT("\n\n") + Ending->Text.ToString());
+			ShowMessage(Title, Body, 180.0f);
+		}
+	}
 }

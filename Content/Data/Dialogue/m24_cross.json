@@ -1,0 +1,22 @@
+{
+  "id": "m24_cross",
+  "start": "caught",
+  "nodes": [
+    {
+      "id": "caught",
+      "speaker": "Adrian Cross",
+      "text": "(Against a container, one shoe missing, breathing like a man who has not run since school.) ...Detective. Really. I have never in my life been touched by a policeman. ...I'd like it noted that I stopped. I'd like that written down.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m24_resolved"
+        },
+        {
+          "type": "reputation",
+          "stat": "PublicReputation",
+          "amount": 8
+        }
+      ]
+    }
+  ]
+}

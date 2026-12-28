@@ -3,6 +3,89 @@
   "start": "welcome",
   "starts": [
     {
+      "node": "campaign_done",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M25"
+        }
+      ]
+    },
+    {
+      "node": "m25_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M24"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m25_started"
+        }
+      ]
+    },
+    {
+      "node": "m24_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M23"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m24_started"
+        }
+      ]
+    },
+    {
+      "node": "m23_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M22"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m23_started"
+        }
+      ]
+    },
+    {
+      "node": "m22_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M21"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m22_started"
+        }
+      ]
+    },
+    {
+      "node": "m21_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M20"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m21_started"
+        }
+      ]
+    },
+    {
+      "node": "ch5_working",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m21_started"
+        }
+      ]
+    },
+    {
       "node": "ch4_closed",
       "conditions": [
         {
@@ -1178,6 +1261,75 @@
       "id": "ch4_closed",
       "speaker": "Captain Marcus Reed",
       "text": "The families are finished as we knew them, one way or another, and I've read how. What's left is whoever was collecting from all of them. A man who builds hospitals. (Chapter 5 is not built yet.)"
+    },
+    {
+      "id": "m21_lead",
+      "speaker": "Captain Marcus Reed",
+      "text": "Every payment in that book ends in one place: the Blackridge Renewal Trust. Cross gives it money, his name's on the plaque. But a donor doesn't sign the cheques. I want the trust's filing, it'll be in the Commissioner's office; the bank's signature card, Varela Capital held the account; and one more thing. Calloway didn't come in today, and nobody recalled her. Look at her room.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m21_started"
+        },
+        {
+          "type": "discovery",
+          "id": "calloway_gone"
+        }
+      ]
+    },
+    {
+      "id": "m22_lead",
+      "speaker": "Captain Marcus Reed",
+      "text": "Copies won't hold. She wrote half the rules of evidence in this department. The originals, six years of them, are in the Internal Affairs locker in our own evidence room, and there's a duty officer on it. How you get that box depends on what this building thinks of you. Go and find out.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m22_started"
+        }
+      ]
+    },
+    {
+      "id": "m23_lead",
+      "speaker": "Captain Marcus Reed",
+      "text": "Two things. There's a federal agent at our front desk called Brandt, and she wants that box. And a cream card came for you: the Meridian Club, tonight. They want it too, and they'll pay better. I'm not going to tell you which door to walk through. Talk to her before you talk to them.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m23_started"
+        }
+      ]
+    },
+    {
+      "id": "m24_lead",
+      "speaker": "Captain Marcus Reed",
+      "text": "It's tonight, all of it at once. They're coming for this building and the box. The witnesses' safe house is blown. And Cross is running for a boat. I can't be in three places and neither can you. Go to the briefing table and decide who you still have.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m24_started"
+        }
+      ]
+    },
+    {
+      "id": "m25_lead",
+      "speaker": "Captain Marcus Reed",
+      "text": "She's in the Commissioner's office. She sent the staff home and left the door open. She's waiting for you, specifically. Whatever you have, whoever you still are after all this, take it up there. I'll be on the steps.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m25_started"
+        }
+      ]
+    },
+    {
+      "id": "ch5_working",
+      "speaker": "Captain Marcus Reed",
+      "text": "Go. I'm here."
+    },
+    {
+      "id": "campaign_done",
+      "speaker": "Captain Marcus Reed",
+      "text": "It's finished. Whatever they call it in the papers, you and I know what it cost. (This is the end of the story. Start at any mission from the main menu to try a different path.)"
     }
   ]
 }

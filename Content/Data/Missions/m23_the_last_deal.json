@@ -1,0 +1,113 @@
+{
+  "id": "M23",
+  "title": "The Last Deal",
+  "chapter": 5,
+  "order": 3,
+  "briefing": "The Black Crown wants its records back and is prepared to pay. A federal agent is waiting at the front desk.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M22"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m23_started"
+        }
+      ]
+    },
+    {
+      "id": "fed",
+      "text": "Speak to the federal agent in the precinct reception",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m23_fed_met"
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "offer",
+      "text": "Hear the offer at the Meridian Club, and answer it",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m23_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Heard the federal option",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m23_fed_met"
+        }
+      ]
+    },
+    {
+      "label": "Answered the offer",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m23_resolved"
+        }
+      ]
+    },
+    {
+      "label": "Did not sell the department",
+      "points": 50,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m23_stood"
+        }
+      ]
+    },
+    {
+      "label": "Accepted the syndicate's offer and betrayed the department",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M23_Deal",
+          "choice": "Accepted"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m23_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m23_fed_met"
+    },
+    {
+      "type": "decision",
+      "mission": "M23",
+      "decision": "M23_Deal",
+      "choice": "Federal"
+    },
+    {
+      "type": "discovery",
+      "id": "m23_stood"
+    },
+    {
+      "type": "discovery",
+      "id": "m23_resolved"
+    }
+  ]
+}

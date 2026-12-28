@@ -1,0 +1,33 @@
+{
+  "id": "the_architect",
+  "title": "The Architect",
+  "summary": "One person coordinates the families, the Commissioner and Adrian Cross. The trust they all pay into has a single signatory.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m21_started"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_trust_filing",
+      "name": "Blackridge Renewal Trust filing",
+      "description": "Adrian Cross appears as founding donor. The sole signatory is a name that appears nowhere else in the city's business register: R. Calloway."
+    },
+    {
+      "id": "ev_signature_card",
+      "name": "Bank signature card",
+      "description": "Held by Varela Capital for the trust's account. One specimen signature, six years old."
+    },
+    {
+      "id": "ev_typed_note",
+      "name": "Typed page, Internal Affairs room",
+      "description": "A discarded draft. The dropped 'e' and the raised 't' match the unsigned note that sent you after the leak, and the trust's own filings."
+    },
+    {
+      "id": "ev_original_records",
+      "name": "The original records",
+      "description": "Six years of Internal Affairs originals: who was paid, who signed, which cases were closed without charge. The only complete set."
+    }
+  ]
+}

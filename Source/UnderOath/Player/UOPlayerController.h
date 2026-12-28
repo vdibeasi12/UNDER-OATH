@@ -97,6 +97,8 @@ private:
 	bool bMenuOpen = false;
 	bool bPendingMainMenu = false;
 	bool bMissionResultOpen = false;
+	/** Set when the last mission completes; the ending is shown when its result screen closes. */
+	bool bEndingPending = false;
 	float MissionCheckCountdown = 0.0f;
 	FString LastObjectiveText;
 	FTimerHandle MessageTimer;
