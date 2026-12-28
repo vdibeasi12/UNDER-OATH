@@ -23,7 +23,7 @@
     },
     {
       "id": "containers",
-      "text": "Inspect the container yard at Ironport (north, up Ironport Road west of the precinct)",
+      "text": "Inspect the container yard at Ironport (a drive north up the port road to the docks)",
       "complete": [
         {
           "type": "evidence",

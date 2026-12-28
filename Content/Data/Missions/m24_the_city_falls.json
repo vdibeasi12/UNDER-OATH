@@ -33,7 +33,7 @@
     },
     {
       "id": "do",
-      "text": "Go where you said you would. (Precinct front doors, Lucky's Diner, or Ironport Road.)",
+      "text": "Go where you said you would. (Precinct front doors, Lucky's Diner, or the port road at the North Docks.)",
       "complete": [
         {
           "type": "discovery",

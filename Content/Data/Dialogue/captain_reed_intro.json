@@ -887,7 +887,7 @@
     {
       "id": "m06_lead",
       "speaker": "Captain Marcus Reed",
-      "text": "Your informant says the warehouse was a rehearsal and the real thing goes through Ironport. I want to know what is on those docks. Take Ironport Road, north past the west side of this building. Start with the container yard.",
+      "text": "Your informant says the warehouse was a rehearsal and the real thing goes through Ironport. I want to know what is on those docks. Take a car. The port road runs north from the street, past the west side of this building, all the way to the docks. Start with the container yard.",
       "effects": [
         {
           "type": "discovery",
@@ -1239,7 +1239,7 @@
     {
       "id": "m16_go",
       "speaker": "Captain Marcus Reed",
-      "text": "Go. When that's done, get to the other one, and then find me how they did it. The substation that feeds this district is downtown, north of the pool hall."
+      "text": "Go. When that's done, get to the other one, and then find me how they did it. The substation that feeds this district is downtown, a drive east along the avenue."
     },
     {
       "id": "m20_lead",
