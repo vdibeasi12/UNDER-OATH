@@ -1,0 +1,47 @@
+{
+  "id": "m15_note",
+  "start": "note_brooks",
+  "starts": [
+    {
+      "node": "note_hale",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m09_corruption_lead"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "note_hale",
+      "speaker": "Unsigned Note",
+      "text": "Typed, no signature, left under your keyboard: 'Ironport. Pike's sister. The Varela book. Each time, four people knew first. Reed. Hale. Brooks. Mitchell. Check the roster, check the supervisor terminal, check who is suddenly solvent. Then go to Internal Affairs, not to the Captain.'",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m15_started"
+        },
+        {
+          "type": "discovery",
+          "id": "m15_culprit_hale"
+        }
+      ]
+    },
+    {
+      "id": "note_brooks",
+      "speaker": "Unsigned Note",
+      "text": "Typed, no signature, left under your keyboard: 'Ironport. Pike's sister. The Varela book. Each time, four people knew first. Reed. Hale. Brooks. Mitchell. Check the roster, check the supervisor terminal, check who is suddenly solvent. Then go to Internal Affairs, not to the Captain.'",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m15_started"
+        },
+        {
+          "type": "discovery",
+          "id": "m15_culprit_brooks"
+        }
+      ]
+    }
+  ]
+}

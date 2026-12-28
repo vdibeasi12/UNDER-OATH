@@ -3,6 +3,140 @@
   "start": "welcome",
   "starts": [
     {
+      "node": "m15_alibi",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_started"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m15_spoke_reed"
+        }
+      ]
+    },
+    {
+      "node": "ch3_closed_cold",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M15"
+        },
+        {
+          "type": "discovery",
+          "id": "reed_estranged"
+        }
+      ]
+    },
+    {
+      "node": "ch3_closed_wrong",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M15"
+        },
+        {
+          "type": "discovery",
+          "id": "m15_wrong"
+        }
+      ]
+    },
+    {
+      "node": "ch3_closed",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M15"
+        }
+      ]
+    },
+    {
+      "node": "m13_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M12"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m13_started"
+        }
+      ]
+    },
+    {
+      "node": "m11_lead_moretti",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M10"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m11_started"
+        },
+        {
+          "type": "discovery",
+          "id": "port_moretti"
+        }
+      ]
+    },
+    {
+      "node": "m11_lead_volkov",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M10"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m11_started"
+        },
+        {
+          "type": "discovery",
+          "id": "port_volkov"
+        }
+      ]
+    },
+    {
+      "node": "m11_lead_contested",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M10"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m11_started"
+        },
+        {
+          "type": "discovery",
+          "id": "port_contested"
+        }
+      ]
+    },
+    {
+      "node": "m11_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M10"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m11_started"
+        }
+      ]
+    },
+    {
+      "node": "ch3_working",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m11_started"
+        }
+      ]
+    },
+    {
       "node": "ch2_closed",
       "conditions": [
         {
@@ -824,6 +958,107 @@
       "id": "ch2_closed",
       "speaker": "Captain Marcus Reed",
       "text": "Ironport is quiet this morning. I've read what you did up there. One thing bothers me more than any of it: someone in this building told the Kingsley Crew where you would be. Until we know who, trust me, trust Mitchell, and nobody else."
+    },
+    {
+      "id": "m11_lead_moretti",
+      "speaker": "Captain Marcus Reed",
+      "text": "The Morettis hold Ironport now, and I notice nobody can tell me how they knew which gate to watch. That's for another day. With the Volkovs pushed off the water, the Kingsley Crew has lost its supplier and somebody over there is panicking. Three shootings in East Borough in a week, all on Kingsley blocks, and Marcus Kingsley doesn't shoot up his own blocks. Somebody under him is off the leash. Walk the scenes, north-east along the street past the Moretti office. I want the name of whoever is giving the orders, and I want somebody inside that crew who talks to us.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m11_started"
+        },
+        {
+          "type": "org_trust",
+          "org": "kingsley",
+          "amount": -5
+        }
+      ]
+    },
+    {
+      "id": "m11_lead_volkov",
+      "speaker": "Captain Marcus Reed",
+      "text": "The Volkovs hold Ironport now, and I notice nobody can tell me how they knew which gate to watch. That's for another day. They've cut the Kingsley Crew's price in half to buy the street, and the crew is fighting over who gets the difference. Three shootings in East Borough in a week, all on Kingsley blocks, and Marcus Kingsley doesn't shoot up his own blocks. Somebody under him is off the leash. Walk the scenes, north-east along the street past the Moretti office. I want the name of whoever is giving the orders, and I want somebody inside that crew who talks to us.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m11_started"
+        },
+        {
+          "type": "org_trust",
+          "org": "kingsley",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "id": "m11_lead_contested",
+      "speaker": "Captain Marcus Reed",
+      "text": "Ironport is still burning, in the sense that matters, and every crew in the city thinks the rules are off. You let that happen. I'm not saying you were wrong. I'm saying this is what it costs. Three shootings in East Borough in a week, all on Kingsley blocks, and Marcus Kingsley doesn't shoot up his own blocks. Somebody under him is off the leash. Walk the scenes, north-east along the street past the Moretti office. I want the name of whoever is giving the orders, and I want somebody inside that crew who talks to us.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m11_started"
+        },
+        {
+          "type": "reputation",
+          "stat": "PublicReputation",
+          "amount": -2
+        }
+      ]
+    },
+    {
+      "id": "m11_lead",
+      "speaker": "Captain Marcus Reed",
+      "text": "The port settled one argument and started another. Thirty arrests on Pier 4 left a hole, and the Kingsley Crew is fighting over who fills it. Three shootings in East Borough in a week, all on Kingsley blocks, and Marcus Kingsley doesn't shoot up his own blocks. Somebody under him is off the leash. Walk the scenes, north-east along the street past the Moretti office. I want the name of whoever is giving the orders, and I want somebody inside that crew who talks to us.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m11_started"
+        }
+      ]
+    },
+    {
+      "id": "m13_lead",
+      "speaker": "Captain Marcus Reed",
+      "text": "Close the door. Internal Affairs took my interrogation room this morning. An Inspector Calloway. She asked for you by name and she wouldn't tell me why, which she is entitled to do. I can't be in there with you. Whatever you say to her, I'd rather it was something you can say twice.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m13_started"
+        }
+      ]
+    },
+    {
+      "id": "m15_alibi",
+      "speaker": "Captain Marcus Reed",
+      "text": "You're asking your captain where he was. Good. You should. I was off both nights, at my daughter's, forty miles away, and there's a toll receipt in my wallet for each direction. I'll hand them to Calloway myself. Now go and ask the others the same question, in the same voice.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m15_spoke_reed"
+        }
+      ]
+    },
+    {
+      "id": "ch3_closed",
+      "speaker": "Captain Marcus Reed",
+      "text": "Whatever this task force was a month ago, it's something else now. One of our own was selling us. Take a day. Then come back, because the book from Varela's office has a column nobody can put a name to, and I don't think the people in it are finished with us. (Chapter 4 is not built yet.)"
+    },
+    {
+      "id": "ch3_closed_wrong",
+      "speaker": "Captain Marcus Reed",
+      "text": "An officer of mine spent eleven days suspended for something they didn't do, and whoever did do it is still reading our mail. I'm not going to tell you how to feel about that. The Varela book has a column nobody can put a name to. Start there. (Chapter 4 is not built yet.)"
+    },
+    {
+      "id": "ch3_working",
+      "speaker": "Captain Marcus Reed",
+      "text": "You know where I am. Bring me something I can sign."
+    },
+    {
+      "id": "ch3_closed_cold",
+      "speaker": "Captain Marcus Reed",
+      "text": "Your assignments will be on the board, Detective. (Chapter 4 is not built yet.)"
     }
   ]
 }

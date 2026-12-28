@@ -1,0 +1,51 @@
+{
+  "id": "det_brooks",
+  "start": "hello",
+  "starts": [
+    {
+      "node": "cold",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_resolved"
+        }
+      ]
+    },
+    {
+      "node": "m15",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_started"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m15_spoke_brooks"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Detective Aaron Brooks",
+      "text": "Brooks. Eleven years on this floor. Free advice: the coffee on two is better, the Lieutenant never locks his desk, and nothing you write on the board stays in this room. Welcome to the task force."
+    },
+    {
+      "id": "m15",
+      "speaker": "Detective Aaron Brooks",
+      "text": "That night? Here. Late paperwork, ask anyone. Well. Ask Mitchell, she was in and out. I didn't touch any protection request, I don't have the clearance. You'd need a supervisor's card for that. ...Why, is somebody saying I did?",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m15_spoke_brooks"
+        }
+      ]
+    },
+    {
+      "id": "cold",
+      "speaker": "Detective Aaron Brooks",
+      "text": "Whatever you need, put it in writing."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "task_force_leak",
+  "title": "The Leak",
+  "summary": "Someone on the task force is passing information out. Reed, Hale, Brooks and Mitchell had access each time.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m15_started"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_wp_request_log",
+      "name": "Protection request access log",
+      "description": "Pike's request was opened at 02:14 from the supervisor terminal, forty minutes before a Kingsley car reached his sister's street."
+    },
+    {
+      "id": "ev_duty_roster",
+      "name": "Duty roster",
+      "description": "Captain Reed was off shift on the night of Ironport and the night Pike's request was opened. Hale, Brooks and Mitchell were all signed in."
+    }
+  ]
+}

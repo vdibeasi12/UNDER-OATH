@@ -3,6 +3,81 @@
   "start": "hello",
   "starts": [
     {
+      "node": "estranged",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "mitchell_estranged"
+        }
+      ]
+    },
+    {
+      "node": "m15_alibi_warm",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_started"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m15_spoke_mitchell"
+        },
+        {
+          "type": "reputation_min",
+          "stat": "PartnerLoyalty",
+          "amount": 50
+        }
+      ]
+    },
+    {
+      "node": "m15_alibi",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_started"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m15_spoke_mitchell"
+        }
+      ]
+    },
+    {
+      "node": "m14_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M13"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m14_started"
+        }
+      ]
+    },
+    {
+      "node": "m12_lead",
+      "conditions": [
+        {
+          "type": "mission_complete",
+          "mission": "M11"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m12_started"
+        }
+      ]
+    },
+    {
+      "node": "ch3_working",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m11_started"
+        }
+      ]
+    },
+    {
       "node": "m09_lead",
       "conditions": [
         {
@@ -174,6 +249,60 @@
           "id": "m09_started"
         }
       ]
+    },
+    {
+      "id": "m12_lead",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "Your man from the pool hall rang my desk. Pike. He says he knows where Deacon keeps the money records, and he says there's a price, and he wouldn't say it on the phone. He's at the pool hall now. Go and hear it. And think before you promise him anything you'd need a signature for.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m12_started"
+        }
+      ]
+    },
+    {
+      "id": "m14_lead",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "I've been through the count room book. Every crew in it pays a monthly fee to the same place: Varela Capital Partners. Glass front, far end of East Borough, past the pool hall. On paper it's the cleanest firm in the city. Elena Varela will be polite and give you nothing. Watch the staff instead.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m14_started"
+        }
+      ]
+    },
+    {
+      "id": "m15_alibi_warm",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "You're asking me. Good, I'd have thought less of you. I was here till one, then on Delmar. And listen: when I came back for my keys around two, the Lieutenant's desk drawer was open and the supervisor terminal was warm. I didn't see who. Find that terminal log before somebody tidies it.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m15_spoke_mitchell"
+        }
+      ]
+    },
+    {
+      "id": "m15_alibi",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "I was here till one and then on Delmar. That's my answer, and it's the only one you get. If you want more than that from a partner, you should have been one.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m15_spoke_mitchell"
+        }
+      ]
+    },
+    {
+      "id": "ch3_working",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "East Borough isn't Ironport. Up there people watched us from behind containers. Down here they watch from their own front windows. Be decent to them."
+    },
+    {
+      "id": "estranged",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "Put it in a memo, Detective."
     }
   ]
 }

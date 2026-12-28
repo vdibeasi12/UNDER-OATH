@@ -1,0 +1,23 @@
+{
+  "id": "varela_account",
+  "title": "The Varela Account",
+  "summary": "One firm handles money for every criminal family in Blackridge and files perfect statements.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m14_started"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_varela_statements",
+      "name": "Varela Capital statements",
+      "description": "Forty-one client businesses. Every figure balances to the cent, every month, for six years. Real businesses do not do that."
+    },
+    {
+      "id": "ev_varela_second_book",
+      "name": "The second book",
+      "description": "Handwritten, kept behind the filing cabinet. Initials, amounts, dates. And one column with no heading, receiving the largest payment every month."
+    }
+  ]
+}

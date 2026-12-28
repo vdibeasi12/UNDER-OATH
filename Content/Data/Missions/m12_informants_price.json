@@ -1,0 +1,137 @@
+{
+  "id": "M12",
+  "title": "The Informant's Price",
+  "chapter": 3,
+  "order": 2,
+  "briefing": "Jonah Pike knows where the Kingsley Crew keeps its financial records. He wants his family out of East Borough first.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M11"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Detective Mitchell",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m12_started"
+        }
+      ]
+    },
+    {
+      "id": "meet",
+      "text": "Meet Jonah Pike at the pool hall",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m12_decided"
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "text": "Recover the book from the count room at the back of the pool hall",
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_count_room_book"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Heard him out",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m12_decided"
+        }
+      ]
+    },
+    {
+      "label": "Pike's family got out without being found",
+      "points": 40,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m12_family_safe"
+        }
+      ]
+    },
+    {
+      "label": "Recovered the count room book",
+      "points": 40,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_count_room_book"
+        }
+      ]
+    },
+    {
+      "label": "Moved a witness's family without authorization",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M12_Favor",
+          "choice": "Personal"
+        }
+      ]
+    },
+    {
+      "label": "Left an informant's family exposed",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M12_Favor",
+          "choice": "Refused"
+        }
+      ]
+    },
+    {
+      "label": "A protection request you filed was leaked",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m12_request_leaked"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m12_started"
+    },
+    {
+      "type": "decision",
+      "mission": "M12",
+      "decision": "M12_Favor",
+      "choice": "ReedOnly"
+    },
+    {
+      "type": "discovery",
+      "id": "m12_decided"
+    },
+    {
+      "type": "discovery",
+      "id": "m12_family_safe"
+    },
+    {
+      "type": "discovery",
+      "id": "m12_location"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_count_room_book"
+    }
+  ]
+}

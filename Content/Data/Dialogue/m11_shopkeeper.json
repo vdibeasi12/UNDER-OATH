@@ -1,0 +1,267 @@
+{
+  "id": "m11_shopkeeper",
+  "start": "first",
+  "starts": [
+    {
+      "node": "after",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m11_identified"
+        }
+      ]
+    },
+    {
+      "node": "first_cold",
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M03_Witness",
+          "choice": "LeftAlone"
+        }
+      ]
+    },
+    {
+      "node": "first_cold",
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M03_Witness",
+          "choice": "UsedAndLeft"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first_cold",
+      "speaker": "Grace Tully",
+      "text": "I know you. You're the one who took a statement from that old man on Carver Street and left him to it. People talk, Detective. Three shootings this week, and you want a name from me? Why would I still be here on Friday?",
+      "choices": [
+        {
+          "text": "Walt Kessler, on Carver Street. He talked to me and he is still alive, because I said he would be. Ask him.",
+          "next": "named_kessler",
+          "conditions": [
+            {
+              "type": "decision",
+              "decision": "M03_Witness",
+              "choice": "Protect"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m11_identified"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "text": "Because I'm not asking you to sign anything. A name, and it never came from you.",
+          "next": "named",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "WitnessConfidence",
+              "amount": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m11_identified"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "Show her the still from the street camera. 'I already know. I need you to tell me I'm right.'",
+          "next": "named_camera",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_kingsley_camera"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m11_identified"
+            }
+          ]
+        },
+        {
+          "text": "You can talk to me here or you can talk to me downtown with the whole street watching you get in the car.",
+          "next": "named_forced",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m11_identified"
+            },
+            {
+              "type": "discovery",
+              "id": "m11_pressured_witness"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -8
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -3
+            }
+          ]
+        },
+        {
+          "text": "I understand. I'll come back.",
+          "next": "leave"
+        }
+      ]
+    },
+    {
+      "id": "named_kessler",
+      "speaker": "Grace Tully",
+      "text": "Walt? My sister does his shopping. He says a detective sat outside his door two nights running. ...Deacon. Darnell Vance. Used to be King's dog. Since the port, nobody holds the leash."
+    },
+    {
+      "id": "first",
+      "speaker": "Grace Tully",
+      "text": "Three times this week. My window, the laundry, the barber's. You people come, you pick up your little brass shells, you go. Why would I tell you a name and still be here on Friday?",
+      "choices": [
+        {
+          "text": "Walt Kessler, on Carver Street. He talked to me and he is still alive, because I said he would be. Ask him.",
+          "next": "named_kessler",
+          "conditions": [
+            {
+              "type": "decision",
+              "decision": "M03_Witness",
+              "choice": "Protect"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m11_identified"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "text": "Because I'm not asking you to sign anything. A name, and it never came from you.",
+          "next": "named",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "WitnessConfidence",
+              "amount": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m11_identified"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "Show her the still from the street camera. 'I already know. I need you to tell me I'm right.'",
+          "next": "named_camera",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_kingsley_camera"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m11_identified"
+            }
+          ]
+        },
+        {
+          "text": "You can talk to me here or you can talk to me downtown with the whole street watching you get in the car.",
+          "next": "named_forced",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m11_identified"
+            },
+            {
+              "type": "discovery",
+              "id": "m11_pressured_witness"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -8
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -3
+            }
+          ]
+        },
+        {
+          "text": "I understand. I'll come back.",
+          "next": "leave"
+        }
+      ]
+    },
+    {
+      "id": "named",
+      "speaker": "Grace Tully",
+      "text": "...Deacon. Darnell Vance. He isn't King, he's the one King used to keep on a leash. Since the port there's no leash. King would never shoot up his own block. Deacon would, to show King he can."
+    },
+    {
+      "id": "named_camera",
+      "speaker": "Grace Tully",
+      "text": "That's him. Deacon. Darnell Vance. King's dog, until the port. Now he bites who he likes. You didn't hear it here."
+    },
+    {
+      "id": "named_forced",
+      "speaker": "Grace Tully",
+      "text": "Deacon. Darnell Vance. There. Now everybody on this street saw me talking to you for five minutes. I hope it was worth my window."
+    },
+    {
+      "id": "leave",
+      "speaker": "Grace Tully",
+      "text": "They all say that."
+    },
+    {
+      "id": "after",
+      "speaker": "Grace Tully",
+      "text": "I said what I said. Go and do something with it."
+    }
+  ]
+}

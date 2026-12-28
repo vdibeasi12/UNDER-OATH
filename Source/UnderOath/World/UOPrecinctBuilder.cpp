@@ -506,6 +506,108 @@ namespace
 				EUOPlaceholderShape::Box, FVector(20.0, 30.0, 40.0));
 		}
 
+		void BuildChapterThree()
+		{
+			const auto Found = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::Discovery, Id); };
+			const auto NotFound = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::NoDiscovery, Id); };
+			const auto Done = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::MissionComplete, Id); };
+			const auto NotDone = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::MissionNotComplete, Id); };
+			const auto Chose = [](const TCHAR* Decision, const TCHAR* Choice) { return FUOStateCondition::Make(EUOConditionType::Decision, Decision, Choice); };
+
+			const FLinearColor ColPoolHall(0.28f, 0.12f, 0.14f);
+			const FLinearColor ColFelt(0.05f, 0.3f, 0.16f);
+			const FLinearColor ColGlass(0.35f, 0.5f, 0.58f);
+			const FLinearColor ColSuitDark(0.08f, 0.08f, 0.1f);
+			const FLinearColor ColShop(0.5f, 0.42f, 0.2f);
+
+			// ---- The task force floor gains three people in Chapter 3.
+			StoryCharacter(FVector(1250.0, -320.0, 0.0), ColPolice, TEXT("Talk to Lieutenant Hale"), TEXT("lt_hale"),
+				{ Done(TEXT("M10")), NotFound(TEXT("hale_gone")) });
+			StoryCharacter(FVector(2560.0, 200.0, 0.0), ColCivilian, TEXT("Talk to Detective Brooks"), TEXT("det_brooks"),
+				{ Done(TEXT("M10")), NotFound(TEXT("brooks_gone")) });
+			StoryCharacter(FVector(2660.0, 1000.0, 0.0), ColSuitDark, TEXT("Talk to Inspector Calloway"), TEXT("ia_calloway"),
+				{ Found(TEXT("m13_started")) });
+
+			// ---- Mission 13: the evidence room sign-out sheet, on the back shelf.
+			EvidenceWhen(FVector(1750.0, 1290.0, 110.0), FVector(26.0, 6.0, 34.0), TEXT("ev_signout_sheet"),
+				{ Chose(TEXT("M13_IA"), TEXT("Assist")), NotDone(TEXT("M13")) }, TEXT("m13_resolved"));
+			StoryCharacter(FVector(1250.0, 1290.0, 110.0), ColAccent, TEXT("Look at the sign-out sheet"), TEXT("m13_locker"),
+				{ Chose(TEXT("M13_IA"), TEXT("Deny")), NotFound(TEXT("m13_resolved")) },
+				EUOPlaceholderShape::Box, FVector(26.0, 6.0, 34.0));
+
+			// ---- Mission 15: the note, and the paper trail around the precinct.
+			StoryCharacter(FVector(1700.0, -170.0, 78.0), ColAccent, TEXT("Read the note on your desk"), TEXT("m15_note"),
+				{ Done(TEXT("M14")), NotFound(TEXT("m15_started")) },
+				EUOPlaceholderShape::Box, FVector(22.0, 16.0, 3.0));
+			const TArray<FUOStateCondition> LeakIsHale = { Found(TEXT("m15_culprit_hale")), NotDone(TEXT("M15")) };
+			const TArray<FUOStateCondition> LeakIsBrooks = { Found(TEXT("m15_culprit_brooks")), NotDone(TEXT("M15")) };
+			EvidenceWhen(FVector(2500.0, -1000.0, 74.0), FVector(30.0, 22.0, 3.0), TEXT("ev_duty_roster"),
+				{ Found(TEXT("m15_started")), NotDone(TEXT("M15")) });
+			EvidenceWhen(FVector(1500.0, 1000.0, 100.0), FVector(30.0, 22.0, 3.0), TEXT("ev_terminal_log_hale"), LeakIsHale, TEXT("m15_has_log"));
+			EvidenceWhen(FVector(1500.0, 1000.0, 100.0), FVector(30.0, 22.0, 3.0), TEXT("ev_terminal_log_brooks"), LeakIsBrooks, TEXT("m15_has_log"));
+			EvidenceWhen(FVector(2400.0, 220.0, 75.0), FVector(20.0, 10.0, 3.0), TEXT("ev_bank_slip_hale"), LeakIsHale, TEXT("m15_has_slip"));
+			EvidenceWhen(FVector(2400.0, 220.0, 75.0), FVector(20.0, 10.0, 3.0), TEXT("ev_bank_slip_brooks"), LeakIsBrooks, TEXT("m15_has_slip"));
+
+			// ---- East Borough: north-east along the street, past the Moretti office.
+			// Pavement between the street and the buildings.
+			Box(FVector(-350.0, 4900.0, 1.5), FVector(900.0, 2400.0, 3.0), ColSidewalk);
+
+			// Grace Tully's corner shop: a kiosk on the pavement.
+			Prop(FVector(-350.0, 3850.0, 0.0), FVector(360.0, 300.0, 260.0), ColShop);
+			Box(FVector(-350.0, 3850.0, 280.0), FVector(420.0, 360.0, 40.0), ColRoof);
+
+			// Pool hall. Footprint X 100..1100, Y 3900..4900. Door on the street side.
+			Box(FVector(600.0, 4400.0, 2.5), FVector(1000.0, 1000.0, 3.0), ColFloor);
+			Wall(100.0f, 3900.0f, 100.0f, 4300.0f, ColPoolHall);
+			Wall(100.0f, 4500.0f, 100.0f, 4900.0f, ColPoolHall);
+			Wall(1100.0f, 3900.0f, 1100.0f, 4900.0f, ColPoolHall);
+			Wall(100.0f, 3900.0f, 1100.0f, 3900.0f, ColPoolHall);
+			Wall(100.0f, 4900.0f, 1100.0f, 4900.0f, ColPoolHall);
+			// Count room at the back, behind the far table. Doorway at the south end.
+			Wall(820.0f, 4150.0f, 820.0f, 4900.0f, ColPoolHall);
+			Prop(FVector(450.0, 4150.0, 0.0), FVector(260.0, 140.0, 80.0), ColFelt);
+			Prop(FVector(450.0, 4650.0, 0.0), FVector(260.0, 140.0, 80.0), ColFelt);
+			Prop(FVector(1000.0, 4780.0, 0.0), FVector(90.0, 90.0, 110.0), ColMetal);
+
+			// Varela Capital Partners. Footprint X 100..1300, Y 5100..5900. Glass front, door on the street side.
+			Box(FVector(700.0, 5500.0, 2.5), FVector(1200.0, 800.0, 3.0), ColFloor);
+			Wall(100.0f, 5100.0f, 100.0f, 5400.0f, ColGlass);
+			Wall(100.0f, 5600.0f, 100.0f, 5900.0f, ColGlass);
+			Wall(1300.0f, 5100.0f, 1300.0f, 5900.0f, ColInnerWall);
+			Wall(100.0f, 5100.0f, 1300.0f, 5100.0f, ColInnerWall);
+			Wall(100.0f, 5900.0f, 1300.0f, 5900.0f, ColInnerWall);
+			Prop(FVector(900.0, 5300.0, 0.0), FVector(100.0, 220.0, 78.0), ColFurniture);
+			Prop(FVector(500.0, 5750.0, 0.0), FVector(160.0, 90.0, 75.0), ColFurniture);
+			Prop(FVector(1220.0, 5700.0, 0.0), FVector(70.0, 200.0, 200.0), ColMetal);
+
+			// Street camera pole between the two buildings.
+			Prop(FVector(-150.0, 5000.0, 0.0), FVector(16.0, 16.0, 420.0), ColMetal);
+
+			// ---- Mission 11: three scenes, a witness, and the man who keeps the count.
+			const TArray<FUOStateCondition> DuringM11 = { Found(TEXT("m11_started")), NotDone(TEXT("M11")) };
+			EvidenceWhen(FVector(-350.0, 4060.0, 0.0), FVector(14.0, 14.0, 5.0), TEXT("ev_kingsley_casings"), DuringM11);
+			EvidenceWhen(FVector(60.0, 4700.0, 120.0), FVector(8.0, 60.0, 60.0), TEXT("ev_kingsley_tag"), DuringM11);
+			EvidenceWhen(FVector(-150.0, 4960.0, 0.0), FVector(24.0, 24.0, 30.0), TEXT("ev_kingsley_camera"), DuringM11);
+			StoryCharacter(FVector(-620.0, 3850.0, 0.0), ColCivilian, TEXT("Talk to Grace Tully"), TEXT("m11_shopkeeper"), DuringM11);
+			StoryCharacter(FVector(450.0, 4400.0, 0.0), ColWarehouse, TEXT("Talk to the man keeping count"), TEXT("m11_pike"),
+				{ Found(TEXT("m11_identified")), NotDone(TEXT("M11")) });
+
+			// ---- Mission 12: Pike again, and the book under the safe.
+			StoryCharacter(FVector(450.0, 4400.0, 0.0), ColWarehouse, TEXT("Talk to Jonah Pike"), TEXT("m12_pike"),
+				{ Found(TEXT("m12_started")), NotDone(TEXT("M12")) });
+			EvidenceWhen(FVector(1000.0, 4680.0, 0.0), FVector(30.0, 22.0, 6.0), TEXT("ev_count_room_book"),
+				{ Found(TEXT("m12_location")), NotDone(TEXT("M12")) });
+
+			// ---- Mission 14: Varela Capital.
+			const TArray<FUOStateCondition> DuringM14 = { Found(TEXT("m14_started")), NotDone(TEXT("M14")) };
+			StoryCharacter(FVector(1030.0, 5300.0, 0.0), ColSuitDark, TEXT("Talk to Elena Varela"), TEXT("m14_varela"), DuringM14);
+			StoryCharacter(FVector(500.0, 5620.0, 0.0), ColCivilian, TEXT("Talk to Peter Nolan"), TEXT("m14_employee"), DuringM14);
+			EvidenceWhen(FVector(900.0, 5300.0, 78.0), FVector(34.0, 26.0, 5.0), TEXT("ev_varela_statements"),
+				{ Found(TEXT("m14_exec")), NotDone(TEXT("M14")) });
+			EvidenceWhen(FVector(1150.0, 5830.0, 0.0), FVector(30.0, 22.0, 6.0), TEXT("ev_varela_second_book"),
+				{ Found(TEXT("m14_hint")), NotDone(TEXT("M14")) });
+		}
+
 		void BuildPrecinct()
 		{
 			// Floor slab.
@@ -639,6 +741,7 @@ FUOBuildResult FUOPrecinctBuilder::Build(UWorld* World)
 	Builder.BuildPrecinct();
 	Builder.BuildChapterOneLocations();
 	Builder.BuildIronport();
+	Builder.BuildChapterThree();
 
 	// Player starts on the plaza facing the entrance (+X).
 	Result.PlayerStart = World->SpawnActor<APlayerStart>(

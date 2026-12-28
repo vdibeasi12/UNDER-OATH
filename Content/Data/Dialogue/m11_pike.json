@@ -1,0 +1,151 @@
+{
+  "id": "m11_pike",
+  "start": "first",
+  "starts": [
+    {
+      "node": "after",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m11_insider"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "speaker": "Jonah Pike",
+      "text": "You're a cop. Don't bother, it's the shoes. I keep the count for this room, that's all I do. I don't carry and I don't know where anybody was on Tuesday.",
+      "choices": [
+        {
+          "text": "Deacon is going to get this whole room buried, and you can count. You already know how it ends. I can get you out before it does.",
+          "next": "protect",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M11",
+              "decision": "M11_Insider",
+              "choice": "Protect"
+            },
+            {
+              "type": "discovery",
+              "id": "m11_insider"
+            },
+            {
+              "type": "discovery",
+              "id": "m11_insider_willing"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 3
+            },
+            {
+              "type": "org_trust",
+              "org": "kingsley",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "The street camera has you carrying the bag out of the laundry ten minutes before it was shot up. Work for me, or that's accessory.",
+          "next": "leverage",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_kingsley_camera"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M11",
+              "decision": "M11_Insider",
+              "choice": "Leverage"
+            },
+            {
+              "type": "discovery",
+              "id": "m11_insider"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -6
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -3
+            }
+          ]
+        },
+        {
+          "text": "Put an envelope on the table. 'Every week you tell me something true, there's another.'",
+          "next": "paid",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M11",
+              "decision": "M11_Insider",
+              "choice": "Paid"
+            },
+            {
+              "type": "discovery",
+              "id": "m11_insider"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 4
+            },
+            {
+              "type": "org_trust",
+              "org": "kingsley",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "text": "Leave him be for now.",
+          "next": "leave"
+        }
+      ]
+    },
+    {
+      "id": "protect",
+      "speaker": "Jonah Pike",
+      "text": "Out. You say that like it's a door. ...I've got a sister on Delmar and she's got a boy. If I talk to you, it's for them. Not here. I'll call your partner's desk, not yours."
+    },
+    {
+      "id": "leverage",
+      "speaker": "Jonah Pike",
+      "text": "That bag was towels. ...Fine. Fine. You own me. But a man you own tells you what keeps him breathing and nothing more."
+    },
+    {
+      "id": "paid",
+      "speaker": "Jonah Pike",
+      "text": "Huh. Police money spends the same. All right, Detective. You've bought a subscription."
+    },
+    {
+      "id": "leave",
+      "speaker": "Jonah Pike",
+      "text": "Rack's free if you want a game."
+    },
+    {
+      "id": "after",
+      "speaker": "Jonah Pike",
+      "text": "Not here. I told you."
+    }
+  ]
+}

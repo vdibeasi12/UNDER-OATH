@@ -1,0 +1,201 @@
+{
+  "id": "M14",
+  "title": "The Varela Account",
+  "chapter": 3,
+  "order": 4,
+  "briefing": "The count room book names one firm that every family pays: Varela Capital Partners, at the far end of East Borough.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M13"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Detective Mitchell",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m14_started"
+        }
+      ]
+    },
+    {
+      "id": "exec",
+      "text": "Interview Elena Varela at Varela Capital",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m14_exec"
+        }
+      ]
+    },
+    {
+      "id": "records",
+      "text": "Examine the statements on her desk",
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_varela_statements"
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "text": "Find what the office is hiding",
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_varela_second_book"
+        }
+      ]
+    },
+    {
+      "id": "employee",
+      "text": "Get Peter Nolan to explain it",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m14_employee"
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "text": "Decide what happens to the network",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m14_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Interviewed the executive",
+      "points": 15,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m14_exec"
+        }
+      ]
+    },
+    {
+      "label": "Examined the official statements",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_varela_statements"
+        }
+      ]
+    },
+    {
+      "label": "Found the second book",
+      "points": 25,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_varela_second_book"
+        }
+      ]
+    },
+    {
+      "label": "The employee cooperated willingly",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m14_employee_willing"
+        }
+      ]
+    },
+    {
+      "label": "Made the decision",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m14_resolved"
+        }
+      ]
+    },
+    {
+      "label": "Took control of a criminal financial network",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M14_Network",
+          "choice": "TakeControl"
+        }
+      ]
+    },
+    {
+      "label": "Withheld evidence of financial crime from prosecutors",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M14_Network",
+          "choice": "Hold"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m14_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m14_exec"
+    },
+    {
+      "type": "discovery",
+      "id": "varela_identified"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_varela_statements"
+    },
+    {
+      "type": "discovery",
+      "id": "m14_hint"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_varela_second_book"
+    },
+    {
+      "type": "discovery",
+      "id": "m14_employee"
+    },
+    {
+      "type": "discovery",
+      "id": "m14_employee_willing"
+    },
+    {
+      "type": "discovery",
+      "id": "m14_crown_column"
+    },
+    {
+      "type": "decision",
+      "mission": "M14",
+      "decision": "M14_Network",
+      "choice": "Expose"
+    },
+    {
+      "type": "discovery",
+      "id": "varela_exposed"
+    },
+    {
+      "type": "discovery",
+      "id": "m14_resolved"
+    }
+  ]
+}
