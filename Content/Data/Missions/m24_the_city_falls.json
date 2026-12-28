@@ -1,0 +1,135 @@
+{
+  "id": "M24",
+  "title": "The City Falls",
+  "chapter": 5,
+  "order": 4,
+  "briefing": "Three operations in one night. You can be in one place. Who covers the others depends on who is still with you.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M23"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m24_started"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "text": "Plan the night on the briefing room table",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m24_planned"
+        }
+      ]
+    },
+    {
+      "id": "do",
+      "text": "Go where you said you would. (Precinct front doors, Lucky's Diner, or Ironport Road.)",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m24_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Made a plan",
+      "points": 10,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m24_planned"
+        }
+      ]
+    },
+    {
+      "label": "The precinct and the records held",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m24_precinct_held"
+        }
+      ]
+    },
+    {
+      "label": "The witnesses lived",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m24_witnesses_safe"
+        }
+      ]
+    },
+    {
+      "label": "Adrian Cross did not leave the city",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m24_cross_caught"
+        }
+      ]
+    },
+    {
+      "label": "Used criminal organizations as police auxiliaries",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m24_used_family"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m24_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m24_self_cross"
+    },
+    {
+      "type": "discovery",
+      "id": "m24_precinct_held"
+    },
+    {
+      "type": "discovery",
+      "id": "m24_used_reed"
+    },
+    {
+      "type": "discovery",
+      "id": "m24_witnesses_safe"
+    },
+    {
+      "type": "discovery",
+      "id": "m24_used_feds"
+    },
+    {
+      "type": "discovery",
+      "id": "m24_planned"
+    },
+    {
+      "type": "discovery",
+      "id": "m24_cross_caught"
+    },
+    {
+      "type": "discovery",
+      "id": "m24_resolved"
+    }
+  ]
+}

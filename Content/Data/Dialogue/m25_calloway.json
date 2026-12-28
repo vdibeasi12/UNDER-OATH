@@ -1,0 +1,602 @@
+{
+  "id": "m25_calloway",
+  "start": "open",
+  "starts": [
+    {
+      "node": "after",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m25_resolved"
+        }
+      ]
+    },
+    {
+      "node": "open_warned",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "calloway_warned"
+        }
+      ]
+    },
+    {
+      "node": "open_lost",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m24_precinct_lost"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "open",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Detective. Sit, or don't. I took this office because it was empty and someone has to keep the lights on. Six years. Fewer murders every year than the year before. Five families who paid for the privilege of not fighting in the street. I didn't build a syndicate. I built a quiet city, and I used you to prune it. You swore an oath. So did I. Tell me which of us kept it.",
+      "choices": [
+        {
+          "text": "Ruth Calloway, you are under arrest. The originals are with the court.",
+          "next": "arrest",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_original_records"
+            },
+            {
+              "type": "no_discovery",
+              "id": "m23_betrayed"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "Arrest"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "I don't need to arrest you. This room has been on a federal wire since I walked in.",
+          "next": "wire",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m23_wire"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "Wire"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "I don't need to arrest you. Reed has had a wire on me since the Commissioner.",
+          "next": "wire",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m17_double_agent"
+            },
+            {
+              "type": "no_discovery",
+              "id": "m23_wire"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "Wire"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "I'm going to testify. To all of it. Including everything in your folder about me.",
+          "next": "testify",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "Testify"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Get out of that chair. It's mine now.",
+          "next": "takeover",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "TakeOver"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Get out of that chair. It's mine now.",
+          "next": "takeover",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "families_controlled"
+            },
+            {
+              "type": "reputation_max",
+              "stat": "CriminalInfluence",
+              "amount": 44
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "TakeOver"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Put your badge on her desk and walk out.",
+          "next": "walk",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "WalkAway"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open_warned",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Detective. You rang me. I've thought about that call a great deal. Nobody has spoken to me that way in six years, and I found that I minded. Fewer murders every year than the year before. Five families who paid not to fight in the street. I built a quiet city and I used you to prune it. You swore an oath. So did I. Tell me which of us kept it.",
+      "choices": [
+        {
+          "text": "Ruth Calloway, you are under arrest. The originals are with the court.",
+          "next": "arrest",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_original_records"
+            },
+            {
+              "type": "no_discovery",
+              "id": "m23_betrayed"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "Arrest"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "I don't need to arrest you. This room has been on a federal wire since I walked in.",
+          "next": "wire",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m23_wire"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "Wire"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "I don't need to arrest you. Reed has had a wire on me since the Commissioner.",
+          "next": "wire",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m17_double_agent"
+            },
+            {
+              "type": "no_discovery",
+              "id": "m23_wire"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "Wire"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "I'm going to testify. To all of it. Including everything in your folder about me.",
+          "next": "testify",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "Testify"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Get out of that chair. It's mine now.",
+          "next": "takeover",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "TakeOver"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Get out of that chair. It's mine now.",
+          "next": "takeover",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "families_controlled"
+            },
+            {
+              "type": "reputation_max",
+              "stat": "CriminalInfluence",
+              "amount": 44
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "TakeOver"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Put your badge on her desk and walk out.",
+          "next": "walk",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "WalkAway"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open_lost",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Detective. The box left your precinct at two this morning; I have it here, or I did, there was a fire. So this is a conversation and not an arrest. Six years. Fewer murders every year. Five families who paid not to fight in the street. I built a quiet city and I used you to prune it. You swore an oath. So did I. Tell me which of us kept it.",
+      "choices": [
+        {
+          "text": "Ruth Calloway, you are under arrest. The originals are with the court.",
+          "next": "arrest",
+          "conditions": [
+            {
+              "type": "evidence",
+              "id": "ev_original_records"
+            },
+            {
+              "type": "no_discovery",
+              "id": "m23_betrayed"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "Arrest"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "I don't need to arrest you. This room has been on a federal wire since I walked in.",
+          "next": "wire",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m23_wire"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "Wire"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "I don't need to arrest you. Reed has had a wire on me since the Commissioner.",
+          "next": "wire",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m17_double_agent"
+            },
+            {
+              "type": "no_discovery",
+              "id": "m23_wire"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "Wire"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "I'm going to testify. To all of it. Including everything in your folder about me.",
+          "next": "testify",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "Testify"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_stood"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Get out of that chair. It's mine now.",
+          "next": "takeover",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "TakeOver"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Get out of that chair. It's mine now.",
+          "next": "takeover",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "families_controlled"
+            },
+            {
+              "type": "reputation_max",
+              "stat": "CriminalInfluence",
+              "amount": 44
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "TakeOver"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Put your badge on her desk and walk out.",
+          "next": "walk",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M25",
+              "decision": "M25_Final",
+              "choice": "WalkAway"
+            },
+            {
+              "type": "discovery",
+              "id": "m25_resolved"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrest",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "...You'll want to read me my rights slowly. I wrote the departmental guidance on it. (She stands, takes off her watch, and puts it on the desk.)"
+    },
+    {
+      "id": "wire",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "...A wire. (For the first time since you met her she looks at you as though you were not in a folder.) Then I've said it all, haven't I. Clearly, and in order. I always was good at statements."
+    },
+    {
+      "id": "testify",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "All of it. Yours too. ...You understand what that costs you. Yes. I see that you do. How inconvenient. I never did find the page in your folder that explained you."
+    },
+    {
+      "id": "takeover",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "...Ah. There it is. I did wonder. (She gets up without hurry and offers you the chair with an open hand.) It's a good chair. You'll find the city is much heavier than it looks from the other side of the desk."
+    },
+    {
+      "id": "walk",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "That's all? ...Leave it on the blotter, then. Thank you, Detective. You've been more useful than you will ever be told."
+    },
+    {
+      "id": "after",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "There's nothing left to say in this room."
+    }
+  ]
+}

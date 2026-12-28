@@ -1,0 +1,44 @@
+{
+  "id": "new_king",
+  "order": 1,
+  "title": "The New King",
+  "outcome": "You take control of the criminal empire.",
+  "text": "The plaque on the door is changed within the month. Crime falls again that year, as it always did. People say the new Commissioner has a gift for knowing where trouble will start. Nobody says how. In the bottom drawer of the desk there is a folder with your name on it, and you add to it yourself now.",
+  "routes": [
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "TakeOver"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M23_Deal",
+          "choice": "Accepted"
+        },
+        {
+          "type": "discovery",
+          "id": "families_controlled"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M23_Deal",
+          "choice": "Accepted"
+        },
+        {
+          "type": "discovery",
+          "id": "crown_seat"
+        }
+      ]
+    }
+  ]
+}

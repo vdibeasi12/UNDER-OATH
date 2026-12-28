@@ -1,0 +1,1056 @@
+{
+  "id": "m24_plan",
+  "start": "plan",
+  "nodes": [
+    {
+      "id": "plan",
+      "speaker": "Briefing Table",
+      "text": "Three things are happening tonight and you can be in one place. Her people are coming for the precinct and the box. The witnesses are in the safe house at Lucky's Diner, and the address is no longer a secret. And Adrian Cross has a boat waiting at Ironport.",
+      "choices": [
+        {
+          "text": "I stay here. The records don't leave this building.",
+          "next": "precinct_a",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_self_precinct"
+            }
+          ]
+        },
+        {
+          "text": "I go to the safe house. The witnesses come first.",
+          "next": "witnesses_a",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_self_witnesses"
+            }
+          ]
+        },
+        {
+          "text": "I go to Ironport. Cross doesn't leave.",
+          "next": "cross_a",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_self_cross"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precinct_a",
+      "speaker": "Briefing Table",
+      "text": "Who guards the witnesses at the safe house in Lucky's Diner?",
+      "choices": [
+        {
+          "text": "Mitchell.",
+          "next": "precinct_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_mitchell"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_dead"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "PartnerLoyalty",
+              "amount": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_witnesses_safe"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_mitchell"
+            }
+          ]
+        },
+        {
+          "text": "Agent Brandt's people.",
+          "next": "precinct_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_feds"
+            },
+            {
+              "type": "decision",
+              "decision": "M23_Deal",
+              "choice": "Federal"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_witnesses_safe"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_feds"
+            }
+          ]
+        },
+        {
+          "text": "Captain Reed and every uniform who'll still follow him.",
+          "next": "precinct_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_reed"
+            },
+            {
+              "type": "no_discovery",
+              "id": "reed_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "DepartmentTrust",
+              "amount": 55
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_witnesses_safe"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_reed"
+            }
+          ]
+        },
+        {
+          "text": "The families. They answer to you.",
+          "next": "precinct_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "discovery",
+              "id": "families_controlled"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_witnesses_safe"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "The people who owe you favours on the street.",
+          "next": "precinct_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "no_discovery",
+              "id": "families_controlled"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_witnesses_safe"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "Nobody. There's nobody left to send.",
+          "next": "precinct_b",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_witnesses_lost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precinct_b",
+      "speaker": "Briefing Table",
+      "text": "Who stops Adrian Cross reaching the boat at Ironport?",
+      "choices": [
+        {
+          "text": "Mitchell.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_mitchell"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_dead"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "PartnerLoyalty",
+              "amount": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_cross_caught"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_mitchell"
+            }
+          ]
+        },
+        {
+          "text": "Agent Brandt's people.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_feds"
+            },
+            {
+              "type": "decision",
+              "decision": "M23_Deal",
+              "choice": "Federal"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_cross_caught"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_feds"
+            }
+          ]
+        },
+        {
+          "text": "Captain Reed and every uniform who'll still follow him.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_reed"
+            },
+            {
+              "type": "no_discovery",
+              "id": "reed_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "DepartmentTrust",
+              "amount": 55
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_cross_caught"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_reed"
+            }
+          ]
+        },
+        {
+          "text": "The families. They answer to you.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "discovery",
+              "id": "families_controlled"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_cross_caught"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "The people who owe you favours on the street.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "no_discovery",
+              "id": "families_controlled"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_cross_caught"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "Nobody. There's nobody left to send.",
+          "next": "go",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_cross_lost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "witnesses_a",
+      "speaker": "Briefing Table",
+      "text": "Who holds the precinct and the box of records?",
+      "choices": [
+        {
+          "text": "Mitchell.",
+          "next": "witnesses_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_mitchell"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_dead"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "PartnerLoyalty",
+              "amount": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_precinct_held"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_mitchell"
+            }
+          ]
+        },
+        {
+          "text": "Agent Brandt's people.",
+          "next": "witnesses_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_feds"
+            },
+            {
+              "type": "decision",
+              "decision": "M23_Deal",
+              "choice": "Federal"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_precinct_held"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_feds"
+            }
+          ]
+        },
+        {
+          "text": "Captain Reed and every uniform who'll still follow him.",
+          "next": "witnesses_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_reed"
+            },
+            {
+              "type": "no_discovery",
+              "id": "reed_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "DepartmentTrust",
+              "amount": 55
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_precinct_held"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_reed"
+            }
+          ]
+        },
+        {
+          "text": "The families. They answer to you.",
+          "next": "witnesses_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "discovery",
+              "id": "families_controlled"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_precinct_held"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "The people who owe you favours on the street.",
+          "next": "witnesses_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "no_discovery",
+              "id": "families_controlled"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_precinct_held"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "Nobody. There's nobody left to send.",
+          "next": "witnesses_b",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_precinct_lost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "witnesses_b",
+      "speaker": "Briefing Table",
+      "text": "Who stops Adrian Cross reaching the boat at Ironport?",
+      "choices": [
+        {
+          "text": "Mitchell.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_mitchell"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_dead"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "PartnerLoyalty",
+              "amount": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_cross_caught"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_mitchell"
+            }
+          ]
+        },
+        {
+          "text": "Agent Brandt's people.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_feds"
+            },
+            {
+              "type": "decision",
+              "decision": "M23_Deal",
+              "choice": "Federal"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_cross_caught"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_feds"
+            }
+          ]
+        },
+        {
+          "text": "Captain Reed and every uniform who'll still follow him.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_reed"
+            },
+            {
+              "type": "no_discovery",
+              "id": "reed_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "DepartmentTrust",
+              "amount": 55
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_cross_caught"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_reed"
+            }
+          ]
+        },
+        {
+          "text": "The families. They answer to you.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "discovery",
+              "id": "families_controlled"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_cross_caught"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "The people who owe you favours on the street.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "no_discovery",
+              "id": "families_controlled"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_cross_caught"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "Nobody. There's nobody left to send.",
+          "next": "go",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_cross_lost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross_a",
+      "speaker": "Briefing Table",
+      "text": "Who holds the precinct and the box of records?",
+      "choices": [
+        {
+          "text": "Mitchell.",
+          "next": "cross_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_mitchell"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_dead"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "PartnerLoyalty",
+              "amount": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_precinct_held"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_mitchell"
+            }
+          ]
+        },
+        {
+          "text": "Agent Brandt's people.",
+          "next": "cross_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_feds"
+            },
+            {
+              "type": "decision",
+              "decision": "M23_Deal",
+              "choice": "Federal"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_precinct_held"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_feds"
+            }
+          ]
+        },
+        {
+          "text": "Captain Reed and every uniform who'll still follow him.",
+          "next": "cross_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_reed"
+            },
+            {
+              "type": "no_discovery",
+              "id": "reed_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "DepartmentTrust",
+              "amount": 55
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_precinct_held"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_reed"
+            }
+          ]
+        },
+        {
+          "text": "The families. They answer to you.",
+          "next": "cross_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "discovery",
+              "id": "families_controlled"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_precinct_held"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "The people who owe you favours on the street.",
+          "next": "cross_b",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "no_discovery",
+              "id": "families_controlled"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_precinct_held"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "Nobody. There's nobody left to send.",
+          "next": "cross_b",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_precinct_lost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross_b",
+      "speaker": "Briefing Table",
+      "text": "Who guards the witnesses at the safe house in Lucky's Diner?",
+      "choices": [
+        {
+          "text": "Mitchell.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_mitchell"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_dead"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "PartnerLoyalty",
+              "amount": 45
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_witnesses_safe"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_mitchell"
+            }
+          ]
+        },
+        {
+          "text": "Agent Brandt's people.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_feds"
+            },
+            {
+              "type": "decision",
+              "decision": "M23_Deal",
+              "choice": "Federal"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_witnesses_safe"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_feds"
+            }
+          ]
+        },
+        {
+          "text": "Captain Reed and every uniform who'll still follow him.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_reed"
+            },
+            {
+              "type": "no_discovery",
+              "id": "reed_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "DepartmentTrust",
+              "amount": 55
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_witnesses_safe"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_reed"
+            }
+          ]
+        },
+        {
+          "text": "The families. They answer to you.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "discovery",
+              "id": "families_controlled"
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_witnesses_safe"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "The people who owe you favours on the street.",
+          "next": "go",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "no_discovery",
+              "id": "families_controlled"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_witnesses_safe"
+            },
+            {
+              "type": "discovery",
+              "id": "m24_used_family"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "Nobody. There's nobody left to send.",
+          "next": "go",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m24_witnesses_lost"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "speaker": "Briefing Table",
+      "text": "That's the night. Go.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m24_planned"
+        }
+      ]
+    }
+  ]
+}

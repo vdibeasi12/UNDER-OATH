@@ -1,0 +1,18 @@
+{
+  "id": "double_agent",
+  "order": 2,
+  "title": "The Double Agent",
+  "outcome": "The syndicate is destroyed from the inside.",
+  "text": "Forty minutes of tape, and then her own voice in a closed courtroom, clear and in order. Your name is not in the papers; it cannot be, there are other rooms you may still have to walk into. Reed keeps a photograph of the task force on his desk. You are the one at the edge, slightly out of focus.",
+  "routes": [
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Wire"
+        }
+      ]
+    }
+  ]
+}

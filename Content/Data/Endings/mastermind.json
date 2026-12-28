@@ -1,0 +1,56 @@
+{
+  "id": "mastermind",
+  "order": 4,
+  "title": "The Mastermind",
+  "outcome": "You discover you were working for her all along.",
+  "text": "The leak, the Commissioner, the families: every arrest you made removed someone who could name her, and left her holding what they had held. Without the originals there is no case. She is confirmed as Commissioner by a grateful council, and at the ceremony she thanks you by name, warmly, for your service to a quieter city.",
+  "routes": [
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Arrest"
+        },
+        {
+          "type": "discovery",
+          "id": "m24_precinct_lost"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "WalkAway"
+        },
+        {
+          "type": "discovery",
+          "id": "harlan_arrested"
+        },
+        {
+          "type": "discovery",
+          "id": "families_arrested"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "WalkAway"
+        },
+        {
+          "type": "discovery",
+          "id": "leak_arrested"
+        },
+        {
+          "type": "discovery",
+          "id": "families_arrested"
+        }
+      ]
+    }
+  ]
+}

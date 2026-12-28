@@ -1,0 +1,316 @@
+{
+  "id": "m22_locker",
+  "start": "locker",
+  "nodes": [
+    {
+      "id": "locker",
+      "speaker": "Sealed Locker",
+      "text": "Internal Affairs keeps one locker in the evidence room that nobody else may open. Six years of original records are in it: who was paid, who signed, which cases were buried. A duty officer sits at the door with the sign-out sheet in front of him.",
+      "choices": [
+        {
+          "text": "Hand him the release with Captain Reed's signature on it.",
+          "next": "clean",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "reed_estranged"
+            },
+            {
+              "type": "no_discovery",
+              "id": "m13_tampered"
+            },
+            {
+              "type": "reputation_max",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 30
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M22",
+              "decision": "M22_Method",
+              "choice": "Signed"
+            },
+            {
+              "type": "discovery",
+              "id": "m22_clean"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 6
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 5
+            },
+            {
+              "type": "evidence",
+              "id": "ev_original_records"
+            },
+            {
+              "type": "discovery",
+              "id": "m22_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Mitchell walks in with a question about parking. Use the ninety seconds.",
+          "next": "partner",
+          "conditions": [
+            {
+              "type": "no_discovery",
+              "id": "mitchell_dead"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_estranged"
+            },
+            {
+              "type": "reputation_min",
+              "stat": "PartnerLoyalty",
+              "amount": 55
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M22",
+              "decision": "M22_Method",
+              "choice": "Partner"
+            },
+            {
+              "type": "discovery",
+              "id": "m22_partner"
+            },
+            {
+              "type": "reputation",
+              "stat": "PartnerLoyalty",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 4
+            },
+            {
+              "type": "evidence",
+              "id": "ev_original_records"
+            },
+            {
+              "type": "discovery",
+              "id": "m22_resolved"
+            }
+          ]
+        },
+        {
+          "text": "A man from the Morettis services the building's locks. He owes you nothing. You'll owe him.",
+          "next": "favour",
+          "conditions": [
+            {
+              "type": "org_trust_min",
+              "org": "moretti",
+              "amount": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M22",
+              "decision": "M22_Method",
+              "choice": "Favour"
+            },
+            {
+              "type": "discovery",
+              "id": "m22_debt"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 6
+            },
+            {
+              "type": "evidence",
+              "id": "ev_original_records"
+            },
+            {
+              "type": "discovery",
+              "id": "m22_resolved"
+            }
+          ]
+        },
+        {
+          "text": "The people who answer to you now include a locksmith.",
+          "next": "favour",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "families_controlled"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M22",
+              "decision": "M22_Method",
+              "choice": "Favour"
+            },
+            {
+              "type": "discovery",
+              "id": "m22_debt"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 6
+            },
+            {
+              "type": "evidence",
+              "id": "ev_original_records"
+            },
+            {
+              "type": "discovery",
+              "id": "m22_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Fire extinguisher. Hinges. Don't stop to explain.",
+          "next": "forced",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M22",
+              "decision": "M22_Method",
+              "choice": "Forced"
+            },
+            {
+              "type": "discovery",
+              "id": "m22_forced"
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 15
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -10
+            },
+            {
+              "type": "evidence",
+              "id": "ev_original_records"
+            },
+            {
+              "type": "discovery",
+              "id": "m22_resolved"
+            }
+          ]
+        },
+        {
+          "text": "Step away from it.",
+          "next": "leave"
+        }
+      ]
+    },
+    {
+      "id": "clean",
+      "speaker": "Sealed Locker",
+      "text": "He reads the signature, checks it against the sheet, and unlocks it himself. 'About time somebody did,' he says, not looking at you.",
+      "next": "pages"
+    },
+    {
+      "id": "partner",
+      "speaker": "Sealed Locker",
+      "text": "Mitchell is very, very interested in the parking arrangements. You have the box under your coat before the duty officer has found the right form.",
+      "next": "pages"
+    },
+    {
+      "id": "favour",
+      "speaker": "Sealed Locker",
+      "text": "The lock is open in the time it takes to say thank you. The man doesn't want thanks. He wants to remember your face.",
+      "next": "pages"
+    },
+    {
+      "id": "forced",
+      "speaker": "Sealed Locker",
+      "text": "It takes four blows and every head in the building turns. You walk out with the box in both arms and nobody stops you, because nobody is sure they're allowed to.",
+      "next": "pages"
+    },
+    {
+      "id": "pages",
+      "speaker": "The Original Records",
+      "text": "One box. In among the rest are the pages that concern you: everything Calloway ever wrote down about what you did.",
+      "choices": [
+        {
+          "text": "Leave them in the box with everything else.",
+          "next": "kept",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m22_kept_own_pages"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "text": "Take your own pages out and burn them.",
+          "next": "burned",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m22_destroyed"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -12
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -10
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kept",
+      "speaker": "The Original Records",
+      "text": "The box is complete. Whatever it says about you, it says."
+    },
+    {
+      "id": "burned",
+      "speaker": "The Original Records",
+      "text": "A wastepaper bin, a lighter, an open window. The box is lighter by eleven pages, and so is your record."
+    },
+    {
+      "id": "leave",
+      "speaker": "Sealed Locker",
+      "text": "The duty officer watches you go."
+    }
+  ]
+}

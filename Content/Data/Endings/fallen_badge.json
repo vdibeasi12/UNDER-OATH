@@ -1,0 +1,129 @@
+{
+  "id": "fallen_badge",
+  "order": 3,
+  "title": "The Fallen Badge",
+  "outcome": "The syndicate is defeated. You are convicted of corruption.",
+  "text": "The case holds. So does the folder. Her lawyers read your pages into the record one at a time, and every one of them is true. She is sentenced in the spring and you in the summer, in the same building, by the same judge. Mitchell's letter says only: you did finish it.",
+  "routes": [
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Arrest"
+        },
+        {
+          "type": "discovery",
+          "id": "m13_tampered"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Arrest"
+        },
+        {
+          "type": "discovery",
+          "id": "m22_destroyed"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Arrest"
+        },
+        {
+          "type": "discovery",
+          "id": "m17_joined"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Arrest"
+        },
+        {
+          "type": "reputation_min",
+          "stat": "CriminalInfluence",
+          "amount": 40
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Arrest"
+        },
+        {
+          "type": "reputation_min",
+          "stat": "InternalAffairsSuspicion",
+          "amount": 50
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Testify"
+        },
+        {
+          "type": "discovery",
+          "id": "m13_tampered"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Testify"
+        },
+        {
+          "type": "discovery",
+          "id": "m22_destroyed"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Testify"
+        },
+        {
+          "type": "discovery",
+          "id": "m17_joined"
+        }
+      ]
+    },
+    {
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "Testify"
+        },
+        {
+          "type": "reputation_min",
+          "stat": "CriminalInfluence",
+          "amount": 30
+        }
+      ]
+    }
+  ]
+}

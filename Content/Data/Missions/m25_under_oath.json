@@ -1,0 +1,119 @@
+{
+  "id": "M25",
+  "title": "Under Oath",
+  "chapter": 5,
+  "order": 5,
+  "briefing": "She is in the Commissioner's office at Police Headquarters. Everything you have done decides what you can say to her.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M24"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m25_started"
+        }
+      ]
+    },
+    {
+      "id": "face",
+      "text": "Face the Architect at Police Headquarters",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m25_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Faced her",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m25_resolved"
+        }
+      ]
+    },
+    {
+      "label": "Still had the original records",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_original_records"
+        },
+        {
+          "type": "discovery",
+          "id": "m24_precinct_held"
+        }
+      ]
+    },
+    {
+      "label": "Kept the oath",
+      "points": 40,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m25_stood"
+        }
+      ]
+    },
+    {
+      "label": "Took the Architect's place",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "TakeOver"
+        }
+      ]
+    },
+    {
+      "label": "Walked away",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M25_Final",
+          "choice": "WalkAway"
+        }
+      ]
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "discovery",
+      "id": "campaign_complete"
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m25_started"
+    },
+    {
+      "type": "decision",
+      "mission": "M25",
+      "decision": "M25_Final",
+      "choice": "Arrest"
+    },
+    {
+      "type": "discovery",
+      "id": "m25_stood"
+    },
+    {
+      "type": "discovery",
+      "id": "m25_resolved"
+    }
+  ]
+}

@@ -526,7 +526,7 @@ namespace
 			StoryCharacter(FVector(2560.0, 200.0, 0.0), ColCivilian, TEXT("Talk to Detective Brooks"), TEXT("det_brooks"),
 				{ Done(TEXT("M10")), NotFound(TEXT("brooks_gone")) });
 			StoryCharacter(FVector(2660.0, 1000.0, 0.0), ColSuitDark, TEXT("Talk to Inspector Calloway"), TEXT("ia_calloway"),
-				{ Found(TEXT("m13_started")) });
+				{ Found(TEXT("m13_started")), NotFound(TEXT("calloway_gone")) });
 
 			// ---- Mission 13: the evidence room sign-out sheet, on the back shelf.
 			EvidenceWhen(FVector(1750.0, 1290.0, 110.0), FVector(26.0, 6.0, 34.0), TEXT("ev_signout_sheet"),
@@ -716,6 +716,72 @@ namespace
 				EUOPlaceholderShape::Box, FVector(30.0, 30.0, 40.0));
 		}
 
+		void BuildChapterFive()
+		{
+			const auto Found = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::Discovery, Id); };
+			const auto NotFound = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::NoDiscovery, Id); };
+			const auto NotDone = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::MissionNotComplete, Id); };
+			const auto Has = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::Evidence, Id); };
+
+			const FLinearColor ColSuitGrey(0.3f, 0.3f, 0.33f);
+			const FLinearColor ColFederal(0.1f, 0.14f, 0.2f);
+			const FLinearColor ColSuitDark(0.08f, 0.08f, 0.1f);
+
+			// ---- Mission 21: three documents in three buildings, then the briefing table.
+			const TArray<FUOStateCondition> DuringM21 = { Found(TEXT("m21_started")), NotDone(TEXT("M21")) };
+			EvidenceWhen(FVector(2400.0, 5500.0, 78.0), FVector(30.0, 22.0, 5.0), TEXT("ev_trust_filing"), DuringM21);
+			EvidenceWhen(FVector(500.0, 5750.0, 75.0), FVector(24.0, 16.0, 4.0), TEXT("ev_signature_card"), DuringM21);
+			EvidenceWhen(FVector(2500.0, 1000.0, 74.0), FVector(30.0, 22.0, 4.0), TEXT("ev_typed_note"), DuringM21);
+			StoryCharacter(FVector(2500.0, -1000.0, 74.0), ColAccent, TEXT("Lay the three documents side by side"), TEXT("m21_board"),
+				{ Has(TEXT("ev_trust_filing")), Has(TEXT("ev_signature_card")), Has(TEXT("ev_typed_note")), NotFound(TEXT("m21_resolved")) },
+				EUOPlaceholderShape::Box, FVector(70.0, 50.0, 5.0));
+
+			// ---- Mission 22: the Internal Affairs locker in the evidence room.
+			StoryCharacter(FVector(1090.0, 900.0, 0.0), ColMetal, TEXT("Go to the sealed locker"), TEXT("m22_locker"),
+				{ Found(TEXT("m22_started")), NotFound(TEXT("m22_resolved")) },
+				EUOPlaceholderShape::Box, FVector(80.0, 200.0, 200.0));
+
+			// ---- Mission 23: a federal agent at the front desk, and Cross at the club.
+			StoryCharacter(FVector(400.0, 320.0, 0.0), ColFederal, TEXT("Talk to Agent Brandt"), TEXT("m23_brandt"),
+				{ Found(TEXT("m23_started")), NotDone(TEXT("M25")) });
+			StoryCharacter(FVector(2700.0, 4080.0, 0.0), ColSuitGrey, TEXT("Hear the offer from Adrian Cross"), TEXT("m23_cross"),
+				{ Found(TEXT("m23_started")), NotDone(TEXT("M23")) });
+
+			// ---- Mission 24: plan, then be in one place.
+			StoryCharacter(FVector(2500.0, -1000.0, 74.0), ColAccent, TEXT("Plan the night"), TEXT("m24_plan"),
+				{ Found(TEXT("m24_started")), NotFound(TEXT("m24_planned")) },
+				EUOPlaceholderShape::Box, FVector(70.0, 50.0, 5.0));
+			StoryCharacter(FVector(200.0, -260.0, 0.0), ColAccent, TEXT("Hold the front doors"), TEXT("m24_precinct"),
+				{ Found(TEXT("m24_self_precinct")), Found(TEXT("m24_planned")), NotFound(TEXT("m24_resolved")) },
+				EUOPlaceholderShape::Box, FVector(40.0, 40.0, 120.0));
+			StoryCharacter(FVector(-1680.0, 0.0, 0.0), ColAccent, TEXT("Guard the safe house"), TEXT("m24_witnesses"),
+				{ Found(TEXT("m24_self_witnesses")), Found(TEXT("m24_planned")), NotFound(TEXT("m24_resolved")) },
+				EUOPlaceholderShape::Box, FVector(40.0, 160.0, 120.0));
+
+			// Adrian Cross runs for the boat along Ironport Road and into the yard.
+			if (AUOSuspectCharacter* Runner = World->SpawnActor<AUOSuspectCharacter>(
+				AUOSuspectCharacter::StaticClass(),
+				FTransform(FRotator(0.0, 0.0, 0.0), FVector(4000.0, -2100.0, 100.0)),
+				SpawnParams()))
+			{
+				Runner->DisplayName = FText::FromString(TEXT("Adrian Cross"));
+				Runner->ActivateDiscovery = TEXT("m24_self_cross");
+				Runner->CaughtDiscovery = TEXT("m24_cross_caught");
+				Runner->EscapedDiscovery = TEXT("m24_cross_lost");
+				Runner->ResolvedDiscovery = TEXT("m24_resolved");
+				Runner->CaughtDialogueId = TEXT("m24_cross");
+				Runner->FleeSpeed = 540.0f;
+				Runner->FleeWaypoints.Add(FVector(5600.0, -2100.0, 0.0));
+				Runner->FleeWaypoints.Add(FVector(7250.0, -2100.0, 0.0));
+				Runner->FleeWaypoints.Add(FVector(7300.0, -1300.0, 0.0));
+				Runner->FleeWaypoints.Add(FVector(7300.0, 2900.0, 0.0));
+			}
+
+			// ---- Mission 25: the Commissioner's office.
+			StoryCharacter(FVector(2680.0, 5520.0, 0.0), ColSuitDark, TEXT("Face Inspector Calloway"), TEXT("m25_calloway"),
+				{ Found(TEXT("m25_started")), NotDone(TEXT("M25")) });
+		}
+
 		void BuildPrecinct()
 		{
 			// Floor slab.
@@ -859,6 +925,7 @@ FUOBuildResult FUOPrecinctBuilder::Build(UWorld* World)
 	Builder.BuildIronport();
 	Builder.BuildChapterThree();
 	Builder.BuildChapterFour();
+	Builder.BuildChapterFive();
 
 	// Player starts on the plaza facing the entrance (+X).
 	Result.PlayerStart = World->SpawnActor<APlayerStart>(

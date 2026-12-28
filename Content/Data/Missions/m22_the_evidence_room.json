@@ -1,0 +1,123 @@
+{
+  "id": "M22",
+  "title": "The Evidence Room",
+  "chapter": 5,
+  "order": 2,
+  "briefing": "The only originals are in the Internal Affairs locker in your own evidence room. How you get to them depends on who still trusts you.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M21"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m22_started"
+        }
+      ]
+    },
+    {
+      "id": "locker",
+      "text": "Open the sealed locker in the evidence room",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m22_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Recovered the original records",
+      "points": 40,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_original_records"
+        }
+      ]
+    },
+    {
+      "label": "Got them without breaking anything or owing anyone",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m22_resolved"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m22_forced"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m22_debt"
+        }
+      ]
+    },
+    {
+      "label": "Left the record complete",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m22_kept_own_pages"
+        }
+      ]
+    },
+    {
+      "label": "Destroyed evidence of your own conduct",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m22_destroyed"
+        }
+      ]
+    },
+    {
+      "label": "Used a criminal organization to open a police evidence locker",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m22_debt"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m22_started"
+    },
+    {
+      "type": "decision",
+      "mission": "M22",
+      "decision": "M22_Method",
+      "choice": "Signed"
+    },
+    {
+      "type": "discovery",
+      "id": "m22_clean"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_original_records"
+    },
+    {
+      "type": "discovery",
+      "id": "m22_kept_own_pages"
+    },
+    {
+      "type": "discovery",
+      "id": "m22_resolved"
+    }
+  ]
+}

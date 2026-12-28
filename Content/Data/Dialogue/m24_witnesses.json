@@ -1,0 +1,31 @@
+{
+  "id": "m24_witnesses",
+  "start": "hold",
+  "nodes": [
+    {
+      "id": "hold",
+      "speaker": "Lucky's Diner",
+      "text": "Boarded windows, the cook's shotgun, six people who said yes when you asked them to talk. The grey car passes four times. On the fifth you are standing in the road with your badge out and your other hand empty, and it does not stop. Everyone inside sees the sun come up.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m24_witnesses_safe"
+        },
+        {
+          "type": "discovery",
+          "id": "m24_resolved"
+        },
+        {
+          "type": "reputation",
+          "stat": "WitnessConfidence",
+          "amount": 10
+        },
+        {
+          "type": "reputation",
+          "stat": "PublicReputation",
+          "amount": 6
+        }
+      ]
+    }
+  ]
+}
