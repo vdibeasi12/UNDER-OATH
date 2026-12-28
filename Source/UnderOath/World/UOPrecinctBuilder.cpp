@@ -15,6 +15,7 @@
 #include "Investigation/UOEvidenceActor.h"
 #include "Investigation/UOSuspectCharacter.h"
 #include "World/UOPlaceholderMaterial.h"
+#include "World/UOStorySites.h"
 #include "UnderOath.h"
 
 namespace
@@ -44,6 +45,13 @@ namespace
 		UStaticMesh* Cube = nullptr;
 		int32 PointsOfInterest = 0;
 
+		/**
+		 * Added to every position while a story site is being built, so a whole
+		 * site can be authored around the precinct and then set down in its
+		 * district. Zero for everything that belongs to the precinct's own block.
+		 */
+		FVector Origin = FVector::ZeroVector;
+
 		FActorSpawnParameters SpawnParams() const
 		{
 			FActorSpawnParameters Params;
@@ -54,7 +62,7 @@ namespace
 		/** Solid box. Center and Size are in world centimetres. */
 		void Box(const FVector& Center, const FVector& Size, const FLinearColor& Color) const
 		{
-			AStaticMeshActor* Actor = World->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FTransform(Center), SpawnParams());
+			AStaticMeshActor* Actor = World->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FTransform(Center + Origin), SpawnParams());
 			if (!Actor)
 			{
 				return;
@@ -96,7 +104,7 @@ namespace
 			const TCHAR* Body,
 			const TCHAR* DialogueId = nullptr)
 		{
-			AUOInteractableActor* Actor = World->SpawnActor<AUOInteractableActor>(AUOInteractableActor::StaticClass(), FTransform(Base), SpawnParams());
+			AUOInteractableActor* Actor = World->SpawnActor<AUOInteractableActor>(AUOInteractableActor::StaticClass(), FTransform(Base + Origin), SpawnParams());
 			if (!Actor)
 			{
 				return nullptr;
@@ -118,7 +126,7 @@ namespace
 		/** Collectable evidence. Bright yellow so it reads as an evidence marker in greybox. */
 		void Evidence(const FVector& Base, const FVector& Size, const TCHAR* EvidenceId) const
 		{
-			AUOEvidenceActor* Actor = World->SpawnActor<AUOEvidenceActor>(AUOEvidenceActor::StaticClass(), FTransform(Base), SpawnParams());
+			AUOEvidenceActor* Actor = World->SpawnActor<AUOEvidenceActor>(AUOEvidenceActor::StaticClass(), FTransform(Base + Origin), SpawnParams());
 			if (Actor)
 			{
 				Actor->ConfigurePlaceholder(EUOPlaceholderShape::Box, Size, ColEvidence);
@@ -129,7 +137,7 @@ namespace
 		/** Evidence that only exists while the given conditions pass. Optionally sets a discovery flag when collected. */
 		void EvidenceWhen(const FVector& Base, const FVector& Size, const TCHAR* EvidenceId, const TArray<FUOStateCondition>& Conditions, const TCHAR* DiscoveryId = nullptr) const
 		{
-			AUOEvidenceActor* Actor = World->SpawnActor<AUOEvidenceActor>(AUOEvidenceActor::StaticClass(), FTransform(Base), SpawnParams());
+			AUOEvidenceActor* Actor = World->SpawnActor<AUOEvidenceActor>(AUOEvidenceActor::StaticClass(), FTransform(Base + Origin), SpawnParams());
 			if (Actor)
 			{
 				Actor->ConfigurePlaceholder(EUOPlaceholderShape::Box, Size, ColEvidence);
@@ -145,7 +153,7 @@ namespace
 		/** A character who is in the scene only while the conditions pass. Not counted as a point of interest. */
 		void StoryCharacter(const FVector& Base, const FLinearColor& Color, const TCHAR* Prompt, const TCHAR* DialogueId, const TArray<FUOStateCondition>& Conditions, EUOPlaceholderShape Shape = EUOPlaceholderShape::Person, const FVector& Size = FVector::ZeroVector) const
 		{
-			AUOInteractableActor* Actor = World->SpawnActor<AUOInteractableActor>(AUOInteractableActor::StaticClass(), FTransform(Base), SpawnParams());
+			AUOInteractableActor* Actor = World->SpawnActor<AUOInteractableActor>(AUOInteractableActor::StaticClass(), FTransform(Base + Origin), SpawnParams());
 			if (Actor)
 			{
 				Actor->ConfigurePlaceholder(Shape, Size, Color);
@@ -183,20 +191,19 @@ namespace
 			Sign(FVector(-560.0, 3850.0, 360.0), 180.0f, TEXT("CORNER SHOP"), 80.0f);
 			Sign(FVector(80.0, 4400.0, 400.0), 180.0f, TEXT("POOL HALL"));
 			Sign(FVector(80.0, 5500.0, 400.0), 180.0f, TEXT("VARELA CAPITAL"));
-			Sign(FVector(1750.0, 3630.0, 300.0), -90.0f, TEXT("SUBSTATION"), 80.0f);
-			Sign(FVector(2400.0, 4620.0, 400.0), 90.0f, TEXT("MERIDIAN CLUB"));
-			Sign(FVector(2450.0, 4950.0, 520.0), -90.0f, TEXT("POLICE HEADQUARTERS"));
-			Sign(FVector(4800.0, -2680.0, 400.0), 90.0f, TEXT("THE ANCHOR"));
-			Sign(FVector(4500.0, -1520.0, 340.0), -90.0f, TEXT("HARBOR GATE"), 80.0f);
-			Sign(FVector(5380.0, 2300.0, 400.0), 180.0f, TEXT("MORETTI DEPOT"));
-			Sign(FVector(4150.0, 600.0, 460.0), 180.0f, TEXT("IRONPORT CONTAINER YARD"), 130.0f);
+			Sign(FVector(1750.0, 3630.0, 300.0) + UOStorySites::DowntownOffset, -90.0f, TEXT("SUBSTATION"), 80.0f);
+			Sign(FVector(2400.0, 4620.0, 400.0) + UOStorySites::DowntownOffset, 90.0f, TEXT("MERIDIAN CLUB"));
+			Sign(FVector(2450.0, 4950.0, 520.0) + UOStorySites::DowntownOffset, -90.0f, TEXT("POLICE HEADQUARTERS"));
+			Sign(FVector(4800.0, -2680.0, 400.0) + UOStorySites::IronportOffset, 90.0f, TEXT("THE ANCHOR"));
+			Sign(FVector(4500.0, -1520.0, 340.0) + UOStorySites::IronportOffset, -90.0f, TEXT("HARBOR GATE"), 80.0f);
+			Sign(FVector(5380.0, 2300.0, 400.0) + UOStorySites::IronportOffset, 180.0f, TEXT("MORETTI DEPOT"));
+			Sign(FVector(4150.0, 600.0, 460.0) + UOStorySites::IronportOffset, 180.0f, TEXT("IRONPORT CONTAINER YARD"), 130.0f);
 			Sign(FVector(-820.0, 4900.0, 520.0), 180.0f, TEXT("EAST BOROUGH"), 150.0f);
-			Sign(FVector(2350.0, 3640.0, 620.0), -90.0f, TEXT("DOWNTOWN"), 150.0f);
 		}
 
 		void Door(const FVector& Base, const FVector& Size, const FVector& SlideOffset) const
 		{
-			AUODoor* DoorActor = World->SpawnActor<AUODoor>(AUODoor::StaticClass(), FTransform(Base), SpawnParams());
+			AUODoor* DoorActor = World->SpawnActor<AUODoor>(AUODoor::StaticClass(), FTransform(Base + Origin), SpawnParams());
 			if (DoorActor)
 			{
 				DoorActor->ConfigurePlaceholder(EUOPlaceholderShape::Box, Size, ColMetal);
@@ -449,9 +456,10 @@ namespace
 			const FLinearColor ColShed(0.4f, 0.36f, 0.3f);
 			const FLinearColor ColCoat(0.15f, 0.15f, 0.2f);
 
-			// Ironport Road runs north from the main street, along the west side of the precinct.
+			// The port road runs north from the main street, along the west side of the precinct,
+			// and on to the docks. The Ironport site itself is set down at the North Docks.
 			Box(FVector(3300.0, -2100.0, 1.0), FVector(8200.0, 500.0, 2.0), ColAsphalt);
-			Box(FVector(-700.0, -2100.0, 150.0), FVector(30.0, 520.0, 60.0), ColAccent);
+			Origin = UOStorySites::IronportOffset;
 
 			// The docks: X 4200..7400, north of the precinct.
 			Box(FVector(5800.0, 600.0, 1.0), FVector(3200.0, 5000.0, 2.0), ColDock);
@@ -509,7 +517,7 @@ namespace
 
 			if (AUOSuspectCharacter* Gunman = World->SpawnActor<AUOSuspectCharacter>(
 				AUOSuspectCharacter::StaticClass(),
-				FTransform(FRotator(0.0, 180.0, 0.0), FVector(7300.0, 1400.0, 100.0)),
+				FTransform(FRotator(0.0, 180.0, 0.0), FVector(7300.0, 1400.0, 100.0) + Origin),
 				SpawnParams()))
 			{
 				Gunman->bHuntsPlayer = true;
@@ -545,6 +553,8 @@ namespace
 			StoryCharacter(FVector(4800.0, -3200.0, 0.0), ColCoat, TEXT("Talk to Pavel Orlov"), TEXT("m10_orlov"), DuringM10);
 			StoryCharacter(FVector(4270.0, -1250.0, 90.0), ColAccent, TEXT("Use the gate phone"), TEXT("m10_decision"), DuringM10,
 				EUOPlaceholderShape::Box, FVector(20.0, 30.0, 40.0));
+		
+			Origin = FVector::ZeroVector;
 		}
 
 		void BuildChapterThree()
@@ -662,7 +672,9 @@ namespace
 			const FLinearColor ColSuitGrey(0.3f, 0.3f, 0.33f);
 			const FLinearColor ColSuitBlack(0.05f, 0.05f, 0.06f);
 
-			// ---- Downtown: a plaza east of the pool hall. Reach it past the south side of the pool hall.
+			// ---- Downtown: a plaza with the substation, the Meridian Club and Police Headquarters.
+			// Authored beside the pool hall, then set down in the downtown district.
+			Origin = UOStorySites::DowntownOffset;
 			Box(FVector(2350.0, 4800.0, 1.5), FVector(1500.0, 2300.0, 3.0), ColSidewalk);
 
 			// Substation, at the south-west corner of the plaza.
@@ -687,6 +699,8 @@ namespace
 			Box(FVector(2450.0, 4980.0, 400.0), FVector(700.0, 40.0, 100.0), ColPolice);
 			Prop(FVector(2450.0, 5520.0, 0.0), FVector(240.0, 110.0, 78.0), ColFurniture);
 
+			Origin = FVector::ZeroVector;
+
 			// ---- Mission 16: Blackout
 			const TArray<FUOStateCondition> DuringM16 = { Found(TEXT("m16_started")), NotDone(TEXT("M16")) };
 			StoryCharacter(FVector(-1680.0, 0.0, 0.0), ColAccent, TEXT("Help at Lucky's Diner"), TEXT("m16_diner"), DuringM16,
@@ -697,18 +711,23 @@ namespace
 				{ Chose(TEXT("M16_Priority"), TEXT("Civilians")), Found(TEXT("m16_diner_done")), NotDone(TEXT("M16")) }, TEXT("m16_evidence_done"));
 			StoryCharacter(FVector(-620.0, 3850.0, 0.0), ColCivilian, TEXT("Check on Grace Tully"), TEXT("m16_tully"),
 				{ Found(TEXT("m16_started")), NotFound(TEXT("m16_tully_done")), NotDone(TEXT("M16")) });
+			Origin = UOStorySites::DowntownOffset;
 			EvidenceWhen(FVector(1750.0, 3990.0, 0.0), FVector(16.0, 12.0, 10.0), TEXT("ev_substation_lock"), DuringM16);
+			Origin = FVector::ZeroVector;
 
+			Origin = UOStorySites::DowntownOffset;
 			// ---- Mission 17: the Commissioner
 			const TArray<FUOStateCondition> DuringM17 = { Found(TEXT("m17_started")), NotDone(TEXT("M17")) };
 			StoryCharacter(FVector(2680.0, 5520.0, 0.0), ColPolice, TEXT("Talk to Commissioner Harlan"), TEXT("m17_harlan"), DuringM17);
 			EvidenceWhen(FVector(2540.0, 5490.0, 78.0), FVector(30.0, 22.0, 5.0), TEXT("ev_harlan_calendar"), DuringM17);
 
+			Origin = FVector::ZeroVector;
 			// ---- Mission 18: the Meridian Club
 			StoryCharacter(FVector(1700.0, -230.0, 78.0), ColAccent, TEXT("Read the card on your desk"), TEXT("m18_invite"),
 				{ Done(TEXT("M17")), NotFound(TEXT("m18_started")) },
 				EUOPlaceholderShape::Box, FVector(18.0, 12.0, 3.0));
 			const TArray<FUOStateCondition> DuringM18 = { Found(TEXT("m18_started")), NotDone(TEXT("M18")) };
+			Origin = UOStorySites::DowntownOffset;
 			StoryCharacter(FVector(2240.0, 4680.0, 0.0), ColSuitBlack, TEXT("Talk to the doorman"), TEXT("m18_door"), DuringM18);
 			StoryCharacter(FVector(2700.0, 4080.0, 0.0), ColSuitGrey, TEXT("Sit down with Adrian Cross"), TEXT("m18_cross"),
 				{ Found(TEXT("m18_inside")), NotDone(TEXT("M18")) });
@@ -718,7 +737,7 @@ namespace
 
 			if (AUOSuspectCharacter* Minder = World->SpawnActor<AUOSuspectCharacter>(
 				AUOSuspectCharacter::StaticClass(),
-				FTransform(FRotator(0.0, 90.0, 0.0), FVector(2100.0, 3950.0, 100.0)),
+				FTransform(FRotator(0.0, 90.0, 0.0), FVector(2100.0, 3950.0, 100.0) + Origin),
 				SpawnParams()))
 			{
 				Minder->bHuntsPlayer = true;
@@ -735,6 +754,8 @@ namespace
 				Minder->HunterCaughtBody = FText::FromString(TEXT("You wake in the plaza with your phone broken beside you. They did not take the badge. That was the message."));
 			}
 
+			Origin = FVector::ZeroVector;
+
 			// ---- Mission 19: the phone, and wherever it sends you
 			StoryCharacter(FVector(1700.0, -200.0, 75.0), ColAccent, TEXT("Answer the phone"), TEXT("m19_call"),
 				{ Done(TEXT("M18")), NotFound(TEXT("m19_started")) },
@@ -749,12 +770,14 @@ namespace
 				{ Found(TEXT("m19_target_sergeant")), NotFound(TEXT("m19_resolved")) });
 
 			// ---- Mission 20: the side door and the radio
+			Origin = UOStorySites::DowntownOffset;
 			StoryCharacter(FVector(2700.0, 4640.0, 0.0), ColAccent, TEXT("Listen at the side door"), TEXT("m20_listen"),
 				{ Found(TEXT("m20_started")), NotFound(TEXT("m20_listened")), NotDone(TEXT("M20")) },
 				EUOPlaceholderShape::Box, FVector(90.0, 14.0, 210.0));
 			StoryCharacter(FVector(2050.0, 4700.0, 0.0), ColAccent, TEXT("Use your radio"), TEXT("m20_call"),
 				{ Found(TEXT("m20_listened")), NotFound(TEXT("m20_resolved")) },
 				EUOPlaceholderShape::Box, FVector(30.0, 30.0, 40.0));
+			Origin = FVector::ZeroVector;
 		}
 
 		void BuildChapterFive()
@@ -770,7 +793,9 @@ namespace
 
 			// ---- Mission 21: three documents in three buildings, then the briefing table.
 			const TArray<FUOStateCondition> DuringM21 = { Found(TEXT("m21_started")), NotDone(TEXT("M21")) };
+			Origin = UOStorySites::DowntownOffset;
 			EvidenceWhen(FVector(2400.0, 5500.0, 78.0), FVector(30.0, 22.0, 5.0), TEXT("ev_trust_filing"), DuringM21);
+			Origin = FVector::ZeroVector;
 			EvidenceWhen(FVector(500.0, 5750.0, 75.0), FVector(24.0, 16.0, 4.0), TEXT("ev_signature_card"), DuringM21);
 			EvidenceWhen(FVector(2500.0, 1000.0, 74.0), FVector(30.0, 22.0, 4.0), TEXT("ev_typed_note"), DuringM21);
 			StoryCharacter(FVector(2500.0, -1000.0, 74.0), ColAccent, TEXT("Lay the three documents side by side"), TEXT("m21_board"),
@@ -785,8 +810,10 @@ namespace
 			// ---- Mission 23: a federal agent at the front desk, and Cross at the club.
 			StoryCharacter(FVector(400.0, 320.0, 0.0), ColFederal, TEXT("Talk to Agent Brandt"), TEXT("m23_brandt"),
 				{ Found(TEXT("m23_started")), NotDone(TEXT("M25")) });
+			Origin = UOStorySites::DowntownOffset;
 			StoryCharacter(FVector(2700.0, 4080.0, 0.0), ColSuitGrey, TEXT("Hear the offer from Adrian Cross"), TEXT("m23_cross"),
 				{ Found(TEXT("m23_started")), NotDone(TEXT("M23")) });
+			Origin = FVector::ZeroVector;
 
 			// ---- Mission 24: plan, then be in one place.
 			StoryCharacter(FVector(2500.0, -1000.0, 74.0), ColAccent, TEXT("Plan the night"), TEXT("m24_plan"),
@@ -802,7 +829,7 @@ namespace
 			// Adrian Cross runs for the boat along Ironport Road and into the yard.
 			if (AUOSuspectCharacter* Runner = World->SpawnActor<AUOSuspectCharacter>(
 				AUOSuspectCharacter::StaticClass(),
-				FTransform(FRotator(0.0, 0.0, 0.0), FVector(4000.0, -2100.0, 100.0)),
+				FTransform(FRotator(0.0, 0.0, 0.0), FVector(4000.0, -2100.0, 100.0) + UOStorySites::IronportOffset),
 				SpawnParams()))
 			{
 				Runner->DisplayName = FText::FromString(TEXT("Adrian Cross"));
@@ -812,15 +839,17 @@ namespace
 				Runner->ResolvedDiscovery = TEXT("m24_resolved");
 				Runner->CaughtDialogueId = TEXT("m24_cross");
 				Runner->FleeSpeed = 540.0f;
-				Runner->FleeWaypoints.Add(FVector(5600.0, -2100.0, 0.0));
-				Runner->FleeWaypoints.Add(FVector(7250.0, -2100.0, 0.0));
-				Runner->FleeWaypoints.Add(FVector(7300.0, -1300.0, 0.0));
-				Runner->FleeWaypoints.Add(FVector(7300.0, 2900.0, 0.0));
+				Runner->FleeWaypoints.Add(FVector(5600.0, -2100.0, 0.0) + UOStorySites::IronportOffset);
+				Runner->FleeWaypoints.Add(FVector(7250.0, -2100.0, 0.0) + UOStorySites::IronportOffset);
+				Runner->FleeWaypoints.Add(FVector(7300.0, -1300.0, 0.0) + UOStorySites::IronportOffset);
+				Runner->FleeWaypoints.Add(FVector(7300.0, 2900.0, 0.0) + UOStorySites::IronportOffset);
 			}
 
 			// ---- Mission 25: the Commissioner's office.
+			Origin = UOStorySites::DowntownOffset;
 			StoryCharacter(FVector(2680.0, 5520.0, 0.0), ColSuitDark, TEXT("Face Inspector Calloway"), TEXT("m25_calloway"),
 				{ Found(TEXT("m25_started")), NotDone(TEXT("M25")) });
+			Origin = FVector::ZeroVector;
 		}
 
 		void BuildPrecinct()

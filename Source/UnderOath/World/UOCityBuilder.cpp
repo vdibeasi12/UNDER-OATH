@@ -348,6 +348,12 @@ FUOCityResult FUOCityBuilder::Build(UWorld* World)
 				Canvas.Flat(BlockX - 2150.0f, BlockX + 2150.0f, BlockY - 2150.0f, BlockY + 2150.0f, 1.6f, ColPavement);
 
 				// Taller toward the middle of the district.
+				// The first block on the avenue belongs to the story: club, headquarters, substation.
+				if (Row == 0 && Column == 0)
+				{
+					continue;
+				}
+
 				const float Centrality = 1.0f - FMath::Clamp((FMath::Abs(Row - 2.5f) + FMath::Abs(Column + 0.5f)) / 5.5f, 0.0f, 1.0f);
 				for (int32 Tower = 0; Tower < 4; ++Tower)
 				{
@@ -381,6 +387,12 @@ FUOCityResult FUOCityBuilder::Build(UWorld* World)
 				const float BlockX = 15000.0f + Row * 6000.0f;
 				const float BlockY = (ColumnEdges[Column] + ColumnEdges[Column + 1]) * 0.5f;
 				const bool bPortRow = Row == 3;
+
+				if (bPortRow && (Column == 1 || Column == 2))
+				{
+					// Ironport, the story's own container yard, stands here.
+					continue;
+				}
 
 				if (bPortRow)
 				{
@@ -423,7 +435,7 @@ FUOCityResult FUOCityBuilder::Build(UWorld* World)
 		Canvas.Solid(FVector(40600.0, CityPortRoadY, 60.0), FVector(200.0, 30000.0, 120.0), ColPavement);
 		Canvas.Flat(40700.0f, 110000.0f, -110000.0f, 110000.0f, 2.0f, ColWater);
 
-		Canvas.DistrictSign(FVector2D(24000.0, CityPortRoadY), 4500.0f, TEXT("NORTH DOCKS"));
+		Canvas.DistrictSign(FVector2D(24000.0, CityPortRoadY), 4500.0f, TEXT("NORTH DOCKS  -  IRONPORT"));
 	}
 
 	// ---- Countryside, west: fields, farms and trees along the highway, and a village.
@@ -494,6 +506,7 @@ FUOCityResult FUOCityBuilder::Build(UWorld* World)
 			{ FVector2D(-8400.0, -1600.0), 0.0f, FLinearColor(0.1f, 0.3f, 0.15f) },
 			{ FVector2D(-620.0, 14600.0), 90.0f, FLinearColor(0.75f, 0.7f, 0.2f) },
 			{ FVector2D(12600.0, -2650.0), 0.0f, FLinearColor(0.2f, 0.2f, 0.22f) },
+			{ FVector2D(29300.0, -1550.0), 0.0f, FLinearColor(0.35f, 0.1f, 0.1f) },
 			{ FVector2D(-1700.0, -44400.0), 90.0f, FLinearColor(0.15f, 0.25f, 0.5f) },
 			{ FVector2D(-21500.0, -1450.0), 0.0f, FLinearColor(0.55f, 0.3f, 0.1f) },
 			{ FVector2D(-600.0, 29600.0), 90.0f, FLinearColor(0.9f, 0.9f, 0.9f) }

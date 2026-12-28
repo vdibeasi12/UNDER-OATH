@@ -94,10 +94,10 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Chapter 1 choices carried forward | Partly | No | Selling Eddie Russo gets him killed before Mission 6; the driver's lead opens a line with Orlov; a blown cover changes how Orlov receives you. Kessler's fate is not yet used. |
 | Who controls the port | Yes | No | Mission 10 records police, Moretti, Volkov or contested. Read by the Mission 11 briefing. |
 | Chapter 3, Missions 11 to 15 | Yes | No | Kingsley Territory, The Informant's Price, Dirty Hands, The Varela Account, The Betrayal. |
-| Cars you can drive | Yes | No | Arcade model: get in and out, accelerate, brake, reverse, steer, handbrake, chase camera, collisions. Nine parked around the map. No physics suspension, damage or sound. |
-| Large map with districts | Yes | No | About 1.1 km by 1.2 km, generated from rules: downtown towers (east), suburbs (south), industrial zone and port (north), farmland and a village (west). 43 roads, 233 junction-to-junction segments. Drawn as instanced boxes. |
-| Pedestrians | Yes | No | 70, kept around the player. They walk the pavements and step aside. Not solid; cannot be spoken to or hurt. |
-| Traffic | Yes | No | 24 cars, kept around the player. They follow the roads, stop for you and for each other, and are solid. Kept off the two story streets. No traffic lights or lanes at junctions. |
+| Cars you can drive | Yes | Partly | Arcade model: get in and out, accelerate, brake, reverse, steer, handbrake, chase camera, collisions. Nine parked around the map. No physics suspension, damage or sound. |
+| Large map with districts | Yes | Partly | About 1.1 km by 1.2 km, generated from rules: downtown towers (east), suburbs (south), industrial zone and port (north), farmland and a village (west). 43 roads, 233 junction-to-junction segments. Drawn as instanced boxes. |
+| Pedestrians | Yes | Partly | 70, kept around the player. They walk the pavements and step aside. Not solid; cannot be spoken to or hurt. |
+| Traffic | Yes | Partly | 24 cars, kept around the player. They follow the roads, stop for you and for each other, and are solid. Kept off the two story streets. No traffic lights or lanes at junctions. |
 | Compass on the HUD | Yes | Yes | Confirmed from screenshots. | Top centre. North is +X in the world, east is +Y. |
 | Automatic waypoint to the current objective | Yes | No | Worked out from the scene: whoever or whatever can advance the objective right now, nearest first. Shows name, distance and direction. No per-mission data needed, so mods get it too. |
 | Beacon over the waypoint | Yes | No | A tall yellow pillar visible across the map. |
@@ -143,9 +143,12 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   warehouse crate still show single messages rather than dialogue.
 - Reputation values are visible only on the terminal's service record.
 - Evidence is collected by walking up to it; there is no examine or photo step yet.
-- The story has not been moved onto the large map. All 25 missions still take
-  place in the original core around the precinct; the new districts are there to
-  drive through and nothing happens in them yet.
+- Two story sites have been moved out onto the map: Ironport is at the North
+  Docks (Missions 6 to 10 and the Mission 24 chase) and the substation, Meridian
+  Club and Police Headquarters are in the first downtown block (Missions 16 to 18,
+  20, 21, 23 and 25). The rest of the story is still within walking distance of
+  the precinct. The suburbs, the industrial zone and the countryside have no
+  story in them yet.
 - The world is flat. The car stays at a fixed height, so hills, kerbs and ramps
   need the car model replaced first.
 - Colours on the instanced city rely on an engine material being usable with
@@ -197,3 +200,6 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   attempt showed the greybox city could not be navigated.
 - 0.8.0 (2026-12-27): Compass and waypoints confirmed in play. Open world, first
   pass: drivable cars, the wider city with four districts, pedestrians and traffic.
+- 0.9.0 (2026-12-27): Open world compiled first time, 18 tests. Screenshots confirm
+  towers, pedestrians and traffic appear. Driving feel and frame rate not yet
+  reported. Ironport and the downtown sites moved into their districts.
