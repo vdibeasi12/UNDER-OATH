@@ -2,6 +2,8 @@
 #include "Player/UOPlayerCharacter.h"
 #include "Player/UOPlayerController.h"
 #include "UI/UOHUD.h"
+#include "World/UOAmbientLife.h"
+#include "World/UOCityBuilder.h"
 #include "World/UOPrecinctBuilder.h"
 #include "UnderOath.h"
 
@@ -22,6 +24,18 @@ void AUOGameMode::InitGame(const FString& MapName, const FString& Options, FStri
 		SpawnedPlayerStart = Result.PlayerStart;
 		PointOfInterestCount = Result.PointsOfInterest;
 		UE_LOG(LogUnderOath, Log, TEXT("Greybox world built: %d points of interest."), PointOfInterestCount);
+
+		// The wider city around the story core, then the people and traffic that use its roads.
+		const FUOCityResult City = FUOCityBuilder::Build(GetWorld());
+		if (City.Segments.Num() > 0)
+		{
+			FActorSpawnParameters Params;
+			Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+			if (AUOAmbientLife* Life = GetWorld()->SpawnActor<AUOAmbientLife>(AUOAmbientLife::StaticClass(), FTransform::Identity, Params))
+			{
+				Life->Setup(City.Segments);
+			}
+		}
 	}
 }
 

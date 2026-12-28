@@ -230,7 +230,7 @@ namespace
 		void BuildExterior()
 		{
 			// Ground, with its top face at Z 0.
-			Box(FVector(0.0, 0.0, -25.0), FVector(16000.0, 16000.0, 50.0), ColGround);
+			Box(FVector(0.0, 0.0, -25.0), FVector(240000.0, 240000.0, 50.0), ColGround);
 
 			// Plaza in front of the precinct and the east-west street beyond it.
 			Box(FVector(-400.0, 0.0, 1.0), FVector(800.0, 3400.0, 2.0), ColSidewalk);

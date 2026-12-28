@@ -117,7 +117,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 		.Padding(FMargin(0.0f, 0.0f, 32.0f, 24.0f))
 		[
 			SNew(STextBlock)
-			.Text(MenuLabel(TEXT("v0.7.0  All five chapters  -  greybox placeholders")))
+			.Text(MenuLabel(TEXT("v0.8.0  Open world, first pass  -  greybox placeholders")))
 			.Font(FCoreStyle::GetDefaultFontStyle("Regular", 10))
 			.ColorAndOpacity(MenuMutedColor)
 		]
@@ -415,6 +415,12 @@ void SUOMainMenu::BuildControlsGuide()
 		TEXT("Jump                  Space               A"),
 		TEXT("Interact / talk       E                   X"),
 		TEXT("Pause menu            Tab or Esc          Menu button"),
+		TEXT(""),
+		TEXT("IN A CAR"),
+		TEXT("Get in / out          E                   X  (Y also gets out)"),
+		TEXT("Accelerate / reverse  W / S               RT / LT, or left stick"),
+		TEXT("Steer                 A / D               Left stick"),
+		TEXT("Handbrake             Space               A"),
 		TEXT(""),
 		TEXT("IN A CONVERSATION"),
 		TEXT("Pick a reply          1 to 6              A B X Y, then LB RB"),
