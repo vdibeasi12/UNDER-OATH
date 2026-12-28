@@ -161,7 +161,7 @@ void AUOPlayerCharacter::BuildInputAssets()
 		FEnhancedActionKeyMapping& Mouse = Context->MapKey(LookAction, EKeys::Mouse2D);
 		AddNegate(Mouse, false, true);
 	}
-	// The stick is not negated: pushing it up looks up.
+	// The stick direction is handled in HandleLookStick, together with the invert setting.
 	Context->MapKey(LookStickAction, EKeys::Gamepad_Right2D);
 
 	Context->MapKey(JumpAction, EKeys::SpaceBar);
@@ -326,9 +326,10 @@ void AUOPlayerCharacter::HandleLookStick(const FInputActionValue& Value)
 	const float DeltaSeconds = World ? World->GetDeltaSeconds() : 0.0f;
 	const FVector2D Axis = RawAxis * (StickTurnRate * Settings.StickSensitivity * DeltaSeconds);
 
-	// Default matches the direction fixed in the Chapter 1 batch; the setting flips it.
+	// Confirmed in play on the owner's controller: the raw stick value looks the
+	// wrong way, so it is negated unless the player turns "invert" on.
 	AddControllerYawInput(Axis.X);
-	AddControllerPitchInput(Settings.bInvertStickY ? -Axis.Y : Axis.Y);
+	AddControllerPitchInput(Settings.bInvertStickY ? Axis.Y : -Axis.Y);
 }
 
 void AUOPlayerCharacter::HandleJumpStarted()
