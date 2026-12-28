@@ -13,7 +13,7 @@
   "objectives": [
     {
       "id": "attend",
-      "text": "Go to the meeting at the east end of the Ironport container yard",
+      "text": "Go to the meeting at the far end of the Ironport container yard",
       "complete": [
         {
           "type": "discovery",

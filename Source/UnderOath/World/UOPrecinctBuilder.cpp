@@ -6,7 +6,9 @@
 #include "Engine/DirectionalLight.h"
 #include "Engine/SkyLight.h"
 #include "Engine/StaticMesh.h"
+#include "Components/TextRenderComponent.h"
 #include "Engine/StaticMeshActor.h"
+#include "Engine/TextRenderActor.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerStart.h"
 #include "Interaction/UOInteractableActor.h"
@@ -151,6 +153,45 @@ namespace
 				Actor->DialogueId = FName(DialogueId);
 				Actor->SetPresentWhen(Conditions);
 			}
+		}
+
+		/** Floating name over a building. Yaw is the direction the text faces (0 = north, 90 = east). */
+		void Sign(const FVector& Location, float FacingYaw, const TCHAR* Text, float Size = 110.0f) const
+		{
+			ATextRenderActor* SignActor = World->SpawnActor<ATextRenderActor>(
+				ATextRenderActor::StaticClass(), FTransform(FRotator(0.0f, FacingYaw, 0.0f), Location), SpawnParams());
+			UTextRenderComponent* TextComponent = SignActor ? SignActor->GetTextRender() : nullptr;
+			if (TextComponent)
+			{
+				TextComponent->SetMobility(EComponentMobility::Movable);
+				TextComponent->SetHorizontalAlignment(EHTA_Center);
+				TextComponent->SetVerticalAlignment(EVRTA_TextCenter);
+				TextComponent->SetWorldSize(Size);
+				TextComponent->SetTextRenderColor(FColor(240, 200, 90));
+				TextComponent->SetText(FText::FromString(Text));
+			}
+		}
+
+		void BuildSigns() const
+		{
+			// North is +X and east is +Y, matching the compass on the HUD.
+			Sign(FVector(-60.0, 0.0, 520.0), 180.0f, TEXT("14TH PRECINCT"), 130.0f);
+			Sign(FVector(-1780.0, 0.0, 380.0), 0.0f, TEXT("LUCKY'S DINER"));
+			Sign(FVector(-1780.0, -5400.0, 400.0), 0.0f, TEXT("CARVER STREET APARTMENTS"), 90.0f);
+			Sign(FVector(-1975.0, -2600.0, 660.0), 0.0f, TEXT("HARBOR STREET WAREHOUSE"), 110.0f);
+			Sign(FVector(1380.0, 2900.0, 420.0), 180.0f, TEXT("MORETTI CONSTRUCTION"));
+			Sign(FVector(-560.0, 3850.0, 360.0), 180.0f, TEXT("CORNER SHOP"), 80.0f);
+			Sign(FVector(80.0, 4400.0, 400.0), 180.0f, TEXT("POOL HALL"));
+			Sign(FVector(80.0, 5500.0, 400.0), 180.0f, TEXT("VARELA CAPITAL"));
+			Sign(FVector(1750.0, 3630.0, 300.0), -90.0f, TEXT("SUBSTATION"), 80.0f);
+			Sign(FVector(2400.0, 4620.0, 400.0), 90.0f, TEXT("MERIDIAN CLUB"));
+			Sign(FVector(2450.0, 4950.0, 520.0), -90.0f, TEXT("POLICE HEADQUARTERS"));
+			Sign(FVector(4800.0, -2680.0, 400.0), 90.0f, TEXT("THE ANCHOR"));
+			Sign(FVector(4500.0, -1520.0, 340.0), -90.0f, TEXT("HARBOR GATE"), 80.0f);
+			Sign(FVector(5380.0, 2300.0, 400.0), 180.0f, TEXT("MORETTI DEPOT"));
+			Sign(FVector(4150.0, 600.0, 460.0), 180.0f, TEXT("IRONPORT CONTAINER YARD"), 130.0f);
+			Sign(FVector(-820.0, 4900.0, 520.0), 180.0f, TEXT("EAST BOROUGH"), 150.0f);
+			Sign(FVector(2350.0, 3640.0, 620.0), -90.0f, TEXT("DOWNTOWN"), 150.0f);
 		}
 
 		void Door(const FVector& Base, const FVector& Size, const FVector& SlideOffset) const
@@ -689,7 +730,7 @@ namespace
 				Minder->CatchDistance = 140.0f;
 				Minder->FleeSpeed = 600.0f;
 				Minder->AlertTitle = FText::FromString(TEXT("YOU HAVE BEEN SEEN"));
-				Minder->AlertBody = FText::FromString(TEXT("Out of the club by the north door and sprint west across the plaza to your car."));
+				Minder->AlertBody = FText::FromString(TEXT("Out of the club door and sprint to your car at the corner of the plaza."));
 				Minder->HunterCaughtTitle = FText::FromString(TEXT("THEY TOOK YOU OUTSIDE"));
 				Minder->HunterCaughtBody = FText::FromString(TEXT("You wake in the plaza with your phone broken beside you. They did not take the badge. That was the message."));
 			}
@@ -926,6 +967,7 @@ FUOBuildResult FUOPrecinctBuilder::Build(UWorld* World)
 	Builder.BuildChapterThree();
 	Builder.BuildChapterFour();
 	Builder.BuildChapterFive();
+	Builder.BuildSigns();
 
 	// Player starts on the plaza facing the entrance (+X).
 	Result.PlayerStart = World->SpawnActor<APlayerStart>(

@@ -66,6 +66,9 @@ public:
 	void CloseMissionResult();
 
 	/** True while any full-screen or modal UI has taken input from the pawn. */
+	/** Where the current objective can be advanced, if anywhere. Updated a few times a second. */
+	bool GetWaypoint(FVector& OutLocation, FText& OutLabel) const;
+
 	bool IsModalOpen() const { return bMenuOpen || bCaseFileOpen || bMissionResultOpen || IsInDialogue(); }
 
 	/** Shows a titled line of text on the HUD for Duration seconds. */
@@ -97,6 +100,16 @@ private:
 	bool bMenuOpen = false;
 	bool bPendingMainMenu = false;
 	bool bMissionResultOpen = false;
+	void UpdateWaypoint(const struct FUOMissionDef* Active);
+
+	bool bHasWaypoint = false;
+	FVector WaypointLocation = FVector::ZeroVector;
+	FText WaypointLabel;
+
+	/** A tall thin marker in the world over the current waypoint. */
+	UPROPERTY(Transient)
+	TObjectPtr<class AStaticMeshActor> WaypointBeacon;
+
 	/** Set when the last mission completes; the ending is shown when its result screen closes. */
 	bool bEndingPending = false;
 	float MissionCheckCountdown = 0.0f;

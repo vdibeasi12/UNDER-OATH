@@ -33,7 +33,7 @@
     },
     {
       "id": "call",
-      "text": "Use your radio, by the club's north wall, and make the call",
+      "text": "Use your radio, outside the club, and make the call",
       "complete": [
         {
           "type": "discovery",

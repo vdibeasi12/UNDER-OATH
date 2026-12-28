@@ -23,7 +23,7 @@
     },
     {
       "id": "door",
-      "text": "Get past the door of the Meridian Club (downtown, east of the pool hall)",
+      "text": "Get past the door of the Meridian Club (downtown, north of the pool hall)",
       "complete": [
         {
           "type": "discovery",

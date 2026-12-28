@@ -1,4 +1,7 @@
 #include "UI/SUOHudOverlay.h"
+#include "Camera/PlayerCameraManager.h"
+#include "GameFramework/Pawn.h"
+#include "Player/UOPlayerController.h"
 #include "Styling/CoreStyle.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
@@ -15,6 +18,8 @@ namespace
 
 void SUOHudOverlay::Construct(const FArguments& InArgs)
 {
+	OwnerController = InArgs._OwnerController;
+
 	const FSlateBrush* WhiteBrush = FCoreStyle::Get().GetBrush("WhiteBrush");
 
 	SetVisibility(EVisibility::HitTestInvisible);
@@ -51,6 +56,45 @@ void SUOHudOverlay::Construct(const FArguments& InArgs)
 					.Font(FCoreStyle::GetDefaultFontStyle("Regular", 13))
 					.ColorAndOpacity(HudTextColor)
 					.WrapTextAt(520.0f)
+				]
+			]
+		]
+
+		// Compass, top centre. North is +X in the world, east is +Y.
+		+ SOverlay::Slot()
+		.HAlign(HAlign_Center)
+		.VAlign(VAlign_Top)
+		.Padding(FMargin(0.0f, 24.0f, 0.0f, 0.0f))
+		[
+			SNew(SBorder)
+			.BorderImage(WhiteBrush)
+			.BorderBackgroundColor(HudPanelColor)
+			.Padding(FMargin(16.0f, 6.0f))
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot()
+				.AutoHeight()
+				.HAlign(HAlign_Center)
+				[
+					SAssignNew(CompassRibbonText, STextBlock)
+					.Font(FCoreStyle::GetDefaultFontStyle("Mono", 13))
+					.ColorAndOpacity(HudTextColor)
+				]
+				+ SVerticalBox::Slot()
+				.AutoHeight()
+				.HAlign(HAlign_Center)
+				[
+					SAssignNew(CompassMarkerText, STextBlock)
+					.Font(FCoreStyle::GetDefaultFontStyle("Mono", 13))
+					.ColorAndOpacity(HudAccentColor)
+				]
+				+ SVerticalBox::Slot()
+				.AutoHeight()
+				.HAlign(HAlign_Center)
+				[
+					SAssignNew(CompassTargetText, STextBlock)
+					.Font(FCoreStyle::GetDefaultFontStyle("Bold", 12))
+					.ColorAndOpacity(HudAccentColor)
 				]
 			]
 		]
@@ -165,4 +209,100 @@ void SUOHudOverlay::HideMessage()
 	{
 		MessagePanel->SetVisibility(EVisibility::Collapsed);
 	}
+}
+
+void SUOHudOverlay::Tick(const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime)
+{
+	SCompoundWidget::Tick(AllottedGeometry, InCurrentTime, InDeltaTime);
+
+	const AUOPlayerController* Controller = Cast<AUOPlayerController>(OwnerController.Get());
+	if (!Controller || !Controller->PlayerCameraManager || !CompassRibbonText.IsValid() || !CompassMarkerText.IsValid() || !CompassTargetText.IsValid())
+	{
+		return;
+	}
+
+	// One character per 5 degrees. The ribbon shows 60 degrees either side of where the camera faces.
+	static const int32 CellDegrees = 5;
+	static const int32 CellCount = 360 / CellDegrees;
+	static const int32 HalfWindow = 12;
+
+	static FString Ribbon;
+	if (Ribbon.IsEmpty())
+	{
+		for (int32 Cell = 0; Cell < CellCount; ++Cell)
+		{
+			Ribbon.AppendChar(Cell % 3 == 0 ? TEXT('|') : TEXT('.'));
+		}
+		const TCHAR* Names[] = { TEXT("N"), TEXT("NE"), TEXT("E"), TEXT("SE"), TEXT("S"), TEXT("SW"), TEXT("W"), TEXT("NW") };
+		for (int32 Index = 0; Index < 8; ++Index)
+		{
+			const int32 Start = Index * (CellCount / 8);
+			for (int32 Letter = 0; Names[Index][Letter] != TEXT('\0'); ++Letter)
+			{
+				Ribbon[(Start + Letter) % CellCount] = Names[Index][Letter];
+			}
+		}
+	}
+
+	float Heading = FMath::Fmod(static_cast<float>(Controller->PlayerCameraManager->GetCameraRotation().Yaw), 360.0f);
+	if (Heading < 0.0f)
+	{
+		Heading += 360.0f;
+	}
+	const int32 CentreCell = FMath::RoundToInt32(Heading / static_cast<float>(CellDegrees));
+
+	FString RibbonLine;
+	for (int32 Offset = -HalfWindow; Offset <= HalfWindow; ++Offset)
+	{
+		const int32 Cell = ((CentreCell + Offset) % CellCount + CellCount) % CellCount;
+		RibbonLine.AppendChar(Ribbon[Cell]);
+	}
+
+	FString MarkerLine = FString::ChrN(HalfWindow * 2 + 1, TEXT(' '));
+	FString TargetLine;
+
+	FVector WaypointLocation;
+	FText WaypointLabel;
+	const APawn* ControlledPawn = Controller->GetPawn();
+	if (ControlledPawn && Controller->GetWaypoint(WaypointLocation, WaypointLabel))
+	{
+		const FVector ToTarget = WaypointLocation - ControlledPawn->GetActorLocation();
+		const float Bearing = static_cast<float>(FMath::RadiansToDegrees(FMath::Atan2(ToTarget.Y, ToTarget.X)));
+		const float Relative = FMath::FindDeltaAngleDegrees(Heading, Bearing);
+		const int32 Metres = FMath::RoundToInt32(static_cast<float>(ToTarget.Size2D()) / 100.0f);
+
+		const int32 MarkerOffset = FMath::RoundToInt32(Relative / static_cast<float>(CellDegrees));
+		if (MarkerOffset < -HalfWindow)
+		{
+			MarkerLine[0] = TEXT('<');
+		}
+		else if (MarkerOffset > HalfWindow)
+		{
+			MarkerLine[HalfWindow * 2] = TEXT('>');
+		}
+		else
+		{
+			MarkerLine[HalfWindow + MarkerOffset] = TEXT('^');
+		}
+
+		const TCHAR* Turn = TEXT("ahead");
+		if (FMath::Abs(Relative) > 135.0f)
+		{
+			Turn = TEXT("behind you");
+		}
+		else if (Relative < -20.0f)
+		{
+			Turn = TEXT("to your left");
+		}
+		else if (Relative > 20.0f)
+		{
+			Turn = TEXT("to your right");
+		}
+		TargetLine = FString::Printf(TEXT("%s   -   %d m %s"), *WaypointLabel.ToString(), Metres, Turn);
+	}
+
+	CompassRibbonText->SetText(FText::FromString(RibbonLine));
+	CompassMarkerText->SetText(FText::FromString(MarkerLine));
+	CompassTargetText->SetText(FText::FromString(TargetLine));
+	CompassTargetText->SetVisibility(TargetLine.IsEmpty() ? EVisibility::Collapsed : EVisibility::HitTestInvisible);
 }

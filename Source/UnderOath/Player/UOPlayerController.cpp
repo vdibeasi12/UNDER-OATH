@@ -19,6 +19,13 @@
 #include "UI/SUOCaseFilePanel.h"
 #include "UI/SUOMissionResultPanel.h"
 #include "UI/UOHUD.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/StaticMeshActor.h"
+#include "Interaction/UOInteractableActor.h"
+#include "Missions/UOMissionTypes.h"
+#include "World/UOPlaceholderMaterial.h"
+#include "Dialogue/UODialogueTypes.h"
 #include "UnderOath.h"
 #include "Widgets/SWidget.h"
 
@@ -634,6 +641,8 @@ void AUOPlayerController::UpdateMissions(bool bForce)
 		return;
 	}
 
+	UpdateWaypoint(Active);
+
 	FString Text;
 	if (Active)
 	{
@@ -656,6 +665,216 @@ void AUOPlayerController::UpdateMissions(bool bForce)
 	{
 		LastObjectiveText = Text;
 		HUD->SetObjective(FText::FromString(Text));
+	}
+}
+
+namespace
+{
+	/** What an objective is still waiting for: a discovery flag or a piece of evidence. */
+	struct FWaypointNeed
+	{
+		bool bEvidence = false;
+		FName Id;
+	};
+
+	bool WaypointEffectsProvide(const TArray<FUOStateEffect>& Effects, const FWaypointNeed& Need)
+	{
+		for (const FUOStateEffect& Effect : Effects)
+		{
+			const bool bRightKind = Need.bEvidence ? Effect.Type == EUOEffectType::Evidence : Effect.Type == EUOEffectType::Discovery;
+			if (bRightKind && Effect.Id == Need.Id)
+			{
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** True if any line or reply in the conversation can produce what is needed. */
+	bool WaypointDialogueProvides(const UUODialogueLibrary* Library, FName DialogueId, const TArray<FWaypointNeed>& Needs)
+	{
+		const FUODialogue* Dialogue = (Library && !DialogueId.IsNone()) ? Library->FindDialogue(DialogueId) : nullptr;
+		if (!Dialogue)
+		{
+			return false;
+		}
+
+		for (const TPair<FName, FUODialogueNode>& Pair : Dialogue->Nodes)
+		{
+			for (const FWaypointNeed& Need : Needs)
+			{
+				if (WaypointEffectsProvide(Pair.Value.Effects, Need))
+				{
+					return true;
+				}
+				for (const FUODialogueChoice& Choice : Pair.Value.Choices)
+				{
+					if (WaypointEffectsProvide(Choice.Effects, Need))
+					{
+						return true;
+					}
+				}
+			}
+		}
+		return false;
+	}
+}
+
+bool AUOPlayerController::GetWaypoint(FVector& OutLocation, FText& OutLabel) const
+{
+	OutLocation = WaypointLocation;
+	OutLabel = WaypointLabel;
+	return bHasWaypoint;
+}
+
+void AUOPlayerController::UpdateWaypoint(const FUOMissionDef* Active)
+{
+	bHasWaypoint = false;
+
+	const UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	const APawn* ControlledPawn = GetPawn();
+	UWorld* World = GetWorld();
+
+	if (Active && GameInstance && ControlledPawn && World)
+	{
+		const FUOPersistentState& State = GameInstance->GetState();
+		const UUODialogueLibrary* Dialogues = GameInstance->GetSubsystem<UUODialogueLibrary>();
+
+		// The first unfinished objective, required ones before optional ones.
+		const FUOObjectiveDef* Current = nullptr;
+		for (int32 Pass = 0; Pass < 2 && !Current; ++Pass)
+		{
+			for (const FUOObjectiveDef& Objective : Active->Objectives)
+			{
+				if (Objective.bOptional == (Pass == 1) && !Objective.IsComplete(State))
+				{
+					Current = &Objective;
+					break;
+				}
+			}
+		}
+
+		TArray<FWaypointNeed> Needs;
+		if (Current)
+		{
+			for (const FUOStateCondition& Condition : Current->Complete)
+			{
+				if (Condition.Evaluate(State))
+				{
+					continue;
+				}
+				if (Condition.Type == EUOConditionType::Discovery || Condition.Type == EUOConditionType::Evidence)
+				{
+					FWaypointNeed Need;
+					Need.bEvidence = Condition.Type == EUOConditionType::Evidence;
+					Need.Id = Condition.Id;
+					Needs.Add(Need);
+				}
+			}
+		}
+
+		if (Needs.Num() > 0)
+		{
+			const FVector PlayerLocation = ControlledPawn->GetActorLocation();
+			double BestDistance = TNumericLimits<double>::Max();
+
+			const auto Consider = [&](const FVector& Location, const FText& Label)
+			{
+				const double Distance = FVector::DistSquared2D(Location, PlayerLocation);
+				if (Distance < BestDistance)
+				{
+					BestDistance = Distance;
+					bHasWaypoint = true;
+					WaypointLocation = Location;
+					WaypointLabel = Label;
+				}
+			};
+
+			// People, props and evidence that are in the scene right now.
+			for (TActorIterator<AUOInteractableActor> It(World); It; ++It)
+			{
+				const AUOInteractableActor* Actor = *It;
+				if (!Actor->IsPresent())
+				{
+					continue;
+				}
+
+				const AUOEvidenceActor* EvidenceActor = Cast<AUOEvidenceActor>(Actor);
+				bool bMatches = false;
+				for (const FWaypointNeed& Need : Needs)
+				{
+					if (Need.bEvidence ? (EvidenceActor && EvidenceActor->EvidenceId == Need.Id) : (!Actor->DiscoveryId.IsNone() && Actor->DiscoveryId == Need.Id))
+					{
+						bMatches = true;
+						break;
+					}
+				}
+				if (!bMatches && !EvidenceActor)
+				{
+					bMatches = WaypointDialogueProvides(Dialogues, Actor->DialogueId, Needs);
+				}
+
+				if (bMatches)
+				{
+					Consider(Actor->GetActorLocation(), EvidenceActor ? FText::FromString(TEXT("Evidence")) : Actor->Prompt);
+				}
+			}
+
+			// Someone to chase. Hunters are left out: they come to you.
+			for (TActorIterator<AUOSuspectCharacter> It(World); It; ++It)
+			{
+				const AUOSuspectCharacter* Suspect = *It;
+				const EUOSuspectState SuspectState = Suspect->GetSuspectState();
+				if (Suspect->bHuntsPlayer || SuspectState == EUOSuspectState::Dormant || SuspectState == EUOSuspectState::Gone)
+				{
+					continue;
+				}
+
+				bool bMatches = WaypointDialogueProvides(Dialogues, Suspect->CaughtDialogueId, Needs);
+				for (const FWaypointNeed& Need : Needs)
+				{
+					if (!Need.bEvidence && (Need.Id == Suspect->CaughtDiscovery || Need.Id == Suspect->ResolvedDiscovery || Need.Id == Suspect->EscapedDiscovery))
+					{
+						bMatches = true;
+						break;
+					}
+				}
+
+				if (bMatches)
+				{
+					Consider(Suspect->GetActorLocation(), FText::FromString(FString::Printf(TEXT("Catch %s"), *Suspect->DisplayName.ToString())));
+				}
+			}
+		}
+	}
+
+	// The beacon: a tall thin pillar that starts above head height, so it marks
+	// the spot from across the map without hiding the person standing there.
+	if (bHasWaypoint && !WaypointBeacon && World)
+	{
+		FActorSpawnParameters Params;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		WaypointBeacon = World->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FTransform::Identity, Params);
+		UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+		if (WaypointBeacon && Cube)
+		{
+			UStaticMeshComponent* Component = WaypointBeacon->GetStaticMeshComponent();
+			Component->SetMobility(EComponentMobility::Movable);
+			Component->SetStaticMesh(Cube);
+			Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			Component->SetCastShadow(false);
+			WaypointBeacon->SetActorScale3D(FVector(0.3, 0.3, 50.0));
+			UOPlaceholderMaterial::Tint(Component, FLinearColor(1.0f, 0.75f, 0.05f));
+		}
+	}
+
+	if (WaypointBeacon)
+	{
+		WaypointBeacon->SetActorHiddenInGame(!bHasWaypoint);
+		if (bHasWaypoint)
+		{
+			WaypointBeacon->SetActorLocation(FVector(WaypointLocation.X, WaypointLocation.Y, 2850.0));
+		}
 	}
 }
 
