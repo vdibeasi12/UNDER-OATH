@@ -1,0 +1,27 @@
+{
+  "id": "task_force_leak_hale",
+  "title": "The Leak: paper trail",
+  "summary": "Who used the supervisor terminal, and who got paid.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m15_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m15_culprit_hale"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_terminal_log_hale",
+      "name": "Supervisor terminal log",
+      "description": "02:14, Lieutenant Hale's card. The hospital visitor book has him signing out of Mercy General at 01:30, not 04:00 as he says."
+    },
+    {
+      "id": "ev_bank_slip_hale",
+      "name": "Deposit slip",
+      "description": "Found in Brooks's desk, where he had been quietly keeping it: a monthly deposit to V. Hale from the same shell company named in Alvarez's file. Brooks suspected and said nothing."
+    }
+  ]
+}

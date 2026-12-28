@@ -1,0 +1,134 @@
+{
+  "id": "m14_employee",
+  "start": "first",
+  "starts": [
+    {
+      "node": "done",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m14_employee"
+        }
+      ]
+    },
+    {
+      "node": "convince",
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_varela_second_book"
+        }
+      ]
+    },
+    {
+      "node": "waiting",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m14_hint"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "speaker": "Peter Nolan",
+      "text": "I just reconcile the accounts. Ms. Varela handles anything that needs explaining. (He looks at the filing cabinet in the corner, and then very carefully does not look at it again.)",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m14_hint"
+        }
+      ]
+    },
+    {
+      "id": "waiting",
+      "speaker": "Peter Nolan",
+      "text": "I really can't help you. (The cabinet. Again.)"
+    },
+    {
+      "id": "convince",
+      "speaker": "Peter Nolan",
+      "text": "You found it. Oh, God. I only keep it. She dictates, I write, I never asked what the initials meant.",
+      "choices": [
+        {
+          "text": "Then you're a witness, not a defendant. Tell me how to read it and I'll say so in writing.",
+          "next": "honest",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "WitnessConfidence",
+              "amount": 40
+            }
+          ],
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m14_employee"
+            },
+            {
+              "type": "discovery",
+              "id": "m14_employee_willing"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 6
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "Your handwriting is on every page. Explain the initials, or you're the one who wrote the book.",
+          "next": "pressure",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m14_employee"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -5
+            }
+          ]
+        },
+        {
+          "text": "Put the book back for now.",
+          "next": "back"
+        }
+      ]
+    },
+    {
+      "id": "honest",
+      "speaker": "Peter Nolan",
+      "text": "M is Moretti. V with a line under it is the Volkov shell. KC, the Kingsley people. The Chens are a number, never letters. And there's a column with no heading at all. Every month, the biggest payment in the book. I asked once. She said, 'That's the rent.'",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m14_crown_column"
+        }
+      ]
+    },
+    {
+      "id": "pressure",
+      "speaker": "Peter Nolan",
+      "text": "M is Moretti. V underlined, Volkov. KC, Kingsley. The Chens are a number. That's all I know. Please. That's all."
+    },
+    {
+      "id": "back",
+      "speaker": "Peter Nolan",
+      "text": "(He breathes out.)"
+    },
+    {
+      "id": "done",
+      "speaker": "Peter Nolan",
+      "text": "I've told you what the letters mean. Please don't make me say it twice in this building."
+    }
+  ]
+}

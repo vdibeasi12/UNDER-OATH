@@ -1,0 +1,27 @@
+{
+  "id": "task_force_leak_brooks",
+  "title": "The Leak: paper trail",
+  "summary": "Who used the supervisor terminal, and who got paid.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m15_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m15_culprit_brooks"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_terminal_log_brooks",
+      "name": "Supervisor terminal log",
+      "description": "02:14, Lieutenant Hale's card, while the hospital visitor book has Hale at Mercy General until 04:00. Someone borrowed the card from his unlocked drawer."
+    },
+    {
+      "id": "ev_bank_slip_brooks",
+      "name": "Deposit slip",
+      "description": "In Brooks's own desk: eleven years of rent arrears on his house, cleared in a single cash payment the week after Ironport."
+    }
+  ]
+}

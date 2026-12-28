@@ -1,0 +1,76 @@
+{
+  "id": "m13_locker",
+  "start": "sheet",
+  "nodes": [
+    {
+      "id": "sheet",
+      "speaker": "Evidence Room",
+      "text": "The sign-out sheet hangs on a clip at the end of the shelf. Your initials are on it more often than your reports can explain.",
+      "choices": [
+        {
+          "text": "Take the pages with your initials on them.",
+          "next": "took",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m13_tampered"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -10
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -6
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "text": "Leave it. Let her read it.",
+          "next": "left",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "m13_resolved"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_faced_it"
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 6
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "took",
+      "speaker": "Evidence Room",
+      "text": "Three pages, folded small. The clip looks no different. Tomorrow the sheet will agree with you."
+    },
+    {
+      "id": "left",
+      "speaker": "Evidence Room",
+      "text": "You hang it back on the clip. Whatever she finds in the morning, she finds."
+    }
+  ]
+}

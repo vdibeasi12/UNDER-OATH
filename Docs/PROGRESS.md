@@ -92,7 +92,12 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Chapter 2, Missions 6 to 10 | Yes | No | Ironport, Undercover Introduction, The Wrong Place, The Missing Detective, Blood Money. |
 | Ironport district (greybox) | Yes | No | Container yard, The Anchor, Brenner's shed, harbor gate. Reached by Ironport Road. |
 | Chapter 1 choices carried forward | Partly | No | Selling Eddie Russo gets him killed before Mission 6; the driver's lead opens a line with Orlov; a blown cover changes how Orlov receives you. Kessler's fate is not yet used. |
-| Who controls the port | Yes | No | Mission 10 records police, Moretti, Volkov or contested. Nothing reads it yet. |
+| Who controls the port | Yes | No | Mission 10 records police, Moretti, Volkov or contested. Read by the Mission 11 briefing. |
+| Chapter 3, Missions 11 to 15 | Yes | No | Kingsley Territory, The Informant's Price, Dirty Hands, The Varela Account, The Betrayal. |
+| East Borough greybox (corner shop, pool hall, Varela Capital) | Yes | No | North-east along the street, past the Moretti office. |
+| Internal Affairs interview that depends on your record | Yes | No | Mission 13 opens differently for a clean and a compromised detective. |
+| The leak's identity depends on earlier play | Yes | No | Hale if Alvarez's lead was secured in Mission 9, otherwise Brooks. Evidence in the precinct changes to match. |
+| Up to six replies in a conversation on a controller | Yes | No | A, B, X, Y, then LB and RB. |
 | Chapters 3 to 5, endings, career rating | No | No | |
 | Undercover system: suspicion, exposure, extraction | No | No | Only trust per organization and cover choices in dialogue exist. |
 
@@ -123,6 +128,12 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   warehouse crate still show single messages rather than dialogue.
 - Reputation values are visible only on the terminal's service record.
 - Evidence is collected by walking up to it; there is no examine or photo step yet.
+- Chapter 3 outcomes that nothing reads yet: who is inside the Kingsley Crew and
+  how, what happened to Pike's family, the Internal Affairs result, what became of
+  the Varela book, and whether the leak was arrested, killed, bought or missed.
+  They feed Chapters 4 and 5.
+- In Mission 15 the three possible fates of the leak (arrested, dead, bought) and a
+  wrong accusation are told in text. There are no arrest or death scenes.
 - Chapter 2 is written without combat or vehicles, like Chapter 1. The port
   fight in Mission 10 happens off screen and is described in text.
 - The mission list on the main menu has number keys for the first nine only;
@@ -143,3 +154,5 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 - 0.3.0 (2026-12-27): Chapters 1 and 2 compiled and passed 13 automated tests on
   `main`. Demo basics written: three save slots plus autosave, load and save
   screens, settings (sensitivity and invert for mouse and stick), controls guide.
+- 0.4.0 (2026-12-27): Demo basics compiled and passed 14 tests. Chapter 3 written:
+  Missions 11 to 15, East Borough, three new task force characters.

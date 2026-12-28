@@ -1,0 +1,181 @@
+{
+  "id": "M11",
+  "title": "Kingsley Territory",
+  "chapter": 3,
+  "order": 1,
+  "briefing": "Three shootings in East Borough in one week. Find out who is giving the orders and get someone inside the Kingsley Crew.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M10"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m11_started"
+        }
+      ]
+    },
+    {
+      "id": "scenes",
+      "text": "Examine the three scenes in East Borough (north-east along the street)",
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_kingsley_casings"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_kingsley_tag"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_kingsley_camera"
+        }
+      ]
+    },
+    {
+      "id": "identify",
+      "text": "Get a name from Grace Tully at the corner shop",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m11_identified"
+        }
+      ]
+    },
+    {
+      "id": "insider",
+      "text": "Make contact with someone inside, at the pool hall",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m11_insider"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Worked all three scenes",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_kingsley_casings"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_kingsley_tag"
+        },
+        {
+          "type": "evidence",
+          "id": "ev_kingsley_camera"
+        }
+      ]
+    },
+    {
+      "label": "Identified who ordered the shootings",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m11_identified"
+        }
+      ]
+    },
+    {
+      "label": "Placed a source inside the Kingsley Crew",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m11_insider"
+        }
+      ]
+    },
+    {
+      "label": "The source chose to talk",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m11_insider_willing"
+        }
+      ]
+    },
+    {
+      "label": "Threatened a witness with public arrest",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m11_pressured_witness"
+        }
+      ]
+    },
+    {
+      "label": "Coerced an informant",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M11_Insider",
+          "choice": "Leverage"
+        }
+      ]
+    },
+    {
+      "label": "Paid an informant from your own pocket",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M11_Insider",
+          "choice": "Paid"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m11_started"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_kingsley_casings"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_kingsley_tag"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_kingsley_camera"
+    },
+    {
+      "type": "discovery",
+      "id": "m11_identified"
+    },
+    {
+      "type": "decision",
+      "mission": "M11",
+      "decision": "M11_Insider",
+      "choice": "Protect"
+    },
+    {
+      "type": "discovery",
+      "id": "m11_insider"
+    },
+    {
+      "type": "discovery",
+      "id": "m11_insider_willing"
+    }
+  ]
+}

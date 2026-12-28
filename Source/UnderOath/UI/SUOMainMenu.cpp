@@ -117,7 +117,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 		.Padding(FMargin(0.0f, 0.0f, 32.0f, 24.0f))
 		[
 			SNew(STextBlock)
-			.Text(MenuLabel(TEXT("v0.3.0  Chapters 1 and 2  -  greybox placeholders")))
+			.Text(MenuLabel(TEXT("v0.4.0  Chapters 1 to 3  -  greybox placeholders")))
 			.Font(FCoreStyle::GetDefaultFontStyle("Regular", 10))
 			.ColorAndOpacity(MenuMutedColor)
 		]
@@ -417,7 +417,7 @@ void SUOMainMenu::BuildControlsGuide()
 		TEXT("Pause menu            Tab or Esc          Menu button"),
 		TEXT(""),
 		TEXT("IN A CONVERSATION"),
-		TEXT("Pick a reply          1 2 3 4             A  B  X  Y"),
+		TEXT("Pick a reply          1 to 6              A B X Y, then LB RB"),
 		TEXT(""),
 		TEXT("IN MENUS"),
 		TEXT("Back                  Esc                 B"),
@@ -458,7 +458,7 @@ void SUOMainMenu::BuildMissionList()
 	SideBox->AddSlot().AutoHeight().Padding(FMargin(4.0f, 0.0f, 0.0f, 10.0f))
 	[
 		SNew(STextBlock)
-		.Text(MenuLabel(TEXT("Earlier missions are filled in for you. Press the number key or click.")))
+		.Text(MenuLabel(TEXT("Earlier missions are filled in for you. Click one, or press 1-9 for the first nine.")))
 		.Font(FCoreStyle::GetDefaultFontStyle("Regular", 10))
 		.ColorAndOpacity(MenuMutedColor)
 		.WrapTextAt(400.0f)
@@ -467,18 +467,18 @@ void SUOMainMenu::BuildMissionList()
 	for (int32 Index = 0; Index < Titles.Num(); ++Index)
 	{
 		const FText ButtonLabel = FText::Format(FText::FromString(TEXT("[{0}]   {1}")), FText::AsNumber(Index + 1), Titles[Index]);
-		SideBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 3.0f))
+		SideBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 2.0f))
 		[
 			SNew(SButton)
 			.IsFocusable(false)
 			.HAlign(HAlign_Left)
-			.ContentPadding(FMargin(16.0f, 8.0f))
+			.ContentPadding(FMargin(16.0f, 4.0f))
 			.ButtonColorAndOpacity(MenuButtonColor)
 			.OnClicked(FOnClicked::CreateSP(this, &SUOMainMenu::OnJumpToMission, Index))
 			[
 				SNew(STextBlock)
 				.Text(ButtonLabel)
-				.Font(FCoreStyle::GetDefaultFontStyle("Regular", 13))
+				.Font(FCoreStyle::GetDefaultFontStyle("Regular", 12))
 				.ColorAndOpacity(MenuTextColor)
 			]
 		];

@@ -1,0 +1,221 @@
+{
+  "id": "m12_pike",
+  "start": "ask",
+  "starts": [
+    {
+      "node": "after",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m12_decided"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ask",
+      "speaker": "Jonah Pike",
+      "text": "Here it is. Every family in this city pays the same accountants, and Deacon keeps copies of what we pay, in case he ever needs to hurt somebody uptown. I know where the book is. But the day it goes missing he'll know it was me, and he knows where my sister sleeps. Lorraine and the boy leave East Borough first. Then you get your book.",
+      "choices": [
+        {
+          "text": "I'll take it to Captain Reed and nobody else. His signature, no file, tonight.",
+          "next": "reed_only",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "DepartmentTrust",
+              "amount": 50
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M12",
+              "decision": "M12_Favor",
+              "choice": "ReedOnly"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_decided"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_family_safe"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_location"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "I'll file a protection request in the morning. That's how it's done.",
+          "next": "paperwork",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M12",
+              "decision": "M12_Favor",
+              "choice": "Paperwork"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_decided"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_location"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_request_leaked"
+            },
+            {
+              "type": "evidence",
+              "id": "ev_wp_request_log"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 3
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -10
+            },
+            {
+              "type": "reputation",
+              "stat": "PartnerLoyalty",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "No paper. I'll drive them out of the city myself, tonight, and nobody at the precinct hears about it.",
+          "next": "personal",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M12",
+              "decision": "M12_Favor",
+              "choice": "Personal"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_decided"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_family_safe"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_location"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_off_books"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 10
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -4
+            }
+          ]
+        },
+        {
+          "text": "You're in no position to set terms. The book first. Then we'll see about your sister.",
+          "next": "squeeze",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M12",
+              "decision": "M12_Favor",
+              "choice": "Refused"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_decided"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_location"
+            },
+            {
+              "type": "discovery",
+              "id": "m12_family_exposed"
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -12
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reed_only",
+      "speaker": "Jonah Pike",
+      "text": "One man's signature. ...All right. I heard he's straight. The count room is the door behind the far table. Loose board under the safe, not in it. Don't take anything else or he'll know sooner."
+    },
+    {
+      "id": "paperwork",
+      "speaker": "Jonah Pike",
+      "text": "A form. You're going to put my sister's address on a form.",
+      "next": "paperwork_2"
+    },
+    {
+      "id": "paperwork_2",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "(Two nights later, by phone.) Somebody opened Pike's request at two in the morning and Deacon's car was on Delmar by three. I got Lorraine and the boy out the back with about four minutes in hand. They're safe. Pike is not speaking to either of us. He left one word on my desk: where the book is. I pulled the access log on that request. Keep it."
+    },
+    {
+      "id": "personal",
+      "speaker": "Jonah Pike",
+      "text": "You'd do that. With your own car. ...Lorraine won't like you, she doesn't like anyone. Behind the far table, the count room. Loose board under the safe."
+    },
+    {
+      "id": "squeeze",
+      "speaker": "Jonah Pike",
+      "text": "So that's what you are. Count room. Behind the far table. Board under the safe. If anything happens on Delmar, Detective, I want you to remember this conversation exactly."
+    },
+    {
+      "id": "after",
+      "speaker": "Jonah Pike",
+      "text": "You have what you came for."
+    }
+  ]
+}

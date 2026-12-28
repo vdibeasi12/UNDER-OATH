@@ -1,0 +1,33 @@
+{
+  "id": "east_borough_shootings",
+  "title": "East Borough Shootings",
+  "summary": "Three shootings in a week on Kingsley Crew blocks. Someone inside the crew is acting without Marcus Kingsley's say.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m11_started"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_kingsley_casings",
+      "name": "Shell casings, corner shop",
+      "description": "Nine casings, two calibers. Two shooters standing still. Nobody was running."
+    },
+    {
+      "id": "ev_kingsley_tag",
+      "name": "Painted mark, pool hall wall",
+      "description": "A crown, sprayed over in red with a cross through it. Kingsley's own mark, defaced on Kingsley's own wall."
+    },
+    {
+      "id": "ev_kingsley_camera",
+      "name": "Street camera still",
+      "description": "A man with a laundry bag leaving ten minutes before the laundry was hit. Later identified as Jonah Pike, who keeps the count at the pool hall."
+    },
+    {
+      "id": "ev_count_room_book",
+      "name": "The count room book",
+      "description": "From under the safe at the pool hall. Copies of what the Kingsley Crew pays its accountants each month. One payee appears on every page: Varela Capital Partners."
+    }
+  ]
+}

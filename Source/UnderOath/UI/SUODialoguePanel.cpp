@@ -90,8 +90,8 @@ void SUODialoguePanel::SetView(const FText& Speaker, const FText& Body, const TA
 	for (int32 Index = 0; Index < Responses.Num(); ++Index)
 	{
 		// Keyboard number and controller face button for this response.
-		static const TCHAR* PadNames[] = { TEXT("A"), TEXT("B"), TEXT("X"), TEXT("Y") };
-		const FString KeyHint = Index < 4
+		static const TCHAR* PadNames[] = { TEXT("A"), TEXT("B"), TEXT("X"), TEXT("Y"), TEXT("LB"), TEXT("RB") };
+		const FString KeyHint = Index < 6
 			? FString::Printf(TEXT("%d / %s"), Index + 1, PadNames[Index])
 			: FString::Printf(TEXT("%d"), Index + 1);
 		const FText Label = FText::Format(FText::FromString(TEXT("[{0}]   {1}")), FText::FromString(KeyHint), Responses[Index]);
@@ -139,7 +139,7 @@ FReply SUODialoguePanel::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent&
 		}
 	}
 
-	const FKey PadKeys[] = { EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_FaceButton_Right, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Top };
+	const FKey PadKeys[] = { EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_FaceButton_Right, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Top, EKeys::Gamepad_LeftShoulder, EKeys::Gamepad_RightShoulder };
 	const int32 PadKeyCount = static_cast<int32>(UE_ARRAY_COUNT(PadKeys));
 	for (int32 Index = 0; Index < PadKeyCount && Index < ResponseCount; ++Index)
 	{

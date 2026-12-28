@@ -1,0 +1,230 @@
+{
+  "id": "M15",
+  "title": "The Betrayal",
+  "chapter": 3,
+  "order": 5,
+  "briefing": "Someone on the task force is selling what it knows. Four people had access every time.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M14"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "note",
+      "text": "Read the note on your desk in the bullpen",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m15_started"
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "text": "Question Reed, Hale, Brooks and Mitchell",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m15_spoke_reed"
+        },
+        {
+          "type": "discovery",
+          "id": "m15_spoke_hale"
+        },
+        {
+          "type": "discovery",
+          "id": "m15_spoke_brooks"
+        },
+        {
+          "type": "discovery",
+          "id": "m15_spoke_mitchell"
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "paper",
+      "text": "Find the paper trail: the roster (briefing room), the terminal log (evidence room), a bank slip (Brooks's desk)",
+      "complete": [
+        {
+          "type": "evidence",
+          "id": "ev_duty_roster"
+        },
+        {
+          "type": "discovery",
+          "id": "m15_has_log"
+        },
+        {
+          "type": "discovery",
+          "id": "m15_has_slip"
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "name",
+      "text": "Name the leak to Inspector Calloway",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m15_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Questioned all four",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_spoke_reed"
+        },
+        {
+          "type": "discovery",
+          "id": "m15_spoke_hale"
+        },
+        {
+          "type": "discovery",
+          "id": "m15_spoke_brooks"
+        },
+        {
+          "type": "discovery",
+          "id": "m15_spoke_mitchell"
+        }
+      ]
+    },
+    {
+      "label": "Checked the duty roster",
+      "points": 10,
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_duty_roster"
+        }
+      ]
+    },
+    {
+      "label": "Found the terminal log",
+      "points": 20,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_has_log"
+        }
+      ]
+    },
+    {
+      "label": "Followed the money",
+      "points": 10,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_has_slip"
+        }
+      ]
+    },
+    {
+      "label": "Identified the right person",
+      "points": 40,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_right"
+        }
+      ]
+    },
+    {
+      "label": "Accused an innocent officer",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_wrong"
+        }
+      ]
+    },
+    {
+      "label": "Sold your silence to a corrupt officer",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M15_Leak",
+          "choice": "Bought"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m15_started"
+    },
+    {
+      "type": "discovery",
+      "id": "m15_culprit_hale"
+    },
+    {
+      "type": "discovery",
+      "id": "m15_spoke_reed"
+    },
+    {
+      "type": "discovery",
+      "id": "m15_spoke_hale"
+    },
+    {
+      "type": "discovery",
+      "id": "m15_spoke_brooks"
+    },
+    {
+      "type": "discovery",
+      "id": "m15_spoke_mitchell"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_duty_roster"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_terminal_log_hale"
+    },
+    {
+      "type": "discovery",
+      "id": "m15_has_log"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_bank_slip_hale"
+    },
+    {
+      "type": "discovery",
+      "id": "m15_has_slip"
+    },
+    {
+      "type": "decision",
+      "mission": "M15",
+      "decision": "M15_Leak",
+      "choice": "Arrested"
+    },
+    {
+      "type": "discovery",
+      "id": "m15_right"
+    },
+    {
+      "type": "discovery",
+      "id": "leak_arrested"
+    },
+    {
+      "type": "discovery",
+      "id": "hale_gone"
+    },
+    {
+      "type": "discovery",
+      "id": "m15_resolved"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "internal_affairs",
+  "title": "Internal Affairs Inquiry",
+  "summary": "Inspector Ruth Calloway is reviewing the task force. Evidence has been leaving the evidence room for a year.",
+  "conditions": [
+    {
+      "type": "discovery",
+      "id": "m13_started"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_signout_sheet",
+      "name": "Evidence room sign-out sheet",
+      "description": "Fourteen items signed out and never returned. Most under a shared supervisor login, not a name."
+    }
+  ]
+}

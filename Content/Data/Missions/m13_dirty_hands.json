@@ -1,0 +1,146 @@
+{
+  "id": "M13",
+  "title": "Dirty Hands",
+  "chapter": 3,
+  "order": 3,
+  "briefing": "Internal Affairs is in the building and has asked for you by name.",
+  "requires": [
+    {
+      "type": "mission_complete",
+      "mission": "M12"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "hear",
+      "text": "Talk to Captain Reed",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m13_started"
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "text": "Speak to Inspector Calloway in the interrogation room",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m13_interviewed"
+        }
+      ]
+    },
+    {
+      "id": "resolve",
+      "text": "Deal with what she asked (the evidence room, if it comes to that)",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m13_resolved"
+        }
+      ]
+    }
+  ],
+  "rating": [
+    {
+      "label": "Sat the interview",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m13_interviewed"
+        }
+      ]
+    },
+    {
+      "label": "Saw it through",
+      "points": 30,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m13_resolved"
+        }
+      ]
+    },
+    {
+      "label": "Told Internal Affairs the truth",
+      "points": 40,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m13_truthful"
+        }
+      ]
+    },
+    {
+      "label": "Removed pages from an evidence record",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m13_tampered"
+        }
+      ]
+    },
+    {
+      "label": "Shifted blame onto your partner",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m13_blamed_partner"
+        }
+      ]
+    },
+    {
+      "label": "Warned officers under investigation",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m13_warned_squad"
+        }
+      ]
+    },
+    {
+      "label": "Lied to Internal Affairs",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M13_IA",
+          "choice": "Deny"
+        }
+      ]
+    }
+  ],
+  "skip_effects": [
+    {
+      "type": "discovery",
+      "id": "m13_started"
+    },
+    {
+      "type": "decision",
+      "mission": "M13",
+      "decision": "M13_IA",
+      "choice": "Assist"
+    },
+    {
+      "type": "discovery",
+      "id": "m13_interviewed"
+    },
+    {
+      "type": "discovery",
+      "id": "m13_truthful"
+    },
+    {
+      "type": "evidence",
+      "id": "ev_signout_sheet"
+    },
+    {
+      "type": "discovery",
+      "id": "m13_resolved"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "lt_hale",
+  "start": "hello",
+  "starts": [
+    {
+      "node": "cold",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_resolved"
+        }
+      ]
+    },
+    {
+      "node": "m15",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_started"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m15_spoke_hale"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hello",
+      "speaker": "Lieutenant Victor Hale",
+      "text": "Hale. I run the shift roster and the supervisor terminal, which means I'm the one who knows when your reports are late. Reed speaks well of you. Reed speaks well of everybody for the first six months."
+    },
+    {
+      "id": "m15",
+      "speaker": "Lieutenant Victor Hale",
+      "text": "Where was I the night Pike's request was opened? At Mercy General until four, sitting outside Ray Alvarez's room, because somebody from this squad should have been. My card was in my desk drawer. It's always in my desk drawer. Yes, I know how that sounds.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m15_spoke_hale"
+        }
+      ]
+    },
+    {
+      "id": "cold",
+      "speaker": "Lieutenant Victor Hale",
+      "text": "Detective."
+    }
+  ]
+}

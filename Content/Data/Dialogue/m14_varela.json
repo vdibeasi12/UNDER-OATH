@@ -1,0 +1,215 @@
+{
+  "id": "m14_varela",
+  "start": "first",
+  "starts": [
+    {
+      "node": "closed",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m14_resolved"
+        }
+      ]
+    },
+    {
+      "node": "decide",
+      "conditions": [
+        {
+          "type": "evidence",
+          "id": "ev_varela_second_book"
+        },
+        {
+          "type": "discovery",
+          "id": "m14_employee"
+        }
+      ]
+    },
+    {
+      "node": "again",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m14_exec"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "first",
+      "speaker": "Elena Varela",
+      "text": "Detective. Varela Capital Partners manages money for forty-one businesses in this city and every one of them files on time. A pool hall keeps a notebook with our name in it? People write all kinds of things in notebooks. Our statements are on the desk. Take copies. I insist.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m14_exec"
+        },
+        {
+          "type": "discovery",
+          "id": "varela_identified"
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "speaker": "Elena Varela",
+      "text": "The statements are on the desk, Detective. They'll still be clean when you've finished reading them."
+    },
+    {
+      "id": "decide",
+      "speaker": "Elena Varela",
+      "text": "...Peter gave you that. Of course he did. Then you're holding the only complete record of who pays whom in Blackridge, and you're standing in my office instead of a courtroom, so I assume you've noticed what it's worth. There are three things a person can do with that book.",
+      "choices": [
+        {
+          "text": "It goes to the prosecutor tonight. All of it.",
+          "next": "expose",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M14",
+              "decision": "M14_Network",
+              "choice": "Expose"
+            },
+            {
+              "type": "discovery",
+              "id": "varela_exposed"
+            },
+            {
+              "type": "discovery",
+              "id": "m14_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 10
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 4
+            },
+            {
+              "type": "org_trust",
+              "org": "varela",
+              "amount": -30
+            },
+            {
+              "type": "org_trust",
+              "org": "moretti",
+              "amount": -10
+            },
+            {
+              "type": "org_trust",
+              "org": "volkov",
+              "amount": -10
+            }
+          ]
+        },
+        {
+          "text": "It stays with me. You keep working. From today you work for me as well.",
+          "next": "control",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M14",
+              "decision": "M14_Network",
+              "choice": "TakeControl"
+            },
+            {
+              "type": "discovery",
+              "id": "varela_controlled"
+            },
+            {
+              "type": "discovery",
+              "id": "m14_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 15
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -15
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 8
+            },
+            {
+              "type": "org_trust",
+              "org": "varela",
+              "amount": 30
+            }
+          ]
+        },
+        {
+          "text": "It goes to Captain Reed, sealed. Nobody is arrested yet. I want to see who comes asking for it.",
+          "next": "hold",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M14",
+              "decision": "M14_Network",
+              "choice": "Hold"
+            },
+            {
+              "type": "discovery",
+              "id": "varela_held"
+            },
+            {
+              "type": "discovery",
+              "id": "crown_noticed"
+            },
+            {
+              "type": "discovery",
+              "id": "m14_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "UndercoverTrust",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expose",
+      "speaker": "Elena Varela",
+      "text": "Then I'll see you in court, Detective, with better lawyers than the city can afford. (By the weekend eleven businesses have frozen accounts and three families are short of clean money.)"
+    },
+    {
+      "id": "control",
+      "speaker": "Elena Varela",
+      "text": "...Good. I was afraid you'd be dull. Ten percent of nothing happens in this city without that book. Welcome to the firm, Detective."
+    },
+    {
+      "id": "hold",
+      "speaker": "Elena Varela",
+      "text": "Patient. That's rarer than honest. Somebody will come asking, Detective. I'd be careful about being in the room when they do."
+    },
+    {
+      "id": "closed",
+      "speaker": "Elena Varela",
+      "text": "We have nothing further to discuss today."
+    }
+  ]
+}

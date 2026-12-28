@@ -1,0 +1,962 @@
+{
+  "id": "ia_calloway",
+  "start": "idle",
+  "starts": [
+    {
+      "node": "accuse",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m15_started"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m15_resolved"
+        }
+      ]
+    },
+    {
+      "node": "dirty",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m13_started"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m13_interviewed"
+        },
+        {
+          "type": "discovery",
+          "id": "m04_took_money"
+        }
+      ]
+    },
+    {
+      "node": "dirty",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m13_started"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m13_interviewed"
+        },
+        {
+          "type": "decision",
+          "decision": "M05_Eddie",
+          "choice": "Sold"
+        }
+      ]
+    },
+    {
+      "node": "dirty",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m13_started"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m13_interviewed"
+        },
+        {
+          "type": "discovery",
+          "id": "m10_took_a_side"
+        }
+      ]
+    },
+    {
+      "node": "dirty",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m13_started"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m13_interviewed"
+        },
+        {
+          "type": "discovery",
+          "id": "m12_off_books"
+        }
+      ]
+    },
+    {
+      "node": "dirty",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m13_started"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m13_interviewed"
+        },
+        {
+          "type": "reputation_min",
+          "stat": "InternalAffairsSuspicion",
+          "amount": 15
+        }
+      ]
+    },
+    {
+      "node": "clean",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m13_started"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m13_interviewed"
+        }
+      ]
+    },
+    {
+      "node": "deny_wait",
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M13_IA",
+          "choice": "Deny"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m13_resolved"
+        }
+      ]
+    },
+    {
+      "node": "assist_wait",
+      "conditions": [
+        {
+          "type": "decision",
+          "decision": "M13_IA",
+          "choice": "Assist"
+        },
+        {
+          "type": "no_discovery",
+          "id": "m13_resolved"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "idle",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "I'll be in this room for a while yet, Detective. People tend to find me when they have something to say."
+    },
+    {
+      "id": "dirty",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Sit down, Detective. Internal Affairs. I have a folder with your name on it, and it's thicker than a folder should be after this few months. Contacts that aren't in any report. Decisions at Ironport that nobody signed. I'm going to ask you about them once.",
+      "choices": [
+        {
+          "text": "All of it is true. Here is what I did, and here is why.",
+          "next": "d_coop",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M13",
+              "decision": "M13_IA",
+              "choice": "Cooperate"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_interviewed"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_truthful"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -10
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -5
+            }
+          ]
+        },
+        {
+          "text": "I don't know what you think you have. My reports are complete.",
+          "next": "d_deny",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M13",
+              "decision": "M13_IA",
+              "choice": "Deny"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_interviewed"
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -5
+            }
+          ]
+        },
+        {
+          "text": "You're looking at the wrong desk. Ask my partner who was really making those calls.",
+          "next": "d_deflect",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M13",
+              "decision": "M13_IA",
+              "choice": "Deflect"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_interviewed"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_resolved"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_blamed_partner"
+            },
+            {
+              "type": "reputation",
+              "stat": "PartnerLoyalty",
+              "amount": -25
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -5
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_coop",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "...That is not what people usually say in that chair. It goes in the folder as you've told it. You are on notice, in writing, and you are still a detective tonight. Don't make me regret the second part."
+    },
+    {
+      "id": "d_deny",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Then the evidence room sign-out sheet will agree with you when I pull it tomorrow morning. Won't it. That's all for now."
+    },
+    {
+      "id": "d_deflect",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Detective Mitchell. I see. I'll be speaking to her this afternoon, and I'll be telling her who suggested it."
+    },
+    {
+      "id": "clean",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Sit down, Detective. Internal Affairs. Relax, your folder is the thinnest in the building, which is why you're here. Evidence has been walking out of that room for a year and somebody on this task force signs for it. I need the sign-out sheet from the evidence room, and I can't be seen fetching it. You can.",
+      "choices": [
+        {
+          "text": "I'll get it.",
+          "next": "c_assist",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M13",
+              "decision": "M13_IA",
+              "choice": "Assist"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_interviewed"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_truthful"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 6
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -5
+            }
+          ]
+        },
+        {
+          "text": "I won't inform on the people I work with. If you want the sheet, you have a badge.",
+          "next": "c_refuse",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M13",
+              "decision": "M13_IA",
+              "choice": "Refuse"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_interviewed"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_truthful"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "PartnerLoyalty",
+              "amount": 5
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "Say you'll think about it. Then walk out and tell the squad Internal Affairs is counting the evidence room.",
+          "next": "c_warn",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M13",
+              "decision": "M13_IA",
+              "choice": "Warned"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_interviewed"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_resolved"
+            },
+            {
+              "type": "discovery",
+              "id": "m13_warned_squad"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 6
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 10
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c_assist",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Evidence room, on the shelf at the back. Bring it to nobody but me."
+    },
+    {
+      "id": "c_refuse",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "An honest answer. An unhelpful one. I'll note both."
+    },
+    {
+      "id": "c_warn",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Take your time, Detective. (By the time she pulls the sheet herself, three pages are missing from it.)"
+    },
+    {
+      "id": "deny_wait",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Tomorrow morning, Detective. The sign-out sheet."
+    },
+    {
+      "id": "assist_wait",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "The sheet, Detective. Back shelf of the evidence room."
+    },
+    {
+      "id": "accuse",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Four people could have read that request and four people knew about Ironport. Reed, Hale, Brooks, Mitchell. Whoever you name, I move on today, so be sure. Who is it?",
+      "choices": [
+        {
+          "text": "It's Lieutenant Hale. Here is the terminal log.",
+          "next": "a_hale_arrest",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m15_culprit_hale"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_has_log"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M15",
+              "decision": "M15_Leak",
+              "choice": "Arrested"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_right"
+            },
+            {
+              "type": "discovery",
+              "id": "leak_arrested"
+            },
+            {
+              "type": "discovery",
+              "id": "hale_gone"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -8
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "text": "It's Lieutenant Hale. I can't prove it yet.",
+          "next": "a_hale_runs",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m15_culprit_hale"
+            },
+            {
+              "type": "no_discovery",
+              "id": "m15_has_log"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M15",
+              "decision": "M15_Leak",
+              "choice": "Escaped"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_right"
+            },
+            {
+              "type": "discovery",
+              "id": "leak_dead"
+            },
+            {
+              "type": "discovery",
+              "id": "hale_gone"
+            },
+            {
+              "type": "discovery",
+              "id": "crown_noticed"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -4
+            }
+          ]
+        },
+        {
+          "text": "It's Lieutenant Hale.",
+          "next": "a_wrong_hale",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m15_culprit_brooks"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M15",
+              "decision": "M15_Leak",
+              "choice": "WrongAccusation"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_wrong"
+            },
+            {
+              "type": "discovery",
+              "id": "leak_at_large"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -12
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -6
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "text": "It's Detective Brooks. Here is the terminal log.",
+          "next": "a_brooks_arrest",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m15_culprit_brooks"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_has_log"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M15",
+              "decision": "M15_Leak",
+              "choice": "Arrested"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_right"
+            },
+            {
+              "type": "discovery",
+              "id": "leak_arrested"
+            },
+            {
+              "type": "discovery",
+              "id": "brooks_gone"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 8
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -8
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "text": "It's Detective Brooks. I can't prove it yet.",
+          "next": "a_brooks_runs",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m15_culprit_brooks"
+            },
+            {
+              "type": "no_discovery",
+              "id": "m15_has_log"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M15",
+              "decision": "M15_Leak",
+              "choice": "Escaped"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_right"
+            },
+            {
+              "type": "discovery",
+              "id": "leak_dead"
+            },
+            {
+              "type": "discovery",
+              "id": "brooks_gone"
+            },
+            {
+              "type": "discovery",
+              "id": "crown_noticed"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -4
+            }
+          ]
+        },
+        {
+          "text": "It's Detective Brooks.",
+          "next": "a_wrong_brooks",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "m15_culprit_hale"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M15",
+              "decision": "M15_Leak",
+              "choice": "WrongAccusation"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_wrong"
+            },
+            {
+              "type": "discovery",
+              "id": "leak_at_large"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -12
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -6
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "text": "It's Captain Reed.",
+          "next": "a_wrong_reed",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M15",
+              "decision": "M15_Leak",
+              "choice": "WrongAccusation"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_wrong"
+            },
+            {
+              "type": "discovery",
+              "id": "leak_at_large"
+            },
+            {
+              "type": "discovery",
+              "id": "reed_estranged"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -20
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 6
+            }
+          ]
+        },
+        {
+          "text": "It's Detective Mitchell.",
+          "next": "a_wrong_mitchell",
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M15",
+              "decision": "M15_Leak",
+              "choice": "WrongAccusation"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_wrong"
+            },
+            {
+              "type": "discovery",
+              "id": "leak_at_large"
+            },
+            {
+              "type": "discovery",
+              "id": "mitchell_estranged"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "PartnerLoyalty",
+              "amount": -40
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -8
+            }
+          ]
+        },
+        {
+          "text": "I don't have a name for you. (Leave, and take what you know to the leak instead. Everyone has a price, including you.)",
+          "next": "a_bought_hale",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 20
+            },
+            {
+              "type": "discovery",
+              "id": "m15_culprit_hale"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M15",
+              "decision": "M15_Leak",
+              "choice": "Bought"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_right"
+            },
+            {
+              "type": "discovery",
+              "id": "leak_owned"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 12
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -15
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "I don't have a name for you. (Leave, and take what you know to the leak instead. Everyone has a price, including you.)",
+          "next": "a_bought_brooks",
+          "conditions": [
+            {
+              "type": "reputation_min",
+              "stat": "CriminalInfluence",
+              "amount": 20
+            },
+            {
+              "type": "discovery",
+              "id": "m15_culprit_brooks"
+            }
+          ],
+          "effects": [
+            {
+              "type": "decision",
+              "mission": "M15",
+              "decision": "M15_Leak",
+              "choice": "Bought"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_right"
+            },
+            {
+              "type": "discovery",
+              "id": "leak_owned"
+            },
+            {
+              "type": "discovery",
+              "id": "m15_resolved"
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 12
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -15
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "text": "I'm not ready to name anyone.",
+          "next": "a_wait"
+        }
+      ]
+    },
+    {
+      "id": "a_hale_arrest",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "His card, his terminal, two in the morning. That's enough for a warrant. (Lieutenant Hale is arrested at his desk before the shift changes. He asks for a lawyer, and then for a phone call nobody will let him make.)"
+    },
+    {
+      "id": "a_brooks_arrest",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Hale's card, while Hale was sitting in a hospital corridor. So someone borrowed it. (Detective Brooks is arrested in the parking lot with his car already running.)"
+    },
+    {
+      "id": "a_hale_runs",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "A name isn't a warrant. I'll have to ask him. (Hale is asked. Hale goes home. Two days later port security finds his car at Ironport with him in it. Whoever he worked for does not leave loose ends.)"
+    },
+    {
+      "id": "a_brooks_runs",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "A name isn't a warrant. I'll have to ask him. (Brooks is asked. Brooks goes for coffee and never comes back. Two days later his car is found at Ironport with him in it. Whoever he worked for does not leave loose ends.)"
+    },
+    {
+      "id": "a_wrong_hale",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Then I'll bring the Lieutenant in. (Hale is suspended for eleven days before the log clears him. He comes back and does not speak to you. The leak, whoever it is, has had eleven quiet days.)"
+    },
+    {
+      "id": "a_wrong_brooks",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Then I'll bring Detective Brooks in. (Brooks is suspended for eleven days before the log clears him. He comes back and puts everything in writing. The leak, whoever it is, has had eleven quiet days.)"
+    },
+    {
+      "id": "a_wrong_reed",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Your own captain. (Reed was off shift both nights and can prove it within the hour. He does not shout. He just stops telling you things.)"
+    },
+    {
+      "id": "a_wrong_mitchell",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Your partner. (Mitchell was the one who pulled the access log in the first place. She clears herself by lunchtime, puts her desk on the other side of the room, and requests a new partner.)"
+    },
+    {
+      "id": "a_bought_brooks",
+      "speaker": "Detective Aaron Brooks",
+      "text": "(Not Calloway's room. A parking structure, an hour later, and the person you came to see.) ...So you know. And you came here instead of going in there. Huh. Then we understand each other. You'll hear what I hear, from now on. Don't spend it all at once."
+    },
+    {
+      "id": "a_bought_hale",
+      "speaker": "Lieutenant Victor Hale",
+      "text": "(Not Calloway's room. A parking structure, an hour later, and the person you came to see.) ...So you know. And you came here instead of going in there. Then we understand each other. You'll hear what I hear, from now on. Don't spend it all at once."
+    },
+    {
+      "id": "a_wait",
+      "speaker": "Inspector Ruth Calloway",
+      "text": "Then keep looking. Quickly."
+    }
+  ]
+}
