@@ -38,8 +38,11 @@ public:
 
 	/** Mission titles in story order, for the mission list on the main menu. */
 	void GetMissionTitles(TArray<FText>& OutTitles) const;
+	/** Loads the most recently written slot. */
 	bool ContinueGame();
-	bool SaveCurrentGame();
+	bool LoadGameFromSlot(int32 SlotIndex);
+	/** Slot index as defined by UUOGameInstance (manual slots, then the autosave slot). */
+	bool SaveCurrentGame(int32 SlotIndex);
 	bool HasSaveGame() const;
 	void QuitToDesktop();
 

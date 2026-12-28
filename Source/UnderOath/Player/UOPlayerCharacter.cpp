@@ -3,6 +3,7 @@
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Core/UOGameInstance.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -111,6 +112,7 @@ void AUOPlayerCharacter::BuildInputAssets()
 
 	MoveAction = MakeAction(TEXT("IA_Move"), EInputActionValueType::Axis2D);
 	LookAction = MakeAction(TEXT("IA_Look"), EInputActionValueType::Axis2D);
+	LookStickAction = MakeAction(TEXT("IA_LookStick"), EInputActionValueType::Axis2D);
 	JumpAction = MakeAction(TEXT("IA_Jump"), EInputActionValueType::Boolean);
 	SprintAction = MakeAction(TEXT("IA_Sprint"), EInputActionValueType::Boolean);
 	WalkAction = MakeAction(TEXT("IA_Walk"), EInputActionValueType::Boolean);
@@ -160,7 +162,7 @@ void AUOPlayerCharacter::BuildInputAssets()
 		AddNegate(Mouse, false, true);
 	}
 	// The stick is not negated: pushing it up looks up.
-	Context->MapKey(LookAction, EKeys::Gamepad_Right2D);
+	Context->MapKey(LookStickAction, EKeys::Gamepad_Right2D);
 
 	Context->MapKey(JumpAction, EKeys::SpaceBar);
 	Context->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);
@@ -202,6 +204,7 @@ void AUOPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 
 	Input->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AUOPlayerCharacter::HandleMove);
 	Input->BindAction(LookAction, ETriggerEvent::Triggered, this, &AUOPlayerCharacter::HandleLook);
+	Input->BindAction(LookStickAction, ETriggerEvent::Triggered, this, &AUOPlayerCharacter::HandleLookStick);
 
 	const ETriggerEvent PressEvents[] = { ETriggerEvent::Started, ETriggerEvent::Triggered };
 	const ETriggerEvent ReleaseEvents[] = { ETriggerEvent::Completed, ETriggerEvent::Canceled };
@@ -291,9 +294,41 @@ void AUOPlayerCharacter::HandleMove(const FInputActionValue& Value)
 
 void AUOPlayerCharacter::HandleLook(const FInputActionValue& Value)
 {
-	const FVector2D Axis = Value.Get<FVector2D>();
+	// Mouse. The mapping already negates Y so that mouse-up looks up.
+	FUOUserSettings Settings;
+	if (const UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>())
+	{
+		Settings = GameInstance->GetUserSettings();
+	}
+
+	const FVector2D Axis = Value.Get<FVector2D>() * Settings.MouseSensitivity;
 	AddControllerYawInput(Axis.X);
-	AddControllerPitchInput(bInvertLookY ? -Axis.Y : Axis.Y);
+	AddControllerPitchInput(Settings.bInvertMouseY ? -Axis.Y : Axis.Y);
+}
+
+void AUOPlayerCharacter::HandleLookStick(const FInputActionValue& Value)
+{
+	// Controller stick. Scaled by frame time so turning speed does not depend on frame rate.
+	FUOUserSettings Settings;
+	if (const UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>())
+	{
+		Settings = GameInstance->GetUserSettings();
+	}
+
+	// Ignore tiny values so a slightly off-centre stick does not drift the camera.
+	const FVector2D RawAxis = Value.Get<FVector2D>();
+	if (RawAxis.SizeSquared() < 0.04)
+	{
+		return;
+	}
+
+	const UWorld* World = GetWorld();
+	const float DeltaSeconds = World ? World->GetDeltaSeconds() : 0.0f;
+	const FVector2D Axis = RawAxis * (StickTurnRate * Settings.StickSensitivity * DeltaSeconds);
+
+	// Default matches the direction fixed in the Chapter 1 batch; the setting flips it.
+	AddControllerYawInput(Axis.X);
+	AddControllerPitchInput(Settings.bInvertStickY ? -Axis.Y : Axis.Y);
 }
 
 void AUOPlayerCharacter::HandleJumpStarted()

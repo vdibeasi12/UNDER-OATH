@@ -499,6 +499,12 @@ void AUOPlayerController::StartAtMission(int32 MissionIndex)
 
 bool AUOPlayerController::ContinueGame()
 {
+	const UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	return GameInstance && LoadGameFromSlot(GameInstance->FindMostRecentSlot());
+}
+
+bool AUOPlayerController::LoadGameFromSlot(int32 SlotIndex)
+{
 	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
 	if (!GameInstance)
 	{
@@ -507,7 +513,7 @@ bool AUOPlayerController::ContinueGame()
 
 	FTransform PlayerTransform;
 	FRotator SavedControlRotation;
-	if (!GameInstance->LoadFromSlot(PlayerTransform, SavedControlRotation))
+	if (!GameInstance->LoadFromSlot(SlotIndex, PlayerTransform, SavedControlRotation))
 	{
 		return false;
 	}
@@ -523,7 +529,7 @@ bool AUOPlayerController::ContinueGame()
 	return true;
 }
 
-bool AUOPlayerController::SaveCurrentGame()
+bool AUOPlayerController::SaveCurrentGame(int32 SlotIndex)
 {
 	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
 	const APawn* ControlledPawn = GetPawn();
@@ -531,7 +537,20 @@ bool AUOPlayerController::SaveCurrentGame()
 	{
 		return false;
 	}
-	return GameInstance->SaveToSlot(ControlledPawn->GetActorTransform(), GetControlRotation());
+
+	// One line for the load screen: where the player is in the story.
+	const FUOPersistentState& State = GameInstance->GetState();
+	FString Summary = TEXT("All available missions complete");
+	if (const UUOMissionLibrary* Library = GameInstance->GetSubsystem<UUOMissionLibrary>())
+	{
+		if (const FUOMissionDef* Active = Library->FindActiveMission(State))
+		{
+			Summary = Active->Title.ToString();
+		}
+	}
+	Summary += FString::Printf(TEXT("  (%d missions complete)"), State.CompletedMissions.Num());
+
+	return GameInstance->SaveToSlot(SlotIndex, ControlledPawn->GetActorTransform(), GetControlRotation(), Summary);
 }
 
 bool AUOPlayerController::HasSaveGame() const
@@ -671,7 +690,7 @@ void AUOPlayerController::CompleteMission(const FUOMissionDef& Mission)
 	View.Earned = Score.Earned;
 	View.Total = Score.Total;
 	View.ConductFlags = Score.ConductFlags;
-	View.bSaved = SaveCurrentGame();
+	View.bSaved = SaveCurrentGame(UUOGameInstance::AutoSlotIndex);
 
 	int32 PerformanceIndex = 0;
 	for (const FUORatingLineDef& Line : Mission.Rating)

@@ -37,6 +37,34 @@ struct UNDEROATH_API FUODecisionRecord
 	FName ChoiceId;
 };
 
+/** Player options. Saved separately from game progress, so they apply to every save. */
+USTRUCT(BlueprintType)
+struct UNDEROATH_API FUOUserSettings
+{
+	GENERATED_BODY()
+
+	static constexpr float MinSensitivity = 0.2f;
+	static constexpr float MaxSensitivity = 3.0f;
+
+	UPROPERTY(BlueprintReadWrite, Category = "Under Oath|Settings")
+	float MouseSensitivity = 1.0f;
+
+	UPROPERTY(BlueprintReadWrite, Category = "Under Oath|Settings")
+	float StickSensitivity = 1.0f;
+
+	UPROPERTY(BlueprintReadWrite, Category = "Under Oath|Settings")
+	bool bInvertMouseY = false;
+
+	UPROPERTY(BlueprintReadWrite, Category = "Under Oath|Settings")
+	bool bInvertStickY = false;
+
+	void Clamp()
+	{
+		MouseSensitivity = FMath::Clamp(MouseSensitivity, MinSensitivity, MaxSensitivity);
+		StickSensitivity = FMath::Clamp(StickSensitivity, MinSensitivity, MaxSensitivity);
+	}
+};
+
 /** The stored outcome of a finished mission. */
 USTRUCT(BlueprintType)
 struct UNDEROATH_API FUOMissionResult

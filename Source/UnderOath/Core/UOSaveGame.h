@@ -28,4 +28,19 @@ public:
 
 	UPROPERTY()
 	FDateTime SavedAtUtc;
+
+	/** One line shown on the load screen, for example "The Warehouse (1 mission complete)". */
+	UPROPERTY()
+	FString Summary;
+};
+
+/** Player options, kept in their own slot. */
+UCLASS()
+class UNDEROATH_API UUOSettingsSave : public USaveGame
+{
+	GENERATED_BODY()
+
+public:
+	UPROPERTY()
+	FUOUserSettings Settings;
 };
