@@ -74,6 +74,12 @@ public:
 
 	bool IsDriving() const { return DrivenVehicle != nullptr; }
 
+	/** Called by a cover zone each time it updates, so the HUD can show the meter. */
+	void ReportCover(const FText& ZoneName, float Suspicion);
+
+	/** True while the detective is somewhere under a cover identity. Fills in the zone and the meter, 0 to 100. */
+	bool GetCover(FText& OutZoneName, float& OutSuspicion) const;
+
 	/** The detective's health and weapon, whether they are on foot or in a car. */
 	class UUOCombatComponent* GetPlayerCombat() const;
 
@@ -121,6 +127,10 @@ private:
 	void UpdateInputDevice();
 
 	bool bUsingGamepad = false;
+
+	FText CoverZoneName;
+	float CoverSuspicion = 0.0f;
+	double CoverReportedAt = -100.0;
 
 	UPROPERTY(Transient)
 	TObjectPtr<class AUOVehicle> DrivenVehicle;

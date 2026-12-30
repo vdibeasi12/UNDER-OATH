@@ -31,6 +31,7 @@ private:
 	TSharedPtr<STextBlock> CompassMarkerText;
 	TSharedPtr<STextBlock> CompassTargetText;
 	TSharedPtr<STextBlock> CombatStatusText;
+	TSharedPtr<STextBlock> CoverText;
 	TSharedPtr<STextBlock> AimMarkText;
 	TSharedPtr<STextBlock> ObjectiveText;
 	TSharedPtr<STextBlock> PromptText;

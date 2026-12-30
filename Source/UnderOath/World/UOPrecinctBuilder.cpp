@@ -16,6 +16,7 @@
 #include "Interaction/UOInteractableActor.h"
 #include "Investigation/UOEvidenceActor.h"
 #include "Investigation/UOSuspectCharacter.h"
+#include "World/UOCoverZone.h"
 #include "World/UOPlaceholderMaterial.h"
 #include "World/UOStorySites.h"
 #include "UnderOath.h"
@@ -262,6 +263,42 @@ namespace
 			StoryCharacter(FVector(X1 - 200.0f, Y0 + 220.0f, 0.0), ColAccent, TEXT("Search the place"), SearchDialogue,
 				{ FUOStateCondition::Make(EUOConditionType::Discovery, ClearedDiscovery), FUOStateCondition::Make(EUOConditionType::NoDiscovery, DoneDiscovery) },
 				EUOPlaceholderShape::Box, FVector(110.0, 80.0, 70.0));
+		}
+
+		/** A place where a cover identity is in use while the conditions pass. Blowing it sets the flag. */
+		void CoverZone(const FVector& Center, float Radius, const TCHAR* Name, const TArray<FUOStateCondition>& ActiveWhen, const TCHAR* BlownDiscovery, const TCHAR* BlownText) const
+		{
+			AUOCoverZone* Zone = World->SpawnActor<AUOCoverZone>(AUOCoverZone::StaticClass(), FTransform(Center + Origin), SpawnParams());
+			if (Zone)
+			{
+				Zone->ZoneName = FText::FromString(Name);
+				Zone->Radius = Radius;
+				Zone->ActiveWhen = ActiveWhen;
+				Zone->BlownDiscovery = FName(BlownDiscovery);
+				Zone->BlownText = FText::FromString(BlownText);
+			}
+		}
+
+		void BuildCoverZones()
+		{
+			const auto Found = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::Discovery, Id); };
+			const auto NotFound = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::NoDiscovery, Id); };
+
+			// Ironport, while you are the buyer the Volkovs think you are: from taking the job to the meeting.
+			Origin = UOStorySites::IronportOffset;
+			CoverZone(FVector(5800.0, 0.0, 0.0), 3200.0f, TEXT("Ironport"),
+				{ Found(TEXT("m07_started")), NotFound(TEXT("m08_meeting")) },
+				TEXT("m08_cover_blown"),
+				TEXT("Somebody on the dock has seen a police officer, not a buyer. The Volkovs will hear about it before you leave the yard."));
+			Origin = FVector::ZeroVector;
+
+			// The Meridian Club, once you are past the door and until you are out again.
+			Origin = UOStorySites::DowntownOffset;
+			CoverZone(FVector(2400.0, 4200.0, 0.0), 750.0f, TEXT("Meridian Club"),
+				{ Found(TEXT("m18_inside")), NotFound(TEXT("m18_resolved")) },
+				TEXT("m18_burned"),
+				TEXT("Every head at the table has turned. Get out of the club and get to your car."));
+			Origin = FVector::ZeroVector;
 		}
 
 		void BuildCombatSites()
@@ -1178,6 +1215,7 @@ FUOBuildResult FUOPrecinctBuilder::Build(UWorld* World)
 	Builder.BuildChapterFour();
 	Builder.BuildChapterFive();
 	Builder.BuildCombatSites();
+	Builder.BuildCoverZones();
 	Builder.BuildSigns();
 
 	// Player starts on the plaza facing the entrance (+X).
