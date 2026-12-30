@@ -1,0 +1,61 @@
+{
+  "id": "ped_student",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Student",
+      "text": "Um. Hi. Am I being detained? I don't think I'm being detained.",
+      "choices": [
+        {
+          "text": "Detective, 14th Precinct. Have you seen anything around here I should know about?",
+          "next": "seen"
+        },
+        {
+          "text": "Can I see some identification?",
+          "next": "ident"
+        },
+        {
+          "text": "I asked you a question. Don't make me ask it downtown.",
+          "next": "lean",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "Never mind. Have a good day.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "seen",
+      "speaker": "Student",
+      "text": "I mean, everybody knows the pool hall in East Borough isn't about pool. Is that a thing I'm allowed to say?"
+    },
+    {
+      "id": "ident",
+      "speaker": "Student",
+      "text": "Student card. And my library card. I have a lot of cards."
+    },
+    {
+      "id": "lean",
+      "speaker": "Student",
+      "text": "Okay, wow. I'm literally going to class. I'm writing this down."
+    },
+    {
+      "id": "bye",
+      "speaker": "Student",
+      "text": "Okay. Bye. Sorry. Bye."
+    }
+  ]
+}

@@ -1,47 +1,11 @@
 {
   "id": "side_board",
   "start": "board",
-  "starts": [
-    {
-      "node": "cleared",
-      "conditions": [
-        {
-          "type": "discovery",
-          "id": "side_depot_cleared"
-        }
-      ]
-    },
-    {
-      "node": "again",
-      "conditions": [
-        {
-          "type": "discovery",
-          "id": "side_depot_known"
-        }
-      ]
-    }
-  ],
   "nodes": [
     {
       "id": "board",
       "speaker": "Duty Board",
-      "text": "ANY AVAILABLE DETECTIVE. Patrol reports four armed men using the old freight depot, north of the precinct on the empty ground behind this building. Believed to be holding stolen goods. Approach with your weapon drawn. Arrests preferred.",
-      "effects": [
-        {
-          "type": "discovery",
-          "id": "side_depot_known"
-        }
-      ]
-    },
-    {
-      "id": "again",
-      "speaker": "Duty Board",
-      "text": "The old freight depot, north of the precinct. Four armed men. Still open."
-    },
-    {
-      "id": "cleared",
-      "speaker": "Duty Board",
-      "text": "Freight depot: scene secure. Somebody should go through what they were keeping in there."
+      "text": "ANY AVAILABLE DETECTIVE. Armed suspects reported at five locations. Arrests preferred.\n\n1. OLD FREIGHT DEPOT, north of the precinct on the empty ground. Stolen goods.\n2. STARLITE MOTEL, south on the road to the suburbs. Burglary ring.\n3. NORTHSIDE AUTO, north up the port road. Stolen cars.\n4. THE LAST CHANCE, a bar west on the highway. Guns.\n5. AVENUE PARKING, east on the avenue toward downtown. Cars stripped for parts.\n\nTake a car, go in with your weapon drawn, and search the place when it is quiet."
     }
   ]
 }

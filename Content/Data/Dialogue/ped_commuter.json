@@ -1,0 +1,61 @@
+{
+  "id": "ped_commuter",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Commuter",
+      "text": "Oh. Uh, officer. Is something wrong? I'm going to miss my bus.",
+      "choices": [
+        {
+          "text": "Detective, 14th Precinct. Have you seen anything around here I should know about?",
+          "next": "seen"
+        },
+        {
+          "text": "Can I see some identification?",
+          "next": "ident"
+        },
+        {
+          "text": "I asked you a question. Don't make me ask it downtown.",
+          "next": "lean",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "Never mind. Have a good day.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "seen",
+      "speaker": "Commuter",
+      "text": "Honestly? I keep my head down. But there have been men hanging around the old freight depot, north of your precinct. Everybody walks the long way round now."
+    },
+    {
+      "id": "ident",
+      "speaker": "Commuter",
+      "text": "Sure, sure. Here. It's a terrible photo. ...Are we done? The 42 comes once an hour."
+    },
+    {
+      "id": "lean",
+      "speaker": "Commuter",
+      "text": "Whoa. Okay. I was just walking to work. I'll remember this next time one of you asks for help."
+    },
+    {
+      "id": "bye",
+      "speaker": "Commuter",
+      "text": "You too. I think."
+    }
+  ]
+}

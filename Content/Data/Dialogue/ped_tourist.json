@@ -1,0 +1,61 @@
+{
+  "id": "ped_tourist",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Tourist",
+      "text": "Oh! A real detective! Is it okay to talk to you? Are we in trouble?",
+      "choices": [
+        {
+          "text": "Detective, 14th Precinct. Have you seen anything around here I should know about?",
+          "next": "seen"
+        },
+        {
+          "text": "Can I see some identification?",
+          "next": "ident"
+        },
+        {
+          "text": "I asked you a question. Don't make me ask it downtown.",
+          "next": "lean",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "Never mind. Have a good day.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "seen",
+      "speaker": "Tourist",
+      "text": "We saw a man run out of a motel south of here, on the road to the suburbs, with a television under each arm! We thought it was a show!"
+    },
+    {
+      "id": "ident",
+      "speaker": "Tourist",
+      "text": "Of course! Here's my passport, and my hotel key, and this is my travel insurance, do you need that?"
+    },
+    {
+      "id": "lean",
+      "speaker": "Tourist",
+      "text": "I'm sorry! I'm so sorry! We'll go back to the hotel! We're going right now!"
+    },
+    {
+      "id": "bye",
+      "speaker": "Tourist",
+      "text": "Thank you, officer! Can we get a picture? No? Okay!"
+    }
+  ]
+}

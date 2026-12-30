@@ -1,0 +1,61 @@
+{
+  "id": "ped_oldtimer",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Old-Timer",
+      "text": "A detective. On foot. Well, I never thought I'd see that again.",
+      "choices": [
+        {
+          "text": "Detective, 14th Precinct. Have you seen anything around here I should know about?",
+          "next": "seen"
+        },
+        {
+          "text": "Can I see some identification?",
+          "next": "ident"
+        },
+        {
+          "text": "I asked you a question. Don't make me ask it downtown.",
+          "next": "lean",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "Never mind. Have a good day.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "seen",
+      "speaker": "Old-Timer",
+      "text": "I've seen everything on this street for forty years, son. The trouble isn't the boys on the corner. It's whoever they pay. It always was."
+    },
+    {
+      "id": "ident",
+      "speaker": "Old-Timer",
+      "text": "Identification. I was walking this block before your captain was born. But here. Read it and learn something."
+    },
+    {
+      "id": "lean",
+      "speaker": "Old-Timer",
+      "text": "Don't you take that tone. I knew policemen who earned the uniform. You go and be one of those."
+    },
+    {
+      "id": "bye",
+      "speaker": "Old-Timer",
+      "text": "Mind how you go, Detective."
+    }
+  ]
+}

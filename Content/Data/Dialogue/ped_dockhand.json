@@ -1,0 +1,61 @@
+{
+  "id": "ped_dockhand",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Dock Worker",
+      "text": "Something I can do for you, chief?",
+      "choices": [
+        {
+          "text": "Detective, 14th Precinct. Have you seen anything around here I should know about?",
+          "next": "seen"
+        },
+        {
+          "text": "Can I see some identification?",
+          "next": "ident"
+        },
+        {
+          "text": "I asked you a question. Don't make me ask it downtown.",
+          "next": "lean",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "Never mind. Have a good day.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "seen",
+      "speaker": "Dock Worker",
+      "text": "Up at the docks you learn not to look in the boxes. But I'll say this for nothing: the trucks that leave at night don't go on the manifest."
+    },
+    {
+      "id": "ident",
+      "speaker": "Dock Worker",
+      "text": "Port pass, union card. Take your pick."
+    },
+    {
+      "id": "lean",
+      "speaker": "Dock Worker",
+      "text": "Easy. I unload ships. You want somebody to lean on, lean on the ones who own them."
+    },
+    {
+      "id": "bye",
+      "speaker": "Dock Worker",
+      "text": "Take it easy, chief."
+    }
+  ]
+}

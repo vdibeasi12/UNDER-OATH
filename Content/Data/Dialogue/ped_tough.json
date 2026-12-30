@@ -1,0 +1,61 @@
+{
+  "id": "ped_tough",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Tough Guy",
+      "text": "Yeah? What.",
+      "choices": [
+        {
+          "text": "Detective, 14th Precinct. Have you seen anything around here I should know about?",
+          "next": "seen"
+        },
+        {
+          "text": "Can I see some identification?",
+          "next": "ident"
+        },
+        {
+          "text": "I asked you a question. Don't make me ask it downtown.",
+          "next": "lean",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "Never mind. Have a good day.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "seen",
+      "speaker": "Tough Guy",
+      "text": "I don't see things. Seeing things is unhealthy. ...There's a bar out west on the highway, before Millbrook. Ask about that somewhere I'm not standing."
+    },
+    {
+      "id": "ident",
+      "speaker": "Tough Guy",
+      "text": "You got a reason? No? Then you got my name, and you can have that for free. It's Nobody."
+    },
+    {
+      "id": "lean",
+      "speaker": "Tough Guy",
+      "text": "Downtown. Sure. You gonna carry me? Because I'm not walking. ...That's what I thought."
+    },
+    {
+      "id": "bye",
+      "speaker": "Tough Guy",
+      "text": "Yeah. Bye."
+    }
+  ]
+}

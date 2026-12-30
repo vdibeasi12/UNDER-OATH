@@ -100,6 +100,8 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Fights inside the story | Yes | No | Mission 12: two gunmen hold the pool hall if Pike's request leaked or you squeezed him. Mission 24: holding the precinct yourself is now a four-man fight on the plaza, not a paragraph. |
 | Pedestrians react to gunfire | Yes | No | Anyone within 40 m runs for the walls and some shout. They still cannot be hit. |
 | Lighting pass | Yes | No | Exposure pulled down, warmer sun, less blue sky fill, more varied tower colours. Tuned blind from two screenshots. |
+| Stopping and questioning pedestrians | Yes | No | Walk up to anyone and stop them. Each of the nine kinds has its own short conversation: ask what they have seen, check identification, lean on them, or let them go. Leaning costs public reputation. Several point you at the side jobs. |
+| Four more side jobs, in the districts | Yes | No | Starlite Motel (south), Northside Auto (north), The Last Chance (west), Avenue Parking (east). Three armed men each, then a search. Listed on the duty board. |
 | Side job: the old freight depot | Yes | No | Four armed men north of the precinct, announced on a duty board in reception. First side activity. |
 | An armed enemy in a mission | Yes | No | Mission 8: a Kingsley gunman stays in the yard when you go back for the phone. |
 | Kinds of pedestrian with their own manner and lines | Yes | Not reported | Nine kinds in `Content/Data/Pedestrians`: clothes colour, height, pace, one of four manners (polite, stubborn, nervous, oblivious) and what they say when bumped, driven at, or passed. Lines show as text over their head. Moddable. One automated test. |
@@ -218,3 +220,5 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   First pass of combat written, with one side job and one mission encounter.
 - 0.12.0 (2026-12-29): Combat compiled after one fix (a mixed pointer type), 20 tests.
   Story fights in Missions 12 and 24, gunfire panic, and a lighting pass written.
+- 0.13.0 (2026-12-29): Story fights and lighting compiled first time, 20 tests.
+  Stopping pedestrians and four district side jobs written.

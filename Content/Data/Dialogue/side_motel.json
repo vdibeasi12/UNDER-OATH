@@ -1,0 +1,54 @@
+{
+  "id": "side_motel",
+  "start": "find",
+  "starts": [
+    {
+      "node": "find_hard",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "force_shot_surrendered"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "find",
+      "speaker": "Starlite Motel",
+      "text": "Room 6 is stacked to the ceiling with televisions, jewellery boxes and somebody's wedding silver, each with a street address written on masking tape. You log it, photograph it and call it in.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "side_motel_done"
+        },
+        {
+          "type": "reputation",
+          "stat": "PublicReputation",
+          "amount": 4
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "find_hard",
+      "speaker": "Starlite Motel",
+      "text": "Room 6 is stacked to the ceiling with televisions, jewellery boxes and somebody's wedding silver, each with a street address written on masking tape. You log it and call it in. The uniforms who come to collect it have already heard how you handle people who give up.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "side_motel_done"
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "side_bar",
+  "start": "find",
+  "starts": [
+    {
+      "node": "find_hard",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "force_shot_surrendered"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "find",
+      "speaker": "The Last Chance",
+      "text": "Under the bar floor: a crate of pistols with the serial numbers drilled out, and a notebook of buyers. Two of the names are on the task force's board. You log it, photograph it and call it in.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "side_bar_done"
+        },
+        {
+          "type": "reputation",
+          "stat": "PublicReputation",
+          "amount": 3
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 4
+        },
+        {
+          "type": "org_trust",
+          "org": "volkov",
+          "amount": -5
+        }
+      ]
+    },
+    {
+      "id": "find_hard",
+      "speaker": "The Last Chance",
+      "text": "Under the bar floor: a crate of pistols with the serial numbers drilled out, and a notebook of buyers. Two of the names are on the task force's board. You log it and call it in. The uniforms who come to collect it have already heard how you handle people who give up.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "side_bar_done"
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

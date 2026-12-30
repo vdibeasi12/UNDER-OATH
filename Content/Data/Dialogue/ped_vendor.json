@@ -1,0 +1,61 @@
+{
+  "id": "ped_vendor",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Street Vendor",
+      "text": "Detective! Coffee? Pretzel? For the police, half price, which is to say I charge you double and then halve it.",
+      "choices": [
+        {
+          "text": "Detective, 14th Precinct. Have you seen anything around here I should know about?",
+          "next": "seen"
+        },
+        {
+          "text": "Can I see some identification?",
+          "next": "ident"
+        },
+        {
+          "text": "I asked you a question. Don't make me ask it downtown.",
+          "next": "lean",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "Never mind. Have a good day.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "seen",
+      "speaker": "Street Vendor",
+      "text": "I stand in one place all day, I see everybody. Same grey car, three days running, slow past the precinct and never stops. Somebody is counting you people."
+    },
+    {
+      "id": "ident",
+      "speaker": "Street Vendor",
+      "text": "Vendor licence, right here on the cart. Laminated. I am a professional."
+    },
+    {
+      "id": "lean",
+      "speaker": "Street Vendor",
+      "text": "Hey, hey. I feed half your station. Go easy, or tomorrow the coffee is cold."
+    },
+    {
+      "id": "bye",
+      "speaker": "Street Vendor",
+      "text": "Any time! Tell your friends!"
+    }
+  ]
+}
