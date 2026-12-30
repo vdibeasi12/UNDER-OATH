@@ -127,6 +127,26 @@ void AUOPlayerController::ShowMenuInternal(bool bPauseMode)
 	ReleasePawnInput();
 }
 
+void AUOPlayerController::ReportCover(const FText& ZoneName, float Suspicion)
+{
+	CoverZoneName = ZoneName;
+	CoverSuspicion = Suspicion;
+	CoverReportedAt = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+}
+
+bool AUOPlayerController::GetCover(FText& OutZoneName, float& OutSuspicion) const
+{
+	// A zone reports several times a second while the detective is in it; silence means they have left.
+	const double Now = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+	if (Now - CoverReportedAt > 0.5)
+	{
+		return false;
+	}
+	OutZoneName = CoverZoneName;
+	OutSuspicion = CoverSuspicion;
+	return true;
+}
+
 UUOCombatComponent* AUOPlayerController::GetPlayerCombat() const
 {
 	// While driving, the detective's own body is the one riding along in the car.

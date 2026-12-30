@@ -1,6 +1,7 @@
 #include "CoreMinimal.h"
 #include "Combat/UOCombatComponent.h"
 #include "Misc/AutomationTest.h"
+#include "World/UOCoverZone.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -18,6 +19,22 @@ bool FUOCombatHitChanceTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Never a certain miss"), FUOCombatMath::EnemyHitChance(100000.0f, true, true) > 0.0f);
 	TestTrue(TEXT("Crouching helps"), FUOCombatMath::EnemyHitChance(900.0f, true, false) < FUOCombatMath::EnemyHitChance(900.0f, false, false));
 	TestTrue(TEXT("Moving fast helps"), FUOCombatMath::EnemyHitChance(900.0f, false, true) < FUOCombatMath::EnemyHitChance(900.0f, false, false));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOCoverSuspicionTest,
+	"UnderOath.Undercover.SuspicionRate",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOCoverSuspicionTest::RunTest(const FString& Parameters)
+{
+	TestTrue(TEXT("Walking calmly lowers suspicion"), FUOCoverMath::SuspicionRate(false, false, false, false) < 0.0f);
+	TestTrue(TEXT("A drawn weapon raises it"), FUOCoverMath::SuspicionRate(true, false, false, false) > 0.0f);
+	TestTrue(TEXT("Aiming is worse than carrying"), FUOCoverMath::SuspicionRate(true, true, false, false) > FUOCoverMath::SuspicionRate(true, false, false, false));
+	TestTrue(TEXT("Running raises it a little"), FUOCoverMath::SuspicionRate(false, false, true, false) > 0.0f);
+	TestTrue(TEXT("A police car raises it"), FUOCoverMath::SuspicionRate(false, false, false, true) > 0.0f);
+	TestTrue(TEXT("A drawn weapon blows a cover in a few seconds, not instantly"), FUOCoverMath::SuspicionRate(true, false, false, false) < 100.0f);
 	return true;
 }
 

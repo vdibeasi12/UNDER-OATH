@@ -34,6 +34,7 @@ public:
 
 	UUOInteractionComponent* GetInteractionComponent() const { return Interaction; }
 	UUOCombatComponent* GetCombat() const { return Combat; }
+	bool IsSprinting() const { return bSprinting; }
 
 	/** Jacket colour and build, from the character page. */
 	void ApplyProfile(const struct FUOCharacterProfile& Profile);

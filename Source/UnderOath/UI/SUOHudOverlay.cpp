@@ -100,6 +100,20 @@ void SUOHudOverlay::Construct(const FArguments& InArgs)
 			]
 		]
 
+		// Undercover meter, below the compass. Only while a cover identity is in use.
+		+ SOverlay::Slot()
+		.HAlign(HAlign_Center)
+		.VAlign(VAlign_Top)
+		.Padding(FMargin(0.0f, 104.0f, 0.0f, 0.0f))
+		[
+			SAssignNew(CoverText, STextBlock)
+			.Visibility(EVisibility::Collapsed)
+			.Font(FCoreStyle::GetDefaultFontStyle("Mono", 12))
+			.ColorAndOpacity(HudTextColor)
+			.ShadowOffset(FVector2D(1.0, 1.0))
+			.ShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, 0.8f))
+		]
+
 		// Health and ammunition, bottom left. Shown while the weapon is out or the detective is hurt.
 		+ SOverlay::Slot()
 		.HAlign(HAlign_Left)
@@ -246,6 +260,25 @@ void SUOHudOverlay::Tick(const FGeometry& AllottedGeometry, const double InCurre
 	if (!Controller || !Controller->PlayerCameraManager || !CompassRibbonText.IsValid() || !CompassMarkerText.IsValid() || !CompassTargetText.IsValid())
 	{
 		return;
+	}
+
+	// ---- Undercover meter
+	if (CoverText.IsValid())
+	{
+		FText ZoneName;
+		float Suspicion = 0.0f;
+		if (Controller->GetCover(ZoneName, Suspicion))
+		{
+			const int32 Filled = FMath::Clamp(FMath::RoundToInt32(Suspicion / 5.0f), 0, 20);
+			const FString Bar = FString::ChrN(Filled, TEXT('#')) + FString::ChrN(20 - Filled, TEXT('.'));
+			CoverText->SetText(FText::FromString(FString::Printf(TEXT("UNDERCOVER  %s  SUSPICION [%s]"), *ZoneName.ToString().ToUpper(), *Bar)));
+			CoverText->SetColorAndOpacity(Suspicion >= 60.0f ? FLinearColor(1.0f, 0.3f, 0.25f) : (Suspicion >= 25.0f ? HudAccentColor : HudTextColor));
+			CoverText->SetVisibility(EVisibility::HitTestInvisible);
+		}
+		else
+		{
+			CoverText->SetVisibility(EVisibility::Collapsed);
+		}
 	}
 
 	// ---- Health and ammunition
