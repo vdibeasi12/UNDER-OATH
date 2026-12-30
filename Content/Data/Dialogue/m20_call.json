@@ -74,6 +74,10 @@
               "type": "org_trust",
               "org": "varela",
               "amount": -40
+            },
+            {
+              "type": "discovery",
+              "id": "m20_aftermath"
             }
           ]
         },
@@ -118,6 +122,10 @@
               "type": "org_trust",
               "org": "volkov",
               "amount": -20
+            },
+            {
+              "type": "discovery",
+              "id": "m20_partial_called"
             }
           ]
         },
@@ -169,6 +177,10 @@
               "type": "org_trust",
               "org": "moretti",
               "amount": 15
+            },
+            {
+              "type": "discovery",
+              "id": "m20_aftermath"
             }
           ]
         },
@@ -220,6 +232,10 @@
               "type": "org_trust",
               "org": "volkov",
               "amount": 15
+            },
+            {
+              "type": "discovery",
+              "id": "m20_aftermath"
             }
           ]
         },
@@ -281,6 +297,10 @@
               "type": "org_trust",
               "org": "varela",
               "amount": 20
+            },
+            {
+              "type": "discovery",
+              "id": "m20_aftermath"
             }
           ]
         },
@@ -347,6 +367,10 @@
               "type": "org_trust",
               "org": "varela",
               "amount": 20
+            },
+            {
+              "type": "discovery",
+              "id": "m20_aftermath"
             }
           ]
         },
@@ -387,6 +411,10 @@
               "type": "org_trust",
               "org": "kingsley",
               "amount": -30
+            },
+            {
+              "type": "discovery",
+              "id": "m20_aftermath"
             }
           ]
         },
@@ -404,7 +432,7 @@
     {
       "id": "partial",
       "speaker": "Your Radio",
-      "text": "Two patrol cars and a van. Enough for the front door. Moretti and the woman from Varela are in cuffs on the pavement; Kingsley and Orlov are gone through the kitchen before the second car has stopped. Somebody heard that call who shouldn't have."
+      "text": "Two patrol cars and a van. Enough for the front door. Moretti and the woman from Varela are in cuffs on the pavement; Kingsley and Orlov are gone through the kitchen. Somebody heard that call who shouldn't have. And three of their people are coming out of the club with guns in their hands. Draw your weapon."
     },
     {
       "id": "turn_moretti",

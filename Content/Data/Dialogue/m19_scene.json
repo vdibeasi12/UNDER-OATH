@@ -67,6 +67,10 @@
               "type": "reputation",
               "stat": "PoliceIntegrity",
               "amount": 4
+            },
+            {
+              "type": "discovery",
+              "id": "m19_aftermath"
             }
           ]
         },
@@ -89,10 +93,6 @@
               "id": "m19_victim_dead"
             },
             {
-              "type": "evidence",
-              "id": "ev_crown_shooter"
-            },
-            {
               "type": "discovery",
               "id": "m19_resolved"
             },
@@ -100,6 +100,10 @@
               "type": "reputation",
               "stat": "DepartmentTrust",
               "amount": -4
+            },
+            {
+              "type": "discovery",
+              "id": "m19_shooters_out"
             }
           ]
         }
@@ -113,7 +117,7 @@
     {
       "id": "lorraine_chase",
       "speaker": "Blackridge",
-      "text": "You run the grey car into a hydrant four blocks on and drag the driver out through the window. When you get back to the step there is a blanket over her, and the boy is sitting beside it. In the wrecked car: a security pass for Cross Meridian Holdings."
+      "text": "Her son does not look up when you go. The grey car has stopped at the end of the street and two men are getting out of it. Draw your weapon."
     },
     {
       "id": "kessler",
@@ -151,6 +155,10 @@
               "type": "reputation",
               "stat": "PoliceIntegrity",
               "amount": 4
+            },
+            {
+              "type": "discovery",
+              "id": "m19_aftermath"
             }
           ]
         },
@@ -173,10 +181,6 @@
               "id": "m19_victim_dead"
             },
             {
-              "type": "evidence",
-              "id": "ev_crown_shooter"
-            },
-            {
               "type": "discovery",
               "id": "m19_resolved"
             },
@@ -184,6 +188,10 @@
               "type": "reputation",
               "stat": "DepartmentTrust",
               "amount": -4
+            },
+            {
+              "type": "discovery",
+              "id": "m19_shooters_out"
             }
           ]
         }
@@ -197,7 +205,7 @@
     {
       "id": "kessler_chase",
       "speaker": "Blackridge",
-      "text": "You run the grey car into a hydrant four blocks on and drag the driver out through the window. When you get back, a neighbour has closed Walt Kessler's eyes. In the wrecked car: a security pass for Cross Meridian Holdings."
+      "text": "He waves you on with one hand, as if you were holding him up. The grey car has stopped at the end of the street and two men are getting out of it. Draw your weapon."
     },
     {
       "id": "mitchell",
@@ -235,6 +243,10 @@
               "type": "reputation",
               "stat": "PoliceIntegrity",
               "amount": 4
+            },
+            {
+              "type": "discovery",
+              "id": "m19_aftermath"
             }
           ]
         },
@@ -257,10 +269,6 @@
               "id": "m19_victim_dead"
             },
             {
-              "type": "evidence",
-              "id": "ev_crown_shooter"
-            },
-            {
               "type": "discovery",
               "id": "m19_resolved"
             },
@@ -268,6 +276,10 @@
               "type": "reputation",
               "stat": "DepartmentTrust",
               "amount": -4
+            },
+            {
+              "type": "discovery",
+              "id": "m19_shooters_out"
             }
           ]
         }
@@ -281,7 +293,7 @@
     {
       "id": "mitchell_chase",
       "speaker": "Blackridge",
-      "text": "You run the grey car into a hydrant four blocks on and drag the driver out through the window. When you get back, the desk sergeant is kneeling by her car with his hat in his hands. In the wrecked car: a security pass for Cross Meridian Holdings."
+      "text": "'Go,' she says. 'Go.' The grey car has stopped at the end of the street and two men are getting out of it. Draw your weapon."
     },
     {
       "id": "sergeant",
@@ -319,6 +331,10 @@
               "type": "reputation",
               "stat": "PoliceIntegrity",
               "amount": 4
+            },
+            {
+              "type": "discovery",
+              "id": "m19_aftermath"
             }
           ]
         },
@@ -341,10 +357,6 @@
               "id": "m19_victim_dead"
             },
             {
-              "type": "evidence",
-              "id": "ev_crown_shooter"
-            },
-            {
               "type": "discovery",
               "id": "m19_resolved"
             },
@@ -352,6 +364,10 @@
               "type": "reputation",
               "stat": "DepartmentTrust",
               "amount": -4
+            },
+            {
+              "type": "discovery",
+              "id": "m19_shooters_out"
             }
           ]
         }
@@ -365,7 +381,7 @@
     {
       "id": "sergeant_chase",
       "speaker": "Blackridge",
-      "text": "You run the grey car into a hydrant four blocks on and drag the driver out through the window. When you get back, somebody has put his cap over his face. In the wrecked car: a security pass for Cross Meridian Holdings."
+      "text": "He nods at the street, once. The grey car has stopped at the end of the street and two men are getting out of it. Draw your weapon."
     }
   ]
 }

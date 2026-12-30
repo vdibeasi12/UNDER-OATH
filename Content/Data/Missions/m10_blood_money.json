@@ -52,6 +52,16 @@
           "id": "m10_resolved"
         }
       ]
+    },
+    {
+      "id": "aftermath",
+      "text": "See it through. If you called it in, hold the harbor gate, then wave the units through.",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m10_aftermath"
+        }
+      ]
     }
   ],
   "rating": [
@@ -144,6 +154,16 @@
     {
       "type": "discovery",
       "id": "m10_resolved"
+    },
+    {
+      "type": "discovery",
+      "id": "m10_aftermath"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "discovery",
+      "id": "m10_gate_held"
     }
   ]
 }

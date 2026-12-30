@@ -30,6 +30,16 @@
           "id": "m19_resolved"
         }
       ]
+    },
+    {
+      "id": "aftermath",
+      "text": "See it through. If you went after the grey car, deal with the men in it and search it.",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m19_aftermath"
+        }
+      ]
     }
   ],
   "rating": [
@@ -101,6 +111,16 @@
     {
       "type": "discovery",
       "id": "m19_resolved"
+    },
+    {
+      "type": "discovery",
+      "id": "m19_aftermath"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "discovery",
+      "id": "m19_shooters_down"
     }
   ]
 }

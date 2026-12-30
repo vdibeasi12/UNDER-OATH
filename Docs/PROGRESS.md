@@ -97,6 +97,7 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Cars you can drive | Yes | Partly | Arcade model: get in and out, accelerate, brake, reverse, steer, handbrake, chase camera, collisions. Nine parked around the map. No physics suspension, damage or sound. |
 | Large map with districts | Yes | Partly | About 1.1 km by 1.2 km, generated from rules: downtown towers (east), suburbs (south), industrial zone and port (north), farmland and a village (west). 43 roads, 233 junction-to-junction segments. Drawn as instanced boxes. |
 | Combat, first pass | Yes | No | A pistol you draw, aim and fire; magazine and reserve; health that returns after five seconds; enemies that guard, close in, shoot, and sometimes surrender; arrest of a surrendered enemy; shooting one is recorded. Being shot down returns you to the precinct and resets the fight. Shots are drawn as brief lines, which exist in editor and development builds only. No cover system, melee, other weapons, sound or animation. |
+| Three more scenes played, not told | Yes | No | Mission 10: if you call both crews in, hold the harbor gate against three who run. Mission 19: if you go after the grey car, fight the two men in it and search it for the evidence. Mission 20: the open call brings three bodyguards out of the club. Other branches of those missions are unchanged. |
 | Fights inside the story | Yes | No | Mission 12: two gunmen hold the pool hall if Pike's request leaked or you squeezed him. Mission 24: holding the precinct yourself is now a four-man fight on the plaza, not a paragraph. |
 | Pedestrians react to gunfire | Yes | No | Anyone within 40 m runs for the walls and some shout. They still cannot be hit. |
 | Lighting pass | Yes | No | Exposure pulled down, warmer sun, less blue sky fill, more varied tower colours. Tuned blind from two screenshots. |
@@ -222,3 +223,5 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   Story fights in Missions 12 and 24, gunfire panic, and a lighting pass written.
 - 0.13.0 (2026-12-29): Story fights and lighting compiled first time, 20 tests.
   Stopping pedestrians and four district side jobs written.
+- 0.14.0 (2026-12-30): Street stops and district side jobs compiled first time, 20 tests.
+  Three more story scenes turned from text into fights.

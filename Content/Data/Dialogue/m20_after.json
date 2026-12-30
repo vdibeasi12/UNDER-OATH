@@ -1,0 +1,17 @@
+{
+  "id": "m20_after",
+  "start": "club",
+  "nodes": [
+    {
+      "id": "club",
+      "speaker": "Meridian Club",
+      "text": "The room at the back is empty: six chairs pushed out, a speakerphone still lit, a page under a lamp with nothing written on it. Two families are in custody tonight. Two are not, and they know your voice now.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m20_aftermath"
+        }
+      ]
+    }
+  ]
+}
