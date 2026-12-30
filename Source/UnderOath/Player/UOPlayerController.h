@@ -74,6 +74,12 @@ public:
 
 	bool IsDriving() const { return DrivenVehicle != nullptr; }
 
+	/** The detective's health and weapon, whether they are on foot or in a car. */
+	class UUOCombatComponent* GetPlayerCombat() const;
+
+	/** The detective has been shot down: back to the precinct, and every fight starts over. */
+	void HandlePlayerDowned();
+
 	/** True when the last thing the player touched was a controller. Prompts are worded to match. */
 	bool IsUsingGamepad() const { return bUsingGamepad; }
 

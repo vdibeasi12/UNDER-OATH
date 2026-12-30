@@ -1,0 +1,154 @@
+#include "Combat/UOCombatComponent.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Combat/UOEnemyCharacter.h"
+#include "DrawDebugHelpers.h"
+#include "Engine/World.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
+#include "UnderOath.h"
+
+float FUOCombatMath::EnemyHitChance(float DistanceCm, bool bTargetCrouched, bool bTargetMovingFast)
+{
+	// About 70% point blank, falling to a floor at long range.
+	float Chance = FMath::Clamp(0.72f - DistanceCm / 3400.0f, 0.1f, 0.72f);
+	if (bTargetCrouched)
+	{
+		Chance *= 0.6f;
+	}
+	if (bTargetMovingFast)
+	{
+		Chance *= 0.7f;
+	}
+	return Chance;
+}
+
+UUOCombatComponent::UUOCombatComponent()
+{
+	PrimaryComponentTick.bCanEverTick = true;
+}
+
+void UUOCombatComponent::ResetForNewLife()
+{
+	Health = MaxHealth;
+	AmmoInMagazine = MagazineSize;
+	AmmoInReserve = StartingReserve;
+	SinceLastHit = RegenDelay;
+	ShotCooldown = 0.0f;
+	ReloadRemaining = 0.0f;
+	bWeaponDrawn = false;
+	bAiming = false;
+}
+
+void UUOCombatComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+{
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+
+	ShotCooldown = FMath::Max(ShotCooldown - DeltaTime, 0.0f);
+
+	if (ReloadRemaining > 0.0f)
+	{
+		ReloadRemaining -= DeltaTime;
+		if (ReloadRemaining <= 0.0f)
+		{
+			ReloadRemaining = 0.0f;
+			const int32 Wanted = MagazineSize - AmmoInMagazine;
+			const int32 Moved = FMath::Min(Wanted, AmmoInReserve);
+			AmmoInMagazine += Moved;
+			AmmoInReserve -= Moved;
+		}
+	}
+
+	SinceLastHit += DeltaTime;
+	if (Health > 0.0f && Health < MaxHealth && SinceLastHit >= RegenDelay)
+	{
+		Health = FMath::Min(Health + RegenPerSecond * DeltaTime, MaxHealth);
+	}
+}
+
+void UUOCombatComponent::SetWeaponDrawn(bool bDrawn)
+{
+	bWeaponDrawn = bDrawn;
+	if (!bDrawn)
+	{
+		bAiming = false;
+		ReloadRemaining = 0.0f;
+	}
+}
+
+void UUOCombatComponent::SetAiming(bool bWantsAim)
+{
+	bAiming = bWantsAim;
+}
+
+void UUOCombatComponent::StartReload()
+{
+	if (bWeaponDrawn && ReloadRemaining <= 0.0f && AmmoInMagazine < MagazineSize && AmmoInReserve > 0)
+	{
+		ReloadRemaining = ReloadSeconds;
+	}
+}
+
+bool UUOCombatComponent::TryFire()
+{
+	if (!IsAiming() || ShotCooldown > 0.0f || ReloadRemaining > 0.0f)
+	{
+		return false;
+	}
+	if (AmmoInMagazine <= 0)
+	{
+		StartReload();
+		return false;
+	}
+
+	const APawn* OwnerPawn = Cast<APawn>(GetOwner());
+	const APlayerController* PlayerController = OwnerPawn ? Cast<APlayerController>(OwnerPawn->GetController()) : nullptr;
+	UWorld* World = GetWorld();
+	if (!OwnerPawn || !PlayerController || !PlayerController->PlayerCameraManager || !World)
+	{
+		return false;
+	}
+
+	--AmmoInMagazine;
+	ShotCooldown = ShotInterval;
+
+	// The shot goes where the camera's centre dot points.
+	const FVector CameraLocation = PlayerController->PlayerCameraManager->GetCameraLocation();
+	const FVector AimDirection = PlayerController->PlayerCameraManager->GetCameraRotation().Vector();
+	const FVector TraceEnd = CameraLocation + AimDirection * Range;
+
+	FCollisionQueryParams Params(FName(TEXT("UOPlayerShot")), false, OwnerPawn);
+	FHitResult Hit;
+	const bool bHit = World->LineTraceSingleByChannel(Hit, CameraLocation, TraceEnd, ECC_Visibility, Params);
+	const FVector ImpactPoint = bHit ? Hit.ImpactPoint : TraceEnd;
+
+	// A short-lived line from the gun hand to the impact, so the shot can be seen.
+	const FVector Muzzle = OwnerPawn->GetActorLocation() + FVector(0.0, 0.0, 45.0) + OwnerPawn->GetActorForwardVector() * 55.0;
+	DrawDebugLine(World, Muzzle, ImpactPoint, FColor(255, 230, 140), false, 0.08f, 0, 2.5f);
+	if (bHit)
+	{
+		DrawDebugPoint(World, ImpactPoint, 9.0f, FColor(255, 255, 255), false, 0.25f);
+	}
+
+	if (AUOEnemyCharacter* Enemy = bHit ? Cast<AUOEnemyCharacter>(Hit.GetActor()) : nullptr)
+	{
+		Enemy->TakeShot(ShotDamage);
+	}
+
+	if (AmmoInMagazine <= 0)
+	{
+		StartReload();
+	}
+	return true;
+}
+
+bool UUOCombatComponent::ApplyDamage(float Amount)
+{
+	if (Health <= 0.0f || Amount <= 0.0f)
+	{
+		return false;
+	}
+
+	Health = FMath::Max(Health - Amount, 0.0f);
+	SinceLastHit = 0.0f;
+	return Health <= 0.0f;
+}

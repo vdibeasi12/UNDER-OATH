@@ -1,5 +1,6 @@
 #include "UI/SUOHudOverlay.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Combat/UOCombatComponent.h"
 #include "GameFramework/Pawn.h"
 #include "Player/UOPlayerController.h"
 #include "Styling/CoreStyle.h"
@@ -97,6 +98,32 @@ void SUOHudOverlay::Construct(const FArguments& InArgs)
 					.ColorAndOpacity(HudAccentColor)
 				]
 			]
+		]
+
+		// Health and ammunition, bottom left. Shown while the weapon is out or the detective is hurt.
+		+ SOverlay::Slot()
+		.HAlign(HAlign_Left)
+		.VAlign(VAlign_Bottom)
+		.Padding(FMargin(32.0f, 0.0f, 0.0f, 40.0f))
+		[
+			SAssignNew(CombatStatusText, STextBlock)
+			.Visibility(EVisibility::Collapsed)
+			.Font(FCoreStyle::GetDefaultFontStyle("Bold", 15))
+			.ColorAndOpacity(HudTextColor)
+			.ShadowOffset(FVector2D(1.0, 1.0))
+			.ShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, 0.8f))
+		]
+
+		// Aiming mark, centre. Only while aiming.
+		+ SOverlay::Slot()
+		.HAlign(HAlign_Center)
+		.VAlign(VAlign_Center)
+		[
+			SAssignNew(AimMarkText, STextBlock)
+			.Visibility(EVisibility::Collapsed)
+			.Text(FText::FromString(TEXT("[   ]")))
+			.Font(FCoreStyle::GetDefaultFontStyle("Bold", 16))
+			.ColorAndOpacity(HudAccentColor)
 		]
 
 		// Reticle, centre.
@@ -219,6 +246,44 @@ void SUOHudOverlay::Tick(const FGeometry& AllottedGeometry, const double InCurre
 	if (!Controller || !Controller->PlayerCameraManager || !CompassRibbonText.IsValid() || !CompassMarkerText.IsValid() || !CompassTargetText.IsValid())
 	{
 		return;
+	}
+
+	// ---- Health and ammunition
+	if (CombatStatusText.IsValid() && AimMarkText.IsValid())
+	{
+		const UUOCombatComponent* Combat = Controller->GetPlayerCombat();
+		const bool bDrawn = Combat && Combat->IsWeaponDrawn();
+		const bool bHurt = Combat && Combat->GetHealth() < Combat->MaxHealth - 0.5f;
+
+		if (Combat && (bDrawn || bHurt))
+		{
+			const int32 HealthShown = FMath::CeilToInt32(Combat->GetHealth());
+			FString Line;
+			if (!bDrawn)
+			{
+				Line = FString::Printf(TEXT("HEALTH %d"), HealthShown);
+			}
+			else if (Combat->IsReloading())
+			{
+				Line = FString::Printf(TEXT("HEALTH %d      PISTOL  reloading...  / %d"), HealthShown, Combat->GetAmmoInReserve());
+			}
+			else
+			{
+				Line = FString::Printf(TEXT("HEALTH %d      PISTOL  %d / %d"), HealthShown, Combat->GetAmmoInMagazine(), Combat->GetAmmoInReserve());
+			}
+			if (bDrawn && !Combat->IsAiming())
+			{
+				Line += Controller->IsUsingGamepad() ? TEXT("      hold LT to aim, RT to fire") : TEXT("      hold right mouse to aim, left mouse to fire");
+			}
+			CombatStatusText->SetText(FText::FromString(Line));
+			CombatStatusText->SetColorAndOpacity(HealthShown <= 35 ? FLinearColor(1.0f, 0.3f, 0.25f) : HudTextColor);
+			CombatStatusText->SetVisibility(EVisibility::HitTestInvisible);
+		}
+		else
+		{
+			CombatStatusText->SetVisibility(EVisibility::Collapsed);
+		}
+		AimMarkText->SetVisibility(Combat && Combat->IsAiming() ? EVisibility::HitTestInvisible : EVisibility::Collapsed);
 	}
 
 	// One character per 5 degrees. The ribbon shows 60 degrees either side of where the camera faces.

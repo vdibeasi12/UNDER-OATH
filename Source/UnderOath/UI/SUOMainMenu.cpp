@@ -117,7 +117,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 		.Padding(FMargin(0.0f, 0.0f, 32.0f, 24.0f))
 		[
 			SNew(STextBlock)
-			.Text(MenuLabel(TEXT("v0.10.0  Open world  -  greybox placeholders")))
+			.Text(MenuLabel(TEXT("v0.11.0  Open world, first combat  -  greybox placeholders")))
 			.Font(FCoreStyle::GetDefaultFontStyle("Regular", 10))
 			.ColorAndOpacity(MenuMutedColor)
 		]
@@ -415,6 +415,12 @@ void SUOMainMenu::BuildControlsGuide()
 		TEXT("Jump                  Space               A"),
 		TEXT("Interact / talk       E                   X"),
 		TEXT("Pause menu            Tab or Esc          Menu button"),
+		TEXT(""),
+		TEXT("WEAPON"),
+		TEXT("Draw / holster        Q                   Y"),
+		TEXT("Aim (hold)            Right mouse         LT"),
+		TEXT("Fire (while aiming)   Left mouse          RT"),
+		TEXT("Reload                R                   D-pad left"),
 		TEXT(""),
 		TEXT("IN A CAR"),
 		TEXT("Get in / out          E                   X  (Y also gets out)"),
