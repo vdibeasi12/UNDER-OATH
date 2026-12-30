@@ -1,0 +1,61 @@
+{
+  "id": "ped_gang",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Kid In Colours",
+      "text": "What. I'm walking. Walking's legal.",
+      "choices": [
+        {
+          "text": "Who runs this block?",
+          "next": "who"
+        },
+        {
+          "text": "Take the colours off and go to school.",
+          "next": "school"
+        },
+        {
+          "text": "Next shop that pays you, I come looking for you personally.",
+          "next": "lean",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 1
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "Go on, then. Walk.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "speaker": "Kid In Colours",
+      "text": "We do. Whoever's standing on it. Today that's me. ...You want a name, ask the ones who drive. I just stand where they tell me."
+    },
+    {
+      "id": "school",
+      "speaker": "Kid In Colours",
+      "text": "School. Yeah. School's gonna pay my mother's rent. You got a better offer, officer, I'm listening. ...Didn't think so."
+    },
+    {
+      "id": "lean",
+      "speaker": "Kid In Colours",
+      "text": "You don't know my name. ...You don't, right?"
+    },
+    {
+      "id": "bye",
+      "speaker": "Kid In Colours",
+      "text": "Yeah. That's what I thought."
+    }
+  ]
+}

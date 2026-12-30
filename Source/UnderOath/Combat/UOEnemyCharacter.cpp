@@ -366,6 +366,18 @@ void AUOEnemyCharacter::Tick(float DeltaSeconds)
 
 	if (EnemyState == EUOEnemyState::Guarding)
 	{
+		if (bSees && !bFights)
+		{
+			if (Distance <= GiveUpRange)
+			{
+				EnterState(EUOEnemyState::Surrendered);
+				PlayerController->ShowMessage(
+					FText::FromString(TEXT("HANDS UP")),
+					FText::Format(FText::FromString(TEXT("The {0} sees the badge and puts his hands up. Walk up and arrest him.")), DisplayName),
+					6.0f);
+			}
+			return;
+		}
 		if (bSees)
 		{
 			EnterState(EUOEnemyState::Fighting);

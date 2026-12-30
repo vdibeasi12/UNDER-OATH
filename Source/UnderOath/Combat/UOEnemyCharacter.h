@@ -67,6 +67,12 @@ public:
 	/** A pooled enemy is not part of the story. It stays out of the scene until something deploys it. */
 	bool bPooled = false;
 
+	/** False for someone who is breaking the law but will not shoot it out: they carry on until the detective walks up, then give up. */
+	bool bFights = true;
+
+	/** How close the detective has to come before someone who does not fight gives up. */
+	float GiveUpRange = 650.0f;
+
 	EUOEnemyState GetEnemyState() const { return EnemyState; }
 	bool IsOutOfTheFight() const { return EnemyState == EUOEnemyState::Gone || EnemyState == EUOEnemyState::Surrendered; }
 

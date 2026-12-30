@@ -5,6 +5,7 @@
 #include "World/UOAmbientLife.h"
 #include "World/UOCityBuilder.h"
 #include "World/UODispatch.h"
+#include "World/UOStreetCrime.h"
 #include "World/UOPrecinctBuilder.h"
 #include "UnderOath.h"
 
@@ -39,6 +40,10 @@ void AUOGameMode::InitGame(const FString& MapName, const FString& Options, FStri
 			if (AUODispatch* Dispatch = GetWorld()->SpawnActor<AUODispatch>(AUODispatch::StaticClass(), FTransform::Identity, Params))
 			{
 				Dispatch->Setup(City.Segments);
+			}
+			if (AUOStreetCrime* StreetCrime = GetWorld()->SpawnActor<AUOStreetCrime>(AUOStreetCrime::StaticClass(), FTransform::Identity, Params))
+			{
+				StreetCrime->Setup(City.Segments);
 			}
 		}
 	}

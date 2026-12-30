@@ -1,0 +1,114 @@
+{
+  "id": "ped_dealer",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Man On The Corner",
+      "text": "I'm waiting for a friend. That's not a crime. Is that a crime now?",
+      "choices": [
+        {
+          "text": "Empty your pockets. Slowly.",
+          "next": "search"
+        },
+        {
+          "text": "Who do you work for?",
+          "next": "who"
+        },
+        {
+          "text": "I didn't see you today. Don't let me see you tomorrow.",
+          "next": "warn"
+        },
+        {
+          "text": "Wrong guy. Forget it.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "speaker": "Man On The Corner",
+      "text": "...Okay. Okay. That's mine, that's for me, that's personal. And the money's from my cousin. All of it. He's generous.",
+      "choices": [
+        {
+          "text": "You're under arrest. Turn around.",
+          "next": "arrest",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 1
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "text": "I'm keeping the money. You keep walking.",
+          "next": "take",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -4
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "text": "Pour it down the drain and go home.",
+          "next": "pour",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arrest",
+      "speaker": "Man On The Corner",
+      "text": "For that? You know I'll be back out here by Thursday. You know that, right? ...Fine. Watch the jacket."
+    },
+    {
+      "id": "take",
+      "speaker": "Man On The Corner",
+      "text": "...Oh. Oh, it's like that. Okay. Okay, officer. Same time next week?"
+    },
+    {
+      "id": "pour",
+      "speaker": "Man On The Corner",
+      "text": "You know what that cost? ...No. No, I'm going. I'm going."
+    },
+    {
+      "id": "who",
+      "speaker": "Man On The Corner",
+      "text": "I work for myself. I'm an entrepreneur. ...Look, there's people above the people above me, and I never met any of them, and that's exactly how I like it."
+    },
+    {
+      "id": "warn",
+      "speaker": "Man On The Corner",
+      "text": "Tomorrow I got a different corner anyway."
+    },
+    {
+      "id": "bye",
+      "speaker": "Man On The Corner",
+      "text": "Yeah. Wrong guy. Happens all the time."
+    }
+  ]
+}
