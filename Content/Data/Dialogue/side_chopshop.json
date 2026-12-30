@@ -1,0 +1,59 @@
+{
+  "id": "side_chopshop",
+  "start": "find",
+  "starts": [
+    {
+      "node": "find_hard",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "force_shot_surrendered"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "find",
+      "speaker": "Northside Auto",
+      "text": "Eleven cars in pieces and a wall of licence plates, sorted by state. Four of the plates match vehicles reported stolen from the precinct's own car park. You log it, photograph it and call it in.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "side_chopshop_done"
+        },
+        {
+          "type": "reputation",
+          "stat": "PublicReputation",
+          "amount": 3
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 3
+        },
+        {
+          "type": "org_trust",
+          "org": "kingsley",
+          "amount": -5
+        }
+      ]
+    },
+    {
+      "id": "find_hard",
+      "speaker": "Northside Auto",
+      "text": "Eleven cars in pieces and a wall of licence plates, sorted by state. Four of the plates match vehicles reported stolen from the precinct's own car park. You log it and call it in. The uniforms who come to collect it have already heard how you handle people who give up.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "side_chopshop_done"
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

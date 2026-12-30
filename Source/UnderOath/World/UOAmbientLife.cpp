@@ -1,6 +1,8 @@
 #include "World/UOAmbientLife.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/SphereComponent.h"
+#include "Player/UOPlayerController.h"
 #include "Components/TextRenderComponent.h"
 #include "Core/UODataFiles.h"
 #include "Dom/JsonObject.h"
@@ -105,6 +107,12 @@ bool FUOPedestrianType::ParseJson(const FString& JsonText, FUOPedestrianType& Ou
 		return false;
 	}
 
+	FString DialogueName;
+	if (Root->TryGetStringField(TEXT("dialogue"), DialogueName) && !DialogueName.IsEmpty())
+	{
+		Out.Dialogue = FName(*DialogueName);
+	}
+
 	const TSharedPtr<FJsonObject>* Lines = nullptr;
 	if (Root->TryGetObjectField(TEXT("lines"), Lines) && Lines && Lines->IsValid())
 	{
@@ -113,6 +121,50 @@ bool FUOPedestrianType::ParseJson(const FString& JsonText, FUOPedestrianType& Ou
 		AmbientReadLines(*Lines, TEXT("passing"), Out.PassingLines);
 	}
 	return true;
+}
+
+AUOPedestrianProxy::AUOPedestrianProxy()
+{
+	PrimaryActorTick.bCanEverTick = false;
+
+	// Overlap only: it must be found by the interaction search without blocking anyone.
+	Touch = CreateDefaultSubobject<USphereComponent>(TEXT("Touch"));
+	Touch->InitSphereRadius(60.0f);
+	Touch->SetCollisionProfileName(TEXT("OverlapAllDynamic"));
+	Touch->SetCanEverAffectNavigation(false);
+	SetRootComponent(Touch);
+}
+
+FText AUOPedestrianProxy::GetInteractionPrompt_Implementation() const
+{
+	return FText::Format(FText::FromString(TEXT("Stop the {0}")), KindName);
+}
+
+bool AUOPedestrianProxy::CanInteract_Implementation(AActor* Interactor) const
+{
+	return PedestrianIndex != INDEX_NONE && !DialogueId.IsNone();
+}
+
+void AUOPedestrianProxy::Interact_Implementation(AActor* Interactor)
+{
+	const APawn* InteractingPawn = Cast<APawn>(Interactor);
+	AUOPlayerController* PlayerController = InteractingPawn ? Cast<AUOPlayerController>(InteractingPawn->GetController()) : nullptr;
+	if (!PlayerController || PedestrianIndex == INDEX_NONE || DialogueId.IsNone())
+	{
+		return;
+	}
+
+	if (AUOAmbientLife* LifeActor = Life.Get())
+	{
+		LifeActor->HoldPedestrian(PedestrianIndex);
+	}
+	PlayerController->StartDialogue(DialogueId);
+}
+
+void AUOAmbientLife::HoldPedestrian(int32 PedestrianIndex)
+{
+	HeldPedestrian = PedestrianIndex;
+	HeldSince = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
 }
 
 void AUOAmbientLife::ReportGunshot(const UObject* WorldContext, const FVector& Location)
@@ -320,6 +372,17 @@ void AUOAmbientLife::Setup(const TArray<FUORoadSegment>& InSegments)
 		PedestrianHeads->AddInstance(Hidden);
 	}
 
+	// The stand-in that lets the detective stop whoever is nearest.
+	{
+		FActorSpawnParameters Params;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		Proxy = GetWorld() ? GetWorld()->SpawnActor<AUOPedestrianProxy>(AUOPedestrianProxy::StaticClass(), FTransform(FVector(0.0, 0.0, -5000.0)), Params) : nullptr;
+		if (Proxy)
+		{
+			Proxy->Life = this;
+		}
+	}
+
 	// Captions for whoever is speaking.
 	Speeches.SetNum(3);
 	SpeechActors.Reset();
@@ -481,6 +544,17 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 	const bool bPlayerDriving = PlayerVehicle != nullptr;
 	const float PlayerSpeed = bPlayerDriving ? FMath::Abs(PlayerVehicle->GetForwardSpeed()) : static_cast<float>(PlayerPawn->GetVelocity().Size2D());
 
+	// Someone the detective stopped stays put while they talk, and for a moment after.
+	const AUOPlayerController* DetectiveController = Cast<AUOPlayerController>(PlayerPawn->GetController());
+	if (HeldPedestrian != INDEX_NONE && Now > HeldSince + 1.0 && (!DetectiveController || !DetectiveController->IsModalOpen()))
+	{
+		HeldPedestrian = INDEX_NONE;
+	}
+
+	int32 NearestPedestrian = INDEX_NONE;
+	float NearestRange = 230.0f;
+	FVector2D NearestPosition = FVector2D::ZeroVector;
+
 	// ---- Pedestrians
 	for (int32 Index = 0; Index < Pedestrians.Num(); ++Index)
 	{
@@ -531,8 +605,20 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 				break;
 			}
 		}
+		if (Index == HeldPedestrian)
+		{
+			WantedDodge = Agent.Dodge;
+			Pace = 0.0f;
+		}
+		if (!bPlayerDriving && PlayerRange < NearestRange && !Type.Dialogue.IsNone())
+		{
+			NearestRange = PlayerRange;
+			NearestPedestrian = Index;
+			NearestPosition = Position;
+		}
+
 		// Gunfire nearby overrides manners: everyone runs for the walls.
-		const bool bPanicking = Now < PanicUntil && FVector2D::Distance(Position, PanicOrigin) < 4000.0;
+		const bool bPanicking = Index != HeldPedestrian && Now < PanicUntil && FVector2D::Distance(Position, PanicOrigin) < 4000.0;
 		if (bPanicking)
 		{
 			WantedDodge = 320.0f;
@@ -575,6 +661,27 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 		}
 		PedestrianHeads->UpdateInstanceTransform(Index,
 			FTransform(Facing, FVector(Position.X, Position.Y, BodyHeight + AmbientPedHeadSize.Z * 0.5), AmbientPedHeadSize / 100.0), true, false, true);
+	}
+
+	// Put the stand-in on whoever is nearest, or out of the way if nobody is.
+	if (Proxy)
+	{
+		const int32 Target = HeldPedestrian != INDEX_NONE ? HeldPedestrian : NearestPedestrian;
+		if (Target != INDEX_NONE && Pedestrians.IsValidIndex(Target) && Pedestrians[Target].Segment != INDEX_NONE)
+		{
+			FVector2D TargetDirection;
+			const FVector2D TargetPosition = Target == NearestPedestrian ? NearestPosition : PositionOf(Pedestrians[Target], TargetDirection);
+			const FUOPedestrianType& TargetType = PedestrianTypes[FMath::Clamp(Pedestrians[Target].Type, 0, PedestrianTypes.Num() - 1)];
+			Proxy->PedestrianIndex = Target;
+			Proxy->KindName = TargetType.Name;
+			Proxy->DialogueId = TargetType.Dialogue;
+			Proxy->SetActorLocation(FVector(TargetPosition.X, TargetPosition.Y, 90.0));
+		}
+		else if (Proxy->PedestrianIndex != INDEX_NONE)
+		{
+			Proxy->PedestrianIndex = INDEX_NONE;
+			Proxy->SetActorLocation(FVector(0.0, 0.0, -5000.0));
+		}
 	}
 
 	for (UInstancedStaticMeshComponent* Component : PedestrianBodies)

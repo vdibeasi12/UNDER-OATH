@@ -1,0 +1,59 @@
+{
+  "id": "side_garage",
+  "start": "find",
+  "starts": [
+    {
+      "node": "find_hard",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "force_shot_surrendered"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "find",
+      "speaker": "Avenue Parking",
+      "text": "The top level is a workshop. Catalytic converters by the hundred, airbags in boxes, and a price list addressed to a body shop that advertises on the radio. You log it, photograph it and call it in.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "side_garage_done"
+        },
+        {
+          "type": "reputation",
+          "stat": "PublicReputation",
+          "amount": 4
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 2
+        },
+        {
+          "type": "org_trust",
+          "org": "moretti",
+          "amount": -5
+        }
+      ]
+    },
+    {
+      "id": "find_hard",
+      "speaker": "Avenue Parking",
+      "text": "The top level is a workshop. Catalytic converters by the hundred, airbags in boxes, and a price list addressed to a body shop that advertises on the radio. You log it and call it in. The uniforms who come to collect it have already heard how you handle people who give up.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "side_garage_done"
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 1
+        }
+      ]
+    }
+  ]
+}

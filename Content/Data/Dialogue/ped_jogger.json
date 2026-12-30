@@ -1,0 +1,61 @@
+{
+  "id": "ped_jogger",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Jogger",
+      "text": "(Running on the spot.) Can we do this moving? My heart rate drops.",
+      "choices": [
+        {
+          "text": "Detective, 14th Precinct. Have you seen anything around here I should know about?",
+          "next": "seen"
+        },
+        {
+          "text": "Can I see some identification?",
+          "next": "ident"
+        },
+        {
+          "text": "I asked you a question. Don't make me ask it downtown.",
+          "next": "lean",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "Never mind. Have a good day.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "seen",
+      "speaker": "Jogger",
+      "text": "I run the port road every morning. There's a garage up there, before the industrial streets, that never has a customer and never closes. Draw your own conclusions."
+    },
+    {
+      "id": "ident",
+      "speaker": "Jogger",
+      "text": "It's in my shoe. Hold on. ...There."
+    },
+    {
+      "id": "lean",
+      "speaker": "Jogger",
+      "text": "Seriously? I'm jogging. That's the whole crime. Unbelievable."
+    },
+    {
+      "id": "bye",
+      "speaker": "Jogger",
+      "text": "Great. Okay. Going."
+    }
+  ]
+}

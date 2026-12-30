@@ -1,0 +1,61 @@
+{
+  "id": "ped_exec",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Executive",
+      "text": "Is this going to take long? I bill in six-minute increments.",
+      "choices": [
+        {
+          "text": "Detective, 14th Precinct. Have you seen anything around here I should know about?",
+          "next": "seen"
+        },
+        {
+          "text": "Can I see some identification?",
+          "next": "ident"
+        },
+        {
+          "text": "I asked you a question. Don't make me ask it downtown.",
+          "next": "lean",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "Never mind. Have a good day.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "seen",
+      "speaker": "Executive",
+      "text": "I see spreadsheets, Detective. Although. The parking garage on the avenue, on the way downtown. My car was the only one in it last week that still had wheels."
+    },
+    {
+      "id": "ident",
+      "speaker": "Executive",
+      "text": "My attorney would say no. I say here, and please note the time."
+    },
+    {
+      "id": "lean",
+      "speaker": "Executive",
+      "text": "I play golf with a deputy chief, Detective. I'll mention your manner. Lovely to meet you."
+    },
+    {
+      "id": "bye",
+      "speaker": "Executive",
+      "text": "Mm. Good day."
+    }
+  ]
+}

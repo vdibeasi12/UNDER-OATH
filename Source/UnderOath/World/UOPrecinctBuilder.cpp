@@ -222,6 +222,48 @@ namespace
 			}
 		}
 
+		/**
+		 * A walled lot with armed men in it and something to find once they are dealt with.
+		 * DoorSide: 0 = the south wall (low X), 2 = the west wall (low Y).
+		 */
+		void SideSite(float X0, float Y0, float X1, float Y1, int32 DoorSide, const FLinearColor& WallColor, const TCHAR* SignText,
+			const TCHAR* Group, const TCHAR* ClearedDiscovery, const TCHAR* DoneDiscovery, const TCHAR* SearchDialogue,
+			const TCHAR* EnemyName, const FLinearColor& EnemyColor)
+		{
+			const float MidX = (X0 + X1) * 0.5f;
+			const float MidY = (Y0 + Y1) * 0.5f;
+			const float Gap = 160.0f;
+
+			Box(FVector(MidX, MidY, 2.5), FVector(X1 - X0, Y1 - Y0, 3.0), ColFloor);
+			Wall(X1, Y0, X1, Y1, WallColor);
+			Wall(X0, Y1, X1, Y1, WallColor);
+			if (DoorSide == 0)
+			{
+				Wall(X0, Y0, X0, MidY - Gap, WallColor);
+				Wall(X0, MidY + Gap, X0, Y1, WallColor);
+				Wall(X0, Y0, X1, Y0, WallColor);
+				Sign(FVector(X0 - 20.0f, MidY, 420.0f), 180.0f, SignText);
+				Enemy(FVector(X0 - 450.0f, MidY + 250.0f, 0.0), 180.0f, EnemyName, Group, ClearedDiscovery, nullptr, EnemyColor);
+			}
+			else
+			{
+				Wall(X0, Y0, MidX - Gap, Y0, WallColor);
+				Wall(MidX + Gap, Y0, X1, Y0, WallColor);
+				Wall(X0, Y0, X0, Y1, WallColor);
+				Sign(FVector(MidX, Y0 - 20.0f, 420.0f), -90.0f, SignText);
+				Enemy(FVector(MidX + 250.0f, Y0 - 450.0f, 0.0), -90.0f, EnemyName, Group, ClearedDiscovery, nullptr, EnemyColor);
+			}
+
+			// Two inside, and something solid to shoot from behind.
+			Prop(FVector(MidX - 150.0f, MidY - 100.0f, 0.0), FVector(240.0, 110.0, 125.0), ColFurniture);
+			Enemy(FVector(MidX + 200.0f, MidY + 200.0f, 0.0), 180.0f, EnemyName, Group, ClearedDiscovery, nullptr, EnemyColor);
+			Enemy(FVector(X1 - 250.0f, Y1 - 250.0f, 0.0), 180.0f, EnemyName, Group, ClearedDiscovery, nullptr, EnemyColor);
+
+			StoryCharacter(FVector(X1 - 200.0f, Y0 + 220.0f, 0.0), ColAccent, TEXT("Search the place"), SearchDialogue,
+				{ FUOStateCondition::Make(EUOConditionType::Discovery, ClearedDiscovery), FUOStateCondition::Make(EUOConditionType::NoDiscovery, DoneDiscovery) },
+				EUOPlaceholderShape::Box, FVector(110.0, 80.0, 70.0));
+		}
+
 		void BuildCombatSites()
 		{
 			const auto Found = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::Discovery, Id); };
@@ -253,10 +295,20 @@ namespace
 				{ Found(TEXT("side_depot_cleared")), NotFound(TEXT("side_depot_done")) },
 				EUOPlaceholderShape::Box, FVector(120.0, 90.0, 70.0));
 
-			// The notice in reception that sends you there.
+			// The notice in reception that lists the open jobs.
 			StoryCharacter(FVector(960.0, 700.0, 130.0), ColAccent, TEXT("Read the duty board"), TEXT("side_board"),
-				{ NotFound(TEXT("side_depot_done")) },
+				{},
 				EUOPlaceholderShape::Box, FVector(10.0, 160.0, 110.0));
+
+			// ---- Side jobs out in the districts, each a short drive from the precinct.
+			SideSite(-7600.0f, 300.0f, -6400.0f, 1500.0f, 2, FLinearColor(0.5f, 0.42f, 0.3f), TEXT("STARLITE MOTEL"),
+				TEXT("motel"), TEXT("side_motel_cleared"), TEXT("side_motel_done"), TEXT("side_motel"), TEXT("burglar"), FLinearColor(0.12f, 0.12f, 0.14f));
+			SideSite(9000.0f, -1400.0f, 10200.0f, -200.0f, 2, FLinearColor(0.28f, 0.3f, 0.32f), TEXT("NORTHSIDE AUTO"),
+				TEXT("chopshop"), TEXT("side_chopshop_cleared"), TEXT("side_chopshop_done"), TEXT("side_chopshop"), TEXT("car thief"), FLinearColor(0.2f, 0.25f, 0.4f));
+			SideSite(-300.0f, -11500.0f, 900.0f, -10300.0f, 0, FLinearColor(0.35f, 0.2f, 0.12f), TEXT("THE LAST CHANCE"),
+				TEXT("bar"), TEXT("side_bar_cleared"), TEXT("side_bar_done"), TEXT("side_bar"), TEXT("gun runner"), FLinearColor(0.3f, 0.22f, 0.1f));
+			SideSite(-300.0f, 9000.0f, 900.0f, 10200.0f, 0, FLinearColor(0.45f, 0.45f, 0.47f), TEXT("AVENUE PARKING"),
+				TEXT("garage"), TEXT("side_garage_cleared"), TEXT("side_garage_done"), TEXT("side_garage"), TEXT("stripper crew"), FLinearColor(0.4f, 0.1f, 0.3f));
 
 			// ---- Mission 12: if Pike's request leaked, or you squeezed him, Deacon has men on the pool hall.
 			Enemy(FVector(300.0, 4250.0, 0.0), 180.0f, TEXT("Kingsley gunman"), TEXT("m12_poolhall"), TEXT("m12_guards_down"), TEXT("m12_guards"));
