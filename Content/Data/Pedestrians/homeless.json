@@ -1,0 +1,31 @@
+{
+  "id": "homeless",
+  "name": "Man With A Cart",
+  "color": [
+    0.33,
+    0.3,
+    0.24
+  ],
+  "speed_min": 60,
+  "speed_max": 90,
+  "height": 0.97,
+  "manner": "oblivious",
+  "weight": 6,
+  "lines": {
+    "bump": [
+      "Mind the cart.",
+      "Everything I own's in there. Careful.",
+      "Sorry. Sorry. I'm going."
+    ],
+    "car": [
+      "I was here first!",
+      "Go on, run me down. See who notices."
+    ],
+    "passing": [
+      "Spare anything?",
+      "God bless.",
+      "Cold one tonight."
+    ]
+  },
+  "dialogue": "ped_homeless"
+}

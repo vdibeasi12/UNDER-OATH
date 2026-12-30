@@ -1,0 +1,30 @@
+{
+  "id": "dealer",
+  "name": "Man On The Corner",
+  "color": [
+    0.1,
+    0.3,
+    0.14
+  ],
+  "speed_min": 90,
+  "speed_max": 120,
+  "height": 1.02,
+  "manner": "nervous",
+  "weight": 5,
+  "lines": {
+    "bump": [
+      "Whoa. Easy. I'm just standing here.",
+      "I don't know you."
+    ],
+    "car": [
+      "Not here, man. Not in a car.",
+      "Keep driving."
+    ],
+    "passing": [
+      "You looking?",
+      "Got what you need.",
+      "...Never mind. Wasn't talking to you."
+    ]
+  },
+  "dialogue": "ped_dealer"
+}

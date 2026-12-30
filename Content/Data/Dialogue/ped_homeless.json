@@ -1,0 +1,56 @@
+{
+  "id": "ped_homeless",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Man With A Cart",
+      "text": "I'm not doing anything. I'm allowed to stand here. ...Am I allowed to stand here?",
+      "choices": [
+        {
+          "text": "You're fine. You're out here all day. What have you seen?",
+          "next": "seen"
+        },
+        {
+          "text": "There's a shelter on the east side. I can call ahead for you.",
+          "next": "shelter"
+        },
+        {
+          "text": "Move along. You can't stay here.",
+          "next": "move",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "Take care of yourself.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "seen",
+      "speaker": "Man With A Cart",
+      "text": "I see all of it. Nobody looks at me, so they don't mind what they do in front of me. The ones on the corners change shifts at six. The ones in colours take money off the shops on Fridays. And somebody in a nice car picks up from the corner boys once a week and never once gets pulled over. Funny, that."
+    },
+    {
+      "id": "shelter",
+      "speaker": "Man With A Cart",
+      "text": "They take the cart off you at the door. Everything I own is in the cart. ...But thank you. Nobody's asked in a while."
+    },
+    {
+      "id": "move",
+      "speaker": "Man With A Cart",
+      "text": "Along to where? You people always say along. There's never anywhere at the other end of it."
+    },
+    {
+      "id": "bye",
+      "speaker": "Man With A Cart",
+      "text": "You too, officer. Mind the corner boys."
+    }
+  ]
+}

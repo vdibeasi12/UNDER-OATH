@@ -3,6 +3,7 @@
 #include "World/UOCityBuilder.h"
 #include "World/UODispatch.h"
 #include "World/UOFleeingCar.h"
+#include "World/UOStreetCrime.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -129,6 +130,33 @@ bool FUOPursuitRulesTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Boxing them in is faster"), FUOPursuitMath::PressureRate(1000.0f, true) > FUOPursuitMath::PressureRate(1000.0f, false));
 	TestTrue(TEXT("Falling behind lets them recover"), FUOPursuitMath::PressureRate(9000.0f, false) < 0.0f);
 	TestTrue(TEXT("In sight but not close holds steady"), FMath::IsNearlyZero(FUOPursuitMath::PressureRate(2500.0f, false)));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOStreetCrimeTypesTest,
+	"UnderOath.City.StreetCrimeTypes",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOStreetCrimeTypesTest::RunTest(const FString& Parameters)
+{
+	TestTrue(TEXT("There are several kinds of street crime"), AUOStreetCrime::NumTypes() >= 5);
+
+	bool bAnyQuiet = false;
+	bool bAnyAgainstPlayer = false;
+	for (int32 Index = 0; Index < AUOStreetCrime::NumTypes(); ++Index)
+	{
+		const FUOStreetCrimeType& Type = AUOStreetCrime::GetType(Index);
+		TestTrue(TEXT("Every kind has a title"), FString(Type.Title).Len() > 0);
+		TestTrue(TEXT("Every kind says what the detective sees"), FString(Type.Seen).Len() > 0);
+		TestTrue(TEXT("Every kind says how it ends"), FString(Type.Stopped).Len() > 0);
+		TestTrue(TEXT("Every kind has between one and three offenders"), Type.Offenders >= 1 && Type.Offenders <= 3);
+		TestTrue(TEXT("Stopping it is worth something"), Type.Reward > 0);
+		bAnyQuiet = bAnyQuiet || !Type.bViolent;
+		bAnyAgainstPlayer = bAnyAgainstPlayer || Type.bAgainstPlayer;
+	}
+	TestTrue(TEXT("Not every crime is a gunfight"), bAnyQuiet);
+	TestTrue(TEXT("The detective can be the victim"), bAnyAgainstPlayer);
 	return true;
 }
 
