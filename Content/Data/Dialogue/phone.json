@@ -1,0 +1,130 @@
+{
+  "id": "phone",
+  "start": "home",
+  "nodes": [
+    {
+      "id": "home",
+      "speaker": "Your phone",
+      "text": "Contacts, and the gear you are carrying.",
+      "choices": [
+        {
+          "text": "Call dispatch: \"Anything going on?\"",
+          "effects": [
+            {
+              "type": "gear_on",
+              "id": "dispatch_request"
+            }
+          ],
+          "next": "dispatch"
+        },
+        {
+          "text": "Call Captain Reed",
+          "next": "reed"
+        },
+        {
+          "text": "Turn your police radio off",
+          "conditions": [
+            {
+              "type": "gear_on",
+              "id": "radio"
+            }
+          ],
+          "effects": [
+            {
+              "type": "gear_off",
+              "id": "radio"
+            }
+          ],
+          "next": "radio_off"
+        },
+        {
+          "text": "Turn your police radio on",
+          "conditions": [
+            {
+              "type": "gear_off",
+              "id": "radio"
+            }
+          ],
+          "effects": [
+            {
+              "type": "gear_on",
+              "id": "radio"
+            }
+          ],
+          "next": "radio_on"
+        },
+        {
+          "text": "Put on the wire",
+          "conditions": [
+            {
+              "type": "gear_off",
+              "id": "wire"
+            }
+          ],
+          "effects": [
+            {
+              "type": "gear_on",
+              "id": "wire"
+            }
+          ],
+          "next": "wire_on"
+        },
+        {
+          "text": "Take off the wire",
+          "conditions": [
+            {
+              "type": "gear_on",
+              "id": "wire"
+            }
+          ],
+          "effects": [
+            {
+              "type": "gear_off",
+              "id": "wire"
+            }
+          ],
+          "next": "wire_off"
+        },
+        {
+          "text": "Put the phone away"
+        }
+      ]
+    },
+    {
+      "id": "dispatch",
+      "speaker": "Dispatch",
+      "text": "\"Stand by, Detective. Next one that comes in is yours.\" It will come over the radio, so it only reaches you with your radio on or from the police car.",
+      "next": "home"
+    },
+    {
+      "id": "reed",
+      "speaker": "Captain Marcus Reed",
+      "text": "\"You're calling me to ask where you should be? Your case file has it, and so does the yellow marker. Go and do the work. And keep your radio on unless you're somewhere it will get you killed.\"",
+      "next": "home"
+    },
+    {
+      "id": "radio_off",
+      "speaker": "Your radio",
+      "text": "You turn the radio on your belt down to nothing. No dispatch calls will reach you on foot. The set in the police car still works.",
+      "next": "home"
+    },
+    {
+      "id": "radio_on",
+      "speaker": "Your radio",
+      "text": "The radio on your belt hisses back to life. Dispatch can reach you anywhere, and so can anyone standing close enough to hear it.",
+      "next": "home"
+    },
+    {
+      "id": "wire_on",
+      "speaker": "The wire",
+      "text": "You tape the microphone under your shirt. Somewhere you are working under cover, half a minute of it is a recording the department wants. It also makes you fidget: suspicion will not settle while you wear it, and being found with it is worse than being found out.",
+      "next": "home"
+    },
+    {
+      "id": "wire_off",
+      "speaker": "The wire",
+      "text": "You peel the tape off and put the wire in your pocket.",
+      "next": "home"
+    }
+  ]
+}

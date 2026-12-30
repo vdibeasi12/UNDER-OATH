@@ -74,6 +74,12 @@ void AUOPlayerController::Tick(float DeltaSeconds)
 
 	UpdateInputDevice();
 
+	// The phone: P, or up on the D-pad. On foot or in a car.
+	if (!IsModalOpen() && GetPawn() && (WasInputKeyJustPressed(EKeys::P) || WasInputKeyJustPressed(EKeys::Gamepad_DPad_Up)))
+	{
+		StartDialogue(FName(TEXT("phone")));
+	}
+
 	if (!IsModalOpen())
 	{
 		RefreshPrompt();

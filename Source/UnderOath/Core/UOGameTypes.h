@@ -163,6 +163,11 @@ struct UNDEROATH_API FUOPersistentState
 
 	bool HasDiscovery(FName DiscoveryId) const;
 
+	/** Gear the detective carries that can be switched on and off: "radio", "wire". Also short-lived requests such as "dispatch_request". */
+	bool IsGearOn(FName GearId) const;
+
+	void SetGear(FName GearId, bool bOn);
+
 	/** Returns true if the evidence was not already held. */
 	bool AddEvidence(FName EvidenceId);
 
@@ -198,6 +203,14 @@ struct UNDEROATH_API FUOPersistentState
 
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
 	TArray<FUOMissionResult> CompletedMissions;
+
+	/** Gear that is switched on. The police radio starts on; the wire starts off. */
+	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
+	TArray<FName> ActiveGear;
+
+	/** False in saves from before gear existed, so the radio can be given its starting state once. */
+	UPROPERTY()
+	bool bGearSetUp = false;
 
 	/** Radio calls answered out in the city. Not part of the story, but part of the career. */
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")

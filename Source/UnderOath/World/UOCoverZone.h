@@ -9,7 +9,10 @@
 struct UNDEROATH_API FUOCoverMath
 {
 	/** Points per second. Positive when the detective is giving themselves away, negative when they are blending in. */
-	static float SuspicionRate(bool bWeaponDrawn, bool bAiming, bool bSprinting, bool bInPoliceCar);
+	static float SuspicionRate(bool bWeaponDrawn, bool bAiming, bool bSprinting, bool bInPoliceCar, bool bRadioOn = false, bool bWire = false);
+
+	/** Seconds a wire has to run inside a cover zone before there is a recording worth having. */
+	static float WireSecondsNeeded() { return 30.0f; }
 };
 
 /**
@@ -20,6 +23,11 @@ struct UNDEROATH_API FUOCoverMath
  * a drawn weapon, aiming, sprinting, arriving in a police car. Walking
  * calmly lowers it. If it fills, the cover is blown: a discovery flag is set
  * for the story to react to, and undercover trust falls.
+ *
+ * Gear matters. A police radio left on gives the detective away on foot.
+ * A wire stops suspicion from draining and creeps it upward, but half a
+ * minute of it inside the zone is a recording the department wants. Being
+ * found out while wearing one costs more.
  *
  * This is the first pass of the undercover system. Nobody watches in
  * particular directions yet, and there is no way to talk suspicion down.
@@ -48,9 +56,15 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Under Oath|Cover")
 	FText BlownText;
 
+	/** Set once a wire has run here long enough. Empty means nothing here is worth recording. */
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Cover")
+	FName WireDiscovery;
+
 	/** The cover identity is only in use while all of these pass. */
 	TArray<FUOStateCondition> ActiveWhen;
 
 private:
 	float Suspicion = 0.0f;
+	float WireSeconds = 0.0f;
+	bool bRadioWarned = false;
 };
