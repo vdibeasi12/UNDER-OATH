@@ -7,6 +7,7 @@
 
 class AStaticMeshActor;
 class AUOEnemyCharacter;
+class AUOFleeingCar;
 
 /**
  * Calls over the radio while the detective is out in the city.
@@ -17,7 +18,11 @@ class AUOEnemyCharacter;
  * it lets another unit take it. Calls are not part of the story and are not
  * saved; the number answered is.
  *
- * The same three enemy characters are reused for every call.
+ * About one call in four is a stolen car on the run instead: catch up with
+ * it and stay on its tail until the driver gives up.
+ *
+ * Calls hold off while the detective is working under a cover identity.
+ * The same three enemy characters, and the same red car, are reused.
  */
 UCLASS()
 class UNDEROATH_API AUODispatch : public AActor
@@ -51,6 +56,8 @@ public:
 
 private:
 	bool TryStartCall(const FVector2D& PlayerLocation);
+	bool TryStartPursuit(const FVector2D& PlayerLocation);
+	void TickPursuit(float DeltaSeconds, const FVector2D& PlayerLocation);
 	void EndCall(bool bCleared, bool bAnnounce);
 
 	UPROPERTY(Transient)
@@ -58,6 +65,9 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<AStaticMeshActor> Beacon;
+
+	UPROPERTY(Transient)
+	TObjectPtr<AUOFleeingCar> Runner;
 
 	TArray<FUORoadSegment> Segments;
 	FRandomStream Random;
@@ -67,4 +77,7 @@ private:
 	float NextCallIn = 100.0f;
 	float TimeLeft = 0.0f;
 	bool bActive = false;
+	bool bPursuit = false;
+	bool bPursuitNudged = false;
+	float LostFor = 0.0f;
 };
