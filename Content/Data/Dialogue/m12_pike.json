@@ -104,6 +104,10 @@
               "type": "reputation",
               "stat": "PartnerLoyalty",
               "amount": 5
+            },
+            {
+              "type": "discovery",
+              "id": "m12_guards"
             }
           ]
         },
@@ -181,6 +185,10 @@
               "type": "reputation",
               "stat": "PoliceIntegrity",
               "amount": -4
+            },
+            {
+              "type": "discovery",
+              "id": "m12_guards"
             }
           ]
         }
@@ -200,7 +208,7 @@
     {
       "id": "paperwork_2",
       "speaker": "Detective Sarah Mitchell",
-      "text": "(Two nights later, by phone.) Somebody opened Pike's request at two in the morning and Deacon's car was on Delmar by three. I got Lorraine and the boy out the back with about four minutes in hand. They're safe. Pike is not speaking to either of us. He left one word on my desk: where the book is. I pulled the access log on that request. Keep it."
+      "text": "(Two nights later, by phone.) Somebody opened Pike's request at two in the morning and Deacon's car was on Delmar by three. I got Lorraine and the boy out the back with about four minutes in hand. They're safe. Pike is not speaking to either of us. He left one word on my desk: where the book is. I pulled the access log on that request. Keep it. And Deacon has put two men on the pool hall, so go in ready."
     },
     {
       "id": "personal",
@@ -210,7 +218,7 @@
     {
       "id": "squeeze",
       "speaker": "Jonah Pike",
-      "text": "So that's what you are. Count room. Behind the far table. Board under the safe. If anything happens on Delmar, Detective, I want you to remember this conversation exactly."
+      "text": "So that's what you are. Count room. Behind the far table. Board under the safe. Deacon's got two men in there since this morning. That's your problem now. If anything happens on Delmar, Detective, I want you to remember this conversation exactly."
     },
     {
       "id": "after",

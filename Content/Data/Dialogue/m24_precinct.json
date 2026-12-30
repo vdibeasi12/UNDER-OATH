@@ -5,20 +5,11 @@
     {
       "id": "hold",
       "speaker": "Precinct Front Doors",
-      "text": "They come in two vans with city plates and a warrant nobody has seen before. You stand in the doorway with the desk staff behind you and read the warrant aloud, slowly, twice, until the names on it start to look at each other. At four in the morning the vans leave. The box has not moved.",
+      "text": "Two vans with city plates pull onto the plaza and four men get out. They are carrying a warrant nobody has seen before, and they are not carrying it in their hands. The desk staff are behind you. The box is behind them. Draw your weapon.",
       "effects": [
         {
           "type": "discovery",
-          "id": "m24_precinct_held"
-        },
-        {
-          "type": "discovery",
-          "id": "m24_resolved"
-        },
-        {
-          "type": "reputation",
-          "stat": "DepartmentTrust",
-          "amount": 8
+          "id": "m24_siege_started"
         }
       ]
     }

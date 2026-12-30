@@ -33,7 +33,7 @@
     },
     {
       "id": "book",
-      "text": "Recover the book from the count room at the back of the pool hall",
+      "text": "Recover the book from the count room at the back of the pool hall. If Deacon's men are there, deal with them first.",
       "complete": [
         {
           "type": "evidence",
@@ -132,6 +132,12 @@
     {
       "type": "evidence",
       "id": "ev_count_room_book"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "discovery",
+      "id": "m12_guards_down"
     }
   ]
 }

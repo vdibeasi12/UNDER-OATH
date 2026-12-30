@@ -33,7 +33,7 @@
     },
     {
       "id": "do",
-      "text": "Go where you said you would. (Precinct front doors, Lucky's Diner, or the port road at the North Docks.)",
+      "text": "Go where you said you would. (Precinct front doors, Lucky's Diner, or the port road at the North Docks.) At the precinct, expect a fight.",
       "complete": [
         {
           "type": "discovery",
@@ -92,6 +92,20 @@
           "id": "m24_used_family"
         }
       ]
+    },
+    {
+      "label": "Shot a man who had surrendered, in front of the precinct",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "m24_siege_started"
+        },
+        {
+          "type": "discovery",
+          "id": "force_shot_surrendered"
+        }
+      ]
     }
   ],
   "skip_effects": [
@@ -130,6 +144,12 @@
     {
       "type": "discovery",
       "id": "m24_resolved"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "discovery",
+      "id": "m24_siege_won"
     }
   ]
 }

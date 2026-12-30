@@ -73,6 +73,9 @@ public:
 
 	virtual void Tick(float DeltaSeconds) override;
 
+	/** Tells everyone on the street that a shot was fired here. Safe to call from anywhere. */
+	static void ReportGunshot(const UObject* WorldContext, const FVector& Location);
+
 	/** Call once after spawning, with the road network. */
 	void Setup(const TArray<FUORoadSegment>& InSegments);
 
@@ -150,5 +153,8 @@ private:
 	FRandomStream Random;
 	int32 RecycleCursor = 0;
 	double NextSpeechAllowed = 0.0;
+	double PanicUntil = 0.0;
+	FVector2D PanicOrigin = FVector2D::ZeroVector;
+	TArray<FString> PanicLines;
 	bool bReady = false;
 };

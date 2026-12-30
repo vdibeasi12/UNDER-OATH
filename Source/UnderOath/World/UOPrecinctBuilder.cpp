@@ -7,6 +7,7 @@
 #include "Engine/SkyLight.h"
 #include "Engine/StaticMesh.h"
 #include "Components/TextRenderComponent.h"
+#include "Engine/PostProcessVolume.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/TextRenderActor.h"
 #include "Combat/UOEnemyCharacter.h"
@@ -257,6 +258,21 @@ namespace
 				{ NotFound(TEXT("side_depot_done")) },
 				EUOPlaceholderShape::Box, FVector(10.0, 160.0, 110.0));
 
+			// ---- Mission 12: if Pike's request leaked, or you squeezed him, Deacon has men on the pool hall.
+			Enemy(FVector(300.0, 4250.0, 0.0), 180.0f, TEXT("Kingsley gunman"), TEXT("m12_poolhall"), TEXT("m12_guards_down"), TEXT("m12_guards"));
+			Enemy(FVector(650.0, 4550.0, 0.0), 180.0f, TEXT("Kingsley gunman"), TEXT("m12_poolhall"), TEXT("m12_guards_down"), TEXT("m12_guards"));
+
+			// ---- Mission 24: if you hold the precinct yourself, they come across the street from both ends.
+			// They start well away from where the detective wakes up after being shot, so a retry is not an ambush.
+			const FLinearColor ColCityJacket(0.1f, 0.12f, 0.1f);
+			Enemy(FVector(-1200.0, -1800.0, 0.0), 0.0f, TEXT("man in a city jacket"), TEXT("m24_siege"), TEXT("m24_siege_won"), TEXT("m24_siege_started"), ColCityJacket);
+			Enemy(FVector(-1200.0, 1800.0, 0.0), 0.0f, TEXT("man in a city jacket"), TEXT("m24_siege"), TEXT("m24_siege_won"), TEXT("m24_siege_started"), ColCityJacket);
+			Enemy(FVector(-1700.0, -1300.0, 0.0), 0.0f, TEXT("man in a city jacket"), TEXT("m24_siege"), TEXT("m24_siege_won"), TEXT("m24_siege_started"), ColCityJacket);
+			Enemy(FVector(-1700.0, 1300.0, 0.0), 0.0f, TEXT("man in a city jacket"), TEXT("m24_siege"), TEXT("m24_siege_won"), TEXT("m24_siege_started"), ColCityJacket);
+			StoryCharacter(FVector(300.0, 250.0, 0.0), ColAccent, TEXT("Check the records are still here"), TEXT("m24_precinct_after"),
+				{ Found(TEXT("m24_siege_won")), NotFound(TEXT("m24_resolved")) },
+				EUOPlaceholderShape::Box, FVector(60.0, 45.0, 40.0));
+
 			// ---- Mission 8: one of the Kingsley gunmen stays behind in the yard.
 			Origin = UOStorySites::IronportOffset;
 			Enemy(FVector(6950.0, -250.0, 0.0), 180.0f, TEXT("Kingsley gunman"), TEXT("m08_yard"), TEXT("m08_gunman_down"), TEXT("m08_escape_done"));
@@ -280,6 +296,8 @@ namespace
 				if (ULightComponent* Light = Sun->GetLightComponent())
 				{
 					Light->SetMobility(EComponentMobility::Movable);
+					// A slightly warm sun, so grey buildings stop reading as blue.
+					Light->SetLightColor(FLinearColor(1.0f, 0.95f, 0.86f));
 				}
 			}
 
@@ -289,11 +307,22 @@ namespace
 				{
 					SkyComponent->SetMobility(EComponentMobility::Movable);
 					SkyComponent->bRealTimeCapture = true;
+					// Less blue fill from the sky.
+					SkyComponent->SetIntensity(0.55f);
 					SkyComponent->MarkRenderStateDirty();
 				}
 			}
 
 			World->SpawnActor<ASkyAtmosphere>(ASkyAtmosphere::StaticClass(), FTransform::Identity, SpawnParams());
+
+			// The automatic exposure was running bright: roads looked pale grey and pavement white.
+			// One map-wide adjustment pulls it down by a little over a stop.
+			if (APostProcessVolume* Grade = World->SpawnActor<APostProcessVolume>(APostProcessVolume::StaticClass(), FTransform::Identity, SpawnParams()))
+			{
+				Grade->bUnbound = true;
+				Grade->Settings.bOverride_AutoExposureBias = true;
+				Grade->Settings.AutoExposureBias = -1.2f;
+			}
 		}
 
 		void BuildExterior()
@@ -882,7 +911,7 @@ namespace
 				{ Found(TEXT("m24_started")), NotFound(TEXT("m24_planned")) },
 				EUOPlaceholderShape::Box, FVector(70.0, 50.0, 5.0));
 			StoryCharacter(FVector(200.0, -260.0, 0.0), ColAccent, TEXT("Hold the front doors"), TEXT("m24_precinct"),
-				{ Found(TEXT("m24_self_precinct")), Found(TEXT("m24_planned")), NotFound(TEXT("m24_resolved")) },
+				{ Found(TEXT("m24_self_precinct")), Found(TEXT("m24_planned")), NotFound(TEXT("m24_siege_started")), NotFound(TEXT("m24_resolved")) },
 				EUOPlaceholderShape::Box, FVector(40.0, 40.0, 120.0));
 			StoryCharacter(FVector(-1680.0, 0.0, 0.0), ColAccent, TEXT("Guard the safe house"), TEXT("m24_witnesses"),
 				{ Found(TEXT("m24_self_witnesses")), Found(TEXT("m24_planned")), NotFound(TEXT("m24_resolved")) },

@@ -6,6 +6,7 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "UnderOath.h"
+#include "World/UOAmbientLife.h"
 
 float FUOCombatMath::EnemyHitChance(float DistanceCm, bool bTargetCrouched, bool bTargetMovingFast)
 {
@@ -110,6 +111,7 @@ bool UUOCombatComponent::TryFire()
 
 	--AmmoInMagazine;
 	ShotCooldown = ShotInterval;
+	AUOAmbientLife::ReportGunshot(this, OwnerPawn->GetActorLocation());
 
 	// The shot goes where the camera's centre dot points.
 	const FVector CameraLocation = PlayerController->PlayerCameraManager->GetCameraLocation();
