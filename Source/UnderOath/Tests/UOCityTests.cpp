@@ -1,6 +1,7 @@
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
 #include "World/UOCityBuilder.h"
+#include "World/UODispatch.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -88,6 +89,23 @@ bool FUOCityLayoutTest::RunTest(const FString& Parameters)
 	}
 	TestEqual(TEXT("Every road segment can be reached by road"), Reached.Num(), Segments.Num());
 
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUODispatchDirectionTest,
+	"UnderOath.City.DispatchDirections",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUODispatchDirectionTest::RunTest(const FString& Parameters)
+{
+	// X is north and Y is east, the same as the compass on the HUD.
+	const FVector2D Here(0.0, 0.0);
+	TestTrue(TEXT("+X is north"), AUODispatch::DirectionWord(Here, FVector2D(1000.0, 0.0)) == TEXT("north"));
+	TestTrue(TEXT("+Y is east"), AUODispatch::DirectionWord(Here, FVector2D(0.0, 1000.0)) == TEXT("east"));
+	TestTrue(TEXT("-X is south"), AUODispatch::DirectionWord(Here, FVector2D(-1000.0, 0.0)) == TEXT("south"));
+	TestTrue(TEXT("-Y is west"), AUODispatch::DirectionWord(Here, FVector2D(0.0, -1000.0)) == TEXT("west"));
+	TestTrue(TEXT("Diagonals are named"), AUODispatch::DirectionWord(Here, FVector2D(1000.0, -1000.0)) == TEXT("north-west"));
 	return true;
 }
 

@@ -1,0 +1,70 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "World/UOCityBuilder.h"
+#include "UODispatch.generated.h"
+
+class AStaticMeshActor;
+class AUOEnemyCharacter;
+
+/**
+ * Calls over the radio while the detective is out in the city.
+ *
+ * Every few minutes a crime in progress is reported on a road near the
+ * player: a mugging, an armed robbery, shots fired. A red pillar marks it.
+ * Getting there and dealing with everyone involved clears the call; ignoring
+ * it lets another unit take it. Calls are not part of the story and are not
+ * saved; the number answered is.
+ *
+ * The same three enemy characters are reused for every call.
+ */
+UCLASS()
+class UNDEROATH_API AUODispatch : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AUODispatch();
+
+	virtual void Tick(float DeltaSeconds) override;
+
+	/** Call once after spawning, with the road network. */
+	void Setup(const TArray<FUORoadSegment>& InSegments);
+
+	/** Compass word for a direction on the map, where X is north and Y is east. */
+	static FString DirectionWord(const FVector2D& From, const FVector2D& To);
+
+	/** Seconds of play before the first call. */
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Dispatch")
+	float FirstCallDelay = 100.0f;
+
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Dispatch")
+	float MinGap = 150.0f;
+
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Dispatch")
+	float MaxGap = 260.0f;
+
+	/** How long a call stays open before another unit takes it. */
+	UPROPERTY(EditAnywhere, Category = "Under Oath|Dispatch")
+	float CallDuration = 150.0f;
+
+private:
+	bool TryStartCall(const FVector2D& PlayerLocation);
+	void EndCall(bool bCleared, bool bAnnounce);
+
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<AUOEnemyCharacter>> Pool;
+
+	UPROPERTY(Transient)
+	TObjectPtr<AStaticMeshActor> Beacon;
+
+	TArray<FUORoadSegment> Segments;
+	FRandomStream Random;
+	FVector2D CallLocation = FVector2D::ZeroVector;
+	FString CallName;
+	int32 Deployed = 0;
+	float NextCallIn = 100.0f;
+	float TimeLeft = 0.0f;
+	bool bActive = false;
+};
