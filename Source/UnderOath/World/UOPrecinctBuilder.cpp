@@ -262,12 +262,13 @@ namespace
 			Enemy(FVector(300.0, 4250.0, 0.0), 180.0f, TEXT("Kingsley gunman"), TEXT("m12_poolhall"), TEXT("m12_guards_down"), TEXT("m12_guards"));
 			Enemy(FVector(650.0, 4550.0, 0.0), 180.0f, TEXT("Kingsley gunman"), TEXT("m12_poolhall"), TEXT("m12_guards_down"), TEXT("m12_guards"));
 
-			// ---- Mission 24: if you hold the precinct yourself, they come through the plaza.
+			// ---- Mission 24: if you hold the precinct yourself, they come across the street from both ends.
+			// They start well away from where the detective wakes up after being shot, so a retry is not an ambush.
 			const FLinearColor ColCityJacket(0.1f, 0.12f, 0.1f);
-			Enemy(FVector(-700.0, -500.0, 0.0), 0.0f, TEXT("man in a city jacket"), TEXT("m24_siege"), TEXT("m24_siege_won"), TEXT("m24_siege_started"), ColCityJacket);
-			Enemy(FVector(-700.0, 500.0, 0.0), 0.0f, TEXT("man in a city jacket"), TEXT("m24_siege"), TEXT("m24_siege_won"), TEXT("m24_siege_started"), ColCityJacket);
-			Enemy(FVector(-1000.0, -150.0, 0.0), 0.0f, TEXT("man in a city jacket"), TEXT("m24_siege"), TEXT("m24_siege_won"), TEXT("m24_siege_started"), ColCityJacket);
-			Enemy(FVector(-1000.0, 250.0, 0.0), 0.0f, TEXT("man in a city jacket"), TEXT("m24_siege"), TEXT("m24_siege_won"), TEXT("m24_siege_started"), ColCityJacket);
+			Enemy(FVector(-1200.0, -1800.0, 0.0), 0.0f, TEXT("man in a city jacket"), TEXT("m24_siege"), TEXT("m24_siege_won"), TEXT("m24_siege_started"), ColCityJacket);
+			Enemy(FVector(-1200.0, 1800.0, 0.0), 0.0f, TEXT("man in a city jacket"), TEXT("m24_siege"), TEXT("m24_siege_won"), TEXT("m24_siege_started"), ColCityJacket);
+			Enemy(FVector(-1700.0, -1300.0, 0.0), 0.0f, TEXT("man in a city jacket"), TEXT("m24_siege"), TEXT("m24_siege_won"), TEXT("m24_siege_started"), ColCityJacket);
+			Enemy(FVector(-1700.0, 1300.0, 0.0), 0.0f, TEXT("man in a city jacket"), TEXT("m24_siege"), TEXT("m24_siege_won"), TEXT("m24_siege_started"), ColCityJacket);
 			StoryCharacter(FVector(300.0, 250.0, 0.0), ColAccent, TEXT("Check the records are still here"), TEXT("m24_precinct_after"),
 				{ Found(TEXT("m24_siege_won")), NotFound(TEXT("m24_resolved")) },
 				EUOPlaceholderShape::Box, FVector(60.0, 45.0, 40.0));
