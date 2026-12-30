@@ -43,4 +43,8 @@ class UNDEROATH_API UUOSettingsSave : public USaveGame
 public:
 	UPROPERTY()
 	FUOUserSettings Settings;
+
+	/** The detective chosen on the character page, used for the next new game. */
+	UPROPERTY()
+	FUOCharacterProfile Profile;
 };

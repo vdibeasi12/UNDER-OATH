@@ -117,7 +117,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 		.Padding(FMargin(0.0f, 0.0f, 32.0f, 24.0f))
 		[
 			SNew(STextBlock)
-			.Text(MenuLabel(TEXT("v0.14.0  Open world, combat  -  greybox placeholders")))
+			.Text(MenuLabel(TEXT("v0.15.0  Open world, combat  -  greybox placeholders")))
 			.Font(FCoreStyle::GetDefaultFontStyle("Regular", 10))
 			.ColorAndOpacity(MenuMutedColor)
 		]
@@ -201,6 +201,9 @@ void SUOMainMenu::RebuildPage()
 		BuildSettingsPage();
 		BuildControlsGuide();
 		break;
+	case EUOMenuPage::Character:
+		BuildCharacterPage();
+		break;
 	default:
 		BuildRootPage();
 		if (!bPauseMode)
@@ -227,7 +230,7 @@ void SUOMainMenu::BuildRootPage()
 	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("NEW GAME   [A]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnNewGame)) ];
 	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("CONTINUE   [X]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnContinue), bHasSave) ];
 	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("LOAD GAME   [Y]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnOpenPage, EUOMenuPage::Load), bHasSave) ];
-	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("CHARACTER CUSTOMIZATION  (not built yet)")), FOnClicked(), false) ];
+	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("YOUR DETECTIVE")), FOnClicked::CreateSP(this, &SUOMainMenu::OnOpenPage, EUOMenuPage::Character)) ];
 	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("SETTINGS AND CONTROLS   [View]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnOpenPage, EUOMenuPage::Settings)) ];
 	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("CREDITS")), FOnClicked::CreateSP(this, &SUOMainMenu::OnCredits)) ];
 	PageBox->AddSlot().AutoHeight()[ MakeButton(MenuLabel(TEXT("EXIT")), FOnClicked::CreateSP(this, &SUOMainMenu::OnExit)) ];
@@ -370,6 +373,129 @@ void SUOMainMenu::BuildSettingsPage()
 	[
 		MakeButton(MenuLabel(TEXT("BACK   [B]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnOpenPage, EUOMenuPage::Root))
 	];
+}
+
+FText SUOMainMenu::DescribeCharacter(int32 Row) const
+{
+	FUOCharacterProfile Profile;
+	if (const UUOGameInstance* GameInstance = MenuGameInstance(OwnerController))
+	{
+		Profile = GameInstance->GetPendingProfile();
+	}
+
+	FString Line;
+	switch (Row)
+	{
+	case 0: Line = FString::Printf(TEXT("Name:   Detective %s"), *FUOCharacterOptions::Name(Profile.NameIndex)); break;
+	case 1: Line = FString::Printf(TEXT("Jacket:   %s"), *FUOCharacterOptions::JacketName(Profile.Jacket)); break;
+	case 2: Line = FString::Printf(TEXT("Build:   %s"), *FUOCharacterOptions::BuildName(Profile.Build)); break;
+	default: Line = FString::Printf(TEXT("Background:   %s"), FUOCharacterOptions::Background(Profile.Background).Name); break;
+	}
+	return FText::FromString((Row == SelectedSettingsRow ? TEXT(">  ") : TEXT("    ")) + Line);
+}
+
+void SUOMainMenu::BuildCharacterPage()
+{
+	PageBox->AddSlot().AutoHeight()
+	[
+		MakeNote(MenuLabel(TEXT("YOUR DETECTIVE\nUsed for the next new game. Up/down picks a line, left/right changes it (arrow keys, D-pad or left stick), or click - and +.")))
+	];
+
+	for (int32 Row = 0; Row < SettingsRowCount; ++Row)
+	{
+		PageBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 4.0f))
+		[
+			SNew(SHorizontalBox)
+
+			+ SHorizontalBox::Slot()
+			.FillWidth(1.0f)
+			.VAlign(VAlign_Center)
+			[
+				SNew(STextBlock)
+				.Text(DescribeCharacter(Row))
+				.Font(FCoreStyle::GetDefaultFontStyle("Bold", 14))
+				.ColorAndOpacity(Row == SelectedSettingsRow ? MenuAccentColor : MenuTextColor)
+			]
+
+			+ SHorizontalBox::Slot()
+			.AutoWidth()
+			.Padding(FMargin(6.0f, 0.0f))
+			[
+				SNew(SButton)
+				.IsFocusable(false)
+				.ContentPadding(FMargin(14.0f, 6.0f))
+				.ButtonColorAndOpacity(MenuButtonColor)
+				.OnClicked(FOnClicked::CreateSP(this, &SUOMainMenu::OnAdjustCharacter, Row, -1))
+				[
+					SNew(STextBlock)
+					.Text(MenuLabel(TEXT("-")))
+					.Font(FCoreStyle::GetDefaultFontStyle("Bold", 15))
+					.ColorAndOpacity(MenuTextColor)
+				]
+			]
+
+			+ SHorizontalBox::Slot()
+			.AutoWidth()
+			[
+				SNew(SButton)
+				.IsFocusable(false)
+				.ContentPadding(FMargin(14.0f, 6.0f))
+				.ButtonColorAndOpacity(MenuButtonColor)
+				.OnClicked(FOnClicked::CreateSP(this, &SUOMainMenu::OnAdjustCharacter, Row, 1))
+				[
+					SNew(STextBlock)
+					.Text(MenuLabel(TEXT("+")))
+					.Font(FCoreStyle::GetDefaultFontStyle("Bold", 15))
+					.ColorAndOpacity(MenuTextColor)
+				]
+			]
+		];
+	}
+
+	// What the chosen background gives.
+	FUOCharacterProfile Profile;
+	if (const UUOGameInstance* GameInstance = MenuGameInstance(OwnerController))
+	{
+		Profile = GameInstance->GetPendingProfile();
+	}
+	const FUOCharacterOptions::FBackground& Background = FUOCharacterOptions::Background(Profile.Background);
+	PageBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 10.0f, 0.0f, 0.0f))
+	[
+		MakeNote(FText::FromString(FString::Printf(TEXT("%s  A small head start: +%d to one part of your service record."), Background.Description, Background.Bonus)))
+	];
+
+	PageBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 6.0f, 0.0f, 0.0f))
+	[
+		MakeButton(MenuLabel(TEXT("BACK   [B]")), FOnClicked::CreateSP(this, &SUOMainMenu::OnOpenPage, EUOMenuPage::Root))
+	];
+}
+
+void SUOMainMenu::AdjustCharacter(int32 Row, int32 Direction)
+{
+	UUOGameInstance* GameInstance = MenuGameInstance(OwnerController);
+	if (!GameInstance || Direction == 0)
+	{
+		return;
+	}
+
+	FUOCharacterProfile& Profile = GameInstance->GetMutablePendingProfile();
+	switch (Row)
+	{
+	case 0: Profile.NameIndex = FUOCharacterOptions::Wrap(Profile.NameIndex + Direction, FUOCharacterOptions::NameCount()); break;
+	case 1: Profile.Jacket = FUOCharacterOptions::Wrap(Profile.Jacket + Direction, FUOCharacterOptions::JacketCount()); break;
+	case 2: Profile.Build = FUOCharacterOptions::Wrap(Profile.Build + Direction, FUOCharacterOptions::BuildCount()); break;
+	default: Profile.Background = FUOCharacterOptions::Wrap(Profile.Background + Direction, FUOCharacterOptions::BackgroundCount()); break;
+	}
+
+	GameInstance->SaveUserSettings();
+	SelectedSettingsRow = FMath::Clamp(Row, 0, SettingsRowCount - 1);
+	RebuildPage();
+}
+
+FReply SUOMainMenu::OnAdjustCharacter(int32 Row, int32 Direction)
+{
+	AdjustCharacter(Row, Direction);
+	return FReply::Handled();
 }
 
 void SUOMainMenu::AdjustSetting(int32 Row, int32 Direction)
@@ -553,8 +679,9 @@ FReply SUOMainMenu::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKe
 		return FReply::Handled();
 	}
 
-	if (Page == EUOMenuPage::Settings)
+	if (Page == EUOMenuPage::Settings || Page == EUOMenuPage::Character)
 	{
+		const bool bCharacterPage = Page == EUOMenuPage::Character;
 		if (Key == EKeys::Up || Key == EKeys::Gamepad_DPad_Up || Key == EKeys::Gamepad_LeftStick_Up)
 		{
 			SelectedSettingsRow = (SelectedSettingsRow + SettingsRowCount - 1) % SettingsRowCount;
@@ -567,12 +694,12 @@ FReply SUOMainMenu::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKe
 		}
 		else if (Key == EKeys::Left || Key == EKeys::Gamepad_DPad_Left || Key == EKeys::Gamepad_LeftStick_Left)
 		{
-			AdjustSetting(SelectedSettingsRow, -1);
+			if (bCharacterPage) { AdjustCharacter(SelectedSettingsRow, -1); } else { AdjustSetting(SelectedSettingsRow, -1); }
 		}
 		else if (Key == EKeys::Right || Key == EKeys::Gamepad_DPad_Right || Key == EKeys::Gamepad_LeftStick_Right
 			|| Key == EKeys::Enter || Key == EKeys::Gamepad_FaceButton_Bottom)
 		{
-			AdjustSetting(SelectedSettingsRow, 1);
+			if (bCharacterPage) { AdjustCharacter(SelectedSettingsRow, 1); } else { AdjustSetting(SelectedSettingsRow, 1); }
 		}
 		else if (IsMenuBackKey(Key) || Key == EKeys::Tab || Key == EKeys::Gamepad_Special_Left)
 		{

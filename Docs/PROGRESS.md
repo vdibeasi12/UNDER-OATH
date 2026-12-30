@@ -97,6 +97,8 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Cars you can drive | Yes | Partly | Arcade model: get in and out, accelerate, brake, reverse, steer, handbrake, chase camera, collisions. Nine parked around the map. No physics suspension, damage or sound. |
 | Large map with districts | Yes | Partly | About 1.1 km by 1.2 km, generated from rules: downtown towers (east), suburbs (south), industrial zone and port (north), farmland and a village (west). 43 roads, 233 junction-to-junction segments. Drawn as instanced boxes. |
 | Combat, first pass | Yes | No | A pistol you draw, aim and fire; magazine and reserve; health that returns after five seconds; enemies that guard, close in, shoot, and sometimes surrender; arrest of a surrendered enemy; shooting one is recorded. Being shot down returns you to the precinct and resets the fight. Shots are drawn as brief lines, which exist in editor and development builds only. No cover system, melee, other weapons, sound or animation. |
+| Ending screen with a career summary | Yes | No | After the last mission's review, the screen turns into the ending: its text, a career grade across every rated mission, the service record, what is to your credit and what is on your file. Two automated tests. No cinematic or credits roll. |
+| Character page | Yes | No | Choose the detective's name (from eight), jacket (six), build (four) and background (four, each a small head start on one stat). Used for the next new game and saved with it. No face, voice or typed name. |
 | Three more scenes played, not told | Yes | No | Mission 10: if you call both crews in, hold the harbor gate against three who run. Mission 19: if you go after the grey car, fight the two men in it and search it for the evidence. Mission 20: the open call brings three bodyguards out of the club. Other branches of those missions are unchanged. |
 | Fights inside the story | Yes | No | Mission 12: two gunmen hold the pool hall if Pike's request leaked or you squeezed him. Mission 24: holding the precinct yourself is now a four-man fight on the plaza, not a paragraph. |
 | Pedestrians react to gunfire | Yes | No | Anyone within 40 m runs for the walls and some shout. They still cannot be hit. |
@@ -164,8 +166,7 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   need the car model replaced first.
 - Colours on the instanced city rely on an engine material being usable with
   instancing. This works in the editor; it must be re-checked in a packaged build.
-- The ending is shown as a title and a paragraph on the message panel for three
-  minutes. There is no ending cinematic, credits roll or career summary screen.
+- The ending has a screen and a career summary but no cinematic or credits roll.
 - In Mission 24 only your own choice is played. What your allies do in the other
   two places is decided on the planning table and reported in the rating.
 - Chapter 4 is mostly conversation. The diner rescue, the grey-car pursuit in
@@ -225,3 +226,5 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   Stopping pedestrians and four district side jobs written.
 - 0.14.0 (2026-12-30): Street stops and district side jobs compiled first time, 20 tests.
   Three more story scenes turned from text into fights.
+- 0.15.0 (2026-12-30): Played scenes compiled first time, 20 tests. Ending screen with
+  career summary, and the character page, written.

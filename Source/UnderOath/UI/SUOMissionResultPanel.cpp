@@ -65,7 +65,10 @@ void SUOMissionResultPanel::Construct(const FArguments& InArgs)
 
 					+ SVerticalBox::Slot().AutoHeight()
 					[
-						ResultMakeText(FText::FromString(TEXT("MISSION COMPLETE")), TEXT("Bold"), 12, ResultAccentColor)
+						SAssignNew(HeaderText, STextBlock)
+						.Text(FText::FromString(TEXT("MISSION COMPLETE")))
+						.Font(FCoreStyle::GetDefaultFontStyle("Bold", 12))
+						.ColorAndOpacity(ResultAccentColor)
 					]
 					+ SVerticalBox::Slot().AutoHeight().Padding(FMargin(0.0f, 4.0f, 0.0f, 16.0f))
 					[
@@ -114,8 +117,85 @@ void SUOMissionResultPanel::Construct(const FArguments& InArgs)
 	];
 }
 
+void SUOMissionResultPanel::SetEnding(const FUOEndingView& View)
+{
+	if (HeaderText.IsValid())
+	{
+		HeaderText->SetText(FText::FromString(FString::Printf(TEXT("THE END   -   DETECTIVE %s"), *View.DetectiveName.ToUpper())));
+	}
+	if (TitleText.IsValid())
+	{
+		TitleText->SetText(View.Title);
+	}
+	if (GradeText.IsValid())
+	{
+		GradeText->SetText(FText::FromString(View.CareerGrade));
+	}
+	if (ScoreText.IsValid())
+	{
+		ScoreText->SetText(FText::Format(FText::FromString(TEXT("Career rating\n{0}")), View.Outcome));
+	}
+	if (!LineBox.IsValid())
+	{
+		return;
+	}
+
+	LineBox->ClearChildren();
+
+	LineBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 0.0f, 0.0f, 12.0f))
+	[
+		ResultMakeText(View.Text, TEXT("Regular"), 13, ResultTextColor)
+	];
+
+	LineBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 4.0f, 0.0f, 4.0f))
+	[
+		ResultMakeText(FText::FromString(TEXT("SERVICE RECORD")), TEXT("Bold"), 11, ResultAccentColor)
+	];
+	for (const FText& Line : View.Stats)
+	{
+		LineBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 1.0f))
+		[
+			ResultMakeText(Line, TEXT("Regular"), 12, ResultMutedColor)
+		];
+	}
+
+	if (View.Commendations.Num() > 0)
+	{
+		LineBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 12.0f, 0.0f, 4.0f))
+		[
+			ResultMakeText(FText::FromString(TEXT("TO YOUR CREDIT")), TEXT("Bold"), 11, ResultAccentColor)
+		];
+		for (const FText& Line : View.Commendations)
+		{
+			LineBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 1.0f))
+			[
+				ResultMakeText(Line, TEXT("Regular"), 12, ResultGoodColor)
+			];
+		}
+	}
+
+	if (View.Marks.Num() > 0)
+	{
+		LineBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 12.0f, 0.0f, 4.0f))
+		[
+			ResultMakeText(FText::FromString(TEXT("ON YOUR FILE")), TEXT("Bold"), 11, ResultAccentColor)
+		];
+		for (const FText& Line : View.Marks)
+		{
+			LineBox->AddSlot().AutoHeight().Padding(FMargin(0.0f, 1.0f))
+			[
+				ResultMakeText(Line, TEXT("Regular"), 12, ResultBadColor)
+			];
+		}
+	}
+}
+
 void SUOMissionResultPanel::SetResult(const FUOMissionResultView& View)
 {
+	if (HeaderText.IsValid())
+	{
+		HeaderText->SetText(FText::FromString(TEXT("MISSION COMPLETE")));
+	}
 	if (TitleText.IsValid())
 	{
 		TitleText->SetText(View.Title);

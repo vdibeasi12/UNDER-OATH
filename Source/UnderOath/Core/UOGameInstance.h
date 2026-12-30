@@ -74,10 +74,17 @@ public:
 	/** Writes the options to disk. Call after changing them. */
 	void SaveUserSettings();
 
+	/** The detective the next new game will start with. Saved with the options. */
+	const FUOCharacterProfile& GetPendingProfile() const { return PendingProfile; }
+	FUOCharacterProfile& GetMutablePendingProfile() { return PendingProfile; }
+
 private:
 	UPROPERTY()
 	FUOPersistentState State;
 
 	UPROPERTY()
 	FUOUserSettings UserSettings;
+
+	UPROPERTY()
+	FUOCharacterProfile PendingProfile;
 };

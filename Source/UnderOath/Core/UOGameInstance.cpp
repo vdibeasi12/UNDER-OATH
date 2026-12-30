@@ -28,6 +28,7 @@ void UUOGameInstance::Init()
 		{
 			UserSettings = Saved->Settings;
 			UserSettings.Clamp();
+			PendingProfile = Saved->Profile;
 		}
 	}
 }
@@ -39,6 +40,7 @@ void UUOGameInstance::SaveUserSettings()
 	if (Save)
 	{
 		Save->Settings = UserSettings;
+		Save->Profile = PendingProfile;
 		UGameplayStatics::SaveGameToSlot(Save, SettingsSlotName, SaveUserIndex);
 	}
 }
@@ -46,7 +48,13 @@ void UUOGameInstance::SaveUserSettings()
 void UUOGameInstance::StartNewGame()
 {
 	State.Reset();
-	UE_LOG(LogUnderOath, Log, TEXT("New game state created."));
+
+	// Who the detective is, and the small head start their background gives.
+	State.Profile = PendingProfile;
+	const FUOCharacterOptions::FBackground& Background = FUOCharacterOptions::Background(State.Profile.Background);
+	State.ModifyReputation(Background.Stat, Background.Bonus);
+
+	UE_LOG(LogUnderOath, Log, TEXT("New game state created for Detective %s."), *FUOCharacterOptions::Name(State.Profile.NameIndex));
 }
 
 bool UUOGameInstance::HasSaveGame() const

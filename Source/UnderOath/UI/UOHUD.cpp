@@ -196,6 +196,16 @@ void AUOHUD::ShowMissionResult(const FUOMissionResultView& View)
 	}
 }
 
+void AUOHUD::ShowEnding(const FUOEndingView& View)
+{
+	EnsureWidgets();
+	if (MissionResultPanel.IsValid())
+	{
+		MissionResultPanel->SetEnding(View);
+		MissionResultPanel->SetVisibility(EVisibility::Visible);
+	}
+}
+
 void AUOHUD::HideMissionResult()
 {
 	if (MissionResultPanel.IsValid())

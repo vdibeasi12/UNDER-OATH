@@ -28,6 +28,19 @@ struct FUOMissionResultView
 	bool bSaved = false;
 };
 
+/** Everything the ending screen shows. */
+struct FUOEndingView
+{
+	FText Title;
+	FText Outcome;
+	FText Text;
+	FString DetectiveName;
+	FString CareerGrade;
+	TArray<FText> Stats;
+	TArray<FText> Commendations;
+	TArray<FText> Marks;
+};
+
 /**
  * Mission review: the S-F performance rating with its breakdown, and a
  * separate conduct section. Close with the button, Enter, Space or E.
@@ -43,6 +56,9 @@ public:
 
 	void SetResult(const FUOMissionResultView& View);
 
+	/** Turns the same panel into the ending screen: the ending, then the career behind it. */
+	void SetEnding(const FUOEndingView& View);
+
 	virtual bool SupportsKeyboardFocus() const override { return true; }
 	virtual FReply OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent) override;
 
@@ -50,6 +66,7 @@ private:
 	FReply OnContinueClicked();
 
 	TWeakObjectPtr<AUOPlayerController> OwnerController;
+	TSharedPtr<STextBlock> HeaderText;
 	TSharedPtr<STextBlock> TitleText;
 	TSharedPtr<STextBlock> GradeText;
 	TSharedPtr<STextBlock> ScoreText;

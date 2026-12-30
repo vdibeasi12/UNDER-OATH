@@ -35,6 +35,9 @@ public:
 	UUOInteractionComponent* GetInteractionComponent() const { return Interaction; }
 	UUOCombatComponent* GetCombat() const { return Combat; }
 
+	/** Jacket colour and build, from the character page. */
+	void ApplyProfile(const struct FUOCharacterProfile& Profile);
+
 	/** Holsters the weapon and puts the camera and movement back to normal. */
 	void HolsterWeapon();
 
