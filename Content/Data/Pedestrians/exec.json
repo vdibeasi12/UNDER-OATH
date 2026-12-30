@@ -1,0 +1,29 @@
+{
+  "id": "exec",
+  "name": "Executive",
+  "color": [
+    0.08,
+    0.09,
+    0.14
+  ],
+  "speed_min": 140,
+  "speed_max": 175,
+  "height": 1.02,
+  "manner": "oblivious",
+  "weight": 10,
+  "lines": {
+    "bump": [
+      "Do you mind? I'm on a call.",
+      "This is a four hundred dollar jacket."
+    ],
+    "car": [
+      "I will sue. I will absolutely sue.",
+      "Unbelievable. Unbelievable!"
+    ],
+    "passing": [
+      "No, tell him Thursday. Thursday.",
+      "Sell it. All of it.",
+      "I said decaf."
+    ]
+  }
+}

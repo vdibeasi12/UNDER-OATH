@@ -1,0 +1,29 @@
+{
+  "id": "vendor",
+  "name": "Street Vendor",
+  "color": [
+    0.55,
+    0.12,
+    0.12
+  ],
+  "speed_min": 70,
+  "speed_max": 100,
+  "height": 1.0,
+  "manner": "polite",
+  "weight": 8,
+  "lines": {
+    "bump": [
+      "Careful, careful! Hot coffee!",
+      "Whoa, watch the cart, friend."
+    ],
+    "car": [
+      "You're gonna hit somebody!",
+      "Hey! You owe me a pretzel!"
+    ],
+    "passing": [
+      "Hot dogs! Two bucks!",
+      "Best coffee on the block!",
+      "Detective! On the house, any time."
+    ]
+  }
+}

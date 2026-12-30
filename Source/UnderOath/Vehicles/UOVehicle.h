@@ -49,13 +49,16 @@ public:
 	/** Stops the car where it is. */
 	void StopDead();
 
-	/** Speed for the HUD, in kilometres per hour. Never negative. */
-	int32 GetSpeedKph() const;
+	/** Speed for the HUD, in miles per hour. Never negative. */
+	int32 GetSpeedMph() const;
+
+	/** Centimetres per second along the car's nose. Negative when reversing. */
+	float GetForwardSpeed() const { return Speed; }
 
 	UPROPERTY(EditAnywhere, Category = "Under Oath|Vehicle")
 	FText DisplayName;
 
-	/** Centimetres per second. 2800 is about 100 km/h. */
+	/** Centimetres per second. 2800 is about 63 mph. */
 	UPROPERTY(EditAnywhere, Category = "Under Oath|Vehicle")
 	float MaxSpeed = 2800.0f;
 

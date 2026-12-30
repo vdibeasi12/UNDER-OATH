@@ -69,6 +69,8 @@ void AUOPlayerController::Tick(float DeltaSeconds)
 		OpenMainMenu();
 	}
 
+	UpdateInputDevice();
+
 	if (!IsModalOpen())
 	{
 		RefreshPrompt();
@@ -122,6 +124,53 @@ void AUOPlayerController::ShowMenuInternal(bool bPauseMode)
 	ReleasePawnInput();
 }
 
+void AUOPlayerController::UpdateInputDevice()
+{
+	// Whichever device was touched most recently decides how prompts are worded.
+	static const FKey PadButtons[] =
+	{
+		EKeys::Gamepad_FaceButton_Bottom, EKeys::Gamepad_FaceButton_Right, EKeys::Gamepad_FaceButton_Left, EKeys::Gamepad_FaceButton_Top,
+		EKeys::Gamepad_LeftShoulder, EKeys::Gamepad_RightShoulder, EKeys::Gamepad_Special_Left, EKeys::Gamepad_Special_Right,
+		EKeys::Gamepad_LeftThumbstick, EKeys::Gamepad_RightThumbstick,
+		EKeys::Gamepad_DPad_Up, EKeys::Gamepad_DPad_Down, EKeys::Gamepad_DPad_Left, EKeys::Gamepad_DPad_Right
+	};
+	static const FKey PadAxes[] =
+	{
+		EKeys::Gamepad_LeftX, EKeys::Gamepad_LeftY, EKeys::Gamepad_RightX, EKeys::Gamepad_RightY,
+		EKeys::Gamepad_LeftTriggerAxis, EKeys::Gamepad_RightTriggerAxis
+	};
+	static const FKey DeskKeys[] =
+	{
+		EKeys::W, EKeys::A, EKeys::S, EKeys::D, EKeys::E, EKeys::SpaceBar, EKeys::LeftShift, EKeys::LeftControl, EKeys::C,
+		EKeys::Tab, EKeys::Escape, EKeys::Up, EKeys::Down, EKeys::Left, EKeys::Right, EKeys::LeftMouseButton, EKeys::RightMouseButton
+	};
+
+	for (const FKey& Key : PadButtons)
+	{
+		if (IsInputKeyDown(Key))
+		{
+			bUsingGamepad = true;
+			return;
+		}
+	}
+	for (const FKey& Key : PadAxes)
+	{
+		if (FMath::Abs(GetInputAnalogKeyState(Key)) > 0.35f)
+		{
+			bUsingGamepad = true;
+			return;
+		}
+	}
+	for (const FKey& Key : DeskKeys)
+	{
+		if (IsInputKeyDown(Key))
+		{
+			bUsingGamepad = false;
+			return;
+		}
+	}
+}
+
 void AUOPlayerController::EnterVehicle(AUOVehicle* Vehicle)
 {
 	APawn* Body = GetPawn();
@@ -144,6 +193,13 @@ void AUOPlayerController::EnterVehicle(AUOVehicle* Vehicle)
 
 	Possess(Vehicle);
 	UE_LOG(LogUnderOath, Log, TEXT("Entered a vehicle."));
+
+	ShowMessage(
+		FText::FromString(TEXT("DRIVING")),
+		FText::FromString(bUsingGamepad
+			? TEXT("RT  accelerate          LT  brake and reverse\nLeft stick  steer          A  handbrake\nX or Y  get out")
+			: TEXT("W  accelerate          S  brake and reverse\nA and D  steer          Space  handbrake\nE  get out")),
+		7.0f);
 }
 
 void AUOPlayerController::ExitVehicle()
@@ -700,7 +756,9 @@ void AUOPlayerController::RefreshPrompt()
 	FText PromptText;
 	if (DrivenVehicle)
 	{
-		PromptText = FText::FromString(FString::Printf(TEXT("%d km/h      [E] Get out      [Space] Handbrake"), DrivenVehicle->GetSpeedKph()));
+		PromptText = FText::FromString(FString::Printf(
+			bUsingGamepad ? TEXT("%d mph      [X] Get out      [A] Handbrake") : TEXT("%d mph      [E] Get out      [Space] Handbrake"),
+			DrivenVehicle->GetSpeedMph()));
 	}
 	else if (const AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(GetPawn()))
 	{
@@ -709,7 +767,7 @@ void AUOPlayerController::RefreshPrompt()
 			const FText Verb = Interaction->GetFocusedPrompt();
 			if (!Verb.IsEmpty())
 			{
-				PromptText = FText::Format(FText::FromString(TEXT("[E]  {0}")), Verb);
+				PromptText = FText::Format(FText::FromString(bUsingGamepad ? TEXT("[X]  {0}") : TEXT("[E]  {0}")), Verb);
 			}
 		}
 	}

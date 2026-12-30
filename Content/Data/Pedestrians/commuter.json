@@ -1,0 +1,32 @@
+{
+  "id": "commuter",
+  "name": "Commuter",
+  "color": [
+    0.22,
+    0.26,
+    0.34
+  ],
+  "speed_min": 130,
+  "speed_max": 170,
+  "height": 1.0,
+  "manner": "polite",
+  "weight": 22,
+  "lines": {
+    "bump": [
+      "Pardon me.",
+      "Sorry, excuse me.",
+      "Oh! After you.",
+      "Whoops, my fault."
+    ],
+    "car": [
+      "Whoa! Watch the road!",
+      "Easy, easy!",
+      "Are you kidding me?"
+    ],
+    "passing": [
+      "Morning.",
+      "Running late again.",
+      "Is it Friday yet?"
+    ]
+  }
+}

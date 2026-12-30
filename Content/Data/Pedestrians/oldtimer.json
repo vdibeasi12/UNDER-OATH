@@ -1,0 +1,29 @@
+{
+  "id": "oldtimer",
+  "name": "Old-Timer",
+  "color": [
+    0.4,
+    0.32,
+    0.25
+  ],
+  "speed_min": 60,
+  "speed_max": 85,
+  "height": 0.92,
+  "manner": "stubborn",
+  "weight": 10,
+  "lines": {
+    "bump": [
+      "In my day we said excuse me.",
+      "Slow down, son.",
+      "I've been walking this street forty years."
+    ],
+    "car": [
+      "This used to be a quiet neighborhood!",
+      "Maniac!"
+    ],
+    "passing": [
+      "Used to be a bakery right there.",
+      "Rain by tonight. I can feel it."
+    ]
+  }
+}

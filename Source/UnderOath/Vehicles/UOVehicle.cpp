@@ -111,10 +111,10 @@ void AUOVehicle::StopDead()
 	Speed = 0.0f;
 }
 
-int32 AUOVehicle::GetSpeedKph() const
+int32 AUOVehicle::GetSpeedMph() const
 {
-	// 1 cm/s is 0.036 km/h.
-	return FMath::RoundToInt32(FMath::Abs(Speed) * 0.036f);
+	// 1 cm/s is 0.02237 mph.
+	return FMath::RoundToInt32(FMath::Abs(Speed) * 0.02237f);
 }
 
 void AUOVehicle::Tick(float DeltaSeconds)

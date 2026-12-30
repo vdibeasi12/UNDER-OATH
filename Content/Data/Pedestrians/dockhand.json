@@ -1,0 +1,30 @@
+{
+  "id": "dockhand",
+  "name": "Dock Worker",
+  "color": [
+    0.5,
+    0.35,
+    0.1
+  ],
+  "speed_min": 110,
+  "speed_max": 140,
+  "height": 1.05,
+  "manner": "polite",
+  "weight": 14,
+  "lines": {
+    "bump": [
+      "Scuse me, chief.",
+      "Mind yourself.",
+      "Coming through, heavy load."
+    ],
+    "car": [
+      "Hey! This ain't a racetrack!",
+      "Slow it down, the port's got cameras!"
+    ],
+    "passing": [
+      "Double shift again.",
+      "Nobody saw nothing, that's the rule.",
+      "Boat's late."
+    ]
+  }
+}

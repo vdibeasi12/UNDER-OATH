@@ -1,6 +1,14 @@
 #include "World/UOAmbientLife.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/TextRenderComponent.h"
+#include "Core/UODataFiles.h"
+#include "Dom/JsonObject.h"
+#include "Engine/TextRenderActor.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "Vehicles/UOVehicle.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
@@ -22,6 +30,166 @@ namespace
 	const FVector AmbientPedHeadSize(26.0, 26.0, 26.0);
 }
 
+namespace
+{
+	void AmbientReadLines(const TSharedPtr<FJsonObject>& Json, const TCHAR* Field, TArray<FString>& Out)
+	{
+		const TArray<TSharedPtr<FJsonValue>>* Items = nullptr;
+		if (Json.IsValid() && Json->TryGetArrayField(Field, Items) && Items)
+		{
+			for (const TSharedPtr<FJsonValue>& Item : *Items)
+			{
+				FString Line;
+				if (Item.IsValid() && Item->TryGetString(Line) && !Line.IsEmpty())
+				{
+					Out.Add(Line);
+				}
+			}
+		}
+	}
+}
+
+bool FUOPedestrianType::ParseJson(const FString& JsonText, FUOPedestrianType& Out, FString& OutError)
+{
+	TSharedPtr<FJsonObject> Root;
+	const TSharedRef<TJsonReader<TCHAR>> Reader = TJsonReaderFactory<TCHAR>::Create(JsonText);
+	if (!FJsonSerializer::Deserialize(Reader, Root) || !Root.IsValid())
+	{
+		OutError = FString::Printf(TEXT("not valid JSON (%s)"), *Reader->GetErrorMessage());
+		return false;
+	}
+
+	Out = FUOPedestrianType();
+
+	FString TypeId;
+	FString TypeName;
+	Root->TryGetStringField(TEXT("id"), TypeId);
+	Root->TryGetStringField(TEXT("name"), TypeName);
+	if (TypeId.IsEmpty() || TypeName.IsEmpty())
+	{
+		OutError = TEXT("a pedestrian type needs \"id\" and \"name\"");
+		return false;
+	}
+	Out.Id = FName(*TypeId);
+	Out.Name = FText::FromString(TypeName);
+
+	const TArray<TSharedPtr<FJsonValue>>* ColorItems = nullptr;
+	if (Root->TryGetArrayField(TEXT("color"), ColorItems) && ColorItems && ColorItems->Num() >= 3)
+	{
+		Out.Color = FLinearColor(
+			static_cast<float>((*ColorItems)[0]->AsNumber()),
+			static_cast<float>((*ColorItems)[1]->AsNumber()),
+			static_cast<float>((*ColorItems)[2]->AsNumber()));
+	}
+
+	double Number = 0.0;
+	if (Root->TryGetNumberField(TEXT("speed_min"), Number)) { Out.SpeedMin = static_cast<float>(Number); }
+	if (Root->TryGetNumberField(TEXT("speed_max"), Number)) { Out.SpeedMax = static_cast<float>(Number); }
+	if (Root->TryGetNumberField(TEXT("height"), Number)) { Out.Height = static_cast<float>(Number); }
+	if (Root->TryGetNumberField(TEXT("weight"), Number)) { Out.Weight = FMath::RoundToInt32(static_cast<float>(Number)); }
+	Out.SpeedMin = FMath::Clamp(Out.SpeedMin, 20.0f, 600.0f);
+	Out.SpeedMax = FMath::Clamp(Out.SpeedMax, Out.SpeedMin, 600.0f);
+	Out.Height = FMath::Clamp(Out.Height, 0.6f, 1.4f);
+	Out.Weight = FMath::Clamp(Out.Weight, 1, 1000);
+
+	FString MannerName = TEXT("polite");
+	Root->TryGetStringField(TEXT("manner"), MannerName);
+	if (MannerName.Equals(TEXT("polite"), ESearchCase::IgnoreCase)) { Out.Manner = EUOPedestrianManner::Polite; }
+	else if (MannerName.Equals(TEXT("stubborn"), ESearchCase::IgnoreCase)) { Out.Manner = EUOPedestrianManner::Stubborn; }
+	else if (MannerName.Equals(TEXT("nervous"), ESearchCase::IgnoreCase)) { Out.Manner = EUOPedestrianManner::Nervous; }
+	else if (MannerName.Equals(TEXT("oblivious"), ESearchCase::IgnoreCase)) { Out.Manner = EUOPedestrianManner::Oblivious; }
+	else
+	{
+		OutError = FString::Printf(TEXT("unknown manner \"%s\" (use polite, stubborn, nervous or oblivious)"), *MannerName);
+		return false;
+	}
+
+	const TSharedPtr<FJsonObject>* Lines = nullptr;
+	if (Root->TryGetObjectField(TEXT("lines"), Lines) && Lines && Lines->IsValid())
+	{
+		AmbientReadLines(*Lines, TEXT("bump"), Out.BumpLines);
+		AmbientReadLines(*Lines, TEXT("car"), Out.CarLines);
+		AmbientReadLines(*Lines, TEXT("passing"), Out.PassingLines);
+	}
+	return true;
+}
+
+void AUOAmbientLife::LoadPedestrianTypes()
+{
+	PedestrianTypes.Reset();
+
+	TArray<UODataFiles::FLoadedFile> Files;
+	UODataFiles::LoadJsonFiles(TEXT("Pedestrians"), Files);
+	for (const UODataFiles::FLoadedFile& File : Files)
+	{
+		FUOPedestrianType Parsed;
+		FString Error;
+		if (!FUOPedestrianType::ParseJson(File.Text, Parsed, Error))
+		{
+			UE_LOG(LogUnderOath, Warning, TEXT("Pedestrian file skipped (%s): %s: %s"), *File.Label, *File.Path, *Error);
+			continue;
+		}
+
+		const int32 ExistingIndex = PedestrianTypes.IndexOfByPredicate([&Parsed](const FUOPedestrianType& Existing) { return Existing.Id == Parsed.Id; });
+		if (ExistingIndex != INDEX_NONE)
+		{
+			PedestrianTypes[ExistingIndex] = MoveTemp(Parsed);
+		}
+		else
+		{
+			PedestrianTypes.Add(MoveTemp(Parsed));
+		}
+	}
+
+	if (PedestrianTypes.Num() == 0)
+	{
+		// No data files: one plain kind, so the streets are not empty.
+		FUOPedestrianType Plain;
+		Plain.Id = TEXT("passer_by");
+		Plain.Name = FText::FromString(TEXT("Passer-by"));
+		Plain.BumpLines.Add(TEXT("Excuse me."));
+		PedestrianTypes.Add(Plain);
+	}
+}
+
+void AUOAmbientLife::Say(int32 PedestrianIndex, const TArray<FString>& Lines, double Now)
+{
+	if (Lines.Num() == 0 || Now < NextSpeechAllowed || !Pedestrians.IsValidIndex(PedestrianIndex))
+	{
+		return;
+	}
+
+	// Find a free caption, and do not let one person hold two.
+	int32 FreeSlot = INDEX_NONE;
+	for (int32 Slot = 0; Slot < Speeches.Num(); ++Slot)
+	{
+		if (Speeches[Slot].Until > Now && Speeches[Slot].Pedestrian == PedestrianIndex)
+		{
+			return;
+		}
+		if (Speeches[Slot].Until <= Now && FreeSlot == INDEX_NONE)
+		{
+			FreeSlot = Slot;
+		}
+	}
+	if (FreeSlot == INDEX_NONE || !SpeechActors.IsValidIndex(FreeSlot) || !SpeechActors[FreeSlot])
+	{
+		return;
+	}
+
+	const FString& Line = Lines[Random.RandRange(0, Lines.Num() - 1)];
+	if (UTextRenderComponent* TextComponent = SpeechActors[FreeSlot]->GetTextRender())
+	{
+		TextComponent->SetText(FText::FromString(Line));
+	}
+	SpeechActors[FreeSlot]->SetActorHiddenInGame(false);
+
+	Speeches[FreeSlot].Pedestrian = PedestrianIndex;
+	Speeches[FreeSlot].Until = Now + 2.2 + Line.Len() * 0.05;
+	Pedestrians[PedestrianIndex].QuietUntil = Now + Random.FRandRange(9.0f, 16.0f);
+	NextSpeechAllowed = Now + 0.7;
+}
+
 AUOAmbientLife::AUOAmbientLife()
 {
 	PrimaryActorTick.bCanEverTick = true;
@@ -31,6 +199,10 @@ AUOAmbientLife::AUOAmbientLife()
 	SetRootComponent(SceneRoot);
 
 	static ConstructorHelpers::FObjectFinder<UStaticMesh> CubeFinder(TEXT("/Engine/BasicShapes/Cube.Cube"));
+	if (CubeFinder.Succeeded())
+	{
+		CubeMesh = CubeFinder.Object;
+	}
 
 	const auto MakeBatch = [this, SceneRoot](const TCHAR* Name, bool bSolid)
 	{
@@ -54,7 +226,6 @@ AUOAmbientLife::AUOAmbientLife()
 		return Component;
 	};
 
-	PedestrianBodies = MakeBatch(TEXT("PedestrianBodies"), false);
 	PedestrianHeads = MakeBatch(TEXT("PedestrianHeads"), false);
 	CarBodies = MakeBatch(TEXT("CarBodies"), true);
 	CarCabins = MakeBatch(TEXT("CarCabins"), false);
@@ -77,7 +248,24 @@ void AUOAmbientLife::Setup(const TArray<FUORoadSegment>& InSegments)
 		Junctions.FindOrAdd(AmbientJunctionKey(Segments[Index].B)).Add(Index);
 	}
 
-	UOPlaceholderMaterial::Tint(PedestrianBodies, FLinearColor(0.22f, 0.26f, 0.34f));
+	// One mesh batch per kind of pedestrian, so each kind has its own clothes colour.
+	LoadPedestrianTypes();
+	PedestrianBodies.Reset();
+	int32 TotalWeight = 0;
+	for (const FUOPedestrianType& Type : PedestrianTypes)
+	{
+		UInstancedStaticMeshComponent* Component = NewObject<UInstancedStaticMeshComponent>(this);
+		Component->SetMobility(EComponentMobility::Movable);
+		Component->SetStaticMesh(CubeMesh);
+		Component->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Component->SetCastShadow(false);
+		Component->SetCanEverAffectNavigation(false);
+		Component->AttachToComponent(GetRootComponent(), FAttachmentTransformRules::KeepRelativeTransform);
+		Component->RegisterComponent();
+		UOPlaceholderMaterial::Tint(Component, Type.Color);
+		PedestrianBodies.Add(Component);
+		TotalWeight += Type.Weight;
+	}
 	UOPlaceholderMaterial::Tint(PedestrianHeads, FLinearColor(0.75f, 0.6f, 0.5f));
 	UOPlaceholderMaterial::Tint(CarBodies, FLinearColor(0.45f, 0.47f, 0.5f));
 	UOPlaceholderMaterial::Tint(CarCabins, FLinearColor(0.03f, 0.04f, 0.05f));
@@ -94,8 +282,45 @@ void AUOAmbientLife::Setup(const TArray<FUORoadSegment>& InSegments)
 	Pedestrians.SetNum(FMath::Max(PedestrianCount, 0));
 	for (int32 Index = 0; Index < Pedestrians.Num(); ++Index)
 	{
-		PedestrianBodies->AddInstance(Hidden);
+		// Pick a kind by weight.
+		int32 Roll = Random.RandRange(0, FMath::Max(TotalWeight - 1, 0));
+		int32 TypeIndex = 0;
+		for (; TypeIndex < PedestrianTypes.Num() - 1; ++TypeIndex)
+		{
+			Roll -= PedestrianTypes[TypeIndex].Weight;
+			if (Roll < 0)
+			{
+				break;
+			}
+		}
+
+		Pedestrians[Index].Type = TypeIndex;
+		Pedestrians[Index].TypeSlot = PedestrianBodies[TypeIndex]->AddInstance(Hidden);
 		PedestrianHeads->AddInstance(Hidden);
+	}
+
+	// Captions for whoever is speaking.
+	Speeches.SetNum(3);
+	SpeechActors.Reset();
+	for (int32 Slot = 0; Slot < Speeches.Num(); ++Slot)
+	{
+		FActorSpawnParameters Params;
+		Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+		ATextRenderActor* Caption = GetWorld() ? GetWorld()->SpawnActor<ATextRenderActor>(ATextRenderActor::StaticClass(), FTransform::Identity, Params) : nullptr;
+		if (Caption)
+		{
+			if (UTextRenderComponent* TextComponent = Caption->GetTextRender())
+			{
+				TextComponent->SetMobility(EComponentMobility::Movable);
+				TextComponent->SetHorizontalAlignment(EHTA_Center);
+				TextComponent->SetVerticalAlignment(EVRTA_TextCenter);
+				TextComponent->SetWorldSize(30.0f);
+				TextComponent->SetTextRenderColor(FColor(255, 240, 190));
+				TextComponent->SetCastShadow(false);
+			}
+			Caption->SetActorHiddenInGame(true);
+		}
+		SpeechActors.Add(Caption);
 	}
 
 	Traffic.SetNum(FMath::Max(TrafficCount, 0));
@@ -106,7 +331,7 @@ void AUOAmbientLife::Setup(const TArray<FUORoadSegment>& InSegments)
 	}
 
 	bReady = true;
-	UE_LOG(LogUnderOath, Log, TEXT("Ambient life: %d pedestrians and %d cars over %d road segments."), Pedestrians.Num(), Traffic.Num(), Segments.Num());
+	UE_LOG(LogUnderOath, Log, TEXT("Ambient life: %d pedestrians of %d kinds and %d cars over %d road segments."), Pedestrians.Num(), PedestrianTypes.Num(), Traffic.Num(), Segments.Num());
 }
 
 bool AUOAmbientLife::PlaceNear(FAgent& Agent, const FVector2D& Around, float MinRange, float MaxRange, bool bTrafficOnly)
@@ -141,7 +366,8 @@ bool AUOAmbientLife::PlaceNear(FAgent& Agent, const FVector2D& Around, float Min
 		}
 		else
 		{
-			Agent.CruiseSpeed = Random.FRandRange(95.0f, 165.0f);
+			const FUOPedestrianType& Type = PedestrianTypes[FMath::Clamp(Agent.Type, 0, PedestrianTypes.Num() - 1)];
+			Agent.CruiseSpeed = Random.FRandRange(Type.SpeedMin, Type.SpeedMax);
 			Agent.Lateral = Segment.Width * 0.5f + Random.FRandRange(90.0f, 230.0f);
 		}
 		Agent.Speed = Agent.CruiseSpeed;
@@ -228,6 +454,11 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 	const FVector PlayerLocation3D = PlayerPawn->GetActorLocation();
 	const FVector2D PlayerLocation(PlayerLocation3D.X, PlayerLocation3D.Y);
 	const float Step = FMath::Min(DeltaSeconds, 0.1f);
+	const double Now = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+
+	const AUOVehicle* PlayerVehicle = Cast<AUOVehicle>(PlayerPawn);
+	const bool bPlayerDriving = PlayerVehicle != nullptr;
+	const float PlayerSpeed = bPlayerDriving ? FMath::Abs(PlayerVehicle->GetForwardSpeed()) : static_cast<float>(PlayerPawn->GetVelocity().Size2D());
 
 	// ---- Pedestrians
 	for (int32 Index = 0; Index < Pedestrians.Num(); ++Index)
@@ -246,22 +477,80 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 			Position = PositionOf(Agent, Direction);
 		}
 
-		// Step away from the player, toward the buildings, when they come close.
+		const FUOPedestrianType& Type = PedestrianTypes[FMath::Clamp(Agent.Type, 0, PedestrianTypes.Num() - 1)];
 		const float PlayerRange = static_cast<float>(FVector2D::Distance(Position, PlayerLocation));
-		const float WantedDodge = PlayerRange < 320.0f ? 170.0f : 0.0f;
+		const bool bNear = PlayerRange < 330.0f;
+		const bool bCarClose = bPlayerDriving && PlayerSpeed > 300.0f && PlayerRange < 650.0f;
+
+		// How this kind of person reacts to someone in their way.
+		float WantedDodge = 0.0f;
+		float Pace = 1.0f;
+		if (bCarClose)
+		{
+			// Everybody gets out of the way of a car.
+			WantedDodge = 260.0f;
+			Pace = Type.Manner == EUOPedestrianManner::Stubborn ? 1.0f : 2.0f;
+		}
+		else if (bNear && !bPlayerDriving)
+		{
+			switch (Type.Manner)
+			{
+			case EUOPedestrianManner::Polite:
+				WantedDodge = 150.0f;
+				break;
+			case EUOPedestrianManner::Nervous:
+				WantedDodge = 240.0f;
+				Pace = 2.2f;
+				break;
+			case EUOPedestrianManner::Stubborn:
+				// Stands their ground while you are right on top of them.
+				Pace = PlayerRange < 170.0f ? 0.0f : 0.6f;
+				break;
+			default:
+				break;
+			}
+		}
 		Agent.Dodge = FMath::FInterpTo(Agent.Dodge, WantedDodge, Step, 5.0f);
 
-		Advance(Agent, Agent.CruiseSpeed * (PlayerRange < 320.0f ? 1.6f : 1.0f) * Step, false);
+		// What they say about it.
+		if (Now >= Agent.QuietUntil)
+		{
+			if (bCarClose)
+			{
+				Say(Index, Type.CarLines, Now);
+			}
+			else if (!bPlayerDriving && PlayerRange < 135.0f)
+			{
+				Say(Index, Type.BumpLines, Now);
+			}
+			else if (!bPlayerDriving && bNear && !Agent.bPlayerWasNear && Random.RandRange(0, 3) == 0)
+			{
+				Say(Index, Type.PassingLines, Now);
+			}
+		}
+		Agent.bPlayerWasNear = bNear;
+
+		Advance(Agent, Agent.CruiseSpeed * Pace * Step, false);
 		Position = PositionOf(Agent, Direction);
 
 		const FRotator Facing(0.0f, FMath::RadiansToDegrees(FMath::Atan2(static_cast<float>(Direction.Y), static_cast<float>(Direction.X))), 0.0f);
-		PedestrianBodies->UpdateInstanceTransform(Index,
-			FTransform(Facing, FVector(Position.X, Position.Y, AmbientPedBodySize.Z * 0.5), AmbientPedBodySize / 100.0), true, false, true);
+		const float BodyHeight = static_cast<float>(AmbientPedBodySize.Z) * Type.Height;
+		if (PedestrianBodies.IsValidIndex(Agent.Type) && PedestrianBodies[Agent.Type])
+		{
+			PedestrianBodies[Agent.Type]->UpdateInstanceTransform(Agent.TypeSlot,
+				FTransform(Facing, FVector(Position.X, Position.Y, BodyHeight * 0.5f), FVector(AmbientPedBodySize.X, AmbientPedBodySize.Y, BodyHeight) / 100.0), true, false, true);
+		}
 		PedestrianHeads->UpdateInstanceTransform(Index,
-			FTransform(Facing, FVector(Position.X, Position.Y, AmbientPedBodySize.Z + AmbientPedHeadSize.Z * 0.5), AmbientPedHeadSize / 100.0), true, false, true);
+			FTransform(Facing, FVector(Position.X, Position.Y, BodyHeight + AmbientPedHeadSize.Z * 0.5), AmbientPedHeadSize / 100.0), true, false, true);
 	}
 
-	PedestrianBodies->MarkRenderStateDirty();
+	for (UInstancedStaticMeshComponent* Component : PedestrianBodies)
+	{
+		if (Component)
+		{
+			Component->MarkRenderStateDirty();
+		}
+	}
 	PedestrianHeads->MarkRenderStateDirty();
 
 	// ---- Traffic
@@ -316,6 +605,34 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 
 	CarBodies->MarkRenderStateDirty();
 	CarCabins->MarkRenderStateDirty();
+
+	// ---- Captions follow whoever is speaking and turn to face the camera.
+	const APlayerCameraManager* Camera = UGameplayStatics::GetPlayerCameraManager(this, 0);
+	for (int32 Slot = 0; Slot < Speeches.Num(); ++Slot)
+	{
+		ATextRenderActor* Caption = SpeechActors.IsValidIndex(Slot) ? SpeechActors[Slot].Get() : nullptr;
+		if (!Caption)
+		{
+			continue;
+		}
+
+		const FSpeech& Speech = Speeches[Slot];
+		if (Speech.Until <= Now || !Pedestrians.IsValidIndex(Speech.Pedestrian) || Pedestrians[Speech.Pedestrian].Segment == INDEX_NONE)
+		{
+			Caption->SetActorHiddenInGame(true);
+			continue;
+		}
+
+		FVector2D Direction;
+		const FVector2D Position = PositionOf(Pedestrians[Speech.Pedestrian], Direction);
+		const FVector CaptionLocation(Position.X, Position.Y, 235.0);
+		FRotator Facing = FRotator::ZeroRotator;
+		if (Camera)
+		{
+			Facing.Yaw = (Camera->GetCameraLocation() - CaptionLocation).Rotation().Yaw;
+		}
+		Caption->SetActorLocationAndRotation(CaptionLocation, Facing);
+	}
 
 	++RecycleCursor;
 }
