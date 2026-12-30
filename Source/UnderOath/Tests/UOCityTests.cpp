@@ -2,6 +2,7 @@
 #include "Misc/AutomationTest.h"
 #include "World/UOCityBuilder.h"
 #include "World/UODispatch.h"
+#include "World/UOFleeingCar.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -106,6 +107,28 @@ bool FUODispatchDirectionTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("-X is south"), AUODispatch::DirectionWord(Here, FVector2D(-1000.0, 0.0)) == TEXT("south"));
 	TestTrue(TEXT("-Y is west"), AUODispatch::DirectionWord(Here, FVector2D(0.0, -1000.0)) == TEXT("west"));
 	TestTrue(TEXT("Diagonals are named"), AUODispatch::DirectionWord(Here, FVector2D(1000.0, -1000.0)) == TEXT("north-west"));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOPursuitRulesTest,
+	"UnderOath.City.PursuitRules",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOPursuitRulesTest::RunTest(const FString& Parameters)
+{
+	// At a crossroads with the detective to the south, the driver goes north.
+	TArray<FVector2D> FarEnds;
+	FarEnds.Add(FVector2D(0.0, 5000.0));
+	FarEnds.Add(FVector2D(5000.0, 0.0));
+	FarEnds.Add(FVector2D(0.0, -5000.0));
+	TestEqual(TEXT("Driver turns away from the detective"), FUOPursuitMath::ChooseExit(FarEnds, FVector2D(-3000.0, 0.0)), 1);
+	TestEqual(TEXT("No road means no choice"), FUOPursuitMath::ChooseExit(TArray<FVector2D>(), FVector2D::ZeroVector), static_cast<int32>(INDEX_NONE));
+
+	TestTrue(TEXT("On their tail wears them down"), FUOPursuitMath::PressureRate(1000.0f, false) > 0.0f);
+	TestTrue(TEXT("Boxing them in is faster"), FUOPursuitMath::PressureRate(1000.0f, true) > FUOPursuitMath::PressureRate(1000.0f, false));
+	TestTrue(TEXT("Falling behind lets them recover"), FUOPursuitMath::PressureRate(9000.0f, false) < 0.0f);
+	TestTrue(TEXT("In sight but not close holds steady"), FMath::IsNearlyZero(FUOPursuitMath::PressureRate(2500.0f, false)));
 	return true;
 }
 
