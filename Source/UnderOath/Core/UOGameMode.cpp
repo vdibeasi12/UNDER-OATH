@@ -4,6 +4,7 @@
 #include "UI/UOHUD.h"
 #include "World/UOAmbientLife.h"
 #include "World/UOCityBuilder.h"
+#include "World/UODispatch.h"
 #include "World/UOPrecinctBuilder.h"
 #include "UnderOath.h"
 
@@ -34,6 +35,10 @@ void AUOGameMode::InitGame(const FString& MapName, const FString& Options, FStri
 			if (AUOAmbientLife* Life = GetWorld()->SpawnActor<AUOAmbientLife>(AUOAmbientLife::StaticClass(), FTransform::Identity, Params))
 			{
 				Life->Setup(City.Segments);
+			}
+			if (AUODispatch* Dispatch = GetWorld()->SpawnActor<AUODispatch>(AUODispatch::StaticClass(), FTransform::Identity, Params))
+			{
+				Dispatch->Setup(City.Segments);
 			}
 		}
 	}

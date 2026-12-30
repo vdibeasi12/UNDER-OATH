@@ -199,6 +199,10 @@ struct UNDEROATH_API FUOPersistentState
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
 	TArray<FUOMissionResult> CompletedMissions;
 
+	/** Radio calls answered out in the city. Not part of the story, but part of the career. */
+	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
+	int32 DispatchCallsAnswered = 0;
+
 	/** Not cleared by Reset: a new game keeps whoever was chosen on the character page. */
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
 	FUOCharacterProfile Profile;

@@ -46,6 +46,7 @@ void FUOPersistentState::Reset()
 	Evidence.Reset();
 	CompletedMissions.Reset();
 	OrgTrust.Reset();
+	DispatchCallsAnswered = 0;
 }
 
 void FUOPersistentState::EnsureValid()

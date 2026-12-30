@@ -97,6 +97,7 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Cars you can drive | Yes | Partly | Arcade model: get in and out, accelerate, brake, reverse, steer, handbrake, chase camera, collisions. Nine parked around the map. No physics suspension, damage or sound. |
 | Large map with districts | Yes | Partly | About 1.1 km by 1.2 km, generated from rules: downtown towers (east), suburbs (south), industrial zone and port (north), farmland and a village (west). 43 roads, 233 junction-to-junction segments. Drawn as instanced boxes. |
 | Combat, first pass | Yes | No | A pistol you draw, aim and fire; magazine and reserve; health that returns after five seconds; enemies that guard, close in, shoot, and sometimes surrender; arrest of a surrendered enemy; shooting one is recorded. Being shot down returns you to the precinct and resets the fight. Shots are drawn as brief lines, which exist in editor and development builds only. No cover system, melee, other weapons, sound or animation. |
+| Radio calls from dispatch | Yes | No | Every few minutes of play a crime in progress is reported on a road 60 to 160 m away: a mugging, armed robbery, carjacking or shots fired, with one to three armed suspects and a red marker. Clearing it raises public reputation and is counted in the career summary; ignoring it lets another unit take it. Not saved mid-call. One automated test. |
 | Ending screen with a career summary | Yes | No | After the last mission's review, the screen turns into the ending: its text, a career grade across every rated mission, the service record, what is to your credit and what is on your file. Two automated tests. No cinematic or credits roll. |
 | Character page | Yes | No | Choose the detective's name (from eight), jacket (six), build (four) and background (four, each a small head start on one stat). Used for the next new game and saved with it. No face, voice or typed name. |
 | Three more scenes played, not told | Yes | No | Mission 10: if you call both crews in, hold the harbor gate against three who run. Mission 19: if you go after the grey car, fight the two men in it and search it for the evidence. Mission 20: the open call brings three bodyguards out of the club. Other branches of those missions are unchanged. |
@@ -228,3 +229,5 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   Three more story scenes turned from text into fights.
 - 0.15.0 (2026-12-30): Played scenes compiled first time, 20 tests. Ending screen with
   career summary, and the character page, written.
+- 0.16.0 (2026-12-30): Ending screen and character page compiled first time, 22 tests.
+  Radio calls from dispatch written.

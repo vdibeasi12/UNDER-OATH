@@ -55,6 +55,18 @@ public:
 	/** Puts the enemy back at its post and re-reads the persistent state. Call after a new game, a load, or the detective going down. */
 	void ResetFromState();
 
+	/** For enemies reused by dispatch calls: put this one at a spot, armed and on guard. */
+	void Deploy(const FVector& Location, FName InGroup, const FText& InName);
+
+	/** Takes the enemy out of the scene without it counting as shot or arrested. */
+	void Retire();
+
+	/** True once this enemy has been shot or arrested, as opposed to reset or retired. */
+	bool WasDefeated() const { return bDefeated; }
+
+	/** A pooled enemy is not part of the story. It stays out of the scene until something deploys it. */
+	bool bPooled = false;
+
 	EUOEnemyState GetEnemyState() const { return EnemyState; }
 	bool IsOutOfTheFight() const { return EnemyState == EUOEnemyState::Gone || EnemyState == EUOEnemyState::Surrendered; }
 
@@ -118,4 +130,5 @@ private:
 	float ShotTimer = 1.0f;
 	float StrafePhase = 0.0f;
 	bool bStartCaptured = false;
+	bool bDefeated = false;
 };

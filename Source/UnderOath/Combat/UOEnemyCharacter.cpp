@@ -132,6 +132,13 @@ void AUOEnemyCharacter::ResetFromState()
 	SetActorLocationAndRotation(StartLocation, StartRotation, false, nullptr, ETeleportType::TeleportPhysics);
 	Health = MaxHealth;
 	ShotTimer = FMath::FRandRange(0.8f, 1.6f);
+	bDefeated = false;
+
+	if (bPooled)
+	{
+		EnterState(EUOEnemyState::Gone);
+		return;
+	}
 
 	if (HasFlag(ClearedDiscovery))
 	{
@@ -144,6 +151,29 @@ void AUOEnemyCharacter::ResetFromState()
 	else
 	{
 		EnterState(EUOEnemyState::Dormant);
+	}
+}
+
+void AUOEnemyCharacter::Deploy(const FVector& Location, FName InGroup, const FText& InName)
+{
+	StartLocation = Location;
+	StartRotation = FRotator::ZeroRotator;
+	bStartCaptured = true;
+	GroupId = InGroup;
+	DisplayName = InName;
+	Health = MaxHealth;
+	ShotTimer = FMath::FRandRange(0.8f, 1.6f);
+	bDefeated = false;
+
+	SetActorLocationAndRotation(StartLocation, StartRotation, false, nullptr, ETeleportType::TeleportPhysics);
+	EnterState(EUOEnemyState::Guarding);
+}
+
+void AUOEnemyCharacter::Retire()
+{
+	if (EnemyState != EUOEnemyState::Gone)
+	{
+		EnterState(EUOEnemyState::Gone);
 	}
 }
 
@@ -260,6 +290,7 @@ void AUOEnemyCharacter::TakeShot(float Damage)
 				FText::Format(FText::FromString(TEXT("The {0} had given up. This will be in the report.")), DisplayName),
 				8.0f);
 		}
+		bDefeated = true;
 		EnterState(EUOEnemyState::Gone);
 		CheckGroupCleared();
 		return;
@@ -274,6 +305,7 @@ void AUOEnemyCharacter::TakeShot(float Damage)
 
 	if (Health <= 0.0f)
 	{
+		bDefeated = true;
 		EnterState(EUOEnemyState::Gone);
 		CheckGroupCleared();
 		return;
@@ -421,6 +453,7 @@ void AUOEnemyCharacter::Interact_Implementation(AActor* Interactor)
 			FText::Format(FText::FromString(TEXT("The {0} is cuffed and on his way to holding.")), DisplayName),
 			5.0f);
 	}
+	bDefeated = true;
 	EnterState(EUOEnemyState::Gone);
 	CheckGroupCleared();
 }

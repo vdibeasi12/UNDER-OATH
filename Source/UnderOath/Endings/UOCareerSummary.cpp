@@ -58,6 +58,11 @@ FUOCareerSummary FUOCareerSummary::Build(const FUOPersistentState& State)
 		Summary.Commendations.Add(FString::Printf(TEXT("Cleared %d of 5 calls from the duty board"), Summary.SideJobsDone));
 	}
 
+	if (State.DispatchCallsAnswered > 0)
+	{
+		Summary.Commendations.Add(FString::Printf(TEXT("Answered %d radio calls out in the city"), State.DispatchCallsAnswered));
+	}
+
 	const FFlagLine Bad[] =
 	{
 		{ TEXT("force_shot_surrendered"), TEXT("Shot a suspect who had surrendered") },
