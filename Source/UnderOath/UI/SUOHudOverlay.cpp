@@ -1,4 +1,5 @@
 #include "UI/SUOHudOverlay.h"
+#include "Core/UOGameInstance.h"
 #include "Camera/PlayerCameraManager.h"
 #include "Combat/UOCombatComponent.h"
 #include "GameFramework/Pawn.h"
@@ -271,7 +272,19 @@ void SUOHudOverlay::Tick(const FGeometry& AllottedGeometry, const double InCurre
 		{
 			const int32 Filled = FMath::Clamp(FMath::RoundToInt32(Suspicion / 5.0f), 0, 20);
 			const FString Bar = FString::ChrN(Filled, TEXT('#')) + FString::ChrN(20 - Filled, TEXT('.'));
-			CoverText->SetText(FText::FromString(FString::Printf(TEXT("UNDERCOVER  %s  SUSPICION [%s]"), *ZoneName.ToString().ToUpper(), *Bar)));
+			FString CoverLine = FString::Printf(TEXT("UNDERCOVER  %s  SUSPICION [%s]"), *ZoneName.ToString().ToUpper(), *Bar);
+			if (const UUOGameInstance* GearInstance = Controller->GetGameInstance<UUOGameInstance>())
+			{
+				if (GearInstance->GetState().IsGearOn(FName(TEXT("radio"))))
+				{
+					CoverLine += TEXT("  RADIO ON");
+				}
+				if (GearInstance->GetState().IsGearOn(FName(TEXT("wire"))))
+				{
+					CoverLine += TEXT("  WIRE ON");
+				}
+			}
+			CoverText->SetText(FText::FromString(CoverLine));
 			CoverText->SetColorAndOpacity(Suspicion >= 60.0f ? FLinearColor(1.0f, 0.3f, 0.25f) : (Suspicion >= 25.0f ? HudAccentColor : HudTextColor));
 			CoverText->SetVisibility(EVisibility::HitTestInvisible);
 		}

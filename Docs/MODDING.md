@@ -224,6 +224,8 @@ A file with the same `id` as a base-game kind replaces it.
 | `mission_not_complete` | `mission` | That mission is not finished. |
 | `org_trust_min` | `org`, `amount` | Standing with that organization is at least `amount`. |
 | `org_trust_max` | `org`, `amount` | Standing with that organization is at most `amount`. |
+| `gear_on` | `id` | That piece of gear (`radio`, `wire`) is switched on. |
+| `gear_off` | `id` | That piece of gear is switched off. |
 | `reputation_min` | `stat`, `amount` | The stat is at least `amount`. |
 | `reputation_max` | `stat`, `amount` | The stat is at most `amount`. |
 
@@ -236,6 +238,8 @@ A file with the same `id` as a base-game kind replaces it.
 | `discovery` | `id` | Sets a discovery flag. Use these as your own memory flags. |
 | `evidence` | `id` | Gives the player that evidence (for example a witness statement). |
 | `org_trust` | `org`, `amount` | Adds `amount` to the player's standing with that organization (0-100). |
+| `gear_on` | `id` | Switches a piece of gear on. The phone is the dialogue `phone`, so a mod can add contacts or gear to it. |
+| `gear_off` | `id` | Switches a piece of gear off. |
 
 ## Reputation stats
 

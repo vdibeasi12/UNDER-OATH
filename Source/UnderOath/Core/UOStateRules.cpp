@@ -99,6 +99,8 @@ bool FUOStateCondition::Evaluate(const FUOPersistentState& State) const
 	case EUOConditionType::OrgTrustMax:        return State.GetOrgTrust(Id) <= Amount;
 	case EUOConditionType::ReputationMin: return State.GetReputation(Stat) >= Amount;
 	case EUOConditionType::ReputationMax: return State.GetReputation(Stat) <= Amount;
+	case EUOConditionType::GearOn:        return State.IsGearOn(Id);
+	case EUOConditionType::GearOff:       return !State.IsGearOn(Id);
 	default:                              return false;
 	}
 }
@@ -149,6 +151,16 @@ bool FUOStateCondition::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateCondi
 		if (!RulesReadName(Json, TEXT("decision"), Out.Id))
 		{
 			OutError = TEXT("\"no_decision\" condition needs \"decision\"");
+			return false;
+		}
+		return true;
+	}
+	if (TypeName == TEXT("gear_on") || TypeName == TEXT("gear_off"))
+	{
+		Out.Type = TypeName == TEXT("gear_on") ? EUOConditionType::GearOn : EUOConditionType::GearOff;
+		if (!RulesReadName(Json, TEXT("id"), Out.Id))
+		{
+			OutError = FString::Printf(TEXT("\"%s\" condition needs \"id\""), *TypeName);
 			return false;
 		}
 		return true;
@@ -217,6 +229,12 @@ void FUOStateEffect::Apply(FUOPersistentState& State) const
 	case EUOEffectType::OrgTrust:
 		State.ModifyOrgTrust(Id, Amount);
 		break;
+	case EUOEffectType::GearOn:
+		State.SetGear(Id, true);
+		break;
+	case EUOEffectType::GearOff:
+		State.SetGear(Id, false);
+		break;
 	default:
 		break;
 	}
@@ -251,6 +269,16 @@ bool FUOStateEffect::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateEffect& 
 		if (!RulesReadName(Json, TEXT("decision"), Out.Id) || !RulesReadName(Json, TEXT("choice"), Out.Choice))
 		{
 			OutError = TEXT("\"decision\" effect needs \"decision\" and \"choice\"");
+			return false;
+		}
+		return true;
+	}
+	if (TypeName == TEXT("gear_on") || TypeName == TEXT("gear_off"))
+	{
+		Out.Type = TypeName == TEXT("gear_on") ? EUOEffectType::GearOn : EUOEffectType::GearOff;
+		if (!RulesReadName(Json, TEXT("id"), Out.Id))
+		{
+			OutError = FString::Printf(TEXT("\"%s\" effect needs \"id\""), *TypeName);
 			return false;
 		}
 		return true;

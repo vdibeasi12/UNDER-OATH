@@ -47,10 +47,19 @@ void FUOPersistentState::Reset()
 	CompletedMissions.Reset();
 	OrgTrust.Reset();
 	DispatchCallsAnswered = 0;
+	ActiveGear.Reset();
+	ActiveGear.Add(FName(TEXT("radio")));
+	bGearSetUp = true;
 }
 
 void FUOPersistentState::EnsureValid()
 {
+	if (!bGearSetUp)
+	{
+		ActiveGear.AddUnique(FName(TEXT("radio")));
+		bGearSetUp = true;
+	}
+
 	const int32 OldNum = Reputation.Num();
 	if (OldNum != StatCount())
 	{
@@ -96,6 +105,27 @@ bool FUOPersistentState::AddDiscovery(FName DiscoveryId)
 bool FUOPersistentState::HasDiscovery(FName DiscoveryId) const
 {
 	return Discoveries.Contains(DiscoveryId);
+}
+
+bool FUOPersistentState::IsGearOn(FName GearId) const
+{
+	return ActiveGear.Contains(GearId);
+}
+
+void FUOPersistentState::SetGear(FName GearId, bool bOn)
+{
+	if (GearId.IsNone())
+	{
+		return;
+	}
+	if (bOn)
+	{
+		ActiveGear.AddUnique(GearId);
+	}
+	else
+	{
+		ActiveGear.Remove(GearId);
+	}
 }
 
 bool FUOPersistentState::AddEvidence(FName EvidenceId)

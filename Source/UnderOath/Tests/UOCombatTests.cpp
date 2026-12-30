@@ -34,6 +34,22 @@ bool FUOCoverSuspicionTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Aiming is worse than carrying"), FUOCoverMath::SuspicionRate(true, true, false, false) > FUOCoverMath::SuspicionRate(true, false, false, false));
 	TestTrue(TEXT("Running raises it a little"), FUOCoverMath::SuspicionRate(false, false, true, false) > 0.0f);
 	TestTrue(TEXT("A police car raises it"), FUOCoverMath::SuspicionRate(false, false, false, true) > 0.0f);
+	TestTrue(TEXT("A police radio left on raises it on foot"), FUOCoverMath::SuspicionRate(false, false, false, false, true, false) > 0.0f);
+	TestTrue(TEXT("A wire stops it draining"), FUOCoverMath::SuspicionRate(false, false, false, false, false, true) > 0.0f);
+	TestTrue(TEXT("A wire alone leaves time to get a recording"), 100.0f / FUOCoverMath::SuspicionRate(false, false, false, false, false, true) > FUOCoverMath::WireSecondsNeeded());
+
+	FUOPersistentState GearState;
+	GearState.Reset();
+	TestTrue(TEXT("The radio starts on"), GearState.IsGearOn(FName(TEXT("radio"))));
+	TestFalse(TEXT("The wire starts off"), GearState.IsGearOn(FName(TEXT("wire"))));
+	FUOStateEffect WireOn;
+	WireOn.Type = EUOEffectType::GearOn;
+	WireOn.Id = FName(TEXT("wire"));
+	WireOn.Apply(GearState);
+	TestTrue(TEXT("A gear effect puts the wire on"), FUOStateCondition::Make(EUOConditionType::GearOn, FName(TEXT("wire"))).Evaluate(GearState));
+	GearState.SetGear(FName(TEXT("radio")), false);
+	TestTrue(TEXT("The radio can be turned off"), FUOStateCondition::Make(EUOConditionType::GearOff, FName(TEXT("radio"))).Evaluate(GearState));
+
 	TestTrue(TEXT("A drawn weapon blows a cover in a few seconds, not instantly"), FUOCoverMath::SuspicionRate(true, false, false, false) < 100.0f);
 	return true;
 }

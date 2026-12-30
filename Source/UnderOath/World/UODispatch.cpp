@@ -9,6 +9,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Player/UOPlayerController.h"
 #include "UnderOath.h"
+#include "Vehicles/UOVehicle.h"
 #include "World/UOFleeingCar.h"
 #include "World/UOPlaceholderMaterial.h"
 
@@ -346,6 +347,22 @@ void AUODispatch::Tick(float DeltaSeconds)
 		if (PlayerController->GetCover(CoverZone, Suspicion))
 		{
 			return;
+		}
+
+		// A call only reaches the detective over a radio: the one they carry, if it is on, or the one in the police car.
+		UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+		const AUOVehicle* Vehicle = Cast<AUOVehicle>(PlayerPawn);
+		const bool bCarRadio = Vehicle && Vehicle->DisplayName.ToString().Contains(TEXT("police"));
+		if (!GameInstance || !(bCarRadio || GameInstance->GetState().IsGearOn(FName(TEXT("radio")))))
+		{
+			return;
+		}
+
+		// Asked dispatch for work on the phone: the next call comes straight away.
+		if (GameInstance->GetState().IsGearOn(FName(TEXT("dispatch_request"))))
+		{
+			GameInstance->GetMutableState().SetGear(FName(TEXT("dispatch_request")), false);
+			NextCallIn = FMath::Min(NextCallIn, 6.0f);
 		}
 
 		NextCallIn -= DeltaSeconds;

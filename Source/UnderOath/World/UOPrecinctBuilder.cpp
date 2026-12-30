@@ -266,7 +266,7 @@ namespace
 		}
 
 		/** A place where a cover identity is in use while the conditions pass. Blowing it sets the flag. */
-		void CoverZone(const FVector& Center, float Radius, const TCHAR* Name, const TArray<FUOStateCondition>& ActiveWhen, const TCHAR* BlownDiscovery, const TCHAR* BlownText) const
+		void CoverZone(const FVector& Center, float Radius, const TCHAR* Name, const TArray<FUOStateCondition>& ActiveWhen, const TCHAR* BlownDiscovery, const TCHAR* BlownText, const TCHAR* WireDiscovery) const
 		{
 			AUOCoverZone* Zone = World->SpawnActor<AUOCoverZone>(AUOCoverZone::StaticClass(), FTransform(Center + Origin), SpawnParams());
 			if (Zone)
@@ -276,6 +276,7 @@ namespace
 				Zone->ActiveWhen = ActiveWhen;
 				Zone->BlownDiscovery = FName(BlownDiscovery);
 				Zone->BlownText = FText::FromString(BlownText);
+				Zone->WireDiscovery = FName(WireDiscovery);
 			}
 		}
 
@@ -289,7 +290,8 @@ namespace
 			CoverZone(FVector(5800.0, 0.0, 0.0), 3200.0f, TEXT("Ironport"),
 				{ Found(TEXT("m07_started")), NotFound(TEXT("m08_meeting")) },
 				TEXT("m08_cover_blown"),
-				TEXT("Somebody on the dock has seen a police officer, not a buyer. The Volkovs will hear about it before you leave the yard."));
+				TEXT("Somebody on the dock has seen a police officer, not a buyer. The Volkovs will hear about it before you leave the yard."),
+				TEXT("wire_ironport"));
 			Origin = FVector::ZeroVector;
 
 			// The Meridian Club, once you are past the door and until you are out again.
@@ -297,7 +299,8 @@ namespace
 			CoverZone(FVector(2400.0, 4200.0, 0.0), 750.0f, TEXT("Meridian Club"),
 				{ Found(TEXT("m18_inside")), NotFound(TEXT("m18_resolved")) },
 				TEXT("m18_burned"),
-				TEXT("Every head at the table has turned. Get out of the club and get to your car."));
+				TEXT("Every head at the table has turned. Get out of the club and get to your car."),
+				TEXT("wire_meridian"));
 			Origin = FVector::ZeroVector;
 		}
 
