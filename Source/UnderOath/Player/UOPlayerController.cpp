@@ -1,5 +1,7 @@
 #include "Player/UOPlayerController.h"
 #include "Camera/PlayerCameraManager.h"
+#include "Combat/UOCombatComponent.h"
+#include "Combat/UOEnemyCharacter.h"
 #include "Core/UOGameInstance.h"
 #include "Core/UOGameMode.h"
 #include "Dialogue/UODialogueLibrary.h"
@@ -124,6 +126,60 @@ void AUOPlayerController::ShowMenuInternal(bool bPauseMode)
 	ReleasePawnInput();
 }
 
+UUOCombatComponent* AUOPlayerController::GetPlayerCombat() const
+{
+	// While driving, the detective's own body is the one riding along in the car.
+	const APawn* Body = GetPawn();
+	if (OnFootPawn)
+	{
+		Body = OnFootPawn;
+	}
+	const AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(Body);
+	return PlayerCharacter ? PlayerCharacter->GetCombat() : nullptr;
+}
+
+void AUOPlayerController::HandlePlayerDowned()
+{
+	ExitVehicle();
+
+	AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(GetPawn());
+	if (PlayerCharacter)
+	{
+		PlayerCharacter->HolsterWeapon();
+		if (UUOCombatComponent* Combat = PlayerCharacter->GetCombat())
+		{
+			Combat->ResetForNewLife();
+		}
+
+		FTransform Start(FRotator::ZeroRotator, FVector(-500.0, 0.0, 120.0));
+		if (const AUOGameMode* GameMode = GetWorld() ? GetWorld()->GetAuthGameMode<AUOGameMode>() : nullptr)
+		{
+			Start = GameMode->GetPlayerStartTransform();
+		}
+		PlayerCharacter->TeleportTo(Start.GetLocation(), Start.Rotator(), false, true);
+		SetControlRotation(Start.Rotator());
+	}
+
+	// Whoever was shooting goes back to their post, at full strength.
+	if (UWorld* World = GetWorld())
+	{
+		for (TActorIterator<AUOEnemyCharacter> It(World); It; ++It)
+		{
+			It->ResetFromState();
+		}
+	}
+
+	if (UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>())
+	{
+		GameInstance->RecordDiscovery(TEXT("force_was_shot"));
+	}
+
+	ShowMessage(
+		FText::FromString(TEXT("YOU WERE SHOT")),
+		FText::FromString(TEXT("Paramedics got to you in time. You are back at the 14th, patched up, and whoever did it is still out there.")),
+		10.0f);
+}
+
 void AUOPlayerController::UpdateInputDevice()
 {
 	// Whichever device was touched most recently decides how prompts are worded.
@@ -182,6 +238,7 @@ void AUOPlayerController::EnterVehicle(AUOVehicle* Vehicle)
 	if (AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(Body))
 	{
 		PlayerCharacter->ResetInputState();
+		PlayerCharacter->HolsterWeapon();
 	}
 
 	OnFootPawn = Body;
@@ -528,6 +585,20 @@ void AUOPlayerController::RefreshWorldFromState()
 		for (TActorIterator<AUOSuspectCharacter> It(World); It; ++It)
 		{
 			It->ResetFromState();
+		}
+		for (TActorIterator<AUOEnemyCharacter> It(World); It; ++It)
+		{
+			It->ResetFromState();
+		}
+	}
+
+	// A new game or a load starts healthy, with the weapon away.
+	if (AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(GetPawn()))
+	{
+		PlayerCharacter->HolsterWeapon();
+		if (UUOCombatComponent* Combat = PlayerCharacter->GetCombat())
+		{
+			Combat->ResetForNewLife();
 		}
 	}
 }

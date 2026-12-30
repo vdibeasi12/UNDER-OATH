@@ -9,6 +9,7 @@ class UInputAction;
 class UInputMappingContext;
 class USpringArmComponent;
 class UStaticMeshComponent;
+class UUOCombatComponent;
 class UUOInteractionComponent;
 struct FInputActionValue;
 
@@ -32,6 +33,10 @@ public:
 	virtual void OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
 
 	UUOInteractionComponent* GetInteractionComponent() const { return Interaction; }
+	UUOCombatComponent* GetCombat() const { return Combat; }
+
+	/** Holsters the weapon and puts the camera and movement back to normal. */
+	void HolsterWeapon();
 
 	/**
 	 * Clears held-key state. Call whenever input is taken away from the pawn
@@ -77,6 +82,13 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Placeholder")
 	TObjectPtr<UStaticMeshComponent> FacingMarker;
 
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Combat")
+	TObjectPtr<UUOCombatComponent> Combat;
+
+	/** A dark bar in the gun hand, shown while the weapon is drawn. */
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Placeholder")
+	TObjectPtr<UStaticMeshComponent> WeaponMesh;
+
 private:
 	void BuildInputAssets();
 	void UpdateMoveSpeed();
@@ -96,6 +108,14 @@ private:
 	void HandleInteractReleased();
 	void HandlePausePressed();
 	void HandlePauseReleased();
+	void HandleWeaponPressed();
+	void HandleWeaponReleased();
+	void HandleAimStarted();
+	void HandleAimCompleted();
+	void HandleFirePressed();
+	void HandleFireReleased();
+	void HandleReloadPressed();
+	void ApplyAimPose();
 
 	UPROPERTY(Transient)
 	TObjectPtr<UInputMappingContext> MappingContext;
@@ -127,6 +147,18 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> PauseAction;
 
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> WeaponAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> AimAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> FireAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> ReloadAction;
+
 	bool bSprinting = false;
 	bool bWalking = false;
 
@@ -137,6 +169,8 @@ private:
 	bool bCrouchDown = false;
 	bool bInteractDown = false;
 	bool bPauseDown = false;
+	bool bWeaponDown = false;
+	bool bFireDown = false;
 
 	double InteractBlockedUntil = 0.0;
 };

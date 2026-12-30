@@ -1,0 +1,64 @@
+{
+  "id": "side_depot",
+  "start": "crates",
+  "starts": [
+    {
+      "node": "crates_dirty",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "force_shot_surrendered"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "crates",
+      "speaker": "Freight Depot",
+      "text": "Six crates of phones still in their boxes, two of prescription stock, and a ledger in pencil. You log every crate and call it in. By the time the van arrives the whole block is at their windows, watching a detective do it properly.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "side_depot_done"
+        },
+        {
+          "type": "reputation",
+          "stat": "PublicReputation",
+          "amount": 4
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 3
+        },
+        {
+          "type": "org_trust",
+          "org": "kingsley",
+          "amount": -5
+        }
+      ]
+    },
+    {
+      "id": "crates_dirty",
+      "speaker": "Freight Depot",
+      "text": "Six crates of phones still in their boxes, two of prescription stock, and a ledger in pencil. You log every crate and call it in. The patrol officers who come for it have already heard how one of these men went down, and they do not say much to you.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "side_depot_done"
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 1
+        },
+        {
+          "type": "org_trust",
+          "org": "kingsley",
+          "amount": -5
+        }
+      ]
+    }
+  ]
+}

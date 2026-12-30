@@ -108,6 +108,16 @@
     {
       "type": "evidence",
       "id": "ev_dropped_phone"
+    },
+    {
+      "type": "discovery",
+      "id": "m08_gunman_down"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "discovery",
+      "id": "m08_gunman_down"
     }
   ]
 }

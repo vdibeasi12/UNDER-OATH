@@ -1,0 +1,47 @@
+{
+  "id": "side_board",
+  "start": "board",
+  "starts": [
+    {
+      "node": "cleared",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "side_depot_cleared"
+        }
+      ]
+    },
+    {
+      "node": "again",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "side_depot_known"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "board",
+      "speaker": "Duty Board",
+      "text": "ANY AVAILABLE DETECTIVE. Patrol reports four armed men using the old freight depot, north of the precinct on the empty ground behind this building. Believed to be holding stolen goods. Approach with your weapon drawn. Arrests preferred.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "side_depot_known"
+        }
+      ]
+    },
+    {
+      "id": "again",
+      "speaker": "Duty Board",
+      "text": "The old freight depot, north of the precinct. Four armed men. Still open."
+    },
+    {
+      "id": "cleared",
+      "speaker": "Duty Board",
+      "text": "Freight depot: scene secure. Somebody should go through what they were keeping in there."
+    }
+  ]
+}

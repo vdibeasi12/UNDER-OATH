@@ -9,6 +9,7 @@
 #include "Components/TextRenderComponent.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/TextRenderActor.h"
+#include "Combat/UOEnemyCharacter.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerStart.h"
 #include "Interaction/UOInteractableActor.h"
@@ -184,6 +185,7 @@ namespace
 		{
 			// North is +X and east is +Y, matching the compass on the HUD.
 			Sign(FVector(-60.0, 0.0, 520.0), 180.0f, TEXT("14TH PRECINCT"), 130.0f);
+			Sign(FVector(4980.0, 1000.0, 420.0), 180.0f, TEXT("OLD FREIGHT DEPOT"));
 			Sign(FVector(-1780.0, 0.0, 380.0), 0.0f, TEXT("LUCKY'S DINER"));
 			Sign(FVector(-1780.0, -5400.0, 400.0), 0.0f, TEXT("CARVER STREET APARTMENTS"), 90.0f);
 			Sign(FVector(-1975.0, -2600.0, 660.0), 0.0f, TEXT("HARBOR STREET WAREHOUSE"), 110.0f);
@@ -199,6 +201,66 @@ namespace
 			Sign(FVector(5380.0, 2300.0, 400.0) + UOStorySites::IronportOffset, 180.0f, TEXT("MORETTI DEPOT"));
 			Sign(FVector(4150.0, 600.0, 460.0) + UOStorySites::IronportOffset, 180.0f, TEXT("IRONPORT CONTAINER YARD"), 130.0f);
 			Sign(FVector(-820.0, 4900.0, 520.0), 180.0f, TEXT("EAST BOROUGH"), 150.0f);
+		}
+
+		/** An armed hostile. Enemies sharing a group fight together; the cleared flag is set when all are down. */
+		void Enemy(const FVector& Base, float Yaw, const TCHAR* Name, const TCHAR* Group, const TCHAR* ClearedDiscovery, const TCHAR* ActivateDiscovery = nullptr, const FLinearColor& Color = FLinearColor(0.35f, 0.08f, 0.08f)) const
+		{
+			AUOEnemyCharacter* Spawned = World->SpawnActor<AUOEnemyCharacter>(
+				AUOEnemyCharacter::StaticClass(), FTransform(FRotator(0.0f, Yaw, 0.0f), Base + Origin + FVector(0.0, 0.0, 100.0)), SpawnParams());
+			if (Spawned)
+			{
+				Spawned->DisplayName = FText::FromString(Name);
+				Spawned->GroupId = FName(Group);
+				Spawned->ClearedDiscovery = FName(ClearedDiscovery);
+				if (ActivateDiscovery)
+				{
+					Spawned->ActivateDiscovery = FName(ActivateDiscovery);
+				}
+				Spawned->BodyColor = Color;
+			}
+		}
+
+		void BuildCombatSites()
+		{
+			const auto Found = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::Discovery, Id); };
+			const auto NotFound = [](const TCHAR* Id) { return FUOStateCondition::Make(EUOConditionType::NoDiscovery, Id); };
+
+			const FLinearColor ColDepot(0.3f, 0.26f, 0.22f);
+
+			// ---- Side job: armed men at the old freight depot, on the empty ground north of the precinct.
+			// Footprint X 5000..6400, Y 300..1700. The doorway faces south, toward the precinct.
+			Box(FVector(5700.0, 1000.0, 2.5), FVector(1400.0, 1400.0, 3.0), ColFloor);
+			Wall(5000.0f, 300.0f, 5000.0f, 850.0f, ColDepot);
+			Wall(5000.0f, 1150.0f, 5000.0f, 1700.0f, ColDepot);
+			Wall(6400.0f, 300.0f, 6400.0f, 1700.0f, ColDepot);
+			Wall(5000.0f, 300.0f, 6400.0f, 300.0f, ColDepot);
+			Wall(5000.0f, 1700.0f, 6400.0f, 1700.0f, ColDepot);
+			// Things to stand behind, inside and out.
+			Prop(FVector(5600.0, 700.0, 0.0), FVector(260.0, 120.0, 130.0), ColFurniture);
+			Prop(FVector(5900.0, 1300.0, 0.0), FVector(120.0, 300.0, 130.0), ColFurniture);
+			Prop(FVector(4300.0, 700.0, 0.0), FVector(120.0, 320.0, 130.0), ColMetal);
+			Prop(FVector(4300.0, 1300.0, 0.0), FVector(120.0, 320.0, 130.0), ColMetal);
+			Prop(FVector(3900.0, 1000.0, 0.0), FVector(300.0, 120.0, 130.0), ColMetal);
+
+			Enemy(FVector(4750.0, 800.0, 0.0), 180.0f, TEXT("lookout"), TEXT("depot"), TEXT("side_depot_cleared"));
+			Enemy(FVector(4750.0, 1250.0, 0.0), 180.0f, TEXT("lookout"), TEXT("depot"), TEXT("side_depot_cleared"));
+			Enemy(FVector(5500.0, 1000.0, 0.0), 180.0f, TEXT("gunman"), TEXT("depot"), TEXT("side_depot_cleared"));
+			Enemy(FVector(6100.0, 1400.0, 0.0), 180.0f, TEXT("gunman"), TEXT("depot"), TEXT("side_depot_cleared"));
+
+			StoryCharacter(FVector(6200.0, 600.0, 0.0), ColAccent, TEXT("Search the depot"), TEXT("side_depot"),
+				{ Found(TEXT("side_depot_cleared")), NotFound(TEXT("side_depot_done")) },
+				EUOPlaceholderShape::Box, FVector(120.0, 90.0, 70.0));
+
+			// The notice in reception that sends you there.
+			StoryCharacter(FVector(960.0, 700.0, 130.0), ColAccent, TEXT("Read the duty board"), TEXT("side_board"),
+				{ NotFound(TEXT("side_depot_done")) },
+				EUOPlaceholderShape::Box, FVector(10.0, 160.0, 110.0));
+
+			// ---- Mission 8: one of the Kingsley gunmen stays behind in the yard.
+			Origin = UOStorySites::IronportOffset;
+			Enemy(FVector(6950.0, -250.0, 0.0), 180.0f, TEXT("Kingsley gunman"), TEXT("m08_yard"), TEXT("m08_gunman_down"), TEXT("m08_escape_done"));
+			Origin = FVector::ZeroVector;
 		}
 
 		void Door(const FVector& Base, const FVector& Size, const FVector& SlideOffset) const
@@ -996,6 +1058,7 @@ FUOBuildResult FUOPrecinctBuilder::Build(UWorld* World)
 	Builder.BuildChapterThree();
 	Builder.BuildChapterFour();
 	Builder.BuildChapterFive();
+	Builder.BuildCombatSites();
 	Builder.BuildSigns();
 
 	// Player starts on the plaza facing the entrance (+X).

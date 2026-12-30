@@ -1,5 +1,6 @@
 #include "Player/UOPlayerCharacter.h"
 #include "Camera/CameraComponent.h"
+#include "Combat/UOCombatComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -94,6 +95,16 @@ AUOPlayerCharacter::AUOPlayerCharacter()
 	FacingMarker->SetRelativeScale3D(FVector(0.12, 0.3, 0.12));
 	FacingMarker->SetRelativeLocation(FVector(30.0, 0.0, 120.0));
 	FacingMarker->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
+	Combat = CreateDefaultSubobject<UUOCombatComponent>(TEXT("Combat"));
+
+	WeaponMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("WeaponMesh"));
+	WeaponMesh->SetupAttachment(GetMesh());
+	WeaponMesh->SetStaticMesh(CubeFinder.Object);
+	WeaponMesh->SetRelativeScale3D(FVector(0.4, 0.06, 0.08));
+	WeaponMesh->SetRelativeLocation(FVector(48.0, 20.0, 128.0));
+	WeaponMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	WeaponMesh->SetVisibility(false);
 }
 
 void AUOPlayerCharacter::BuildInputAssets()
@@ -119,6 +130,10 @@ void AUOPlayerCharacter::BuildInputAssets()
 	CrouchAction = MakeAction(TEXT("IA_Crouch"), EInputActionValueType::Boolean);
 	InteractAction = MakeAction(TEXT("IA_Interact"), EInputActionValueType::Boolean);
 	PauseAction = MakeAction(TEXT("IA_Pause"), EInputActionValueType::Boolean);
+	WeaponAction = MakeAction(TEXT("IA_Weapon"), EInputActionValueType::Boolean);
+	AimAction = MakeAction(TEXT("IA_Aim"), EInputActionValueType::Boolean);
+	FireAction = MakeAction(TEXT("IA_Fire"), EInputActionValueType::Boolean);
+	ReloadAction = MakeAction(TEXT("IA_Reload"), EInputActionValueType::Boolean);
 
 	MappingContext = NewObject<UInputMappingContext>(this, TEXT("IMC_Default"));
 	UInputMappingContext* Context = MappingContext;
@@ -179,6 +194,16 @@ void AUOPlayerCharacter::BuildInputAssets()
 	Context->MapKey(PauseAction, EKeys::Tab);
 	Context->MapKey(PauseAction, EKeys::Escape);
 	Context->MapKey(PauseAction, EKeys::Gamepad_Special_Right);
+
+	// Weapon: draw or holster, hold to aim, fire while aiming, reload.
+	Context->MapKey(WeaponAction, EKeys::Q);
+	Context->MapKey(WeaponAction, EKeys::Gamepad_FaceButton_Top);
+	Context->MapKey(AimAction, EKeys::RightMouseButton);
+	Context->MapKey(AimAction, EKeys::Gamepad_LeftTrigger);
+	Context->MapKey(FireAction, EKeys::LeftMouseButton);
+	Context->MapKey(FireAction, EKeys::Gamepad_RightTrigger);
+	Context->MapKey(ReloadAction, EKeys::R);
+	Context->MapKey(ReloadAction, EKeys::Gamepad_DPad_Left);
 }
 
 void AUOPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -217,7 +242,11 @@ void AUOPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 		Input->BindAction(CrouchAction, Event, this, &AUOPlayerCharacter::HandleCrouchPressed);
 		Input->BindAction(InteractAction, Event, this, &AUOPlayerCharacter::HandleInteractPressed);
 		Input->BindAction(PauseAction, Event, this, &AUOPlayerCharacter::HandlePausePressed);
+		Input->BindAction(WeaponAction, Event, this, &AUOPlayerCharacter::HandleWeaponPressed);
+		Input->BindAction(AimAction, Event, this, &AUOPlayerCharacter::HandleAimStarted);
+		Input->BindAction(FireAction, Event, this, &AUOPlayerCharacter::HandleFirePressed);
 	}
+	Input->BindAction(ReloadAction, ETriggerEvent::Started, this, &AUOPlayerCharacter::HandleReloadPressed);
 	for (const ETriggerEvent Event : ReleaseEvents)
 	{
 		Input->BindAction(JumpAction, Event, this, &AUOPlayerCharacter::HandleJumpCompleted);
@@ -226,6 +255,9 @@ void AUOPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 		Input->BindAction(CrouchAction, Event, this, &AUOPlayerCharacter::HandleCrouchReleased);
 		Input->BindAction(InteractAction, Event, this, &AUOPlayerCharacter::HandleInteractReleased);
 		Input->BindAction(PauseAction, Event, this, &AUOPlayerCharacter::HandlePauseReleased);
+		Input->BindAction(WeaponAction, Event, this, &AUOPlayerCharacter::HandleWeaponReleased);
+		Input->BindAction(AimAction, Event, this, &AUOPlayerCharacter::HandleAimCompleted);
+		Input->BindAction(FireAction, Event, this, &AUOPlayerCharacter::HandleFireReleased);
 	}
 }
 
@@ -243,8 +275,108 @@ void AUOPlayerCharacter::OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHei
 	UpdateMoveSpeed();
 }
 
+void AUOPlayerCharacter::HandleWeaponPressed()
+{
+	if (bWeaponDown || !Combat)
+	{
+		return;
+	}
+	bWeaponDown = true;
+
+	Combat->SetWeaponDrawn(!Combat->IsWeaponDrawn());
+	ApplyAimPose();
+}
+
+void AUOPlayerCharacter::HandleWeaponReleased()
+{
+	bWeaponDown = false;
+}
+
+void AUOPlayerCharacter::HandleAimStarted()
+{
+	if (Combat && Combat->IsWeaponDrawn() && !Combat->IsAiming())
+	{
+		Combat->SetAiming(true);
+		ApplyAimPose();
+	}
+}
+
+void AUOPlayerCharacter::HandleAimCompleted()
+{
+	if (Combat)
+	{
+		Combat->SetAiming(false);
+		ApplyAimPose();
+	}
+}
+
+void AUOPlayerCharacter::HandleFirePressed()
+{
+	// One shot per press.
+	if (bFireDown)
+	{
+		return;
+	}
+	bFireDown = true;
+
+	if (Combat)
+	{
+		Combat->TryFire();
+	}
+}
+
+void AUOPlayerCharacter::HandleFireReleased()
+{
+	bFireDown = false;
+}
+
+void AUOPlayerCharacter::HandleReloadPressed()
+{
+	if (Combat)
+	{
+		Combat->StartReload();
+	}
+}
+
+void AUOPlayerCharacter::HolsterWeapon()
+{
+	if (Combat)
+	{
+		Combat->SetWeaponDrawn(false);
+	}
+	ApplyAimPose();
+}
+
+void AUOPlayerCharacter::ApplyAimPose()
+{
+	const bool bDrawn = Combat && Combat->IsWeaponDrawn();
+	const bool bAiming = Combat && Combat->IsAiming();
+
+	if (WeaponMesh)
+	{
+		WeaponMesh->SetVisibility(bDrawn);
+	}
+
+	// While aiming the body turns with the camera and the camera pulls in over the shoulder.
+	bUseControllerRotationYaw = bAiming;
+	GetCharacterMovement()->bOrientRotationToMovement = !bAiming;
+	if (CameraBoom)
+	{
+		CameraBoom->TargetArmLength = bAiming ? 210.0f : 380.0f;
+		CameraBoom->SocketOffset = bAiming ? FVector(0.0, 70.0, 70.0) : FVector(0.0, 55.0, 65.0);
+	}
+	UpdateMoveSpeed();
+}
+
 void AUOPlayerCharacter::ResetInputState()
 {
+	bWeaponDown = false;
+	bFireDown = false;
+	if (Combat && Combat->IsAiming())
+	{
+		Combat->SetAiming(false);
+		ApplyAimPose();
+	}
 	bPauseDown = false;
 	bInteractDown = false;
 	bCrouchDown = false;
@@ -273,6 +405,11 @@ void AUOPlayerCharacter::UpdateMoveSpeed()
 	else if (bSprinting && !bIsCrouched)
 	{
 		Speed = SprintSpeed;
+	}
+	if (Combat && Combat->IsAiming())
+	{
+		// No running with the weapon up.
+		Speed = FMath::Min(Speed, WalkSpeed * 1.4f);
 	}
 	GetCharacterMovement()->MaxWalkSpeed = Speed;
 }
