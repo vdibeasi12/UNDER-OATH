@@ -325,6 +325,44 @@ namespace
 				{ Found(TEXT("m24_siege_won")), NotFound(TEXT("m24_resolved")) },
 				EUOPlaceholderShape::Box, FVector(60.0, 45.0, 40.0));
 
+			// ---- Mission 10: if you called both crews in, three of them make for the gate you are standing at.
+			Origin = UOStorySites::IronportOffset;
+			Enemy(FVector(6200.0, -900.0, 0.0), 180.0f, TEXT("dock gunman"), TEXT("m10_gate"), TEXT("m10_gate_held"), TEXT("m10_arrest_called"), FLinearColor(0.3f, 0.3f, 0.12f));
+			Enemy(FVector(6400.0, -1500.0, 0.0), 180.0f, TEXT("dock gunman"), TEXT("m10_gate"), TEXT("m10_gate_held"), TEXT("m10_arrest_called"), FLinearColor(0.3f, 0.3f, 0.12f));
+			Enemy(FVector(6000.0, -300.0, 0.0), 180.0f, TEXT("dock gunman"), TEXT("m10_gate"), TEXT("m10_gate_held"), TEXT("m10_arrest_called"), FLinearColor(0.12f, 0.2f, 0.3f));
+			StoryCharacter(FVector(4500.0, -1500.0, 0.0), ColAccent, TEXT("Wave the units through"), TEXT("m10_after"),
+				{ Found(TEXT("m10_gate_held")), NotFound(TEXT("m10_aftermath")) },
+				EUOPlaceholderShape::Box, FVector(40.0, 40.0, 120.0));
+			Origin = FVector::ZeroVector;
+
+			// ---- Mission 19: if you go after the grey car, it is waiting at the end of the street with two men in it.
+			struct FGreyCarSite { const TCHAR* DeadFlag; const TCHAR* Group; FVector Car; FVector ShooterA; FVector ShooterB; };
+			const FGreyCarSite GreyCarSites[] =
+			{
+				{ TEXT("lorraine_dead"), TEXT("m19_family"), FVector(-400.0, 6450.0, 0.0), FVector(-250.0, 6650.0, 0.0), FVector(-650.0, 6350.0, 0.0) },
+				{ TEXT("kessler_dead"), TEXT("m19_witness"), FVector(-1100.0, -4200.0, 0.0), FVector(-900.0, -4050.0, 0.0), FVector(-1300.0, -4350.0, 0.0) },
+				{ TEXT("mitchell_dead"), TEXT("m19_partner"), FVector(-1100.0, 1500.0, 0.0), FVector(-900.0, 1700.0, 0.0), FVector(-1300.0, 1350.0, 0.0) },
+				{ TEXT("sergeant_dead"), TEXT("m19_sergeant"), FVector(-1100.0, -1500.0, 0.0), FVector(-900.0, -1700.0, 0.0), FVector(-1300.0, -1350.0, 0.0) }
+			};
+			for (const FGreyCarSite& Site : GreyCarSites)
+			{
+				Enemy(Site.ShooterA, 0.0f, TEXT("man from the grey car"), Site.Group, TEXT("m19_shooters_down"), Site.DeadFlag, FLinearColor(0.25f, 0.25f, 0.27f));
+				Enemy(Site.ShooterB, 0.0f, TEXT("man from the grey car"), Site.Group, TEXT("m19_shooters_down"), Site.DeadFlag, FLinearColor(0.25f, 0.25f, 0.27f));
+				StoryCharacter(Site.Car, FLinearColor(0.3f, 0.3f, 0.32f), TEXT("Search the grey car"), TEXT("m19_car"),
+					{ Found(Site.DeadFlag), Found(TEXT("m19_shooters_down")), NotFound(TEXT("m19_aftermath")) },
+					EUOPlaceholderShape::Box, FVector(420.0, 190.0, 130.0));
+			}
+
+			// ---- Mission 20: if you made the open call, three bodyguards come out of the club.
+			Origin = UOStorySites::DowntownOffset;
+			Enemy(FVector(2700.0, 4850.0, 0.0), 90.0f, TEXT("bodyguard"), TEXT("m20_guards"), TEXT("m20_guards_down"), TEXT("m20_partial_called"), FLinearColor(0.05f, 0.05f, 0.06f));
+			Enemy(FVector(2500.0, 5050.0, 0.0), 90.0f, TEXT("bodyguard"), TEXT("m20_guards"), TEXT("m20_guards_down"), TEXT("m20_partial_called"), FLinearColor(0.05f, 0.05f, 0.06f));
+			Enemy(FVector(2250.0, 4900.0, 0.0), 90.0f, TEXT("bodyguard"), TEXT("m20_guards"), TEXT("m20_guards_down"), TEXT("m20_partial_called"), FLinearColor(0.05f, 0.05f, 0.06f));
+			StoryCharacter(FVector(2400.0, 4660.0, 0.0), ColAccent, TEXT("Secure the club"), TEXT("m20_after"),
+				{ Found(TEXT("m20_guards_down")), Found(TEXT("m20_partial_called")), NotFound(TEXT("m20_aftermath")) },
+				EUOPlaceholderShape::Box, FVector(40.0, 40.0, 120.0));
+			Origin = FVector::ZeroVector;
+
 			// ---- Mission 8: one of the Kingsley gunmen stays behind in the yard.
 			Origin = UOStorySites::IronportOffset;
 			Enemy(FVector(6950.0, -250.0, 0.0), 180.0f, TEXT("Kingsley gunman"), TEXT("m08_yard"), TEXT("m08_gunman_down"), TEXT("m08_escape_done"));

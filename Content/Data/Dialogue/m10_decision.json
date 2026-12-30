@@ -49,6 +49,10 @@
               "type": "org_trust",
               "org": "volkov",
               "amount": -20
+            },
+            {
+              "type": "discovery",
+              "id": "m10_arrest_called"
             }
           ]
         },
@@ -104,6 +108,10 @@
               "type": "org_trust",
               "org": "volkov",
               "amount": -30
+            },
+            {
+              "type": "discovery",
+              "id": "m10_aftermath"
             }
           ]
         },
@@ -164,6 +172,10 @@
               "type": "org_trust",
               "org": "moretti",
               "amount": -30
+            },
+            {
+              "type": "discovery",
+              "id": "m10_aftermath"
             }
           ]
         },
@@ -209,6 +221,10 @@
               "type": "reputation",
               "stat": "UndercoverTrust",
               "amount": 8
+            },
+            {
+              "type": "discovery",
+              "id": "m10_aftermath"
             }
           ]
         }
@@ -217,7 +233,7 @@
     {
       "id": "arrest",
       "speaker": "Dispatch",
-      "text": "Copy, Detective. All units, Pier 4. ...By sunrise there are thirty-one men in holding from both families and not one casualty. The port belongs to the city tonight. Neither family will forget who made the call."
+      "text": "Copy, Detective. All units, Pier 4. ...Most of them put their hands up when the lights come on. Three do not. They are coming through the yard for this gate, and you are the only one standing at it. Draw your weapon."
     },
     {
       "id": "moretti",

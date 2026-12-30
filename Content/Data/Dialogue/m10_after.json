@@ -1,0 +1,39 @@
+{
+  "id": "m10_after",
+  "start": "gate",
+  "starts": [
+    {
+      "node": "gate_hard",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "force_shot_surrendered"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "gate",
+      "speaker": "Harbor Gate",
+      "text": "You wave the vans through. By sunrise there are thirty-one men in holding from both families, and the three who tried the gate are among them or in the morgue. The port belongs to the city tonight.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m10_aftermath"
+        }
+      ]
+    },
+    {
+      "id": "gate_hard",
+      "speaker": "Harbor Gate",
+      "text": "You wave the vans through. By sunrise there are thirty-one men in holding from both families. The sergeant taking statements asks twice how the one by the gate came to be shot with his hands open, and writes down what you say.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m10_aftermath"
+        }
+      ]
+    }
+  ]
+}

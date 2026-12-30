@@ -40,6 +40,16 @@
           "id": "m20_resolved"
         }
       ]
+    },
+    {
+      "id": "aftermath",
+      "text": "See it through. If you made the open call, deal with the men coming out of the club, then secure it.",
+      "complete": [
+        {
+          "type": "discovery",
+          "id": "m20_aftermath"
+        }
+      ]
     }
   ],
   "rating": [
@@ -151,6 +161,16 @@
     {
       "type": "discovery",
       "id": "m20_resolved"
+    },
+    {
+      "type": "discovery",
+      "id": "m20_aftermath"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "discovery",
+      "id": "m20_guards_down"
     }
   ]
 }

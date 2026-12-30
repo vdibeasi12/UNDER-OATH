@@ -1,0 +1,95 @@
+{
+  "id": "m19_car",
+  "start": "sergeant",
+  "starts": [
+    {
+      "node": "lorraine",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "lorraine_dead"
+        }
+      ]
+    },
+    {
+      "node": "kessler",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "kessler_dead"
+        }
+      ]
+    },
+    {
+      "node": "mitchell",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "mitchell_dead"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "lorraine",
+      "speaker": "The Grey Car",
+      "text": "On the passenger seat: a site security pass for Cross Meridian Holdings, and a printed photograph with a time written on the back. When you walk back to the step there is a blanket over her, and the boy is sitting beside it.",
+      "effects": [
+        {
+          "type": "evidence",
+          "id": "ev_crown_shooter"
+        },
+        {
+          "type": "discovery",
+          "id": "m19_aftermath"
+        }
+      ]
+    },
+    {
+      "id": "kessler",
+      "speaker": "The Grey Car",
+      "text": "On the passenger seat: a site security pass for Cross Meridian Holdings, and a printed photograph with a time written on the back. When you walk back, a neighbour has closed Walt Kessler's eyes.",
+      "effects": [
+        {
+          "type": "evidence",
+          "id": "ev_crown_shooter"
+        },
+        {
+          "type": "discovery",
+          "id": "m19_aftermath"
+        }
+      ]
+    },
+    {
+      "id": "mitchell",
+      "speaker": "The Grey Car",
+      "text": "On the passenger seat: a site security pass for Cross Meridian Holdings, and a printed photograph with a time written on the back. When you walk back, the desk sergeant is kneeling by her car with his hat in his hands.",
+      "effects": [
+        {
+          "type": "evidence",
+          "id": "ev_crown_shooter"
+        },
+        {
+          "type": "discovery",
+          "id": "m19_aftermath"
+        }
+      ]
+    },
+    {
+      "id": "sergeant",
+      "speaker": "The Grey Car",
+      "text": "On the passenger seat: a site security pass for Cross Meridian Holdings, and a printed photograph with a time written on the back. When you walk back, somebody has put his cap over his face.",
+      "effects": [
+        {
+          "type": "evidence",
+          "id": "ev_crown_shooter"
+        },
+        {
+          "type": "discovery",
+          "id": "m19_aftermath"
+        }
+      ]
+    }
+  ]
+}
