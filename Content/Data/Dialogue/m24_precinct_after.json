@@ -1,0 +1,57 @@
+{
+  "id": "m24_precinct_after",
+  "start": "box",
+  "starts": [
+    {
+      "node": "box_hard",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "force_shot_surrendered"
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "box",
+      "speaker": "Precinct Reception",
+      "text": "The plaza is quiet. The desk sergeant's people come out from behind the counter one at a time. The box is where you left it, with the seal unbroken. At four in the morning the vans are towed.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m24_precinct_held"
+        },
+        {
+          "type": "discovery",
+          "id": "m24_resolved"
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 8
+        }
+      ]
+    },
+    {
+      "id": "box_hard",
+      "speaker": "Precinct Reception",
+      "text": "The plaza is quiet. The box is where you left it, with the seal unbroken. The desk staff saw all of it from the windows, including the part after one of them had put his hands up. Nobody says anything. At four in the morning the vans are towed.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "m24_precinct_held"
+        },
+        {
+          "type": "discovery",
+          "id": "m24_resolved"
+        },
+        {
+          "type": "reputation",
+          "stat": "DepartmentTrust",
+          "amount": 3
+        }
+      ]
+    }
+  ]
+}

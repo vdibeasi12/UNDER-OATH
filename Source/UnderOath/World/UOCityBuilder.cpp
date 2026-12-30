@@ -336,7 +336,7 @@ FUOCityResult FUOCityBuilder::Build(UWorld* World)
 
 	// ---- Downtown, east: towers on a pavement slab in every block.
 	{
-		const FLinearColor TowerColors[] = { FLinearColor(0.3f, 0.36f, 0.42f), FLinearColor(0.2f, 0.22f, 0.26f), FLinearColor(0.45f, 0.45f, 0.48f), FLinearColor(0.35f, 0.3f, 0.26f) };
+		const FLinearColor TowerColors[] = { FLinearColor(0.34f, 0.36f, 0.38f), FLinearColor(0.16f, 0.17f, 0.19f), FLinearColor(0.52f, 0.47f, 0.4f), FLinearColor(0.4f, 0.24f, 0.18f) };
 
 		for (int32 Row = 0; Row < 6; ++Row)
 		{

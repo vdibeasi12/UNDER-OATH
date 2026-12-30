@@ -13,6 +13,7 @@
 #include "Player/UOPlayerController.h"
 #include "UObject/ConstructorHelpers.h"
 #include "UnderOath.h"
+#include "World/UOAmbientLife.h"
 #include "World/UOPlaceholderMaterial.h"
 
 namespace
@@ -359,6 +360,7 @@ void AUOEnemyCharacter::Tick(float DeltaSeconds)
 	if (ShotTimer <= 0.0f && bSees)
 	{
 		ShotTimer = FMath::FRandRange(1.0f, 1.9f);
+		AUOAmbientLife::ReportGunshot(this, GetActorLocation());
 
 		UUOCombatComponent* TargetCombat = PlayerController->GetPlayerCombat();
 		const ACharacter* TargetCharacter = Cast<ACharacter>(TargetPawn);

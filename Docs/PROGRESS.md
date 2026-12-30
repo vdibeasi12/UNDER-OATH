@@ -97,6 +97,9 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Cars you can drive | Yes | Partly | Arcade model: get in and out, accelerate, brake, reverse, steer, handbrake, chase camera, collisions. Nine parked around the map. No physics suspension, damage or sound. |
 | Large map with districts | Yes | Partly | About 1.1 km by 1.2 km, generated from rules: downtown towers (east), suburbs (south), industrial zone and port (north), farmland and a village (west). 43 roads, 233 junction-to-junction segments. Drawn as instanced boxes. |
 | Combat, first pass | Yes | No | A pistol you draw, aim and fire; magazine and reserve; health that returns after five seconds; enemies that guard, close in, shoot, and sometimes surrender; arrest of a surrendered enemy; shooting one is recorded. Being shot down returns you to the precinct and resets the fight. Shots are drawn as brief lines, which exist in editor and development builds only. No cover system, melee, other weapons, sound or animation. |
+| Fights inside the story | Yes | No | Mission 12: two gunmen hold the pool hall if Pike's request leaked or you squeezed him. Mission 24: holding the precinct yourself is now a four-man fight on the plaza, not a paragraph. |
+| Pedestrians react to gunfire | Yes | No | Anyone within 40 m runs for the walls and some shout. They still cannot be hit. |
+| Lighting pass | Yes | No | Exposure pulled down, warmer sun, less blue sky fill, more varied tower colours. Tuned blind from two screenshots. |
 | Side job: the old freight depot | Yes | No | Four armed men north of the precinct, announced on a duty board in reception. First side activity. |
 | An armed enemy in a mission | Yes | No | Mission 8: a Kingsley gunman stays in the yard when you go back for the phone. |
 | Kinds of pedestrian with their own manner and lines | Yes | Not reported | Nine kinds in `Content/Data/Pedestrians`: clothes colour, height, pace, one of four manners (polite, stubborn, nervous, oblivious) and what they say when bumped, driven at, or passed. Lines show as text over their head. Moddable. One automated test. |
@@ -213,3 +216,5 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   device-aware prompts written.
 - 0.11.0 (2026-12-29): Street life compiled after one fix (a format string), 19 tests.
   First pass of combat written, with one side job and one mission encounter.
+- 0.12.0 (2026-12-29): Combat compiled after one fix (a mixed pointer type), 20 tests.
+  Story fights in Missions 12 and 24, gunfire panic, and a lighting pass written.

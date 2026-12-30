@@ -11,6 +11,7 @@
 #include "Vehicles/UOVehicle.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
 #include "UObject/ConstructorHelpers.h"
@@ -112,6 +113,20 @@ bool FUOPedestrianType::ParseJson(const FString& JsonText, FUOPedestrianType& Ou
 		AmbientReadLines(*Lines, TEXT("passing"), Out.PassingLines);
 	}
 	return true;
+}
+
+void AUOAmbientLife::ReportGunshot(const UObject* WorldContext, const FVector& Location)
+{
+	UWorld* World = WorldContext ? WorldContext->GetWorld() : nullptr;
+	if (!World)
+	{
+		return;
+	}
+	for (TActorIterator<AUOAmbientLife> It(World); It; ++It)
+	{
+		It->PanicUntil = World->GetTimeSeconds() + 9.0;
+		It->PanicOrigin = FVector2D(Location.X, Location.Y);
+	}
 }
 
 void AUOAmbientLife::LoadPedestrianTypes()
@@ -231,6 +246,12 @@ AUOAmbientLife::AUOAmbientLife()
 	CarCabins = MakeBatch(TEXT("CarCabins"), false);
 
 	Random.Initialize(2718);
+
+	PanicLines.Add(TEXT("Shots! Somebody's shooting!"));
+	PanicLines.Add(TEXT("Get down! Get down!"));
+	PanicLines.Add(TEXT("Run!"));
+	PanicLines.Add(TEXT("Oh my God!"));
+	PanicLines.Add(TEXT("Call somebody!"));
 }
 
 float AUOAmbientLife::SegmentLength(int32 SegmentIndex) const
@@ -510,6 +531,18 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 				break;
 			}
 		}
+		// Gunfire nearby overrides manners: everyone runs for the walls.
+		const bool bPanicking = Now < PanicUntil && FVector2D::Distance(Position, PanicOrigin) < 4000.0;
+		if (bPanicking)
+		{
+			WantedDodge = 320.0f;
+			Pace = 2.8f;
+			if (Now >= Agent.QuietUntil && Random.RandRange(0, 40) == 0)
+			{
+				Say(Index, PanicLines, Now);
+			}
+		}
+
 		Agent.Dodge = FMath::FInterpTo(Agent.Dodge, WantedDodge, Step, 5.0f);
 
 		// What they say about it.
