@@ -1,5 +1,7 @@
 #include "Player/UOPlayerCharacter.h"
 #include "Camera/CameraComponent.h"
+#include "World/UOPlaceholderMaterial.h"
+#include "Core/UOGameTypes.h"
 #include "Combat/UOCombatComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -336,6 +338,18 @@ void AUOPlayerCharacter::HandleReloadPressed()
 	{
 		Combat->StartReload();
 	}
+}
+
+void AUOPlayerCharacter::ApplyProfile(const FUOCharacterProfile& Profile)
+{
+	UOPlaceholderMaterial::Tint(BodyMesh, FUOCharacterOptions::JacketColor(Profile.Jacket));
+	UOPlaceholderMaterial::Tint(HeadMesh, FLinearColor(0.75f, 0.6f, 0.5f));
+	UOPlaceholderMaterial::Tint(FacingMarker, FLinearColor(0.83f, 0.66f, 0.26f));
+	UOPlaceholderMaterial::Tint(WeaponMesh, FLinearColor(0.02f, 0.02f, 0.02f));
+
+	// The body hangs off the mesh component, whose origin is at the feet, so scaling it keeps the feet on the floor.
+	const FVector2D Scale = FUOCharacterOptions::BuildScale(Profile.Build);
+	GetMesh()->SetRelativeScale3D(FVector(Scale.X, Scale.X, Scale.Y));
 }
 
 void AUOPlayerCharacter::HolsterWeapon()

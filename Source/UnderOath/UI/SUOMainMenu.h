@@ -15,7 +15,8 @@ enum class EUOMenuPage : uint8
 	Root,
 	Load,
 	Save,
-	Settings
+	Settings,
+	Character
 };
 
 /**
@@ -48,6 +49,10 @@ private:
 	void BuildRootPage();
 	void BuildSlotPage(bool bSaving);
 	void BuildSettingsPage();
+	void BuildCharacterPage();
+	FText DescribeCharacter(int32 Row) const;
+	void AdjustCharacter(int32 Row, int32 Direction);
+	FReply OnAdjustCharacter(int32 Row, int32 Direction);
 	void BuildMissionList();
 	void BuildControlsGuide();
 

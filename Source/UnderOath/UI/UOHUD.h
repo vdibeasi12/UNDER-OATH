@@ -12,6 +12,7 @@ struct FUOStatView;
 class SUOHudOverlay;
 class SUOMainMenu;
 class SUOMissionResultPanel;
+struct FUOEndingView;
 struct FUOMissionResultView;
 class SWidget;
 
@@ -41,6 +42,8 @@ public:
 	TSharedPtr<SWidget> GetCaseFileWidget();
 
 	void ShowMissionResult(const FUOMissionResultView& View);
+	/** Swaps the open review screen over to the ending. */
+	void ShowEnding(const FUOEndingView& View);
 	void HideMissionResult();
 	TSharedPtr<SWidget> GetMissionResultWidget();
 

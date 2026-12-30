@@ -37,6 +37,53 @@ struct UNDEROATH_API FUODecisionRecord
 	FName ChoiceId;
 };
 
+/** Who the detective is: chosen on the character page before a new game, and saved with it. */
+USTRUCT(BlueprintType)
+struct UNDEROATH_API FUOCharacterProfile
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadWrite, Category = "Under Oath|Character")
+	int32 NameIndex = 0;
+
+	UPROPERTY(BlueprintReadWrite, Category = "Under Oath|Character")
+	int32 Jacket = 0;
+
+	UPROPERTY(BlueprintReadWrite, Category = "Under Oath|Character")
+	int32 Build = 1;
+
+	UPROPERTY(BlueprintReadWrite, Category = "Under Oath|Character")
+	int32 Background = 0;
+};
+
+/** The choices offered on the character page. One table, so the menu, the game and the tests agree. */
+struct UNDEROATH_API FUOCharacterOptions
+{
+	struct FBackground
+	{
+		const TCHAR* Name;
+		const TCHAR* Description;
+		EUOReputationStat Stat;
+		int32 Bonus;
+	};
+
+	static int32 NameCount();
+	static int32 JacketCount();
+	static int32 BuildCount();
+	static int32 BackgroundCount();
+
+	/** Each of these accepts any index and wraps it into range. */
+	static FString Name(int32 Index);
+	static FString JacketName(int32 Index);
+	static FLinearColor JacketColor(int32 Index);
+	static FString BuildName(int32 Index);
+	/** X is width, Y is height, as multipliers. */
+	static FVector2D BuildScale(int32 Index);
+	static const FBackground& Background(int32 Index);
+
+	static int32 Wrap(int32 Index, int32 Count);
+};
+
 /** Player options. Saved separately from game progress, so they apply to every save. */
 USTRUCT(BlueprintType)
 struct UNDEROATH_API FUOUserSettings
@@ -151,6 +198,10 @@ struct UNDEROATH_API FUOPersistentState
 
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
 	TArray<FUOMissionResult> CompletedMissions;
+
+	/** Not cleared by Reset: a new game keeps whoever was chosen on the character page. */
+	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
+	FUOCharacterProfile Profile;
 
 	/** Trust with each criminal organization, keyed by organization id. Independent of each other. */
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")

@@ -5,6 +5,7 @@
 #include "Core/UOGameInstance.h"
 #include "Core/UOGameMode.h"
 #include "Dialogue/UODialogueLibrary.h"
+#include "Endings/UOCareerSummary.h"
 #include "Endings/UOEndingLibrary.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
@@ -592,9 +593,13 @@ void AUOPlayerController::RefreshWorldFromState()
 		}
 	}
 
-	// A new game or a load starts healthy, with the weapon away.
+	// A new game or a load starts healthy, with the weapon away, looking like whoever was chosen.
 	if (AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(GetPawn()))
 	{
+		if (const UUOGameInstance* ProfileSource = GetGameInstance<UUOGameInstance>())
+		{
+			PlayerCharacter->ApplyProfile(ProfileSource->GetState().Profile);
+		}
 		PlayerCharacter->HolsterWeapon();
 		if (UUOCombatComponent* Combat = PlayerCharacter->GetCombat())
 		{
@@ -1185,6 +1190,47 @@ void AUOPlayerController::CloseMissionResult()
 		return;
 	}
 
+	// After the last mission's review, the same screen turns into the ending.
+	// It stays open; the next press closes it.
+	if (bEndingPending)
+	{
+		bEndingPending = false;
+		const UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+		const UUOEndingLibrary* EndingLibrary = GameInstance ? GameInstance->GetSubsystem<UUOEndingLibrary>() : nullptr;
+		const FUOEndingDef* Ending = EndingLibrary ? EndingLibrary->FindEnding(GameInstance->GetState().GetChoice(TEXT("Campaign_Ending"))) : nullptr;
+		AUOHUD* EndingHUD = GetUOHUD();
+		if (Ending && EndingHUD)
+		{
+			const FUOPersistentState& State = GameInstance->GetState();
+			const FUOCareerSummary Career = FUOCareerSummary::Build(State);
+
+			FUOEndingView View;
+			View.Title = Ending->Title;
+			View.Outcome = Ending->Outcome;
+			View.Text = Ending->Text;
+			View.DetectiveName = Career.DetectiveName;
+			View.CareerGrade = Career.CareerGrade;
+
+			View.Stats.Add(FText::FromString(FString::Printf(TEXT("Missions completed: %d      Rated: %d      Points: %d of %d"),
+				Career.MissionsCompleted, Career.MissionsRated, Career.PointsEarned, Career.PointsPossible)));
+			View.Stats.Add(FText::FromString(FString::Printf(TEXT("Police Integrity %d      Department Trust %d      Public Reputation %d"),
+				State.GetReputation(EUOReputationStat::PoliceIntegrity), State.GetReputation(EUOReputationStat::DepartmentTrust), State.GetReputation(EUOReputationStat::PublicReputation))));
+			View.Stats.Add(FText::FromString(FString::Printf(TEXT("Criminal Influence %d      Internal Affairs Suspicion %d      Partner Loyalty %d"),
+				State.GetReputation(EUOReputationStat::CriminalInfluence), State.GetReputation(EUOReputationStat::InternalAffairsSuspicion), State.GetReputation(EUOReputationStat::PartnerLoyalty))));
+			for (const FString& Line : Career.Commendations)
+			{
+				View.Commendations.Add(FText::FromString(Line));
+			}
+			for (const FString& Line : Career.Marks)
+			{
+				View.Marks.Add(FText::FromString(Line));
+			}
+
+			EndingHUD->ShowEnding(View);
+			return;
+		}
+	}
+
 	bMissionResultOpen = false;
 	if (AUOHUD* HUD = GetUOHUD())
 	{
@@ -1192,18 +1238,4 @@ void AUOPlayerController::CloseMissionResult()
 	}
 	RestoreGameInput();
 	UpdateMissions(true);
-
-	if (bEndingPending)
-	{
-		bEndingPending = false;
-		const UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
-		const UUOEndingLibrary* EndingLibrary = GameInstance ? GameInstance->GetSubsystem<UUOEndingLibrary>() : nullptr;
-		const FUOEndingDef* Ending = EndingLibrary ? EndingLibrary->FindEnding(GameInstance->GetState().GetChoice(TEXT("Campaign_Ending"))) : nullptr;
-		if (Ending)
-		{
-			const FText Title = FText::FromString(FString::Printf(TEXT("ENDING: %s"), *Ending->Title.ToString().ToUpper()));
-			const FText Body = FText::FromString(Ending->Outcome.ToString() + TEXT("\n\n") + Ending->Text.ToString());
-			ShowMessage(Title, Body, 180.0f);
-		}
-	}
 }
