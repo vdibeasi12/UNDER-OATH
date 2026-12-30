@@ -96,6 +96,8 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 | Chapter 3, Missions 11 to 15 | Yes | No | Kingsley Territory, The Informant's Price, Dirty Hands, The Varela Account, The Betrayal. |
 | Cars you can drive | Yes | Partly | Arcade model: get in and out, accelerate, brake, reverse, steer, handbrake, chase camera, collisions. Nine parked around the map. No physics suspension, damage or sound. |
 | Large map with districts | Yes | Partly | About 1.1 km by 1.2 km, generated from rules: downtown towers (east), suburbs (south), industrial zone and port (north), farmland and a village (west). 43 roads, 233 junction-to-junction segments. Drawn as instanced boxes. |
+| Kinds of pedestrian with their own manner and lines | Yes | No | Nine kinds in `Content/Data/Pedestrians`: clothes colour, height, pace, one of four manners (polite, stubborn, nervous, oblivious) and what they say when bumped, driven at, or passed. Lines show as text over their head. Moddable. One automated test. |
+| Speed in mph, and prompts worded for the device in use | Yes | No | Controller or keyboard, whichever was touched last. A driving-controls message shows when you get in a car. |
 | Pedestrians | Yes | Partly | 70, kept around the player. They walk the pavements and step aside. Not solid; cannot be spoken to or hurt. |
 | Traffic | Yes | Partly | 24 cars, kept around the player. They follow the roads, stop for you and for each other, and are solid. Kept off the two story streets. No traffic lights or lanes at junctions. |
 | Compass on the HUD | Yes | Yes | Confirmed from screenshots. | Top centre. North is +X in the world, east is +Y. |
@@ -203,3 +205,6 @@ phases and packaging need a dedicated GPU and 32 GB or more.
 - 0.9.0 (2026-12-27): Open world compiled first time, 18 tests. Screenshots confirm
   towers, pedestrians and traffic appear. Driving feel and frame rate not yet
   reported. Ironport and the downtown sites moved into their districts.
+- 0.10.0 (2026-12-29): Story sites on the map compiled, 18 tests; driving confirmed
+  working by the owner. Pedestrian kinds with manners and lines, mph, and
+  device-aware prompts written.

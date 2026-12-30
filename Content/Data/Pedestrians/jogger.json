@@ -1,0 +1,29 @@
+{
+  "id": "jogger",
+  "name": "Jogger",
+  "color": [
+    0.1,
+    0.5,
+    0.35
+  ],
+  "speed_min": 260,
+  "speed_max": 330,
+  "height": 1.0,
+  "manner": "oblivious",
+  "weight": 8,
+  "lines": {
+    "bump": [
+      "On your left!",
+      "Coming through!",
+      "Move!"
+    ],
+    "car": [
+      "Hey! Sidewalk's for people!",
+      "Watch it!"
+    ],
+    "passing": [
+      "Four more miles.",
+      "Don't stop. Don't stop."
+    ]
+  }
+}

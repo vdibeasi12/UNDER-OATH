@@ -1,0 +1,28 @@
+{
+  "id": "student",
+  "name": "Student",
+  "color": [
+    0.3,
+    0.2,
+    0.45
+  ],
+  "speed_min": 120,
+  "speed_max": 160,
+  "height": 0.97,
+  "manner": "nervous",
+  "weight": 8,
+  "lines": {
+    "bump": [
+      "Sorry! Didn't see you.",
+      "My bad, my bad."
+    ],
+    "car": [
+      "Dude! Seriously?",
+      "I'm filming this!"
+    ],
+    "passing": [
+      "I have a final in an hour.",
+      "Did you see what she posted?"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "tough",
+  "name": "Tough Guy",
+  "color": [
+    0.15,
+    0.15,
+    0.16
+  ],
+  "speed_min": 100,
+  "speed_max": 130,
+  "height": 1.08,
+  "manner": "stubborn",
+  "weight": 10,
+  "lines": {
+    "bump": [
+      "What's your problem?",
+      "Walk around.",
+      "You blind or something?",
+      "Touch me again. Go on."
+    ],
+    "car": [
+      "Hey! You wanna get out of that car?",
+      "I got your plate, pal!"
+    ],
+    "passing": [
+      "What are you looking at?",
+      "Keep walking."
+    ]
+  }
+}

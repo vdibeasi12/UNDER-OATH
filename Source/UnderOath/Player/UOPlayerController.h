@@ -74,6 +74,9 @@ public:
 
 	bool IsDriving() const { return DrivenVehicle != nullptr; }
 
+	/** True when the last thing the player touched was a controller. Prompts are worded to match. */
+	bool IsUsingGamepad() const { return bUsingGamepad; }
+
 	/** Where the current objective can be advanced, if anywhere. Updated a few times a second. */
 	bool GetWaypoint(FVector& OutLocation, FText& OutLabel) const;
 
@@ -109,6 +112,9 @@ private:
 	bool bPendingMainMenu = false;
 	bool bMissionResultOpen = false;
 	void UpdateWaypoint(const struct FUOMissionDef* Active);
+	void UpdateInputDevice();
+
+	bool bUsingGamepad = false;
 
 	UPROPERTY(Transient)
 	TObjectPtr<class AUOVehicle> DrivenVehicle;

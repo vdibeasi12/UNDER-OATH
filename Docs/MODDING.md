@@ -15,6 +15,7 @@ Status: dialogue, cases, evidence, missions and organizations are moddable now.
 <game folder>/Mods/<YourModName>/Missions/   your mission files
 <game folder>/Mods/<YourModName>/Organizations/   your organization files
 <game folder>/Mods/<YourModName>/Endings/         your ending files
+<game folder>/Mods/<YourModName>/Pedestrians/     your pedestrian files
 ```
 
 Every `.json` file in those folders is loaded when the game starts. Mods load
@@ -182,6 +183,32 @@ checked last.
 ```
 
 A file with the same `id` as a base-game ending replaces it.
+
+## Pedestrian file format
+
+One file per kind of person on the street. `weight` sets how common the kind
+is. `manner` is one of `polite` (steps aside), `stubborn` (stops and holds
+their ground), `nervous` (hurries away) or `oblivious` (ignores you).
+
+```json
+{
+  "id": "busker",
+  "name": "Busker",
+  "color": [0.6, 0.3, 0.5],
+  "speed_min": 60,
+  "speed_max": 90,
+  "height": 1.0,
+  "manner": "polite",
+  "weight": 6,
+  "lines": {
+    "bump": ["Mind the guitar!"],
+    "car": ["Hey! I'm playing here!"],
+    "passing": ["Any requests?"]
+  }
+}
+```
+
+A file with the same `id` as a base-game kind replaces it.
 
 ## Conditions
 

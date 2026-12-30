@@ -5,7 +5,47 @@
 #include "World/UOCityBuilder.h"
 #include "UOAmbientLife.generated.h"
 
+class ATextRenderActor;
+class UStaticMesh;
 class UInstancedStaticMeshComponent;
+
+/** How a kind of pedestrian behaves when the player gets in their way. */
+enum class EUOPedestrianManner : uint8
+{
+	/** Steps aside and says something civil. */
+	Polite,
+	/** Stops, holds their ground and tells you about it. */
+	Stubborn,
+	/** Gets out of the way fast. */
+	Nervous,
+	/** Carries on as if you were not there. */
+	Oblivious
+};
+
+/**
+ * A kind of person on the street, defined in a data file under
+ * Content/Data/Pedestrians (or a mod's Pedestrians folder). See Docs/MODDING.md.
+ */
+struct UNDEROATH_API FUOPedestrianType
+{
+	FName Id;
+	FText Name;
+	FLinearColor Color = FLinearColor(0.22f, 0.26f, 0.34f);
+	float SpeedMin = 110.0f;
+	float SpeedMax = 160.0f;
+	float Height = 1.0f;
+	/** How common this kind is, relative to the others. */
+	int32 Weight = 10;
+	EUOPedestrianManner Manner = EUOPedestrianManner::Polite;
+	/** Said when the player walks into them. */
+	TArray<FString> BumpLines;
+	/** Said when the player drives close to them. */
+	TArray<FString> CarLines;
+	/** Said now and then as the player walks past. */
+	TArray<FString> PassingLines;
+
+	static bool ParseJson(const FString& JsonText, FUOPedestrianType& Out, FString& OutError);
+};
 
 /**
  * Pedestrians and traffic.
@@ -13,12 +53,15 @@ class UInstancedStaticMeshComponent;
  * A fixed, small number of people and cars is kept around the player: anyone
  * who falls too far behind is moved to a road ahead. That gives busy streets
  * wherever the player is, across a large map, at a cost that suits integrated
- * graphics. All of them are instances of two or three meshes, moved along the
- * road segments each frame.
+ * graphics. All of them are instances of a few meshes, moved along the road
+ * segments each frame.
+ *
+ * Each pedestrian is one of the kinds loaded from data, which sets their
+ * clothes colour, height, pace, manner and what they say. Their lines appear
+ * as text over their head.
  *
  * Traffic is solid and stops for the player and for the car in front.
- * Pedestrians are not solid; they step aside when the player gets close.
- * Neither can be spoken to, arrested or hurt yet.
+ * Pedestrians are not solid. Neither can be spoken to, arrested or hurt yet.
  */
 UCLASS()
 class UNDEROATH_API AUOAmbientLife : public AActor
@@ -58,15 +101,28 @@ private:
 		/** Offset to the right of travel. */
 		float Lateral = 0.0f;
 		float Dodge = 0.0f;
+		/** Pedestrians only: which kind they are, and their slot in that kind's mesh batch. */
+		int32 Type = 0;
+		int32 TypeSlot = 0;
+		double QuietUntil = 0.0;
+		bool bPlayerWasNear = false;
 	};
 
+	struct FSpeech
+	{
+		int32 Pedestrian = INDEX_NONE;
+		double Until = 0.0;
+	};
+
+	void LoadPedestrianTypes();
 	bool PlaceNear(FAgent& Agent, const FVector2D& Around, float MinRange, float MaxRange, bool bTrafficOnly);
 	void Advance(FAgent& Agent, float Step, bool bTrafficOnly);
 	FVector2D PositionOf(const FAgent& Agent, FVector2D& OutDirection) const;
 	float SegmentLength(int32 SegmentIndex) const;
+	void Say(int32 PedestrianIndex, const TArray<FString>& Lines, double Now);
 
-	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Ambient")
-	TObjectPtr<UInstancedStaticMeshComponent> PedestrianBodies;
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UInstancedStaticMeshComponent>> PedestrianBodies;
 
 	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Ambient")
 	TObjectPtr<UInstancedStaticMeshComponent> PedestrianHeads;
@@ -77,6 +133,15 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Ambient")
 	TObjectPtr<UInstancedStaticMeshComponent> CarCabins;
 
+	/** A few floating captions, shared between whoever is talking. */
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<ATextRenderActor>> SpeechActors;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UStaticMesh> CubeMesh;
+
+	TArray<FUOPedestrianType> PedestrianTypes;
+	TArray<FSpeech> Speeches;
 	TArray<FUORoadSegment> Segments;
 	/** Segment indices meeting at each junction, keyed by the junction's position. */
 	TMap<FIntPoint, TArray<int32>> Junctions;
@@ -84,5 +149,6 @@ private:
 	TArray<FAgent> Traffic;
 	FRandomStream Random;
 	int32 RecycleCursor = 0;
+	double NextSpeechAllowed = 0.0;
 	bool bReady = false;
 };

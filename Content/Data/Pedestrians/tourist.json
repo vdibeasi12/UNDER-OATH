@@ -1,0 +1,30 @@
+{
+  "id": "tourist",
+  "name": "Tourist",
+  "color": [
+    0.75,
+    0.45,
+    0.15
+  ],
+  "speed_min": 80,
+  "speed_max": 110,
+  "height": 0.98,
+  "manner": "nervous",
+  "weight": 10,
+  "lines": {
+    "bump": [
+      "Oh! Oh, I'm so sorry!",
+      "Excuse me, is this Harbor Street?",
+      "Sorry! Sorry!"
+    ],
+    "car": [
+      "Oh my gosh!",
+      "They drive like this here?"
+    ],
+    "passing": [
+      "Is the port this way?",
+      "It looked closer on the map.",
+      "Take one with the tall building in it."
+    ]
+  }
+}
