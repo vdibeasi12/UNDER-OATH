@@ -128,7 +128,12 @@ void AUOPlayerController::ShowMenuInternal(bool bPauseMode)
 
 UUOCombatComponent* AUOPlayerController::GetPlayerCombat() const
 {
-	const APawn* Body = OnFootPawn ? OnFootPawn.Get() : GetPawn();
+	// While driving, the detective's own body is the one riding along in the car.
+	const APawn* Body = GetPawn();
+	if (OnFootPawn)
+	{
+		Body = OnFootPawn;
+	}
 	const AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(Body);
 	return PlayerCharacter ? PlayerCharacter->GetCombat() : nullptr;
 }
