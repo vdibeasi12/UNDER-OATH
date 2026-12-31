@@ -860,9 +860,24 @@ void AUOPlayerController::RefreshPrompt()
 	{
 		// The format text must be a literal, so the two wordings are two calls.
 		const int32 Mph = DrivenVehicle->GetSpeedMph();
-		PromptText = FText::FromString(bUsingGamepad
-			? FString::Printf(TEXT("%d mph      [X] Get out      [A] Handbrake"), Mph)
-			: FString::Printf(TEXT("%d mph      [E] Get out      [Space] Handbrake"), Mph));
+		if (DrivenVehicle->IsSirenOn())
+		{
+			PromptText = FText::FromString(bUsingGamepad
+				? FString::Printf(TEXT("%d mph      SIREN ON  [RB] off      [X] Get out      [A] Handbrake"), Mph)
+				: FString::Printf(TEXT("%d mph      SIREN ON  [H] off      [E] Get out      [Space] Handbrake"), Mph));
+		}
+		else if (DrivenVehicle->IsPoliceCar())
+		{
+			PromptText = FText::FromString(bUsingGamepad
+				? FString::Printf(TEXT("%d mph      [RB] Siren      [X] Get out      [A] Handbrake"), Mph)
+				: FString::Printf(TEXT("%d mph      [H] Siren      [E] Get out      [Space] Handbrake"), Mph));
+		}
+		else
+		{
+			PromptText = FText::FromString(bUsingGamepad
+				? FString::Printf(TEXT("%d mph      [X] Get out      [A] Handbrake"), Mph)
+				: FString::Printf(TEXT("%d mph      [E] Get out      [Space] Handbrake"), Mph));
+		}
 	}
 	else if (const AUOPlayerCharacter* PlayerCharacter = Cast<AUOPlayerCharacter>(GetPawn()))
 	{

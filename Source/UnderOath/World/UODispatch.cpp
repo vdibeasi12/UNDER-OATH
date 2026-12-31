@@ -352,7 +352,7 @@ void AUODispatch::Tick(float DeltaSeconds)
 		// A call only reaches the detective over a radio: the one they carry, if it is on, or the one in the police car.
 		UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
 		const AUOVehicle* Vehicle = Cast<AUOVehicle>(PlayerPawn);
-		const bool bCarRadio = Vehicle && Vehicle->DisplayName.ToString().Contains(TEXT("police"));
+		const bool bCarRadio = Vehicle && Vehicle->IsPoliceCar();
 		if (!GameInstance || !(bCarRadio || GameInstance->GetState().IsGearOn(FName(TEXT("radio")))))
 		{
 			return;

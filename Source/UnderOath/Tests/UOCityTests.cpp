@@ -1,6 +1,7 @@
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
 #include "World/UOCityBuilder.h"
+#include "Vehicles/UOVehicle.h"
 #include "World/UOAmbientLife.h"
 #include "World/UODispatch.h"
 #include "World/UOFleeingCar.h"
@@ -130,6 +131,10 @@ bool FUOPursuitRulesTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("On their tail wears them down"), FUOPursuitMath::PressureRate(1000.0f, false) > 0.0f);
 	TestTrue(TEXT("Boxing them in is faster"), FUOPursuitMath::PressureRate(1000.0f, true) > FUOPursuitMath::PressureRate(1000.0f, false));
 	TestTrue(TEXT("Falling behind lets them recover"), FUOPursuitMath::PressureRate(9000.0f, false) < 0.0f);
+	TestTrue(TEXT("A siren wears them down faster"), FUOPursuitMath::PressureRate(1000.0f, false, true) > FUOPursuitMath::PressureRate(1000.0f, false, false));
+	TestTrue(TEXT("The roof lights take turns"), FUOSirenMath::IsRedLit(0.0) != FUOSirenMath::IsRedLit(0.25));
+	TestTrue(TEXT("Traffic beside a siren pulls over"), FUOSirenMath::TrafficYields(1000.0f));
+	TestFalse(TEXT("Traffic far from a siren carries on"), FUOSirenMath::TrafficYields(20000.0f));
 	TestTrue(TEXT("In sight but not close holds steady"), FMath::IsNearlyZero(FUOPursuitMath::PressureRate(2500.0f, false)));
 	return true;
 }
