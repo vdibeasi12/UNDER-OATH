@@ -141,6 +141,30 @@ namespace
 	}
 }
 
+FName FUOCityBuilder::DistrictAt(const FVector2D& Point)
+{
+	// These follow the road layout below: downtown is the eastern grid, the
+	// industrial zone and port the northern one, the suburbs the southern one,
+	// and everything out along the western highway is country.
+	if (Point.Y >= 13000.0)
+	{
+		return FName(TEXT("downtown"));
+	}
+	if (Point.X >= 11000.0)
+	{
+		return Point.X >= 29000.0 ? FName(TEXT("port")) : FName(TEXT("industrial"));
+	}
+	if (Point.Y <= -14500.0)
+	{
+		return FName(TEXT("country"));
+	}
+	if (Point.X <= -8000.0)
+	{
+		return FName(TEXT("suburbs"));
+	}
+	return FName(TEXT("core"));
+}
+
 void FUOCityBuilder::LayOutRoads(TArray<FUORoad>& OutRoads)
 {
 	OutRoads.Reset();

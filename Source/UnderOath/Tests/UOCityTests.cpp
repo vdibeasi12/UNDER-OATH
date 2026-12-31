@@ -1,6 +1,7 @@
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
 #include "World/UOCityBuilder.h"
+#include "World/UOAmbientLife.h"
 #include "World/UODispatch.h"
 #include "World/UOFleeingCar.h"
 #include "World/UOStreetCrime.h"
@@ -130,6 +131,41 @@ bool FUOPursuitRulesTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Boxing them in is faster"), FUOPursuitMath::PressureRate(1000.0f, true) > FUOPursuitMath::PressureRate(1000.0f, false));
 	TestTrue(TEXT("Falling behind lets them recover"), FUOPursuitMath::PressureRate(9000.0f, false) < 0.0f);
 	TestTrue(TEXT("In sight but not close holds steady"), FMath::IsNearlyZero(FUOPursuitMath::PressureRate(2500.0f, false)));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUODistrictsTest,
+	"UnderOath.City.Districts",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUODistrictsTest::RunTest(const FString& Parameters)
+{
+	TestTrue(TEXT("The precinct is in the core"), FUOCityBuilder::DistrictAt(FVector2D(0.0, 0.0)) == FName(TEXT("core")));
+	TestTrue(TEXT("East is downtown"), FUOCityBuilder::DistrictAt(FVector2D(0.0, 29000.0)) == FName(TEXT("downtown")));
+	TestTrue(TEXT("South is the suburbs"), FUOCityBuilder::DistrictAt(FVector2D(-23000.0, -1000.0)) == FName(TEXT("suburbs")));
+	TestTrue(TEXT("North is the industrial zone"), FUOCityBuilder::DistrictAt(FVector2D(18000.0, -2000.0)) == FName(TEXT("industrial")));
+	TestTrue(TEXT("Further north is the port"), FUOCityBuilder::DistrictAt(FVector2D(34000.0, -2000.0)) == FName(TEXT("port")));
+	TestTrue(TEXT("West is the country"), FUOCityBuilder::DistrictAt(FVector2D(-1100.0, -45000.0)) == FName(TEXT("country")));
+
+	// Every district has roads in it, so people who keep to one can always be placed somewhere.
+	TArray<FUORoad> Roads;
+	TArray<FUORoadSegment> Segments;
+	FUOCityBuilder::LayOutRoads(Roads);
+	FUOCityBuilder::SplitIntoSegments(Roads, Segments);
+	TSet<FName> Found;
+	for (const FUORoadSegment& Segment : Segments)
+	{
+		Found.Add(FUOCityBuilder::DistrictAt((Segment.A + Segment.B) * 0.5));
+	}
+	TestEqual(TEXT("All six districts have roads"), Found.Num(), 6);
+
+	FUOPedestrianType Kind;
+	FString Error;
+	TestTrue(TEXT("A kind can be tied to districts"), FUOPedestrianType::ParseJson(TEXT("{\"id\":\"t\",\"name\":\"T\",\"districts\":[\"Downtown\",\"port\"],\"stands\":true}"), Kind, Error));
+	TestEqual(TEXT("Both districts are read"), Kind.Districts.Num(), 2);
+	TestTrue(TEXT("District names are not case sensitive"), Kind.Districts.Contains(FName(TEXT("downtown"))));
+	TestTrue(TEXT("Standing is read"), Kind.bStands);
 	return true;
 }
 

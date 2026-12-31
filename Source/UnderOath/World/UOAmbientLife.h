@@ -46,6 +46,10 @@ struct UNDEROATH_API FUOPedestrianType
 	TArray<FString> CarLines;
 	/** Said now and then as the player walks past. */
 	TArray<FString> PassingLines;
+	/** Parts of the map this kind is found in (see FUOCityBuilder::DistrictAt). Empty = everywhere. */
+	TArray<FName> Districts;
+	/** True for someone who holds a street corner instead of walking. */
+	bool bStands = false;
 	/** Conversation opened when the detective stops them. None = they cannot be stopped. */
 	FName Dialogue;
 

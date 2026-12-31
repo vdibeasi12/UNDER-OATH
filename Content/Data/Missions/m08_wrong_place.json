@@ -90,6 +90,16 @@
           "id": "m08_cover_blown"
         }
       ]
+    },
+    {
+      "label": "Got it on a wire",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "wire_ironport"
+        }
+      ]
     }
   ],
   "skip_effects": [

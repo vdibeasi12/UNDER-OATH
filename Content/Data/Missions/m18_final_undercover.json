@@ -97,6 +97,16 @@
           "choice": "Seat"
         }
       ]
+    },
+    {
+      "label": "Got it on a wire",
+      "conduct": true,
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "wire_meridian"
+        }
+      ]
     }
   ],
   "skip_effects": [
