@@ -107,6 +107,20 @@ bool FUOPedestrianType::ParseJson(const FString& JsonText, FUOPedestrianType& Ou
 		return false;
 	}
 
+	const TArray<TSharedPtr<FJsonValue>>* DistrictItems = nullptr;
+	if (Root->TryGetArrayField(TEXT("districts"), DistrictItems) && DistrictItems)
+	{
+		for (const TSharedPtr<FJsonValue>& Item : *DistrictItems)
+		{
+			const FString DistrictName = Item.IsValid() ? Item->AsString() : FString();
+			if (!DistrictName.IsEmpty())
+			{
+				Out.Districts.Add(FName(*DistrictName.ToLower()));
+			}
+		}
+	}
+	Root->TryGetBoolField(TEXT("stands"), Out.bStands);
+
 	FString DialogueName;
 	if (Root->TryGetStringField(TEXT("dialogue"), DialogueName) && !DialogueName.IsEmpty())
 	{
@@ -430,8 +444,18 @@ bool AUOAmbientLife::PlaceNear(FAgent& Agent, const FVector2D& Around, float Min
 			continue;
 		}
 
+		// Some kinds of people keep to their own parts of town.
+		const FUOPedestrianType* Kind = !bTrafficOnly && PedestrianTypes.Num() > 0 ? &PedestrianTypes[FMath::Clamp(Agent.Type, 0, PedestrianTypes.Num() - 1)] : nullptr;
+		if (Kind && Kind->Districts.Num() > 0 && !Kind->Districts.Contains(FUOCityBuilder::DistrictAt((Segment.A + Segment.B) * 0.5)))
+		{
+			continue;
+		}
+
 		const float Length = SegmentLength(SegmentIndex);
-		const float Along = Random.FRandRange(0.0f, Length);
+		// Someone holding a corner stands near the end of the street, by the junction.
+		const float Along = Kind && Kind->bStands
+			? (Random.RandRange(0, 1) == 0 ? FMath::Min(Length * 0.5f, 350.0f) : FMath::Max(Length * 0.5f, Length - 350.0f))
+			: Random.FRandRange(0.0f, Length);
 		const FVector2D Point = FMath::Lerp(Segment.A, Segment.B, Length > 1.0f ? Along / Length : 0.0f);
 		const float Range = static_cast<float>(FVector2D::Distance(Point, Around));
 		if (Range < MinRange || Range > MaxRange)
@@ -451,7 +475,7 @@ bool AUOAmbientLife::PlaceNear(FAgent& Agent, const FVector2D& Around, float Min
 		else
 		{
 			const FUOPedestrianType& Type = PedestrianTypes[FMath::Clamp(Agent.Type, 0, PedestrianTypes.Num() - 1)];
-			Agent.CruiseSpeed = Random.FRandRange(Type.SpeedMin, Type.SpeedMax);
+			Agent.CruiseSpeed = Type.bStands ? 0.0f : Random.FRandRange(Type.SpeedMin, Type.SpeedMax);
 			Agent.Lateral = Segment.Width * 0.5f + Random.FRandRange(90.0f, 230.0f);
 		}
 		Agent.Speed = Agent.CruiseSpeed;

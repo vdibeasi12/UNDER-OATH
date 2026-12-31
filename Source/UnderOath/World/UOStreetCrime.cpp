@@ -20,32 +20,32 @@ namespace
 		  TEXT("A man has somebody backed against the wall with a gun in their ribs. He has seen you."),
 		  TEXT("mugger"),
 		  TEXT("The victim gets their wallet back and cannot stop shaking your hand."),
-		  1, true, true, false, 2 },
+		  1, true, true, false, 2, TEXT("") },
 		{ TEXT("BREAK-IN"),
 		  TEXT("Somebody is working a crowbar into a door that is not theirs. Walk up on them before they get inside."),
 		  TEXT("burglar"),
 		  TEXT("The door is still on its hinges, and the owner will never know how close it was."),
-		  1, false, false, false, 2 },
+		  1, false, false, false, 2, TEXT("suburbs downtown country core") },
 		{ TEXT("DRUG DEAL"),
 		  TEXT("Two people, a handshake that lasts too long, and one of them keeps checking the street. Walk up on the one doing the selling."),
 		  TEXT("dealer"),
 		  TEXT("The buyer is gone before you turn round. What the dealer was carrying goes into evidence."),
-		  1, false, true, false, 1 },
+		  1, false, true, false, 1, TEXT("downtown industrial core") },
 		{ TEXT("GANG SHAKEDOWN"),
 		  TEXT("Three of them, all in the same colours, are leaning on a shopkeeper for this week's money. They are armed, and they have seen you."),
 		  TEXT("gang member"),
 		  TEXT("The shopkeeper keeps this week's money. Word about who stopped it will go round the block."),
-		  3, true, true, false, 4 },
+		  3, true, true, false, 4, TEXT("industrial port core") },
 		{ TEXT("ARMED ROBBERY"),
 		  TEXT("Two men with guns out are emptying somebody's bags onto the pavement. They have seen you."),
 		  TEXT("armed robber"),
 		  TEXT("Everything goes back in the bags. The owner counts it twice."),
-		  2, true, true, false, 3 },
+		  2, true, true, false, 3, TEXT("downtown core suburbs") },
 		{ TEXT("YOU ARE BEING ROBBED"),
 		  TEXT("\"Wallet. Phone. Slow.\" He does not know what you do for a living. He is right behind you, and he is armed."),
 		  TEXT("mugger"),
 		  TEXT("He picked the wrong person. You keep your wallet."),
-		  1, true, false, true, 1 }
+		  1, true, false, true, 1, TEXT("") }
 	};
 
 	const int32 StreetCrimePoolSize = 3;
@@ -140,6 +140,12 @@ bool AUOStreetCrime::TryStart(const FVector2D& PlayerLocation, bool bPlayerOnFoo
 		const FVector2D Direction = (Segment.B - Segment.A).GetSafeNormal();
 		const FVector2D Side(-Direction.Y, Direction.X);
 		const FVector2D Place = Along + Side * (Segment.Width * 0.5f + 300.0f) * (Random.RandRange(0, 1) == 0 ? 1.0f : -1.0f);
+
+		const FString AllowedDistricts(Type.Districts);
+		if (!AllowedDistricts.IsEmpty() && !AllowedDistricts.Contains(FUOCityBuilder::DistrictAt(Place).ToString()))
+		{
+			continue;
+		}
 
 		const float Range = static_cast<float>(FVector2D::Distance(Place, PlayerLocation));
 		const float MinRange = Type.bAgainstPlayer ? 500.0f : 3000.0f;

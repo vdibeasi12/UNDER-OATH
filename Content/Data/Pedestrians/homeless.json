@@ -27,5 +27,10 @@
       "Cold one tonight."
     ]
   },
-  "dialogue": "ped_homeless"
+  "dialogue": "ped_homeless",
+  "districts": [
+    "downtown",
+    "core",
+    "industrial"
+  ]
 }

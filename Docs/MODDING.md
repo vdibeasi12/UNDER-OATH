@@ -208,6 +208,11 @@ their ground), `nervous` (hurries away) or `oblivious` (ignores you).
 }
 ```
 
+Two optional fields tie a kind to a place. `"districts": ["downtown", "port"]`
+keeps them to those parts of the map (`core`, `downtown`, `suburbs`,
+`industrial`, `port`, `country`); leave it out for everywhere.
+`"stands": true` makes them hold a street corner instead of walking.
+
 A file with the same `id` as a base-game kind replaces it.
 
 ## Conditions

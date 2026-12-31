@@ -26,5 +26,11 @@
       "...Never mind. Wasn't talking to you."
     ]
   },
-  "dialogue": "ped_dealer"
+  "dialogue": "ped_dealer",
+  "districts": [
+    "downtown",
+    "industrial",
+    "core"
+  ],
+  "stands": true
 }

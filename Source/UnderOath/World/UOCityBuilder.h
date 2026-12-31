@@ -49,6 +49,13 @@ class FUOCityBuilder
 public:
 	static FUOCityResult Build(UWorld* World);
 
+	/**
+	 * Which part of the map a point is in: "core" (the story streets around
+	 * the precinct), "downtown", "suburbs", "industrial", "port" or "country".
+	 * X is north and Y is east.
+	 */
+	static FName DistrictAt(const FVector2D& Point);
+
 	/** The road layout, without spawning anything. */
 	static void LayOutRoads(TArray<FUORoad>& OutRoads);
 

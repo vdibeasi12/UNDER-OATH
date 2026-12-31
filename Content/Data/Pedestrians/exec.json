@@ -26,5 +26,9 @@
       "I said decaf."
     ]
   },
-  "dialogue": "ped_exec"
+  "dialogue": "ped_exec",
+  "districts": [
+    "downtown",
+    "core"
+  ]
 }

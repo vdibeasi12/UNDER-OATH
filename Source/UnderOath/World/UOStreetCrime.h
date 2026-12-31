@@ -27,6 +27,8 @@ struct UNDEROATH_API FUOStreetCrimeType
 	bool bAgainstPlayer = false;
 	/** Public reputation for stopping it. */
 	int32 Reward = 2;
+	/** Parts of the map it happens in, separated by spaces. Empty = anywhere. */
+	const TCHAR* Districts = TEXT("");
 };
 
 /**

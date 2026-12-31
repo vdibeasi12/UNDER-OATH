@@ -27,5 +27,10 @@
       "Wrong block."
     ]
   },
-  "dialogue": "ped_gang"
+  "dialogue": "ped_gang",
+  "districts": [
+    "industrial",
+    "port",
+    "core"
+  ]
 }
