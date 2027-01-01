@@ -31,9 +31,10 @@ Update it whenever a character, organization or place is added.
 | Id | Name | Leader | Status |
 | --- | --- | --- | --- |
 | `rourke` | The Rourke Outfit | Patrick Rourke | Added from the first expansion brief. The revised brief neither keeps nor drops it. Works the suburbs and the country. |
-| `iron_jackals` | Iron Jackals | Marcus "Jax" Holloway | Gang. Industrial zone and port. Answers to the Volkovs. |
+| `iron_jackals` | Iron Jackals | Darius "Rook" Mercer | Gang. Industrial zone and port. Answers to the Volkovs. |
 | `northside_reapers` | Northside Reapers | Andre "Dre" Coleman | Gang. East Borough. Answers to the Kingsleys. |
-| `black_cobras` | Black Cobras Motorcycle Club | Raymond "Razor" Vance | Gang. Country and suburbs. Answers to the Rourkes. |
+| `red_knives` | The Red Knives | Daniel "Dagger" Wu | Gang. Chinatown's outer blocks. Independent: answers to nobody. Rival of the Iron Jackals. |
+| `black_cobras` | Black Cobras Motorcycle Club | Calvin "Torque" Briggs | Gang. Country and suburbs. Answers to the Rourkes. |
 
 ## Places
 
@@ -43,7 +44,8 @@ Update it whenever a character, organization or place is added.
 - East: downtown, including the Meridian Club.
 - South: the suburbs.
 - West: the country highway and the village of Millbrook.
-- There is no Chinatown and no City Hall yet.
+- North-east, between the docks and downtown: Chinatown. Eight narrow streets, a gate on Gate Street where it leaves downtown, a community centre in the middle block. A working neighbourhood first: most of the people on its streets are shopkeepers, restaurant owners and older residents.
+- There is no City Hall yet.
 
 ## Names that are free
 
@@ -55,10 +57,13 @@ Update it whenever a character, organization or place is added.
 - "Meridian" for anything but the club.
 - Victor Chen for anyone but the head of the Chen Organization.
 - Bellandi and Calder: dropped as duplicates of the Morettis and the Chen Organization.
+- Marcus "Jax" Holloway and Raymond "Razor" Vance: replaced by Darius "Rook" Mercer and Calvin "Torque" Briggs. Do not reuse.
+- Marcus, Victor, Vance as names for anyone new.
 
 ## Open questions
 
-- Two new gang leaders share names with established people: Marcus Holloway (with Marcus Reed and Marcus Kingsley) and Raymond Vance (with Deacon Vance).
+- **The Golden Meridian** (proposed Chinatown organization): not added. "Meridian" in the game belongs to the Black Crown twice over, as the Meridian Club and as Cross Meridian Holdings, Adrian Cross's company. A third Meridian would read as connected to them.
+- **Victor "Silk" Liang** (its proposed leader): not added. He would be the third Victor, after Victor Chen and Lieutenant Victor Hale, and the second crime boss of that name.
 - "Northside" Reapers work the East Borough.
-- The Chinatown gang and any organization there still need names and leaders.
 - Whether the Rourke Outfit stays.
+- Shop signs in Chinatown are in English only. Chinese-language signs need a font that has the characters, which the project does not have yet.

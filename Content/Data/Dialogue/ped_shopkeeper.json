@@ -1,0 +1,51 @@
+{
+  "id": "ped_shopkeeper",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Shopkeeper",
+      "text": "Officer. Is something wrong? I have the shop to open.",
+      "choices": [
+        {
+          "text": "Nothing wrong. How is the neighbourhood?",
+          "next": "hood"
+        },
+        {
+          "text": "Has anyone been leaning on the shops around here?",
+          "next": "lean"
+        },
+        {
+          "text": "Sorry to keep you. Have a good day.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "hood",
+      "speaker": "Shopkeeper",
+      "text": "Busy. Good busy. My grandfather opened on this street, my daughter does the books now. We had the New Year parade come right past the door. People come from all over the city for the bakery two doors down. You should try it."
+    },
+    {
+      "id": "lean",
+      "speaker": "Shopkeeper",
+      "text": "...You mean the boys in the red jackets. They are not from the families here, whatever they say. Most of us would sign a statement tomorrow if we believed anybody would still be standing outside the shop the day after. Nobody has been, so far.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "gang_red_knives_met"
+        },
+        {
+          "type": "reputation",
+          "stat": "WitnessConfidence",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "speaker": "Shopkeeper",
+      "text": "Thank you, officer. Come by when you are off duty."
+    }
+  ]
+}

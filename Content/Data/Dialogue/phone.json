@@ -433,7 +433,7 @@
     {
       "id": "call_gang_iron_jackals",
       "speaker": "Captain Marcus Reed",
-      "text": "\"Organized Crime picked up Marcus Holloway at six this morning. Jax. Every shakedown you broke up put another statement in that file, and this morning there were enough. Your name is on the arrest sheet next to theirs.\"",
+      "text": "\"Organized Crime picked up Darius Mercer at six this morning. Rook. Every shakedown you broke up put another statement in that file, and this morning there were enough. Your name is on the arrest sheet next to theirs.\"",
       "effects": [
         {
           "type": "discovery",
@@ -533,7 +533,7 @@
     {
       "id": "call_gang_black_cobras",
       "speaker": "Captain Marcus Reed",
-      "text": "\"County sheriff just called me as a courtesy. They have Raymond Vance, the one they call Razor, on a weapons charge, and they built it out of your reports from the highway. I did not know you were working the county, Detective.\"",
+      "text": "\"County sheriff just called me as a courtesy. They have Calvin Briggs, the one they call Torque, on a weapons charge, and they built it out of your reports from the highway. I did not know you were working the county, Detective.\"",
       "effects": [
         {
           "type": "discovery",
@@ -578,6 +578,56 @@
       "id": "call_gang_black_cobras_next",
       "speaker": "Captain Marcus Reed",
       "text": "\"A club like that votes. They will have a new president by the weekend, and he will be angrier than the last one. And whoever has been paying them to keep the highway quiet is going to want to know why it stopped being quiet.\"",
+      "next": "home"
+    },
+    {
+      "id": "call_gang_red_knives",
+      "speaker": "Captain Marcus Reed",
+      "text": "\"Daniel Wu, the one they call Dagger, walked into the 14th this morning with a lawyer and gave himself up. Nine shopkeepers signed statements in one week. They told the desk sergeant it was because a detective kept turning up. That was you.\"",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "gang_red_knives_leader_arrested"
+        },
+        {
+          "type": "discovery",
+          "id": "gang_red_knives_met"
+        }
+      ],
+      "choices": [
+        {
+          "text": "\"Good. Who takes over?\"",
+          "next": "call_gang_red_knives_next",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "\"The neighbourhood did that. I only stood there.\"",
+          "next": "call_gang_red_knives_next",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "call_gang_red_knives_next",
+      "speaker": "Captain Marcus Reed",
+      "text": "\"The Red Knives never answered to anyone, which means there is nobody to hand the street to. The Jackals are one road away and they will have noticed. Do not let that neighbourhood trade one set of jackets for another.\"",
       "next": "home"
     }
   ],
@@ -686,6 +736,20 @@
         {
           "type": "no_discovery",
           "id": "gang_black_cobras_leader_arrested"
+        }
+      ]
+    },
+    {
+      "node": "call_gang_red_knives",
+      "conditions": [
+        {
+          "type": "org_pressure_min",
+          "org": "red_knives",
+          "amount": 60
+        },
+        {
+          "type": "no_discovery",
+          "id": "gang_red_knives_leader_arrested"
         }
       ]
     }

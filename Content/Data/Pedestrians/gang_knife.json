@@ -1,0 +1,34 @@
+{
+  "id": "gang_knife",
+  "name": "Red Knife",
+  "color": [
+    0.6,
+    0.02,
+    0.1
+  ],
+  "speed_min": 105,
+  "speed_max": 135,
+  "height": 1.03,
+  "manner": "stubborn",
+  "weight": 3,
+  "districts": [
+    "chinatown"
+  ],
+  "lines": {
+    "bump": [
+      "Watch it.",
+      "This block is spoken for.",
+      "Walk around."
+    ],
+    "car": [
+      "Slow down. Kids live here.",
+      "Nice car. Keep it moving."
+    ],
+    "passing": [
+      "Cop.",
+      "Dagger know you are here?",
+      "Wrong street, officer."
+    ]
+  },
+  "dialogue": "ped_gang_knife"
+}

@@ -163,7 +163,10 @@ bool FUODistrictsTest::RunTest(const FString& Parameters)
 	{
 		Found.Add(FUOCityBuilder::DistrictAt((Segment.A + Segment.B) * 0.5));
 	}
-	TestEqual(TEXT("All six districts have roads"), Found.Num(), 6);
+	TestTrue(TEXT("North-east is Chinatown"), FUOCityBuilder::DistrictAt(FVector2D(19000.0, 16000.0)) == FName(TEXT("chinatown")));
+	TestTrue(TEXT("Chinatown does not swallow downtown"), FUOCityBuilder::DistrictAt(FVector2D(13000.0, 16000.0)) == FName(TEXT("downtown")));
+	TestTrue(TEXT("Chinatown does not swallow the industrial zone"), FUOCityBuilder::DistrictAt(FVector2D(18000.0, 5000.0)) == FName(TEXT("industrial")));
+	TestEqual(TEXT("All seven districts have roads"), Found.Num(), 7);
 
 	FUOPedestrianType Kind;
 	FString Error;

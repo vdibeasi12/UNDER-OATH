@@ -143,6 +143,12 @@ namespace
 
 FName FUOCityBuilder::DistrictAt(const FVector2D& Point)
 {
+	// Chinatown sits in the corner between downtown and the industrial zone, so it is checked first.
+	if (Point.X >= 14500.0 && Point.X <= 25000.0 && Point.Y >= 10500.0 && Point.Y <= 21500.0)
+	{
+		return FName(TEXT("chinatown"));
+	}
+
 	// These follow the road layout below: downtown is the eastern grid, the
 	// industrial zone and port the northern one, the suburbs the southern one,
 	// and everything out along the western highway is country.
@@ -215,6 +221,17 @@ void FUOCityBuilder::LayOutRoads(TArray<FUORoad>& OutRoads)
 	{
 		OutRoads.Add(CityRoad(true, Y, 12000.0f, 36000.0f, 600.0f));
 	}
+
+	// Chinatown, north-east: narrow streets between the docks and downtown.
+	// Lantern Street runs on from the industrial grid; Gate Street runs on from the downtown grid.
+	OutRoads.Add(CityRoad(false, 18000.0f, 9900.0f, 20500.0f, 420.0f));
+	OutRoads.Add(CityRoad(false, 15500.0f, 11500.0f, 20500.0f, 380.0f));
+	OutRoads.Add(CityRoad(false, 21000.0f, 11500.0f, 20500.0f, 380.0f));
+	OutRoads.Add(CityRoad(false, 24000.0f, 11500.0f, 20500.0f, 380.0f));
+	OutRoads.Add(CityRoad(true, 11500.0f, 15500.0f, 24000.0f, 380.0f));
+	OutRoads.Add(CityRoad(true, 14500.0f, 13900.0f, 24000.0f, 420.0f));
+	OutRoads.Add(CityRoad(true, 17500.0f, 15500.0f, 24000.0f, 380.0f));
+	OutRoads.Add(CityRoad(true, 20500.0f, 15500.0f, 24000.0f, 380.0f));
 
 	// A village on the highway, out west.
 	OutRoads.Add(CityRoad(true, -45000.0f, -9000.0f, 7000.0f, 420.0f));
@@ -460,6 +477,109 @@ FUOCityResult FUOCityBuilder::Build(UWorld* World)
 		Canvas.Flat(40700.0f, 110000.0f, -110000.0f, 110000.0f, 2.0f, ColWater);
 
 		Canvas.DistrictSign(FVector2D(24000.0, CityPortRoadY), 4500.0f, TEXT("NORTH DOCKS  -  IRONPORT"));
+	}
+
+	// ---- Chinatown, north-east: shop-houses with awnings on narrow streets, a gate, lanterns and a community centre.
+	{
+		const FLinearColor ShopColors[] = { FLinearColor(0.5f, 0.16f, 0.12f), FLinearColor(0.62f, 0.5f, 0.3f), FLinearColor(0.2f, 0.36f, 0.3f), FLinearColor(0.68f, 0.64f, 0.55f), FLinearColor(0.42f, 0.28f, 0.2f) };
+		const FLinearColor AwningColors[] = { FLinearColor(0.75f, 0.06f, 0.05f), FLinearColor(0.08f, 0.4f, 0.22f), FLinearColor(0.8f, 0.62f, 0.1f) };
+		const FLinearColor ColLantern(0.9f, 0.05f, 0.04f);
+		const FLinearColor ColGateRed(0.65f, 0.05f, 0.05f);
+		const FLinearColor ColGateGreen(0.06f, 0.3f, 0.2f);
+		const FLinearColor ColGateGold(0.85f, 0.65f, 0.12f);
+		const TCHAR* ShopNames[] =
+		{
+			TEXT("JADE GARDEN RESTAURANT"), TEXT("LOTUS BAKERY"), TEXT("LUCKY STAR GROCERY"), TEXT("HARMONY TEA HOUSE"),
+			TEXT("PEARL RIVER SEAFOOD"), TEXT("EVERGREEN HERBAL"), TEXT("EASTERN STAR IMPORTS"), TEXT("MOON GATE NOODLES"),
+			TEXT("NEW FORTUNE MARKET"), TEXT("RED LANTERN CAFE"), TEXT("PHOENIX TAILORS"), TEXT("MEI'S DUMPLINGS"),
+			TEXT("BLOSSOM BOOKS"), TEXT("NINE BRIDGES PHARMACY"), TEXT("SILVER CRANE GIFTS"), TEXT("LANTERN STREET LAUNDRY"),
+			TEXT("WEN FAMILY HARDWARE"), TEXT("SPRING RAIN FLORIST")
+		};
+		int32 NextShopName = 0;
+
+		// Decoration with no collision: awnings and lanterns.
+		const auto Deco = [&Canvas](const FVector& Center, const FVector& Size, const FLinearColor& Color)
+		{
+			Canvas.Batch(Color, false)->AddInstance(FTransform(FRotator::ZeroRotator, Center, Size / 100.0));
+			++Canvas.Boxes;
+		};
+
+		const float EdgesX[] = { 15500.0f, 18000.0f, 21000.0f, 24000.0f };
+		const float EdgesY[] = { 11500.0f, 14500.0f, 17500.0f, 20500.0f };
+		for (int32 BlockRow = 0; BlockRow < 3; ++BlockRow)
+		{
+			for (int32 BlockColumn = 0; BlockColumn < 3; ++BlockColumn)
+			{
+				// The pavement starts at the kerb. Buildings stand back from it, leaving room for people to walk.
+				Canvas.Flat(EdgesX[BlockRow] + 200.0f, EdgesX[BlockRow + 1] - 200.0f, EdgesY[BlockColumn] + 200.0f, EdgesY[BlockColumn + 1] - 200.0f, 1.6f, ColPavement);
+				const float MinX = EdgesX[BlockRow] + 540.0f;
+				const float MaxX = EdgesX[BlockRow + 1] - 540.0f;
+				const float MinY = EdgesY[BlockColumn] + 540.0f;
+				const float MaxY = EdgesY[BlockColumn + 1] - 540.0f;
+
+				if (BlockRow == 1 && BlockColumn == 1)
+				{
+					// The middle block: the community centre, set back in a square.
+					const FVector2D Middle((MinX + MaxX) * 0.5f, (MinY + MaxY) * 0.5f);
+					Canvas.Block(Middle, FVector(1500.0, 1700.0, 800.0), FLinearColor(0.7f, 0.66f, 0.56f));
+					Canvas.Solid(FVector(Middle.X, Middle.Y, 850.0), FVector(1700.0, 1900.0, 100.0), ColGateGreen);
+					Canvas.Sign(FVector(Middle.X, Middle.Y - 870.0, 520.0), -90.0f, TEXT("BLACKRIDGE CHINESE COMMUNITY CENTER"), 110.0f);
+					Canvas.Sign(FVector(Middle.X, Middle.Y + 870.0, 520.0), 90.0f, TEXT("BLACKRIDGE CHINESE COMMUNITY CENTER"), 110.0f);
+					++Result.BuildingCount;
+					continue;
+				}
+
+				// Two rows of shop-houses, one facing each of the streets that run past the block.
+				for (int32 Face = 0; Face < 2; ++Face)
+				{
+					const bool bLowSide = Face == 0;
+					const float RowY = bLowSide ? MinY + 420.0f : MaxY - 420.0f;
+					const float FrontY = bLowSide ? MinY - 10.0f : MaxY + 10.0f;
+					const float SignYaw = bLowSide ? -90.0f : 90.0f;
+					const int32 Shops = FMath::Max(FMath::FloorToInt32((MaxX - MinX) / 560.0f), 1);
+					const float ShopWidth = (MaxX - MinX) / Shops;
+					for (int32 Shop = 0; Shop < Shops; ++Shop)
+					{
+						const float ShopX = MinX + ShopWidth * (Shop + 0.5f);
+						const float Tall = Random.FRandRange(650.0f, 1500.0f);
+						Canvas.Block(FVector2D(ShopX, RowY), FVector(ShopWidth - 30.0f, 800.0f, Tall), ShopColors[Random.RandRange(0, 4)]);
+						Deco(FVector(ShopX, FrontY + (bLowSide ? -60.0f : 60.0f), 320.0f), FVector(ShopWidth - 90.0f, 150.0f, 24.0f), AwningColors[Random.RandRange(0, 2)]);
+						++Result.BuildingCount;
+
+						if (Shop == 0 || Shop == Shops / 2)
+						{
+							Canvas.Sign(FVector(ShopX, FrontY + (bLowSide ? -20.0f : 20.0f), 420.0f), SignYaw, ShopNames[NextShopName % static_cast<int32>(UE_ARRAY_COUNT(ShopNames))], 62.0f);
+							++NextShopName;
+						}
+					}
+				}
+			}
+		}
+
+		// Lanterns strung along Gate Street and Lantern Street.
+		for (float LanternX = 14600.0f; LanternX <= 23800.0f; LanternX += 450.0f)
+		{
+			Deco(FVector(LanternX, 14500.0 - 150.0, 540.0), FVector(46.0, 46.0, 60.0), ColLantern);
+			Deco(FVector(LanternX + 225.0, 14500.0 + 150.0, 540.0), FVector(46.0, 46.0, 60.0), ColLantern);
+		}
+		for (float LanternY = 11700.0f; LanternY <= 20300.0f; LanternY += 450.0f)
+		{
+			Deco(FVector(18000.0 - 150.0, LanternY, 540.0), FVector(46.0, 46.0, 60.0), ColLantern);
+			Deco(FVector(18000.0 + 150.0, LanternY + 225.0, 540.0), FVector(46.0, 46.0, 60.0), ColLantern);
+		}
+
+		// The gate, across Gate Street where it leaves downtown.
+		{
+			const FVector2D Gate(14250.0, 14500.0);
+			Canvas.Block(FVector2D(Gate.X, Gate.Y - 330.0), FVector(130.0, 130.0, 950.0), ColGateRed);
+			Canvas.Block(FVector2D(Gate.X, Gate.Y + 330.0), FVector(130.0, 130.0, 950.0), ColGateRed);
+			Canvas.Solid(FVector(Gate.X, Gate.Y, 1000.0), FVector(170.0, 900.0, 110.0), ColGateGreen);
+			Canvas.Solid(FVector(Gate.X, Gate.Y, 1085.0), FVector(260.0, 1080.0, 60.0), ColGateGold);
+			Canvas.Sign(FVector(Gate.X - 95.0, Gate.Y, 1000.0), 180.0f, TEXT("CHINATOWN"), 100.0f);
+			Canvas.Sign(FVector(Gate.X + 95.0, Gate.Y, 1000.0), 0.0f, TEXT("CHINATOWN"), 100.0f);
+		}
+
+		Canvas.DistrictSign(FVector2D(19750.0, 16000.0), 2600.0f, TEXT("CHINATOWN"));
 	}
 
 	// ---- Countryside, west: fields, farms and trees along the highway, and a village.

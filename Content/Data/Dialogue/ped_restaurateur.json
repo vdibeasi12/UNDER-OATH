@@ -1,0 +1,40 @@
+{
+  "id": "ped_restaurateur",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Restaurant Owner",
+      "text": "Officer, I have forty covers booked and a cook who did not come in. Quickly, please.",
+      "choices": [
+        {
+          "text": "Quickly, then. Anything I should know about on this street?",
+          "next": "know"
+        },
+        {
+          "text": "How long has the restaurant been here?",
+          "next": "long"
+        },
+        {
+          "text": "Go. Good luck with lunch.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "know",
+      "speaker": "Restaurant Owner",
+      "text": "The street is fine. The street is good people. The trouble is at the edges, by the warehouses, after dark. Cars that are not from here. If you want to be useful, be seen down there at night. That is all anybody has ever asked."
+    },
+    {
+      "id": "long",
+      "speaker": "Restaurant Owner",
+      "text": "Thirty-one years. My mother's recipes, my name on the lease, and a son who wants to be an accountant. Everybody on this street has a story like it. Remember that when somebody downtown tells you what kind of neighbourhood this is."
+    },
+    {
+      "id": "bye",
+      "speaker": "Restaurant Owner",
+      "text": "Thank you. Come back hungry."
+    }
+  ]
+}

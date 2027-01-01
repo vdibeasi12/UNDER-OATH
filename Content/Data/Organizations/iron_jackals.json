@@ -4,7 +4,7 @@
   "name": "Iron Jackals",
   "type": "gang",
   "kind": "Street gang",
-  "leader": "Marcus \"Jax\" Holloway",
+  "leader": "Darius \"Rook\" Mercer",
   "member_name": "Iron Jackal",
   "business": "Armed robbery, car theft, corner drug sales, leaning on shops",
   "territory": "The industrial zone and the streets behind the docks",
@@ -20,7 +20,8 @@
   ],
   "parent": "volkov",
   "rivals": [
-    "northside_reapers"
+    "northside_reapers",
+    "red_knives"
   ],
   "known_when": [
     {

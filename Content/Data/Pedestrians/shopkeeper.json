@@ -1,0 +1,34 @@
+{
+  "id": "shopkeeper",
+  "name": "Shopkeeper",
+  "color": [
+    0.3,
+    0.42,
+    0.5
+  ],
+  "speed_min": 95,
+  "speed_max": 125,
+  "height": 1.0,
+  "manner": "polite",
+  "weight": 9,
+  "districts": [
+    "chinatown"
+  ],
+  "lines": {
+    "bump": [
+      "Excuse me, officer.",
+      "Careful, the crates are just in.",
+      "After you."
+    ],
+    "car": [
+      "This is a narrow street! Slow down!",
+      "Children cross here!"
+    ],
+    "passing": [
+      "Good morning.",
+      "Fresh in today, officer.",
+      "You are new on this beat?"
+    ]
+  },
+  "dialogue": "ped_shopkeeper"
+}

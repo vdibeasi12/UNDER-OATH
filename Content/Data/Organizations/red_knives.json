@@ -1,0 +1,29 @@
+{
+  "id": "red_knives",
+  "order": 13,
+  "name": "The Red Knives",
+  "type": "gang",
+  "kind": "Street gang",
+  "leader": "Daniel \"Dagger\" Wu",
+  "member_name": "Red Knife",
+  "business": "Street robbery, corner drug sales, car theft, leaning on shops",
+  "territory": "Chinatown's outer blocks, nearest the docks",
+  "summary": "Crimson jackets. Young, independent, and resented by most of the neighbourhood they say they protect.",
+  "color": [
+    0.6,
+    0.02,
+    0.1
+  ],
+  "districts": [
+    "chinatown"
+  ],
+  "rivals": [
+    "iron_jackals"
+  ],
+  "known_when": [
+    {
+      "type": "discovery",
+      "id": "gang_red_knives_met"
+    }
+  ]
+}

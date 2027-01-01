@@ -1,0 +1,47 @@
+{
+  "id": "ped_elder",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Grandmother",
+      "text": "Yes? Speak up. You are a policeman. You are very young for a policeman.",
+      "choices": [
+        {
+          "text": "Can I carry those for you?",
+          "next": "carry",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "text": "You must have seen this neighbourhood change.",
+          "next": "change"
+        },
+        {
+          "text": "Just saying good morning, ma'am.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "carry",
+      "speaker": "Grandmother",
+      "text": "To the corner. Not the whole way, people will talk. ...Good. Your mother raised you properly. Most of them only stop us to ask what we saw."
+    },
+    {
+      "id": "change",
+      "speaker": "Grandmother",
+      "text": "Fifty-two years. When I came there was one grocer and a laundry. Now there is a gate and tourists. The young ones in red think they invented the street. They did not. We built it, and we will still be here when they have grown up or gone."
+    },
+    {
+      "id": "bye",
+      "speaker": "Grandmother",
+      "text": "Good morning. Eat something."
+    }
+  ]
+}
