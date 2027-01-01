@@ -115,6 +115,19 @@ void SUOHudOverlay::Construct(const FArguments& InArgs)
 			.ShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, 0.8f))
 		]
 
+		// Cash, top right.
+		+ SOverlay::Slot()
+		.HAlign(HAlign_Right)
+		.VAlign(VAlign_Top)
+		.Padding(FMargin(0.0f, 28.0f, 36.0f, 0.0f))
+		[
+			SAssignNew(CashText, STextBlock)
+			.Font(FCoreStyle::GetDefaultFontStyle("Bold", 15))
+			.ColorAndOpacity(FLinearColor(0.55f, 0.85f, 0.5f))
+			.ShadowOffset(FVector2D(1.0, 1.0))
+			.ShadowColorAndOpacity(FLinearColor(0.0f, 0.0f, 0.0f, 0.8f))
+		]
+
 		// Health and ammunition, bottom left. Shown while the weapon is out or the detective is hurt.
 		+ SOverlay::Slot()
 		.HAlign(HAlign_Left)
@@ -261,6 +274,20 @@ void SUOHudOverlay::Tick(const FGeometry& AllottedGeometry, const double InCurre
 	if (!Controller || !Controller->PlayerCameraManager || !CompassRibbonText.IsValid() || !CompassMarkerText.IsValid() || !CompassTargetText.IsValid())
 	{
 		return;
+	}
+
+	// ---- Cash
+	if (CashText.IsValid())
+	{
+		if (const UUOGameInstance* CashInstance = Controller->GetGameInstance<UUOGameInstance>())
+		{
+			const int32 CashNow = CashInstance->GetState().Cash;
+			if (CashNow != CashShown)
+			{
+				CashShown = CashNow;
+				CashText->SetText(FText::FromString(FString::Printf(TEXT("$%d"), CashNow)));
+			}
+		}
 	}
 
 	// ---- Undercover meter

@@ -16,6 +16,27 @@
           "next": "who"
         },
         {
+          "text": "Fifty dollars says you know who is moving weight this week. (-$50)",
+          "next": "buy",
+          "conditions": [
+            {
+              "type": "cash_min",
+              "amount": 50
+            }
+          ],
+          "effects": [
+            {
+              "type": "cash",
+              "amount": -50
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 1
+            }
+          ]
+        },
+        {
           "text": "I didn't see you today. Don't let me see you tomorrow.",
           "next": "warn"
         },
@@ -47,7 +68,7 @@
           ]
         },
         {
-          "text": "I'm keeping the money. You keep walking.",
+          "text": "I'm keeping the money. You keep walking. (+$400)",
           "next": "take",
           "effects": [
             {
@@ -68,6 +89,10 @@
             {
               "type": "discovery",
               "id": "street_took_dealer_cash"
+            },
+            {
+              "type": "cash",
+              "amount": 400
             }
           ]
         },
@@ -113,6 +138,11 @@
       "id": "bye",
       "speaker": "Man On The Corner",
       "text": "Yeah. Wrong guy. Happens all the time."
+    },
+    {
+      "id": "buy",
+      "speaker": "Man On The Corner",
+      "text": "...Fifty. Okay. You didn't get this from me. The weight comes in through the north docks on a Tuesday and it's on every corner by Thursday. The ones in colours take their cut on the way past. And nobody, nobody, touches the van. Figure out why."
     }
   ]
 }

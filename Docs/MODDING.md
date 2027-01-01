@@ -231,6 +231,7 @@ A file with the same `id` as a base-game kind replaces it.
 | `org_trust_max` | `org`, `amount` | Standing with that organization is at most `amount`. |
 | `gear_on` | `id` | That piece of gear (`radio`, `wire`) is switched on. |
 | `gear_off` | `id` | That piece of gear is switched off. |
+| `cash_min` | `amount` | The detective has at least that many dollars. |
 | `reputation_min` | `stat`, `amount` | The stat is at least `amount`. |
 | `reputation_max` | `stat`, `amount` | The stat is at most `amount`. |
 
@@ -245,6 +246,7 @@ A file with the same `id` as a base-game kind replaces it.
 | `org_trust` | `org`, `amount` | Adds `amount` to the player's standing with that organization (0-100). |
 | `gear_on` | `id` | Switches a piece of gear on. The phone is the dialogue `phone`, so a mod can add contacts or gear to it. An entry in that dialogue's `starts` is an incoming call: the phone rings while its conditions pass, and opening the phone goes to its node. Have the node set a flag that its own conditions exclude, so it rings once. |
 | `gear_off` | `id` | Switches a piece of gear off. |
+| `cash` | `amount` | Adds dollars, or takes them away with a negative amount. Cash never goes below zero, so pair a cost with a `cash_min` condition. |
 
 ## Reputation stats
 

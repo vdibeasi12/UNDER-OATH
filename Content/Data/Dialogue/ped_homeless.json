@@ -12,6 +12,27 @@
           "next": "seen"
         },
         {
+          "text": "Here. Get something hot to eat. (-$20)",
+          "next": "gift",
+          "conditions": [
+            {
+              "type": "cash_min",
+              "amount": 20
+            }
+          ],
+          "effects": [
+            {
+              "type": "cash",
+              "amount": -20
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": 1
+            }
+          ]
+        },
+        {
           "text": "There's a shelter on the east side. I can call ahead for you.",
           "next": "shelter"
         },
@@ -51,6 +72,11 @@
       "id": "bye",
       "speaker": "Man With A Cart",
       "text": "You too, officer. Mind the corner boys."
+    },
+    {
+      "id": "gift",
+      "speaker": "Man With A Cart",
+      "text": "...That's a twenty. From a cop. Well. I'll remember the face, officer. That's worth something out here, being remembered by me. I see everything."
     }
   ]
 }

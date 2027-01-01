@@ -12,6 +12,32 @@
           "next": "who"
         },
         {
+          "text": "A hundred dollars. You were never here, and you tell me who collects on Fridays. (-$100)",
+          "next": "paid",
+          "conditions": [
+            {
+              "type": "cash_min",
+              "amount": 100
+            }
+          ],
+          "effects": [
+            {
+              "type": "cash",
+              "amount": -100
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -1
+            }
+          ]
+        },
+        {
           "text": "Take the colours off and go to school.",
           "next": "school"
         },
@@ -56,6 +82,11 @@
       "id": "bye",
       "speaker": "Kid In Colours",
       "text": "Yeah. That's what I thought."
+    },
+    {
+      "id": "paid",
+      "speaker": "Kid In Colours",
+      "text": "A hundred. ...Okay. Fridays it's two of the older ones and a driver. They start at the north end and work down. The driver never gets out. And if anybody asks, I spat on your shoes."
     }
   ]
 }

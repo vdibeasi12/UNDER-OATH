@@ -47,6 +47,7 @@ void FUOPersistentState::Reset()
 	CompletedMissions.Reset();
 	OrgTrust.Reset();
 	DispatchCallsAnswered = 0;
+	Cash = StartingCash();
 	ActiveGear.Reset();
 	ActiveGear.Add(FName(TEXT("radio")));
 	bGearSetUp = true;
@@ -105,6 +106,12 @@ bool FUOPersistentState::AddDiscovery(FName DiscoveryId)
 bool FUOPersistentState::HasDiscovery(FName DiscoveryId) const
 {
 	return Discoveries.Contains(DiscoveryId);
+}
+
+int32 FUOPersistentState::ModifyCash(int32 Delta)
+{
+	Cash = FMath::Clamp(Cash + Delta, 0, 9999999);
+	return Cash;
 }
 
 bool FUOPersistentState::IsGearOn(FName GearId) const

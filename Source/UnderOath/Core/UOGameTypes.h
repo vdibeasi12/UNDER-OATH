@@ -163,6 +163,13 @@ struct UNDEROATH_API FUOPersistentState
 
 	bool HasDiscovery(FName DiscoveryId) const;
 
+	/** Dollars in the detective's pocket. Never below zero. Returns the new amount. */
+	int32 ModifyCash(int32 Delta);
+
+	/** What a detective starts with, and what each finished mission pays. */
+	static int32 StartingCash() { return 150; }
+	static int32 MissionPay() { return 250; }
+
 	/** Gear the detective carries that can be switched on and off: "radio", "wire". Also short-lived requests such as "dispatch_request". */
 	bool IsGearOn(FName GearId) const;
 
@@ -203,6 +210,10 @@ struct UNDEROATH_API FUOPersistentState
 
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
 	TArray<FUOMissionResult> CompletedMissions;
+
+	/** Dollars in the detective's pocket: pay, and whatever else they pick up. */
+	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
+	int32 Cash = 150;
 
 	/** Gear that is switched on. The police radio starts on; the wire starts off. */
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
