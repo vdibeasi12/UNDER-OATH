@@ -22,6 +22,50 @@
           "next": "reed"
         },
         {
+          "text": "Call Mitchell: \"Ride with me today.\"",
+          "next": "mitchell_along",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "mitchell_met"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_dead"
+            },
+            {
+              "type": "no_discovery",
+              "id": "mitchell_estranged"
+            },
+            {
+              "type": "gear_off",
+              "id": "partner_along"
+            }
+          ],
+          "effects": [
+            {
+              "type": "gear_on",
+              "id": "partner_along"
+            }
+          ]
+        },
+        {
+          "text": "Tell Mitchell to head back to the precinct",
+          "next": "mitchell_back",
+          "conditions": [
+            {
+              "type": "gear_on",
+              "id": "partner_along"
+            }
+          ],
+          "effects": [
+            {
+              "type": "gear_off",
+              "id": "partner_along"
+            }
+          ]
+        },
+        {
           "text": "Turn your police radio off",
           "conditions": [
             {
@@ -725,6 +769,18 @@
       "id": "serpent_paid",
       "speaker": "Raymond \"Silk\" Liang",
       "text": "\"Ah. I had hoped for something more interesting, but I am never disappointed by the ordinary. There will be an envelope at the tea house on Gate Street, in the name you give. Six hundred. Quiet streets, Detective. That is all I ask. For now.\"",
+      "next": "home"
+    },
+    {
+      "id": "mitchell_along",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "\"About time. I was going to start filing your reports for you out of boredom. I'll be right there.\"",
+      "next": "home"
+    },
+    {
+      "id": "mitchell_back",
+      "speaker": "Detective Sarah Mitchell",
+      "text": "\"Fine. Somebody has to do the paperwork. Call me if it gets interesting.\"",
       "next": "home"
     }
   ],

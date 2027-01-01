@@ -11,7 +11,7 @@ Update it whenever a character, organization or place is added.
 | Captain Marcus Reed | The detective's captain at the 14th Precinct. Speaks more than anyone else in the game. Calls the detective on the phone. | Throughout |
 | Commissioner Richard Harlan | Police Commissioner. Has his own scene in Mission 17 ("The Inside Man"), a piece of evidence (`ev_harlan_pass`), a case file, and a part in the Mastermind ending. | M17, M18, endings |
 | Inspector Ruth Calloway | Internal Affairs. Secretly the Architect, who runs the Black Crown. First appears in Mission 13. Confronted in the Commissioner's office in Mission 25. Calls the detective about misconduct. | M13, M15, M17, M25 |
-| Detective Sarah Mitchell | The detective's partner in the story. | Throughout |
+| Detective Sarah Mitchell | The detective's partner in the story. Can die (`mitchell_dead`) or break with the detective (`mitchell_estranged`); after either she no longer rides along. | Throughout |
 | Lieutenant Victor Hale | Task force. The leak, if the player found the corruption lead in Mission 9. | M9, M15 |
 | Detective Aaron Brooks | Task force. The leak otherwise. | M15 |
 

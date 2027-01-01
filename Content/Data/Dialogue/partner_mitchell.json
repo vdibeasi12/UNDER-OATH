@@ -1,0 +1,102 @@
+{
+ "id": "partner_mitchell",
+ "start": "talk",
+ "nodes": [
+  {
+   "id": "talk",
+   "speaker": "Detective Sarah Mitchell",
+   "text": "\"What is it?\"",
+   "choices": [
+    {
+     "text": "\"How are we doing, you and me?\"",
+     "next": "good",
+     "conditions": [
+      {
+       "type": "reputation_min",
+       "stat": "PartnerLoyalty",
+       "amount": 60
+      }
+     ]
+    },
+    {
+     "text": "\"How are we doing, you and me?\"",
+     "next": "middling",
+     "conditions": [
+      {
+       "type": "reputation_min",
+       "stat": "PartnerLoyalty",
+       "amount": 30
+      },
+      {
+       "type": "reputation_max",
+       "stat": "PartnerLoyalty",
+       "amount": 59
+      }
+     ]
+    },
+    {
+     "text": "\"How are we doing, you and me?\"",
+     "next": "bad",
+     "conditions": [
+      {
+       "type": "reputation_max",
+       "stat": "PartnerLoyalty",
+       "amount": 29
+      }
+     ]
+    },
+    {
+     "text": "\"What do you make of all this?\"",
+     "next": "city"
+    },
+    {
+     "text": "\"You see anything I don't?\"",
+     "next": "eyes"
+    },
+    {
+     "text": "\"Head back to the precinct. I'll take it from here.\"",
+     "next": "back",
+     "effects": [
+      {
+       "type": "gear_off",
+       "id": "partner_along"
+      }
+     ]
+    },
+    {
+     "text": "\"Nothing. Keep up.\""
+    }
+   ]
+  },
+  {
+   "id": "good",
+   "speaker": "Detective Sarah Mitchell",
+   "text": "\"Honestly? Better than I expected when Reed put us together. You do it straight even when nobody's looking. I notice. Don't let it go to your head.\""
+  },
+  {
+   "id": "middling",
+   "speaker": "Detective Sarah Mitchell",
+   "text": "\"We're fine. You're a good detective. I just can't always tell which way you're going to jump, and in this job I like to know.\""
+  },
+  {
+   "id": "bad",
+   "speaker": "Detective Sarah Mitchell",
+   "text": "\"You want the truth? I count the exits when I'm out with you now. I don't know what you're turning into, and I don't want to be standing next to it when I find out.\""
+  },
+  {
+   "id": "city",
+   "speaker": "Detective Sarah Mitchell",
+   "text": "\"It used to be five families and you knew which one you were looking at. Now it's kids in jackets, and men in offices who never touch anything, and everybody pays somebody. Somebody is at the top of that. Nothing is this tidy by accident.\""
+  },
+  {
+   "id": "eyes",
+   "speaker": "Detective Sarah Mitchell",
+   "text": "\"Watch the ones who aren't watching us. Everybody looks at a cop. The one who is very carefully looking at something else is the one with a reason.\""
+  },
+  {
+   "id": "back",
+   "speaker": "Detective Sarah Mitchell",
+   "text": "\"Suit yourself. Radio's on.\""
+  }
+ ]
+}

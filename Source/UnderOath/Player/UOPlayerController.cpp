@@ -1046,8 +1046,8 @@ void AUOPlayerController::RefreshPrompt()
 		if (DrivenVehicle->IsSirenOn())
 		{
 			PromptText = FText::FromString(bUsingGamepad
-				? FString::Printf(TEXT("%d mph      SIREN ON  [RB] off      [X] Get out      [A] Handbrake"), Mph)
-				: FString::Printf(TEXT("%d mph      SIREN ON  [H] off      [E] Get out      [Space] Handbrake"), Mph));
+				? FString::Printf(TEXT("%d mph      SIREN ON  [RB] off      [LB] Computer      [X] Get out      [A] Handbrake"), Mph)
+				: FString::Printf(TEXT("%d mph      SIREN ON  [H] off      [C] Computer      [E] Get out      [Space] Handbrake"), Mph));
 		}
 		else if (DrivenVehicle->IsPoliceCar())
 		{

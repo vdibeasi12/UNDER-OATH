@@ -1,6 +1,7 @@
 #include "CoreMinimal.h"
 #include "Combat/UOCombatComponent.h"
 #include "Figures/UOHumanFigureComponent.h"
+#include "Partner/UOPartnerCharacter.h"
 #include "Misc/AutomationTest.h"
 #include "World/UOCoverZone.h"
 
@@ -49,6 +50,29 @@ bool FUOFigureTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Limbs swing when walking"), FMath::Abs(FUOFigureMath::SwingDegrees(PI * 0.5f, 200.0f)) > 5.0f);
 	TestTrue(TEXT("A run has a longer stride than a walk"), FMath::Abs(FUOFigureMath::SwingDegrees(PI * 0.5f, 600.0f)) > FMath::Abs(FUOFigureMath::SwingDegrees(PI * 0.5f, 150.0f)));
 	TestTrue(TEXT("A stride never folds a leg past sixty degrees"), FMath::Abs(FUOFigureMath::SwingDegrees(PI * 0.5f, 5000.0f)) < 60.0f);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOPartnerTest,
+	"UnderOath.Partner.FollowAndFight",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOPartnerTest::RunTest(const FString& Parameters)
+{
+	TestTrue(TEXT("Beside the detective, she stands still"), FMath::IsNearlyZero(FUOPartnerMath::FollowSpeed(100.0f)));
+	TestTrue(TEXT("A little behind, she walks"), FUOPartnerMath::FollowSpeed(500.0f) > 0.0f);
+	TestTrue(TEXT("A long way behind, she runs"), FUOPartnerMath::FollowSpeed(2000.0f) > FUOPartnerMath::FollowSpeed(500.0f));
+	TestTrue(TEXT("She runs faster than the detective walks away"), FUOPartnerMath::FollowSpeed(2000.0f) > 500.0f);
+
+	TestTrue(TEXT("She shoots better up close"), FUOPartnerMath::HitChance(300.0f, 50) > FUOPartnerMath::HitChance(2500.0f, 50));
+	TestTrue(TEXT("She shoots better for a partner she trusts"), FUOPartnerMath::HitChance(800.0f, 90) > FUOPartnerMath::HitChance(800.0f, 10));
+	TestTrue(TEXT("She never cannot hit"), FUOPartnerMath::HitChance(100000.0f, 0) > 0.0f);
+	TestTrue(TEXT("She never cannot miss"), FUOPartnerMath::HitChance(0.0f, 100) < 1.0f);
+
+	FUOPersistentState State;
+	State.Reset();
+	TestFalse(TEXT("She is not riding along at the start"), State.IsGearOn(AUOPartnerCharacter::AlongFlag()));
 	return true;
 }
 

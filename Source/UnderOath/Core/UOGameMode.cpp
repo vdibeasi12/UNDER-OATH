@@ -4,6 +4,7 @@
 #include "UI/UOHUD.h"
 #include "World/UOAmbientLife.h"
 #include "World/UOCityBuilder.h"
+#include "Partner/UOPartnerCharacter.h"
 #include "World/UODispatch.h"
 #include "World/UOStreetCrime.h"
 #include "World/UOPrecinctBuilder.h"
@@ -45,6 +46,8 @@ void AUOGameMode::InitGame(const FString& MapName, const FString& Options, FStri
 			{
 				StreetCrime->Setup(City.Segments);
 			}
+			// The partner waits out of sight until she is asked to ride along.
+			GetWorld()->SpawnActor<AUOPartnerCharacter>(AUOPartnerCharacter::StaticClass(), FTransform(FVector(2400.0, 0.0, -6000.0)), Params);
 		}
 	}
 }
