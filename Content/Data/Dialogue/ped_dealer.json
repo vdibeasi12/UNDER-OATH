@@ -64,6 +64,10 @@
               "type": "reputation",
               "stat": "InternalAffairsSuspicion",
               "amount": 2
+            },
+            {
+              "type": "discovery",
+              "id": "street_took_dealer_cash"
             }
           ]
         },

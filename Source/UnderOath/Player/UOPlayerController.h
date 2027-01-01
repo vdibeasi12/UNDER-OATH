@@ -150,6 +150,14 @@ private:
 	/** Set when the last mission completes; the ending is shown when its result screen closes. */
 	bool bEndingPending = false;
 	float MissionCheckCountdown = 0.0f;
+
+	/** Rings the phone when someone is calling: the phone conversation would open on something other than its home screen. */
+	void UpdatePhoneRinging(float DeltaSeconds);
+
+	/** The call that last rang, so each one rings once and then only reminds now and again. */
+	FName LastRungCall;
+	float PhoneCheckCountdown = 4.0f;
+	float PhoneReminderCountdown = 0.0f;
 	FString LastObjectiveText;
 	FTimerHandle MessageTimer;
 };
