@@ -57,6 +57,7 @@ public:
 private:
 	bool TryStartCall(const FVector2D& PlayerLocation);
 	bool TryStartPursuit(const FVector2D& PlayerLocation);
+	bool TryStartStoreRobbery(const FVector2D& PlayerLocation);
 	void TickPursuit(float DeltaSeconds, const FVector2D& PlayerLocation);
 	void EndCall(bool bCleared, bool bAnnounce);
 
@@ -73,6 +74,8 @@ private:
 	FRandomStream Random;
 	FVector2D CallLocation = FVector2D::ZeroVector;
 	FString CallName;
+	/** The store being robbed, when the call is a store robbery. */
+	FName StoreId;
 	int32 Deployed = 0;
 	float NextCallIn = 100.0f;
 	float TimeLeft = 0.0f;

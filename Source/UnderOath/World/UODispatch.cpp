@@ -13,6 +13,7 @@
 #include "World/UOCityDirector.h"
 #include "World/UOFleeingCar.h"
 #include "World/UOPlaceholderMaterial.h"
+#include "World/UOStores.h"
 
 namespace
 {
@@ -120,6 +121,12 @@ bool AUODispatch::TryStartCall(const FVector2D& PlayerLocation)
 		return true;
 	}
 
+	// And about one in four of the rest is a store being held up.
+	if (Random.RandRange(0, 3) == 0 && TryStartStoreRobbery(PlayerLocation))
+	{
+		return true;
+	}
+
 	for (int32 Attempt = 0; Attempt < 40; ++Attempt)
 	{
 		const FUORoadSegment& Segment = Segments[Random.RandRange(0, Segments.Num() - 1)];
@@ -165,6 +172,60 @@ bool AUODispatch::TryStartCall(const FVector2D& PlayerLocation)
 				10.0f);
 		}
 		UE_LOG(LogUnderOath, Log, TEXT("Dispatch call started: %s"), Type.Name);
+		return true;
+	}
+	return false;
+}
+
+bool AUODispatch::TryStartStoreRobbery(const FVector2D& PlayerLocation)
+{
+	const TArray<FUOStore>& Stores = UOStores::All();
+	for (int32 Attempt = 0; Attempt < 12 && Stores.Num() > 0; ++Attempt)
+	{
+		const FUOStore& Store = Stores[Random.RandRange(0, Stores.Num() - 1)];
+		const FVector2D Middle = Store.Middle();
+		const float Range = static_cast<float>(FVector2D::Distance(Middle, PlayerLocation));
+		// Not while the detective is standing in it, and not the far side of the map.
+		if (Range < 2500.0f || Range > 60000.0f)
+		{
+			continue;
+		}
+
+		// Two of them: one at the counter, one watching the door from inside.
+		const FVector2D Counter = Store.CounterSpot();
+		const FVector2D AtCounter = Counter + (Middle - Counter).GetSafeNormal() * 170.0;
+		const FVector2D ByDoor = Middle + (Store.Doorstep() - Middle).GetSafeNormal() * 150.0 + FVector2D(90.0, 90.0);
+		Deployed = FMath::Min(2, Pool.Num());
+		for (int32 Index = 0; Index < Deployed; ++Index)
+		{
+			if (Pool[Index])
+			{
+				const FVector2D Spot = Index == 0 ? AtCounter : ByDoor;
+				Pool[Index]->Deploy(FVector(Spot.X, Spot.Y, 100.0), TEXT("dispatch"), FText::FromString(TEXT("robber")));
+			}
+		}
+
+		CallLocation = Middle;
+		CallName = TEXT("STORE ROBBERY");
+		StoreId = FName(Store.Id);
+		TimeLeft = CallDuration + 30.0f;
+		bActive = true;
+
+		if (Beacon)
+		{
+			Beacon->SetActorLocation(FVector(Middle.X, Middle.Y, 2850.0));
+			Beacon->SetActorHiddenInGame(false);
+		}
+
+		if (AUOPlayerController* PlayerController = Cast<AUOPlayerController>(UGameplayStatics::GetPlayerController(this, 0)))
+		{
+			PlayerController->ShowMessage(
+				FText::FromString(TEXT("DISPATCH: STORE ROBBERY IN PROGRESS")),
+				FText::FromString(FString::Printf(TEXT("%s, about %d m to the %s. Two armed men inside and staff behind the counter. Look for the red marker. Go in through the door; there is only the one."),
+					Store.Name, FMath::RoundToInt32(Range / 100.0f), *DirectionWord(PlayerLocation, Middle))),
+				12.0f);
+		}
+		UE_LOG(LogUnderOath, Log, TEXT("Dispatch call started: STORE ROBBERY at %s"), Store.Name);
 		return true;
 	}
 	return false;
@@ -287,6 +348,15 @@ void AUODispatch::EndCall(bool bCleared, bool bAnnounce)
 	AUOPlayerController* PlayerController = Cast<AUOPlayerController>(UGameplayStatics::GetPlayerController(this, 0));
 	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
 
+	const FName EndedStore = StoreId;
+	StoreId = NAME_None;
+	if (bCleared && GameInstance && !EndedStore.IsNone())
+	{
+		// Whoever is behind the counter will have something to say about it.
+		GameInstance->GetMutableState().SetGear(FName(*FString::Printf(TEXT("store_%s_saved"), *EndedStore.ToString())), true);
+		GameInstance->RecordDiscovery(TEXT("store_robbery_stopped"));
+	}
+
 	if (bCleared && GameInstance)
 	{
 		++GameInstance->GetMutableState().DispatchCallsAnswered;
@@ -309,7 +379,9 @@ void AUODispatch::EndCall(bool bCleared, bool bAnnounce)
 			{
 				PlayerController->ShowMessage(
 					FText::FromString(TEXT("CALL CLEARED")),
-					FText::FromString(FString::Printf(TEXT("%s: scene secure. Dispatch has logged it to you."), *CallName.ToLower())),
+					FText::FromString(EndedStore.IsNone()
+						? FString::Printf(TEXT("%s: scene secure. Dispatch has logged it to you."), *CallName.ToLower())
+						: FString(TEXT("Store robbery: scene secure. Whoever is behind the counter will want a word before you go."))),
 					7.0f);
 			}
 		}

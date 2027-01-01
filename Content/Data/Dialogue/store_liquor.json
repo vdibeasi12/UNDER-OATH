@@ -1,0 +1,153 @@
+{
+ "id": "store_liquor",
+ "start": "hello",
+ "starts": [
+  {
+   "node": "saved",
+   "conditions": [
+    {
+     "type": "gear_on",
+     "id": "store_liquor_saved"
+    }
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hello",
+   "speaker": "Liquor Store Owner",
+   "text": "Help you find something? Top shelf is the good stuff, bottom shelf is honest about what it is.",
+   "choices": [
+    {
+     "text": "A bottle of something decent. (-$24)",
+     "next": "buy",
+     "conditions": [
+      {
+       "type": "cash_min",
+       "amount": 24
+      }
+     ],
+     "effects": [
+      {
+       "type": "cash",
+       "amount": -24
+      }
+     ]
+    },
+    {
+     "text": "Any trouble around here lately?",
+     "next": "trouble"
+    },
+    {
+     "text": "Just looking. Thanks.",
+     "next": "bye"
+    }
+   ]
+  },
+  {
+   "id": "buy",
+   "speaker": "Liquor Store Owner",
+   "text": "There you go. Keep the receipt, they make you keep the receipts now."
+  },
+  {
+   "id": "trouble",
+   "speaker": "Liquor Store Owner",
+   "text": "The kids in jackets come by and look at the stock like they're pricing it. Nothing's happened. I have been in this business long enough to know what nothing looks like just before something."
+  },
+  {
+   "id": "bye",
+   "speaker": "Liquor Store Owner",
+   "text": "Take your time. We're open late."
+  },
+  {
+   "id": "saved",
+   "speaker": "Liquor Store Owner",
+   "text": "You came. They were still in here and you came through that door. My hands won't stop. I thought, this is the time it goes wrong, and then there was a badge in the doorway.",
+   "effects": [
+    {
+     "type": "gear_off",
+     "id": "store_liquor_saved"
+    },
+    {
+     "type": "reputation",
+     "stat": "PublicReputation",
+     "amount": 2
+    },
+    {
+     "type": "reputation",
+     "stat": "WitnessConfidence",
+     "amount": 2
+    }
+   ],
+   "choices": [
+    {
+     "text": "I'll need a statement. Take your time, start from when they came in.",
+     "next": "statement",
+     "effects": [
+      {
+       "type": "reputation",
+       "stat": "DepartmentTrust",
+       "amount": 2
+      },
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "text": "Glad you're all right. Lock the door for an hour and sit down.",
+     "next": "kind",
+     "effects": [
+      {
+       "type": "reputation",
+       "stat": "PublicReputation",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "text": "A thing like that deserves a thank-you. What's in the till? (+$120)",
+     "next": "till",
+     "effects": [
+      {
+       "type": "cash",
+       "amount": 120
+      },
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": -5
+      },
+      {
+       "type": "reputation",
+       "stat": "PublicReputation",
+       "amount": -3
+      },
+      {
+       "type": "reputation",
+       "stat": "InternalAffairsSuspicion",
+       "amount": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "statement",
+   "speaker": "Liquor Store Owner",
+   "text": "Two of them. The tall one did the talking. He said a name when he thought I couldn't hear, I wrote it on my hand, look. ...You'll really use this? The last time, nobody even came."
+  },
+  {
+   "id": "kind",
+   "speaker": "Liquor Store Owner",
+   "text": "I will. I will. ...Nobody ever says that part. They take the report and they go. Thank you."
+  },
+  {
+   "id": "till",
+   "speaker": "Liquor Store Owner",
+   "text": "...Oh. I see. Yes. Of course, officer. Take it. ...I thought for a minute you were different from the two who just left."
+  }
+ ]
+}
