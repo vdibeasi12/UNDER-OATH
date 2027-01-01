@@ -128,6 +128,12 @@ public:
 	/** The detective has stopped this pedestrian to talk. They stand still until the conversation ends. */
 	void HoldPedestrian(int32 PedestrianIndex);
 
+	/** The traffic car nearest a point, if one is within range. Fills in which car, its identity number and the road it is on. */
+	bool FindNearestCar(const FVector2D& From, float MaxRange, int32& OutCar, int32& OutIdentity, int32& OutSegment) const;
+
+	/** Takes a traffic car off the road. Another is placed somewhere else in time. */
+	void RemoveCar(int32 CarIndex);
+
 	/** Call once after spawning, with the road network. */
 	void Setup(const TArray<FUORoadSegment>& InSegments);
 
@@ -161,6 +167,8 @@ private:
 		int32 TypeSlot = 0;
 		double QuietUntil = 0.0;
 		bool bPlayerWasNear = false;
+		/** Cars only: a number the police computer turns into a registration record. New each time the car is placed. */
+		int32 Identity = 0;
 	};
 
 	struct FSpeech

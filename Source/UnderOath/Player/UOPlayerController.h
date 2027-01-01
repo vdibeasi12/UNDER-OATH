@@ -159,6 +159,9 @@ private:
 	float PhoneCheckCountdown = 4.0f;
 	float PhoneReminderCountdown = 0.0f;
 
+	/** Carries out whatever was asked of the police computer: a plate check, or the state of the current call. */
+	void UpdateComputerRequests();
+
 	/** Hidden finds counted so far, so a new one can be announced. -1 until first counted. */
 	int32 StashesCounted = -1;
 	FString LastObjectiveText;
