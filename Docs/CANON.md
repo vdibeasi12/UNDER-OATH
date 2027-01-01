@@ -13,6 +13,7 @@ Update it whenever a character, organization or place is added.
 | Inspector Ruth Calloway | Internal Affairs. Secretly the Architect, who runs the Black Crown. First appears in Mission 13. Confronted in the Commissioner's office in Mission 25. Calls the detective about misconduct. | M13, M15, M17, M25 |
 | Detective Sarah Mitchell | The detective's partner in the story. Can die (`mitchell_dead`) or break with the detective (`mitchell_estranged`); after either she no longer rides along. | Throughout |
 | Lieutenant Victor Hale | Task force. The leak, if the player found the corruption lead in Mission 9. | M9, M15 |
+| Sergeant Nora Castillo | Narcotics. New. Runs the detective's narcotics case by phone; cannot work the street herself because her face is known. | Narcotics case |
 | Detective Aaron Brooks | Task force. The leak otherwise. | M15 |
 
 ## Organizations
