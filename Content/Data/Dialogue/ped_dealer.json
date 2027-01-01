@@ -33,6 +33,10 @@
               "type": "reputation",
               "stat": "WitnessConfidence",
               "amount": 1
+            },
+            {
+              "type": "discovery",
+              "id": "narc_lead"
             }
           ]
         },

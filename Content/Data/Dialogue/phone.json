@@ -815,6 +815,253 @@
           "next": "home"
         }
       ]
+    },
+    {
+      "id": "call_narc_intro",
+      "speaker": "Sergeant Nora Castillo, Narcotics",
+      "text": "\"Detective. Nora Castillo, Narcotics. Word is you've been asking about the weight that comes through the north docks. So have I, for a year. There's a kid called Wren, hangs around the North End Grocery on Lantern Street. He's seen the van and he's scared enough to talk. I can't go near him, they know my face. You can.\"",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "narc_intro_done"
+        }
+      ],
+      "choices": [
+        {
+          "text": "\"What do you want from him?\"",
+          "next": "narc_intro_want"
+        },
+        {
+          "text": "\"I'll talk to him.\"",
+          "next": "home"
+        }
+      ]
+    },
+    {
+      "id": "narc_intro_want",
+      "speaker": "Sergeant Nora Castillo, Narcotics",
+      "text": "\"An address and a day. How you get it is up to you, and I'll know which way you went by what comes back. Do it properly and I can get a judge to sign. Do it the other way and all we'll have is a door you had no right to open. He's at the back of the grocery. Be decent to him. He's nineteen.\"",
+      "next": "home"
+    },
+    {
+      "id": "call_narc_registered",
+      "speaker": "Sergeant Nora Castillo, Narcotics",
+      "text": "\"Wren's statement held up in front of a judge, word for word. And because somebody was standing behind him, he kept talking. He's given us a name at the port: a foreman who signs for the containers the van meets. That foreman is on the Volkov payroll. You just turned a corner dealer into a line that goes all the way to the dock.\"",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "narc_after_done"
+        },
+        {
+          "type": "discovery",
+          "id": "narc_port_foreman"
+        },
+        {
+          "type": "org_pressure",
+          "org": "volkov",
+          "amount": 10
+        }
+      ],
+      "choices": [
+        {
+          "text": "\"Keep him safe.\"",
+          "next": "home",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "text": "\"What's the foreman's name?\"",
+          "next": "narc_foreman",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narc_foreman",
+      "speaker": "Sergeant Nora Castillo, Narcotics",
+      "text": "\"Not on an open line. It's in the file, and the file is in my safe. When the task force is ready to move on the port, you'll be the first call I make.\"",
+      "next": "home"
+    },
+    {
+      "id": "call_narc_dead",
+      "speaker": "Sergeant Nora Castillo, Narcotics",
+      "text": "\"They pulled Wren out of the harbour this morning. Nineteen. Somebody worked out who talked about Unit 9, and he had no number, no file, and nobody standing behind him, because that isn't how you chose to do it. I wanted you to hear it from me before you read it.\"",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "narc_after_done"
+        },
+        {
+          "type": "discovery",
+          "id": "narc_ci_dead"
+        },
+        {
+          "type": "reputation",
+          "stat": "WitnessConfidence",
+          "amount": -5
+        },
+        {
+          "type": "reputation",
+          "stat": "PublicReputation",
+          "amount": -3
+        }
+      ],
+      "choices": [
+        {
+          "text": "\"That's on me.\"",
+          "next": "narc_dead_own",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "text": "\"He knew what he was selling.\"",
+          "next": "narc_dead_cold",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -3
+            },
+            {
+              "type": "reputation",
+              "stat": "PartnerLoyalty",
+              "amount": -2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narc_dead_own",
+      "speaker": "Sergeant Nora Castillo, Narcotics",
+      "text": "\"Yes. It is. ...I've done it too, years ago. You don't get to put it down. You just get to do it differently next time.\"",
+      "next": "home"
+    },
+    {
+      "id": "narc_dead_cold",
+      "speaker": "Sergeant Nora Castillo, Narcotics",
+      "text": "\"He was selling dime bags to eat. Don't call my unit again, Detective.\" The line goes dead.",
+      "next": "home"
+    },
+    {
+      "id": "call_narc_partner",
+      "speaker": "Wren",
+      "text": "\"It's me. Got my half. You're all right, you know that? For a cop. Listen, there's another place. Smaller. Same people. Same arrangement, if you want it. I find them, you kick the door, we both eat.\"",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "narc_after_done"
+        }
+      ],
+      "choices": [
+        {
+          "text": "\"Send me the address.\"",
+          "next": "narc_partner_yes",
+          "effects": [
+            {
+              "type": "discovery",
+              "id": "narc_partner_in_crime"
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -4
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 4
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "text": "\"That was once. Lose this number.\"",
+          "next": "narc_partner_no",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "narc_partner_yes",
+      "speaker": "Wren",
+      "text": "\"Knew it. I'll be in touch. Don't spend it all in one place, Detective.\"",
+      "next": "home"
+    },
+    {
+      "id": "narc_partner_no",
+      "speaker": "Wren",
+      "text": "\"Sure. Once. That's what everybody says the first time. I'll keep the number anyway.\"",
+      "next": "home"
+    },
+    {
+      "id": "call_narc_betrayed",
+      "speaker": "Wren",
+      "text": "\"You logged it. All of it. You looked me in the eye and you shook on it and you logged it. You know what I am out here now? A kid who talked to a cop for free. Every corner in this city is going to hear what your word is worth.\"",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "narc_after_done"
+        },
+        {
+          "type": "reputation",
+          "stat": "WitnessConfidence",
+          "amount": -4
+        },
+        {
+          "type": "reputation",
+          "stat": "CriminalInfluence",
+          "amount": -2
+        }
+      ],
+      "choices": [
+        {
+          "text": "\"I never took a dollar. That's what my word is worth.\"",
+          "next": "home",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "text": "Hang up.",
+          "next": "home"
+        }
+      ]
     }
   ],
   "starts": [
@@ -949,6 +1196,83 @@
         {
           "type": "no_discovery",
           "id": "call_jade_serpent_done"
+        }
+      ]
+    },
+    {
+      "node": "call_narc_intro",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "narc_lead"
+        },
+        {
+          "type": "no_discovery",
+          "id": "narc_intro_done"
+        }
+      ]
+    },
+    {
+      "node": "call_narc_registered",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "narc_house_done"
+        },
+        {
+          "type": "discovery",
+          "id": "narc_ci_registered"
+        },
+        {
+          "type": "no_discovery",
+          "id": "narc_after_done"
+        }
+      ]
+    },
+    {
+      "node": "call_narc_dead",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "narc_house_done"
+        },
+        {
+          "type": "discovery",
+          "id": "narc_ci_squeezed"
+        },
+        {
+          "type": "no_discovery",
+          "id": "narc_after_done"
+        }
+      ]
+    },
+    {
+      "node": "call_narc_partner",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "narc_took_cash"
+        },
+        {
+          "type": "discovery",
+          "id": "narc_ci_cut"
+        },
+        {
+          "type": "no_discovery",
+          "id": "narc_after_done"
+        }
+      ]
+    },
+    {
+      "node": "call_narc_betrayed",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "narc_wren_betrayed"
+        },
+        {
+          "type": "no_discovery",
+          "id": "narc_after_done"
         }
       ]
     }

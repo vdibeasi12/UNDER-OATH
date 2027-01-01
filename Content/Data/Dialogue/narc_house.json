@@ -1,0 +1,272 @@
+{
+ "id": "narc_house",
+ "start": "cold",
+ "starts": [
+  {
+   "node": "warrant",
+   "conditions": [
+    {
+     "type": "discovery",
+     "id": "narc_warrant"
+    }
+   ]
+  },
+  {
+   "node": "cut",
+   "conditions": [
+    {
+     "type": "discovery",
+     "id": "narc_ci_cut"
+    }
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "warrant",
+   "speaker": "Unit 9 Storage",
+   "text": "Scales, a heat sealer, forty kilos in vacuum bags stacked like bricks, a ledger, and a coffee can with about two thousand four hundred dollars in it. The warrant in your pocket says you are allowed to be standing here.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "narc_house_done"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Photograph it, bag it, log every gram and every dollar.",
+     "next": "clean",
+     "effects": [
+      {
+       "type": "discovery",
+       "id": "narc_seized_clean"
+      },
+      {
+       "type": "org_pressure",
+       "org": "iron_jackals",
+       "amount": 20
+      },
+      {
+       "type": "org_pressure",
+       "org": "volkov",
+       "amount": 10
+      },
+      {
+       "type": "reputation",
+       "stat": "DepartmentTrust",
+       "amount": 4
+      },
+      {
+       "type": "reputation",
+       "stat": "PublicReputation",
+       "amount": 2
+      },
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "text": "Log the drugs. The coffee can was never here. (+$800)",
+     "next": "skim",
+     "effects": [
+      {
+       "type": "discovery",
+       "id": "narc_skimmed"
+      },
+      {
+       "type": "cash",
+       "amount": 800
+      },
+      {
+       "type": "org_pressure",
+       "org": "iron_jackals",
+       "amount": 15
+      },
+      {
+       "type": "reputation",
+       "stat": "DepartmentTrust",
+       "amount": 2
+      },
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": -6
+      },
+      {
+       "type": "reputation",
+       "stat": "InternalAffairsSuspicion",
+       "amount": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clean",
+   "speaker": "Unit 9 Storage",
+   "text": "It takes two hours and a roll of evidence tape. Castillo reads the inventory twice and says it is the cleanest seizure her unit has had in a year. The ledger has a column of initials that are not Jackals."
+  },
+  {
+   "id": "skim",
+   "speaker": "Unit 9 Storage",
+   "text": "The inventory says forty kilos and no cash. The ledger, which you did log, has a line for the float. Somebody careful will put those two pages side by side one day."
+  },
+  {
+   "id": "cut",
+   "speaker": "Unit 9 Storage",
+   "text": "Wren was right about all of it, down to the coffee can on the shelf by the scales. Forty kilos. Two thousand four hundred dollars. No warrant, no witnesses, and a kid on Lantern Street waiting for his half.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "narc_house_done"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Take the cash. Twelve hundred for you, twelve hundred for Wren. (+$1200)",
+     "next": "took",
+     "effects": [
+      {
+       "type": "discovery",
+       "id": "narc_took_cash"
+      },
+      {
+       "type": "cash",
+       "amount": 1200
+      },
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": -8
+      },
+      {
+       "type": "reputation",
+       "stat": "InternalAffairsSuspicion",
+       "amount": 5
+      },
+      {
+       "type": "reputation",
+       "stat": "CriminalInfluence",
+       "amount": 4
+      }
+     ]
+    },
+    {
+     "text": "Call it in, log all of it, and let Wren find out the hard way.",
+     "next": "betrayed",
+     "effects": [
+      {
+       "type": "discovery",
+       "id": "narc_wren_betrayed"
+      },
+      {
+       "type": "org_pressure",
+       "org": "iron_jackals",
+       "amount": 10
+      },
+      {
+       "type": "reputation",
+       "stat": "DepartmentTrust",
+       "amount": 3
+      },
+      {
+       "type": "reputation",
+       "stat": "WitnessConfidence",
+       "amount": -2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "took",
+   "speaker": "Unit 9 Storage",
+   "text": "The can goes in your jacket. You leave the drugs where they are and make an anonymous call from a payphone. By the time Narcotics arrives the cash was never there, and nobody alive can say otherwise except a nineteen-year-old who now knows exactly what you are."
+  },
+  {
+   "id": "betrayed",
+   "speaker": "Unit 9 Storage",
+   "text": "You log it straight. Without a warrant most of it will not survive a hearing, but it is off the street. Wren will hear about the raid, and about the money he was promised, from somebody else."
+  },
+  {
+   "id": "cold",
+   "speaker": "Unit 9 Storage",
+   "text": "Scales, a heat sealer, forty kilos in vacuum bags, a ledger and a coffee can full of cash. You had no paper to be in here. You came through the door because there were armed men in front of it.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "narc_house_done"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Call it in and log all of it anyway.",
+     "next": "cold_logged",
+     "effects": [
+      {
+       "type": "discovery",
+       "id": "narc_seized_cold"
+      },
+      {
+       "type": "org_pressure",
+       "org": "iron_jackals",
+       "amount": 10
+      },
+      {
+       "type": "reputation",
+       "stat": "DepartmentTrust",
+       "amount": 1
+      },
+      {
+       "type": "reputation",
+       "stat": "InternalAffairsSuspicion",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "text": "Pocket the coffee can and call the rest in anonymously. (+$2400)",
+     "next": "cold_took",
+     "effects": [
+      {
+       "type": "discovery",
+       "id": "narc_took_cash"
+      },
+      {
+       "type": "cash",
+       "amount": 2400
+      },
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": -9
+      },
+      {
+       "type": "reputation",
+       "stat": "InternalAffairsSuspicion",
+       "amount": 6
+      },
+      {
+       "type": "reputation",
+       "stat": "CriminalInfluence",
+       "amount": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cold_logged",
+   "speaker": "Unit 9 Storage",
+   "text": "It is off the street. A defence lawyer will have the search thrown out before lunch, and Internal Affairs will want to know why a detective went through that door without a warrant. But it is off the street."
+  },
+  {
+   "id": "cold_took",
+   "speaker": "Unit 9 Storage",
+   "text": "Two thousand four hundred dollars, and nobody to split it with. The anonymous call takes thirty seconds. The ledger you left behind has a line for the float, and the float is gone."
+  }
+ ]
+}

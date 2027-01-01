@@ -1,0 +1,128 @@
+{
+ "id": "narc_wren",
+ "start": "meet",
+ "nodes": [
+  {
+   "id": "meet",
+   "speaker": "Wren",
+   "text": "\"You're Castillo's friend. She said somebody would come. ...I seen the van. I seen where it goes. But I say it out loud and I'm done on these streets, you understand? So what do I get?\"",
+   "choices": [
+    {
+     "text": "\"You get registered. Paid, protected, and your name never leaves the file.\"",
+     "next": "registered",
+     "effects": [
+      {
+       "type": "discovery",
+       "id": "narc_wren_done"
+      },
+      {
+       "type": "discovery",
+       "id": "narc_ci_registered"
+      },
+      {
+       "type": "discovery",
+       "id": "narc_warrant"
+      },
+      {
+       "type": "reputation",
+       "stat": "DepartmentTrust",
+       "amount": 2
+      },
+      {
+       "type": "reputation",
+       "stat": "WitnessConfidence",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "text": "\"You get to not go away for what's in your pockets. Talk.\"",
+     "next": "squeezed",
+     "effects": [
+      {
+       "type": "discovery",
+       "id": "narc_wren_done"
+      },
+      {
+       "type": "discovery",
+       "id": "narc_ci_squeezed"
+      },
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": -2
+      },
+      {
+       "type": "reputation",
+       "stat": "WitnessConfidence",
+       "amount": -2
+      }
+     ]
+    },
+    {
+     "text": "\"You get half of whatever's in the till when I walk out of there.\"",
+     "next": "cut",
+     "effects": [
+      {
+       "type": "discovery",
+       "id": "narc_wren_done"
+      },
+      {
+       "type": "discovery",
+       "id": "narc_ci_cut"
+      },
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": -5
+      },
+      {
+       "type": "reputation",
+       "stat": "CriminalInfluence",
+       "amount": 3
+      }
+     ]
+    },
+    {
+     "text": "\"Nothing. Go home, kid. You never saw me.\"",
+     "next": "released",
+     "effects": [
+      {
+       "type": "discovery",
+       "id": "narc_wren_done"
+      },
+      {
+       "type": "discovery",
+       "id": "narc_ci_released"
+      },
+      {
+       "type": "reputation",
+       "stat": "PublicReputation",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "registered",
+   "speaker": "Wren",
+   "text": "\"...On paper. With a number. Okay. Okay, that's more than anybody ever offered. Unit 9 Storage. Off the dock road, east of Lantern Street, on the waste ground before the Chinatown wall. Grey walls, no windows. The van backs in Tuesday and the door's on the south side. There's always one outside and two in. You get a judge to sign something first, right? Do it right. I want to still be breathing when it's over.\""
+  },
+  {
+   "id": "squeezed",
+   "speaker": "Wren",
+   "text": "\"That's how it is. Yeah. That's always how it is. Unit 9 Storage. Off the dock road, east of Lantern Street, on the waste ground before the Chinatown wall. Grey walls, no windows. The van backs in Tuesday and the door's on the south side. There's always one outside and two in. Now we're even. And when they ask who told, I got nobody standing behind me. Remember you did that.\""
+  },
+  {
+   "id": "cut",
+   "speaker": "Wren",
+   "text": "\"...Ha. A cop. Okay. I like you better than the other ones. Unit 9 Storage. Off the dock road, east of Lantern Street, on the waste ground before the Chinatown wall. Grey walls, no windows. The van backs in Tuesday and the door's on the south side. There's always one outside and two in. There's a coffee can on the shelf by the scales. Don't count it where the uniforms can see.\""
+  },
+  {
+   "id": "released",
+   "speaker": "Wren",
+   "text": "\"...You serious? You ain't gonna...? Man. Okay. Okay. I'm gone.\" He is out of the door before you change your mind. Whatever is happening off the dock road, you will have to find it yourself."
+  }
+ ]
+}

@@ -20,6 +20,10 @@
      "type": "reputation",
      "stat": "DepartmentTrust",
      "amount": 2
+    },
+    {
+     "type": "discovery",
+     "id": "narc_lead"
     }
    ]
   }

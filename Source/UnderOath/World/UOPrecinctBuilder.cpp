@@ -450,6 +450,15 @@ namespace
 			SideSite(-300.0f, 9000.0f, 900.0f, 10200.0f, 0, FLinearColor(0.45f, 0.45f, 0.47f), TEXT("AVENUE PARKING"),
 				TEXT("garage"), TEXT("side_garage_cleared"), TEXT("side_garage_done"), TEXT("side_garage"), TEXT("stripper crew"), FLinearColor(0.4f, 0.1f, 0.3f));
 
+			// ---- Narcotics: the stash house off the dock road, on the empty ground between the factories and Chinatown.
+			// It is there from the start. How the detective comes to raid it, and with what paper, is the case.
+			SideSite(22000.0f, 10350.0f, 23200.0f, 11150.0f, 0, FLinearColor(0.3f, 0.28f, 0.26f), TEXT("UNIT 9 STORAGE"),
+				TEXT("narc_house"), TEXT("narc_house_cleared"), TEXT("narc_house_done"), TEXT("narc_house"), TEXT("Iron Jackal"), FLinearColor(0.7f, 0.05f, 0.05f));
+
+			// Wren, who has seen the van, waits at the back of the North End Grocery once Narcotics has named him.
+			StoryCharacter(FVector(19150.0, 10600.0, 0.0), FLinearColor(0.35f, 0.38f, 0.2f), TEXT("Talk to Wren"), TEXT("narc_wren"),
+				{ FUOStateCondition::Make(EUOConditionType::Discovery, TEXT("narc_intro_done")), FUOStateCondition::Make(EUOConditionType::NoDiscovery, TEXT("narc_wren_done")) });
+
 			// ---- Mission 12: if Pike's request leaked, or you squeezed him, Deacon has men on the pool hall.
 			Enemy(FVector(300.0, 4250.0, 0.0), 180.0f, TEXT("Kingsley gunman"), TEXT("m12_poolhall"), TEXT("m12_guards_down"), TEXT("m12_guards"));
 			Enemy(FVector(650.0, 4550.0, 0.0), 180.0f, TEXT("Kingsley gunman"), TEXT("m12_poolhall"), TEXT("m12_guards_down"), TEXT("m12_guards"));
