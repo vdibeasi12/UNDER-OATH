@@ -12,5 +12,19 @@
       "type": "discovery",
       "id": "m08_meeting"
     }
+  ],
+  "type": "family",
+  "color": [
+    0.75,
+    0.6,
+    0.1
+  ],
+  "districts": [
+    "downtown",
+    "core"
+  ],
+  "rivals": [
+    "moretti",
+    "volkov"
   ]
 }

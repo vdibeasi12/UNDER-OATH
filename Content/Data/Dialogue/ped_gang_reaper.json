@@ -1,18 +1,24 @@
 {
-  "id": "ped_gang",
+  "id": "ped_gang_reaper",
   "start": "stop",
   "nodes": [
     {
       "id": "stop",
-      "speaker": "Kid In Colours",
-      "text": "What. I'm walking. Walking's legal.",
+      "speaker": "Reaper",
+      "text": "I'm standing on my own corner. That a crime now?",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "gang_northside_reapers_met"
+        }
+      ],
       "choices": [
         {
-          "text": "Who runs this block?",
+          "text": "Who runs these streets?",
           "next": "who"
         },
         {
-          "text": "A hundred dollars. You were never here, and you tell me who collects on Fridays. (-$100)",
+          "text": "A hundred dollars. You were never here, and you tell me who you answer to. (-$100)",
           "next": "paid",
           "conditions": [
             {
@@ -38,7 +44,7 @@
           ]
         },
         {
-          "text": "Take the colours off and go to school.",
+          "text": "Take the colours off and go home.",
           "next": "school"
         },
         {
@@ -54,6 +60,11 @@
               "type": "reputation",
               "stat": "PublicReputation",
               "amount": -1
+            },
+            {
+              "type": "org_pressure",
+              "org": "northside_reapers",
+              "amount": 1
             }
           ]
         },
@@ -65,28 +76,28 @@
     },
     {
       "id": "who",
-      "speaker": "Kid In Colours",
-      "text": "We do. Whoever's standing on it. Today that's me. ...You want a name, ask the ones who drive. I just stand where they tell me."
-    },
-    {
-      "id": "school",
-      "speaker": "Kid In Colours",
-      "text": "School. Yeah. School's gonna pay my mother's rent. You got a better offer, officer, I'm listening. ...Didn't think so."
-    },
-    {
-      "id": "lean",
-      "speaker": "Kid In Colours",
-      "text": "You don't know my name. ...You don't, right?"
-    },
-    {
-      "id": "bye",
-      "speaker": "Kid In Colours",
-      "text": "Yeah. That's what I thought."
+      "speaker": "Reaper",
+      "text": "Reapers. Navy and silver. Dre Coleman's block, whatever Little Tee tells people. ...Forget I said the last part."
     },
     {
       "id": "paid",
-      "speaker": "Kid In Colours",
-      "text": "A hundred. ...Okay. Fridays it's two of the older ones and a driver. They start at the north end and work down. The driver never gets out. And if anybody asks, I spat on your shoes."
+      "speaker": "Reaper",
+      "text": "A hundred, for that? ...Dre runs it. But the gold chain Dre wears, he didn't buy. King's people gave it to him, and they give him the corners too, and every month somebody in a nice suit comes and counts. We're not a gang. We're a franchise."
+    },
+    {
+      "id": "school",
+      "speaker": "Reaper",
+      "text": "Home is this corner. My mother's three floors up and she can see me from the window. That's the point."
+    },
+    {
+      "id": "lean",
+      "speaker": "Reaper",
+      "text": "Everybody says that. Then they meet Dre."
+    },
+    {
+      "id": "bye",
+      "speaker": "Reaper",
+      "text": "Yeah. Walk yourself."
     }
   ]
 }

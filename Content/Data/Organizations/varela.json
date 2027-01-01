@@ -12,5 +12,14 @@
       "type": "discovery",
       "id": "varela_identified"
     }
+  ],
+  "type": "family",
+  "color": [
+    0.45,
+    0.45,
+    0.5
+  ],
+  "districts": [
+    "downtown"
   ]
 }

@@ -7,6 +7,7 @@
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
+#include "Organizations/UOOrganizationLibrary.h"
 #include "Player/UOPlayerCharacter.h"
 #include "Player/UOPlayerController.h"
 #include "UnderOath.h"
@@ -35,7 +36,7 @@ namespace
 		  TEXT("Three of them, all in the same colours, are leaning on a shopkeeper for this week's money. They are armed, and they have seen you."),
 		  TEXT("gang member"),
 		  TEXT("The shopkeeper keeps this week's money. Word about who stopped it will go round the block."),
-		  3, true, true, false, 4, TEXT("industrial port core") },
+		  3, true, true, false, 4, TEXT(""), true },
 		{ TEXT("ARMED ROBBERY"),
 		  TEXT("Two men with guns out are emptying somebody's bags onto the pavement. They have seen you."),
 		  TEXT("armed robber"),
@@ -49,6 +50,7 @@ namespace
 	};
 
 	const int32 StreetCrimePoolSize = 3;
+	const FLinearColor StreetCrimeDefaultColor(0.3f, 0.05f, 0.35f);
 	const FVector StreetCrimeHidingPlace(600.0, 0.0, -5000.0);
 }
 
@@ -89,7 +91,7 @@ void AUOStreetCrime::Setup(const TArray<FUORoadSegment>& InSegments)
 		if (Enemy)
 		{
 			Enemy->bPooled = true;
-			Enemy->BodyColor = FLinearColor(0.3f, 0.05f, 0.35f);
+			Enemy->BodyColor = StreetCrimeDefaultColor;
 			Pool.Add(Enemy);
 		}
 	}
@@ -141,6 +143,16 @@ bool AUOStreetCrime::TryStart(const FVector2D& PlayerLocation, bool bPlayerOnFoo
 		const FVector2D Side(-Direction.Y, Direction.X);
 		const FVector2D Place = Along + Side * (Segment.Width * 0.5f + 300.0f) * (Random.RandRange(0, 1) == 0 ? 1.0f : -1.0f);
 
+		// A gang crime is the work of whoever runs these streets.
+		const FName District = FUOCityBuilder::DistrictAt(Place);
+		const UUOGameInstance* CrimeInstance = GetGameInstance<UUOGameInstance>();
+		const UUOOrganizationLibrary* Organizations = CrimeInstance ? CrimeInstance->GetSubsystem<UUOOrganizationLibrary>() : nullptr;
+		const FUOOrganizationDef* Gang = Type.bGang && Organizations ? Organizations->FindGangIn(District) : nullptr;
+		if (Type.bGang && !Gang)
+		{
+			continue;
+		}
+
 		const FString AllowedDistricts(Type.Districts);
 		if (!AllowedDistricts.IsEmpty() && !AllowedDistricts.Contains(FUOCityBuilder::DistrictAt(Place).ToString()))
 		{
@@ -163,7 +175,9 @@ bool AUOStreetCrime::TryStart(const FVector2D& PlayerLocation, bool bPlayerOnFoo
 				const FVector2D Offset = Direction * (Index * 200.0f);
 				Enemy->bFights = Type.bViolent;
 				Enemy->GiveUpRange = 650.0f;
-				Enemy->Deploy(FVector(Place.X + Offset.X, Place.Y + Offset.Y, 100.0), TEXT("street"), FText::FromString(Type.Offender));
+				Enemy->BodyColor = Gang ? Gang->Color : StreetCrimeDefaultColor;
+				Enemy->Deploy(FVector(Place.X + Offset.X, Place.Y + Offset.Y, 100.0), TEXT("street"),
+					Gang && !Gang->MemberName.IsEmpty() ? Gang->MemberName : FText::FromString(Type.Offender));
 			}
 		}
 
@@ -174,6 +188,8 @@ bool AUOStreetCrime::TryStart(const FVector2D& PlayerLocation, bool bPlayerOnFoo
 			Bystander->SetActorHiddenInGame(!Type.bVictim);
 		}
 
+		GangId = Gang ? Gang->Id : NAME_None;
+		GangName = Gang ? Gang->Name.ToString() : FString();
 		Spot = Place;
 		TypeIndex = Chosen;
 		TimeLeft = Duration;
@@ -213,10 +229,16 @@ void AUOStreetCrime::End(bool bStopped, bool bAnnounce)
 	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
 	AUOPlayerController* PlayerController = Cast<AUOPlayerController>(UGameplayStatics::GetPlayerController(this, 0));
 
+	int32 PressureNow = 0;
 	if (bStopped && GameInstance)
 	{
 		GameInstance->ModifyReputation(EUOReputationStat::PublicReputation, Type.Reward);
 		GameInstance->ModifyReputation(EUOReputationStat::WitnessConfidence, 1);
+		if (!GangId.IsNone())
+		{
+			// Every one of these that is stopped leans on the gang behind it.
+			PressureNow = GameInstance->GetMutableState().ModifyOrgPressure(GangId, 6);
+		}
 	}
 	else if (!bStopped && bAnnounce && GameInstance)
 	{
@@ -226,7 +248,14 @@ void AUOStreetCrime::End(bool bStopped, bool bAnnounce)
 
 	if (bAnnounce && PlayerController)
 	{
-		if (bStopped)
+		if (bStopped && !GangId.IsNone())
+		{
+			PlayerController->ShowMessage(
+				FText::FromString(TEXT("STOPPED")),
+				FText::FromString(FString::Printf(TEXT("%s Police pressure on %s: %d of 100."), Type.Stopped, *GangName, PressureNow)),
+				8.0f);
+		}
+		else if (bStopped)
 		{
 			PlayerController->ShowMessage(FText::FromString(TEXT("STOPPED")), FText::FromString(Type.Stopped), 7.0f);
 		}
@@ -238,6 +267,8 @@ void AUOStreetCrime::End(bool bStopped, bool bAnnounce)
 				6.0f);
 		}
 	}
+	GangId = NAME_None;
+	GangName.Reset();
 }
 
 void AUOStreetCrime::Tick(float DeltaSeconds)
@@ -283,7 +314,21 @@ void AUOStreetCrime::Tick(float DeltaSeconds)
 			Marker->SetActorLocation(FVector(Spot.X, Spot.Y, 1100.0));
 			Marker->SetActorHiddenInGame(false);
 		}
-		PlayerController->ShowMessage(FText::FromString(Type.Title), FText::FromString(Type.Seen), 9.0f);
+		if (!GangId.IsNone())
+		{
+			// Seeing them at work is how the detective learns the gang exists.
+			if (UUOGameInstance* SeenInstance = GetGameInstance<UUOGameInstance>())
+			{
+				SeenInstance->RecordDiscovery(FName(*FString::Printf(TEXT("gang_%s_met"), *GangId.ToString())));
+			}
+			PlayerController->ShowMessage(
+				FText::FromString(FString::Printf(TEXT("%s: SHAKEDOWN"), *GangName.ToUpper())),
+				FText::FromString(Type.Seen), 9.0f);
+		}
+		else
+		{
+			PlayerController->ShowMessage(FText::FromString(Type.Title), FText::FromString(Type.Seen), 9.0f);
+		}
 	}
 
 	bool bAllDefeated = true;

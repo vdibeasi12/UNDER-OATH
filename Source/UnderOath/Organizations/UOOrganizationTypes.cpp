@@ -55,5 +55,44 @@ bool FUOOrganizationDef::ParseJson(const FString& JsonText, FUOOrganizationDef& 
 		Out.Order = FMath::RoundToInt32(OrderNumber);
 	}
 
+	FString TypeName;
+	if (Root->TryGetStringField(TEXT("type"), TypeName) && !TypeName.IsEmpty())
+	{
+		Out.Type = FName(*TypeName.ToLower());
+	}
+	FString ParentName;
+	if (Root->TryGetStringField(TEXT("parent"), ParentName) && !ParentName.IsEmpty())
+	{
+		Out.Parent = FName(*ParentName);
+	}
+	Out.MemberName = OrgReadText(Root, TEXT("member_name"));
+
+	const TArray<TSharedPtr<FJsonValue>>* ColorItems = nullptr;
+	if (Root->TryGetArrayField(TEXT("color"), ColorItems) && ColorItems && ColorItems->Num() >= 3)
+	{
+		Out.Color = FLinearColor(
+			static_cast<float>((*ColorItems)[0]->AsNumber()),
+			static_cast<float>((*ColorItems)[1]->AsNumber()),
+			static_cast<float>((*ColorItems)[2]->AsNumber()));
+	}
+
+	const auto ReadNames = [&Root](const TCHAR* Field, TArray<FName>& OutNames, bool bLower)
+	{
+		const TArray<TSharedPtr<FJsonValue>>* Items = nullptr;
+		if (Root->TryGetArrayField(Field, Items) && Items)
+		{
+			for (const TSharedPtr<FJsonValue>& Item : *Items)
+			{
+				const FString Value = Item.IsValid() ? Item->AsString() : FString();
+				if (!Value.IsEmpty())
+				{
+					OutNames.Add(FName(bLower ? *Value.ToLower() : *Value));
+				}
+			}
+		}
+	};
+	ReadNames(TEXT("districts"), Out.Districts, true);
+	ReadNames(TEXT("rivals"), Out.Rivals, false);
+
 	return UOStateRules::ParseConditions(Root, TEXT("known_when"), Out.KnownWhen, OutError);
 }

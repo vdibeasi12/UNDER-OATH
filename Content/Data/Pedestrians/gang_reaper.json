@@ -1,0 +1,35 @@
+{
+  "id": "gang_reaper",
+  "name": "Reaper",
+  "color": [
+    0.08,
+    0.12,
+    0.4
+  ],
+  "speed_min": 105,
+  "speed_max": 135,
+  "height": 1.03,
+  "manner": "stubborn",
+  "weight": 5,
+  "districts": [
+    "downtown",
+    "core"
+  ],
+  "lines": {
+    "bump": [
+      "East Borough's ours. Watch your step.",
+      "You want something?",
+      "Walk around, man."
+    ],
+    "car": [
+      "You can't park that here. We decide that.",
+      "Keep rolling."
+    ],
+    "passing": [
+      "Cop. Look at the shoes.",
+      "Dre know you're down here?",
+      "Wrong block."
+    ]
+  },
+  "dialogue": "ped_gang_reaper"
+}

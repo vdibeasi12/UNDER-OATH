@@ -75,4 +75,66 @@ bool FUOOrganizationFilesTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOFactionsTest,
+	"UnderOath.Organizations.GangsAndFamilies",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOFactionsTest::RunTest(const FString& Parameters)
+{
+	FUOPersistentState State;
+	TestEqual(TEXT("Pressure starts at zero"), State.GetOrgPressure(TEXT("iron_jackals")), 0);
+	TestEqual(TEXT("Pressure is added"), State.ModifyOrgPressure(TEXT("iron_jackals"), 6), 6);
+	TestEqual(TEXT("Pressure on one gang leaves another alone"), State.GetOrgPressure(TEXT("black_cobras")), 0);
+	TestEqual(TEXT("Pressure stops at 100"), State.ModifyOrgPressure(TEXT("iron_jackals"), 500), 100);
+	TestEqual(TEXT("Pressure stops at zero"), State.ModifyOrgPressure(TEXT("iron_jackals"), -500), 0);
+
+	TArray<UODataFiles::FLoadedFile> Files;
+	UODataFiles::LoadJsonFiles(TEXT("Organizations"), Files);
+	TArray<FUOOrganizationDef> All;
+	for (const UODataFiles::FLoadedFile& File : Files)
+	{
+		FUOOrganizationDef Org;
+		FString Error;
+		if (FUOOrganizationDef::ParseJson(File.Text, Org, Error))
+		{
+			All.Add(Org);
+		}
+	}
+
+	const TArray<FName> KnownDistricts = { TEXT("core"), TEXT("downtown"), TEXT("suburbs"), TEXT("industrial"), TEXT("port"), TEXT("country") };
+	int32 Gangs = 0;
+	TSet<FName> GangDistricts;
+	for (const FUOOrganizationDef& Org : All)
+	{
+		for (const FName District : Org.Districts)
+		{
+			TestTrue(*FString::Printf(TEXT("%s works a district that exists"), *Org.Id.ToString()), KnownDistricts.Contains(District));
+		}
+		for (const FName Rival : Org.Rivals)
+		{
+			TestTrue(*FString::Printf(TEXT("%s has a rival that exists"), *Org.Id.ToString()),
+				All.ContainsByPredicate([Rival](const FUOOrganizationDef& Other) { return Other.Id == Rival; }));
+		}
+		if (!Org.IsGang())
+		{
+			continue;
+		}
+		++Gangs;
+		TestTrue(*FString::Printf(TEXT("%s has streets of its own"), *Org.Id.ToString()), Org.Districts.Num() > 0);
+		TestFalse(*FString::Printf(TEXT("%s members have a name"), *Org.Id.ToString()), Org.MemberName.IsEmpty());
+		const FName Parent = Org.Parent;
+		TestTrue(*FString::Printf(TEXT("%s answers to an organization that exists and is not a gang"), *Org.Id.ToString()),
+			All.ContainsByPredicate([Parent](const FUOOrganizationDef& Other) { return Other.Id == Parent && !Other.IsGang(); }));
+		for (const FName District : Org.Districts)
+		{
+			// Two gangs may not claim the same district yet: the street would not know whose crime it was.
+			TestFalse(*FString::Printf(TEXT("%s does not share a district with another gang"), *Org.Id.ToString()), GangDistricts.Contains(District));
+			GangDistricts.Add(District);
+		}
+	}
+	TestTrue(TEXT("There are at least three street gangs"), Gangs >= 3);
+	return true;
+}
+
 #endif // WITH_DEV_AUTOMATION_TESTS

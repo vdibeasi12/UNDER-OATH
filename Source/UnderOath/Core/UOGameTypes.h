@@ -186,6 +186,11 @@ struct UNDEROATH_API FUOPersistentState
 	/** Adds Delta, clamps to [0,100], returns the new value. */
 	int32 ModifyOrgTrust(FName OrgId, int32 Delta);
 
+	/** How hard the police have been leaning on an organization, 0 to 100. Raised by stopping its crimes and arresting its people. */
+	int32 GetOrgPressure(FName OrgId) const;
+
+	int32 ModifyOrgPressure(FName OrgId, int32 Delta);
+
 	bool IsMissionComplete(FName MissionId) const;
 
 	/** Stores the result. A mission can only be completed once; a repeat returns false. */
@@ -234,6 +239,10 @@ struct UNDEROATH_API FUOPersistentState
 	/** Trust with each criminal organization, keyed by organization id. Independent of each other. */
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
 	TMap<FName, int32> OrgTrust;
+
+	/** Police pressure on each organization, keyed by organization id. */
+	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")
+	TMap<FName, int32> OrgPressure;
 
 	/** Ids of collected evidence. Definitions live in the case library. */
 	UPROPERTY(BlueprintReadOnly, Category = "Under Oath|State")

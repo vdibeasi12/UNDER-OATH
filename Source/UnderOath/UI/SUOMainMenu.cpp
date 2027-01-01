@@ -117,7 +117,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 		.Padding(FMargin(0.0f, 0.0f, 32.0f, 24.0f))
 		[
 			SNew(STextBlock)
-			.Text(MenuLabel(TEXT("v0.26.0  Open world, combat  -  greybox placeholders")))
+			.Text(MenuLabel(TEXT("v0.27.0  Open world, combat  -  greybox placeholders")))
 			.Font(FCoreStyle::GetDefaultFontStyle("Regular", 10))
 			.ColorAndOpacity(MenuMutedColor)
 		]

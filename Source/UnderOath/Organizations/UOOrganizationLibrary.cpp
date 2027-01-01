@@ -8,6 +8,16 @@ void UUOOrganizationLibrary::Initialize(FSubsystemCollectionBase& Collection)
 	Reload();
 }
 
+const FUOOrganizationDef* UUOOrganizationLibrary::FindOrganization(FName OrgId) const
+{
+	return Organizations.FindByPredicate([OrgId](const FUOOrganizationDef& Org) { return Org.Id == OrgId; });
+}
+
+const FUOOrganizationDef* UUOOrganizationLibrary::FindGangIn(FName District) const
+{
+	return Organizations.FindByPredicate([District](const FUOOrganizationDef& Org) { return Org.IsGang() && Org.Districts.Contains(District); });
+}
+
 void UUOOrganizationLibrary::Reload()
 {
 	Organizations.Reset();

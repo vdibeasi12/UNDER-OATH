@@ -1,0 +1,29 @@
+{
+  "id": "black_cobras",
+  "order": 12,
+  "name": "Black Cobras Motorcycle Club",
+  "type": "gang",
+  "kind": "Motorcycle club",
+  "leader": "Raymond \"Razor\" Vance",
+  "member_name": "Black Cobra",
+  "business": "Weapons, stolen vehicles, protection for the highway bars",
+  "territory": "The western highway, the country roads and Millbrook",
+  "summary": "Black and orange, a cobra patch. Polite until you ask what is in the truck.",
+  "color": [
+    0.85,
+    0.4,
+    0.03
+  ],
+  "districts": [
+    "country",
+    "suburbs"
+  ],
+  "parent": "rourke",
+  "rivals": [],
+  "known_when": [
+    {
+      "type": "discovery",
+      "id": "gang_black_cobras_met"
+    }
+  ]
+}

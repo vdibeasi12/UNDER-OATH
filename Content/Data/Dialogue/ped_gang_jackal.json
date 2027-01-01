@@ -1,0 +1,103 @@
+{
+  "id": "ped_gang_jackal",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Iron Jackal",
+      "text": "What. I'm walking. Walking's legal, even down here.",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "gang_iron_jackals_met"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Who runs these streets?",
+          "next": "who"
+        },
+        {
+          "text": "A hundred dollars. You were never here, and you tell me who you answer to. (-$100)",
+          "next": "paid",
+          "conditions": [
+            {
+              "type": "cash_min",
+              "amount": 100
+            }
+          ],
+          "effects": [
+            {
+              "type": "cash",
+              "amount": -100
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "Take the colours off and go home.",
+          "next": "school"
+        },
+        {
+          "text": "Next shop that pays you, I come looking for you personally.",
+          "next": "lean",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 1
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            },
+            {
+              "type": "org_pressure",
+              "org": "iron_jackals",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "text": "Go on, then. Walk.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "speaker": "Iron Jackal",
+      "text": "Jackals do. Red and black, you can read. Jax Holloway says who stands where, and I stand where Jax says."
+    },
+    {
+      "id": "paid",
+      "speaker": "Iron Jackal",
+      "text": "A hundred. ...Okay. Jax runs us. But Jax drives down to the docks every Friday with a bag and drives back without it, and he doesn't do that for fun. Somebody down there owns him. Somebody who doesn't wear colours."
+    },
+    {
+      "id": "school",
+      "speaker": "Iron Jackal",
+      "text": "Home's four streets that way and it's got no heating. The jacket's warmer. You got a better offer, I'm listening. ...Didn't think so."
+    },
+    {
+      "id": "lean",
+      "speaker": "Iron Jackal",
+      "text": "You don't know my name. ...You don't, right?"
+    },
+    {
+      "id": "bye",
+      "speaker": "Iron Jackal",
+      "text": "Yeah. That's what I thought."
+    }
+  ]
+}

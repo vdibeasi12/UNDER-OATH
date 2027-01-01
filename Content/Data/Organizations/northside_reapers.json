@@ -1,0 +1,31 @@
+{
+  "id": "northside_reapers",
+  "order": 11,
+  "name": "Northside Reapers",
+  "type": "gang",
+  "kind": "Street gang",
+  "leader": "Andre \"Dre\" Coleman",
+  "member_name": "Reaper",
+  "business": "Corner drug sales, robbery, car theft, holding their blocks",
+  "territory": "The East Borough blocks between the precinct and downtown",
+  "summary": "Navy and silver. A neighbourhood crew with two people who each think they should be running it.",
+  "color": [
+    0.08,
+    0.12,
+    0.4
+  ],
+  "districts": [
+    "downtown",
+    "core"
+  ],
+  "parent": "kingsley",
+  "rivals": [
+    "iron_jackals"
+  ],
+  "known_when": [
+    {
+      "type": "discovery",
+      "id": "gang_northside_reapers_met"
+    }
+  ]
+}

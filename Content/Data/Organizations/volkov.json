@@ -12,5 +12,18 @@
       "type": "discovery",
       "id": "m06_volkov_named"
     }
+  ],
+  "type": "family",
+  "color": [
+    0.08,
+    0.08,
+    0.1
+  ],
+  "districts": [
+    "port",
+    "industrial"
+  ],
+  "rivals": [
+    "kingsley"
   ]
 }

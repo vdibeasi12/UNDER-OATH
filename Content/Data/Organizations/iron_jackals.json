@@ -1,0 +1,31 @@
+{
+  "id": "iron_jackals",
+  "order": 10,
+  "name": "Iron Jackals",
+  "type": "gang",
+  "kind": "Street gang",
+  "leader": "Marcus \"Jax\" Holloway",
+  "member_name": "Iron Jackal",
+  "business": "Armed robbery, car theft, corner drug sales, leaning on shops",
+  "territory": "The industrial zone and the streets behind the docks",
+  "summary": "Red and black, a jackal on the jacket. They do the street work nobody at the port wants their name on.",
+  "color": [
+    0.7,
+    0.05,
+    0.05
+  ],
+  "districts": [
+    "industrial",
+    "port"
+  ],
+  "parent": "volkov",
+  "rivals": [
+    "northside_reapers"
+  ],
+  "known_when": [
+    {
+      "type": "discovery",
+      "id": "gang_iron_jackals_met"
+    }
+  ]
+}

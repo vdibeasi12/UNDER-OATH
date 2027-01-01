@@ -1,0 +1,26 @@
+{
+  "id": "rourke",
+  "order": 6,
+  "name": "The Rourke Outfit",
+  "type": "family",
+  "kind": "Regional organized crime",
+  "leader": "Patrick Rourke",
+  "business": "Illegal gambling, protection, stolen vehicles, back-room betting",
+  "territory": "The south suburbs, the western highway and the roadside bars along it",
+  "summary": "Old, quiet, and in no hurry. They were here before the towers went up.",
+  "color": [
+    0.05,
+    0.3,
+    0.12
+  ],
+  "districts": [
+    "suburbs",
+    "country"
+  ],
+  "known_when": [
+    {
+      "type": "discovery",
+      "id": "rourke_identified"
+    }
+  ]
+}

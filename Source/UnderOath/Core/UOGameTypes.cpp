@@ -46,6 +46,7 @@ void FUOPersistentState::Reset()
 	Evidence.Reset();
 	CompletedMissions.Reset();
 	OrgTrust.Reset();
+	OrgPressure.Reset();
 	DispatchCallsAnswered = 0;
 	Cash = StartingCash();
 	ActiveGear.Reset();
@@ -164,6 +165,23 @@ int32 FUOPersistentState::ModifyOrgTrust(FName OrgId, int32 Delta)
 	}
 	const int32 NewValue = FMath::Clamp(GetOrgTrust(OrgId) + Delta, MinReputation, MaxReputation);
 	OrgTrust.Add(OrgId, NewValue);
+	return NewValue;
+}
+
+int32 FUOPersistentState::GetOrgPressure(FName OrgId) const
+{
+	const int32* Found = OrgPressure.Find(OrgId);
+	return Found ? *Found : 0;
+}
+
+int32 FUOPersistentState::ModifyOrgPressure(FName OrgId, int32 Delta)
+{
+	if (OrgId.IsNone())
+	{
+		return 0;
+	}
+	const int32 NewValue = FMath::Clamp(GetOrgPressure(OrgId) + Delta, 0, 100);
+	OrgPressure.Add(OrgId, NewValue);
 	return NewValue;
 }
 
