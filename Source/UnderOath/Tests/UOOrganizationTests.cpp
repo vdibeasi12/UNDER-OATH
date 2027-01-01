@@ -102,7 +102,7 @@ bool FUOFactionsTest::RunTest(const FString& Parameters)
 		}
 	}
 
-	const TArray<FName> KnownDistricts = { TEXT("core"), TEXT("downtown"), TEXT("suburbs"), TEXT("industrial"), TEXT("port"), TEXT("country") };
+	const TArray<FName> KnownDistricts = { TEXT("core"), TEXT("downtown"), TEXT("suburbs"), TEXT("industrial"), TEXT("port"), TEXT("country"), TEXT("chinatown") };
 	int32 Gangs = 0;
 	TSet<FName> GangDistricts;
 	for (const FUOOrganizationDef& Org : All)

@@ -1,0 +1,34 @@
+{
+  "id": "elder",
+  "name": "Grandmother",
+  "color": [
+    0.5,
+    0.3,
+    0.45
+  ],
+  "speed_min": 55,
+  "speed_max": 80,
+  "height": 0.9,
+  "manner": "oblivious",
+  "weight": 7,
+  "districts": [
+    "chinatown"
+  ],
+  "lines": {
+    "bump": [
+      "Mind the shopping, young man.",
+      "I am walking here.",
+      "Tch."
+    ],
+    "car": [
+      "In my day they walked!",
+      "Too fast! Too fast!"
+    ],
+    "passing": [
+      "You look thin.",
+      "Cold today.",
+      "Say hello to your mother."
+    ]
+  },
+  "dialogue": "ped_elder"
+}

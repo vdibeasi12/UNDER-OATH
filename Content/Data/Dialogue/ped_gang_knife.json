@@ -1,0 +1,84 @@
+{
+  "id": "ped_gang_knife",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Red Knife",
+      "text": "What. I live here. You going to stop everybody who lives here?",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "gang_red_knives_met"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Who runs these blocks?",
+          "next": "who"
+        },
+        {
+          "text": "A hundred dollars. You were never here, and you tell me who you answer to. (-$100)",
+          "next": "paid",
+          "conditions": [
+            {
+              "type": "cash_min",
+              "amount": 100
+            }
+          ],
+          "effects": [
+            {
+              "type": "cash",
+              "amount": -100
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "The shopkeepers here are not afraid of you. They are tired of you.",
+          "next": "tired",
+          "effects": [
+            {
+              "type": "org_pressure",
+              "org": "red_knives",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "text": "Go on, then. Walk.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "speaker": "Red Knife",
+      "text": "We do. Red Knives. Dagger Wu grew up four doors from here and he looks after this street, since you people never did."
+    },
+    {
+      "id": "paid",
+      "speaker": "Red Knife",
+      "text": "A hundred. ...Nobody. That is the point of us. There are people with offices who would like Dagger to take their calls, and he does not. Ask me again in a year and maybe the answer is different. Today it is nobody."
+    },
+    {
+      "id": "tired",
+      "speaker": "Red Knife",
+      "text": "...They say that to you? ...Whatever. They take the protection. They just do not like what it costs."
+    },
+    {
+      "id": "bye",
+      "speaker": "Red Knife",
+      "text": "Yeah."
+    }
+  ]
+}
