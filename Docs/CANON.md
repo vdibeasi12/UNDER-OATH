@@ -33,7 +33,8 @@ Update it whenever a character, organization or place is added.
 | `rourke` | The Rourke Outfit | Patrick Rourke | Added from the first expansion brief. The revised brief neither keeps nor drops it. Works the suburbs and the country. |
 | `iron_jackals` | Iron Jackals | Darius "Rook" Mercer | Gang. Industrial zone and port. Answers to the Volkovs. |
 | `northside_reapers` | Northside Reapers | Andre "Dre" Coleman | Gang. East Borough. Answers to the Kingsleys. |
-| `red_knives` | The Red Knives | Daniel "Dagger" Wu | Gang. Chinatown's outer blocks. Independent: answers to nobody. Rival of the Iron Jackals. |
+| `jade_serpent` | The Jade Serpent | Raymond "Silk" Liang | Business-connected organization in Chinatown and the commercial property around it. Emerald, black and gold. Not connected to the Black Crown. Most of the neighbourhood are its victims, not its members. |
+| `red_knives` | The Red Knives | Daniel "Dagger" Wu | Gang. Chinatown's outer blocks. Independent: answers to nobody. Does business with the Jade Serpent as a partner, not a subordinate. Rival of the Iron Jackals. |
 | `black_cobras` | Black Cobras Motorcycle Club | Calvin "Torque" Briggs | Gang. Country and suburbs. Answers to the Rourkes. |
 
 ## Places
@@ -59,11 +60,11 @@ Update it whenever a character, organization or place is added.
 - Bellandi and Calder: dropped as duplicates of the Morettis and the Chen Organization.
 - Marcus "Jax" Holloway and Raymond "Razor" Vance: replaced by Darius "Rook" Mercer and Calvin "Torque" Briggs. Do not reuse.
 - Marcus, Victor, Vance as names for anyone new.
+- The Golden Meridian, the Meridian Society, and Victor "Silk" Liang: rejected. The organization is the Jade Serpent and its leader is Raymond "Silk" Liang.
+- "Jade" for any legitimate Chinatown business: a shop sharing the organization's name would look like a front.
 
 ## Open questions
 
-- **The Golden Meridian** (proposed Chinatown organization): not added. "Meridian" in the game belongs to the Black Crown twice over, as the Meridian Club and as Cross Meridian Holdings, Adrian Cross's company. A third Meridian would read as connected to them.
-- **Victor "Silk" Liang** (its proposed leader): not added. He would be the third Victor, after Victor Chen and Lieutenant Victor Hale, and the second crime boss of that name.
 - "Northside" Reapers work the East Borough.
 - Whether the Rourke Outfit stays.
 - Shop signs in Chinatown are in English only. Chinese-language signs need a font that has the characters, which the project does not have yet.

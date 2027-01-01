@@ -1,0 +1,28 @@
+{
+  "id": "jade_serpent",
+  "order": 7,
+  "name": "The Jade Serpent",
+  "type": "family",
+  "kind": "Business-connected organized crime",
+  "leader": "Raymond \"Silk\" Liang",
+  "business": "Illegal gambling, smuggling, financial crime, extortion through business arrangements",
+  "territory": "Chinatown, and commercial and warehouse property around it",
+  "summary": "Emerald, black and gold. Patient, well-dressed, and on the board of half the things it takes money from. Most of the neighbourhood wants nothing to do with it.",
+  "color": [
+    0.03,
+    0.35,
+    0.22
+  ],
+  "districts": [
+    "chinatown"
+  ],
+  "partners": [
+    "red_knives"
+  ],
+  "known_when": [
+    {
+      "type": "discovery",
+      "id": "jade_serpent_identified"
+    }
+  ]
+}

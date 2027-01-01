@@ -53,6 +53,8 @@ struct UNDEROATH_API FUOOrganizationDef
 	FName Parent;
 	/** Organizations it is at odds with. */
 	TArray<FName> Rivals;
+	/** Organizations it does business with without answering to them. Such an arrangement can sour. */
+	TArray<FName> Partners;
 	/** What one of its people is called on the street, such as "Iron Jackal". */
 	FText MemberName;
 

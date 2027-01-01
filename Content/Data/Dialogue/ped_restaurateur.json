@@ -16,6 +16,16 @@
           "next": "long"
         },
         {
+          "text": "What do you know about the Jade Serpent?",
+          "next": "serpent",
+          "conditions": [
+            {
+              "type": "discovery",
+              "id": "jade_serpent_identified"
+            }
+          ]
+        },
+        {
           "text": "Go. Good luck with lunch.",
           "next": "bye"
         }
@@ -35,6 +45,18 @@
       "id": "bye",
       "speaker": "Restaurant Owner",
       "text": "Thank you. Come back hungry."
+    },
+    {
+      "id": "serpent",
+      "speaker": "Restaurant Owner",
+      "text": "...Keep your voice down. I know that my landlord changed three years ago and nobody told me to whom. I know the rent goes up when a certain gentleman's friends are not made welcome. And I know that I have never done one thing for those people that I was not made to do. Write that down exactly, officer, if you write anything.",
+      "effects": [
+        {
+          "type": "reputation",
+          "stat": "WitnessConfidence",
+          "amount": 1
+        }
+      ]
     }
   ]
 }

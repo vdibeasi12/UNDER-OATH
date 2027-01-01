@@ -40,6 +40,10 @@
               "type": "reputation",
               "stat": "PoliceIntegrity",
               "amount": -1
+            },
+            {
+              "type": "discovery",
+              "id": "jade_serpent_identified"
             }
           ]
         },
@@ -68,7 +72,7 @@
     {
       "id": "paid",
       "speaker": "Red Knife",
-      "text": "A hundred. ...Nobody. That is the point of us. There are people with offices who would like Dagger to take their calls, and he does not. Ask me again in a year and maybe the answer is different. Today it is nobody."
+      "text": "A hundred. ...Nobody. That is the point of us. But there is a man called Liang. Silk, they call him, because you never hear him coming. The Jade Serpent. He owns the card rooms and half the leases, and he would like Dagger to take his calls. Sometimes Dagger does, when the money is right. That is business. It is not the same as answering to him, and Dagger would cut anyone who said it was."
     },
     {
       "id": "tired",

@@ -116,6 +116,12 @@ bool FUOFactionsTest::RunTest(const FString& Parameters)
 			TestTrue(*FString::Printf(TEXT("%s has a rival that exists"), *Org.Id.ToString()),
 				All.ContainsByPredicate([Rival](const FUOOrganizationDef& Other) { return Other.Id == Rival; }));
 		}
+		for (const FName Partner : Org.Partners)
+		{
+			TestTrue(*FString::Printf(TEXT("%s has a partner that exists"), *Org.Id.ToString()),
+				All.ContainsByPredicate([Partner](const FUOOrganizationDef& Other) { return Other.Id == Partner; }));
+			TestFalse(*FString::Printf(TEXT("%s is not both partner and subordinate of the same organization"), *Org.Id.ToString()), Partner == Org.Parent);
+		}
 		if (!Org.IsGang())
 		{
 			continue;
