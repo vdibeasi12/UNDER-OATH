@@ -102,6 +102,7 @@ bool FUOStateCondition::Evaluate(const FUOPersistentState& State) const
 	case EUOConditionType::GearOn:        return State.IsGearOn(Id);
 	case EUOConditionType::GearOff:       return !State.IsGearOn(Id);
 	case EUOConditionType::CashMin:       return State.Cash >= Amount;
+	case EUOConditionType::OrgPressureMin: return State.GetOrgPressure(Id) >= Amount;
 	default:                              return false;
 	}
 }
@@ -208,6 +209,11 @@ bool FUOStateCondition::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateCondi
 		Out.Amount = FMath::RoundToInt32(CashNumber);
 		return true;
 	}
+	if (TypeName == TEXT("org_pressure_min"))
+	{
+		Out.Type = EUOConditionType::OrgPressureMin;
+		return RulesReadOrgAndAmount(Json, Out.Id, Out.Amount, OutError);
+	}
 	if (TypeName == TEXT("org_trust_min") || TypeName == TEXT("org_trust_max"))
 	{
 		Out.Type = TypeName == TEXT("org_trust_min") ? EUOConditionType::OrgTrustMin : EUOConditionType::OrgTrustMax;
@@ -250,6 +256,9 @@ void FUOStateEffect::Apply(FUOPersistentState& State) const
 		break;
 	case EUOEffectType::Cash:
 		State.ModifyCash(Amount);
+		break;
+	case EUOEffectType::OrgPressure:
+		State.ModifyOrgPressure(Id, Amount);
 		break;
 	default:
 		break;
@@ -321,6 +330,11 @@ bool FUOStateEffect::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateEffect& 
 		Out.Type = EUOEffectType::Cash;
 		Out.Amount = FMath::RoundToInt32(CashNumber);
 		return true;
+	}
+	if (TypeName == TEXT("org_pressure"))
+	{
+		Out.Type = EUOEffectType::OrgPressure;
+		return RulesReadOrgAndAmount(Json, Out.Id, Out.Amount, OutError);
 	}
 	if (TypeName == TEXT("org_trust"))
 	{

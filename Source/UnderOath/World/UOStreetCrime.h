@@ -29,6 +29,8 @@ struct UNDEROATH_API FUOStreetCrimeType
 	int32 Reward = 2;
 	/** Parts of the map it happens in, separated by spaces. Empty = anywhere. */
 	const TCHAR* Districts = TEXT("");
+	/** Committed by whichever gang works the district. It only happens where one does. */
+	bool bGang = false;
 };
 
 /**
@@ -99,4 +101,7 @@ private:
 	float TimeLeft = 0.0f;
 	bool bActive = false;
 	bool bNoticed = false;
+	/** The gang behind the current crime, if any, and what to call it. */
+	FName GangId;
+	FString GangName;
 };

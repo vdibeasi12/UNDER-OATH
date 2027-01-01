@@ -1,0 +1,35 @@
+{
+  "id": "gang_jackal",
+  "name": "Iron Jackal",
+  "color": [
+    0.7,
+    0.05,
+    0.05
+  ],
+  "speed_min": 105,
+  "speed_max": 135,
+  "height": 1.05,
+  "manner": "stubborn",
+  "weight": 5,
+  "districts": [
+    "industrial",
+    "port"
+  ],
+  "lines": {
+    "bump": [
+      "This is Jackal ground. Walk around.",
+      "You lost, or stupid?",
+      "Touch the jacket again."
+    ],
+    "car": [
+      "Nice car. Be a shame.",
+      "Slow down on our road."
+    ],
+    "passing": [
+      "Five-oh.",
+      "Wrong side of the tracks, officer.",
+      "Jax hears about everybody who walks through here."
+    ]
+  },
+  "dialogue": "ped_gang_jackal"
+}

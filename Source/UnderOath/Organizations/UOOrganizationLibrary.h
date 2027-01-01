@@ -23,6 +23,11 @@ public:
 	/** Sorted by each file's "order". */
 	const TArray<FUOOrganizationDef>& GetOrganizations() const { return Organizations; }
 
+	const FUOOrganizationDef* FindOrganization(FName OrgId) const;
+
+	/** The street gang that works a part of the map, if one does. */
+	const FUOOrganizationDef* FindGangIn(FName District) const;
+
 private:
 	TArray<FUOOrganizationDef> Organizations;
 };

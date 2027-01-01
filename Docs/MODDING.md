@@ -160,6 +160,16 @@ The organization appears on the terminal's intelligence list once `known_when`
 passes. The player's standing with it is changed with `org_trust` effects and
 tested with `org_trust_min` / `org_trust_max` conditions, using the `id`.
 
+Optional fields make an organization part of the living city. `"type"` is
+`family` (the default) or `gang`. `"color"` is what its people wear.
+`"districts"` lists the parts of the map it works. A gang also takes
+`"parent"` (the organization it answers to), `"rivals"` (a list of ids) and
+`"member_name"` (what one of its people is called on the street). Gang crime
+in a district is carried out by the gang that lists it, in that gang's colour,
+so two gangs should not list the same district. Police pressure on an
+organization (0-100) is changed with `org_pressure` effects and tested with
+`org_pressure_min` conditions.
+
 ## Ending file format
 
 An ending is chosen once, when the last mission completes. Endings are checked

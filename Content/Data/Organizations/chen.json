@@ -12,5 +12,12 @@
       "type": "discovery",
       "id": "chen_identified"
     }
-  ]
+  ],
+  "type": "family",
+  "color": [
+    0.1,
+    0.35,
+    0.4
+  ],
+  "districts": []
 }

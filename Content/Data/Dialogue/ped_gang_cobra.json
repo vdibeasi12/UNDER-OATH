@@ -1,0 +1,107 @@
+{
+  "id": "ped_gang_cobra",
+  "start": "stop",
+  "nodes": [
+    {
+      "id": "stop",
+      "speaker": "Black Cobra",
+      "text": "Afternoon, officer. Bike's registered, lights work, and I've had one beer. We done?",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "gang_black_cobras_met"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Who runs these streets?",
+          "next": "who"
+        },
+        {
+          "text": "A hundred dollars. You were never here, and you tell me who you answer to. (-$100)",
+          "next": "paid",
+          "conditions": [
+            {
+              "type": "cash_min",
+              "amount": 100
+            }
+          ],
+          "effects": [
+            {
+              "type": "cash",
+              "amount": -100
+            },
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -1
+            },
+            {
+              "type": "discovery",
+              "id": "rourke_identified"
+            }
+          ]
+        },
+        {
+          "text": "Take the colours off and go home.",
+          "next": "school"
+        },
+        {
+          "text": "Next shop that pays you, I come looking for you personally.",
+          "next": "lean",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "WitnessConfidence",
+              "amount": 1
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            },
+            {
+              "type": "org_pressure",
+              "org": "black_cobras",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "text": "Go on, then. Walk.",
+          "next": "bye"
+        }
+      ]
+    },
+    {
+      "id": "who",
+      "speaker": "Black Cobra",
+      "text": "It's a motorcycle club. We ride, we drink, we do a toy run at Christmas. Razor Vance is president. Ask him yourself at the bar on the highway, if he lets you in."
+    },
+    {
+      "id": "paid",
+      "speaker": "Black Cobra",
+      "text": "A hundred. Huh. ...We keep the highway bars quiet and we move a truck now and then, and we don't ask. The man who does ask is Patrick Rourke. His family had this county sewn up before there was a Blackridge worth the name. Nobody out here pays anybody without Rourke getting a taste."
+    },
+    {
+      "id": "school",
+      "speaker": "Black Cobra",
+      "text": "This is home. Forty years of it. The city came out here to us, we didn't go to it."
+    },
+    {
+      "id": "lean",
+      "speaker": "Black Cobra",
+      "text": "Son, I've been leaned on by better. But I'll tell Razor you said hello."
+    },
+    {
+      "id": "bye",
+      "speaker": "Black Cobra",
+      "text": "Ride safe, officer."
+    }
+  ]
+}
