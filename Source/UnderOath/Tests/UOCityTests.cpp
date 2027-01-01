@@ -7,6 +7,7 @@
 #include "World/UOCityDirector.h"
 #include "World/UODispatch.h"
 #include "World/UOStashes.h"
+#include "World/UOStores.h"
 #include "World/UOFleeingCar.h"
 #include "World/UOStreetCrime.h"
 
@@ -205,6 +206,29 @@ bool FUOCityPacingTest::RunTest(const FString& Parameters)
 		TestTrue(*FString::Printf(TEXT("stash_%s has a conversation"), Stash.Id), bHasConversation);
 		TestFalse(*FString::Printf(TEXT("stash_%s is not listed twice"), Stash.Id), Ids.Contains(Stash.Id));
 		Ids.Add(Stash.Id);
+	}
+
+	// Stores: each has a conversation, a door in one of its four walls, room to stand in, and ground of its own.
+	const TArray<FUOStore>& Stores = UOStores::All();
+	TestTrue(TEXT("There are several stores"), Stores.Num() >= 5);
+	for (int32 Index = 0; Index < Stores.Num(); ++Index)
+	{
+		const FUOStore& Store = Stores[Index];
+		const FString Wanted = FString::Printf(TEXT("\"id\": \"store_%s\""), Store.Id);
+		TestTrue(*FString::Printf(TEXT("store_%s has a conversation"), Store.Id),
+			Files.ContainsByPredicate([&Wanted](const UODataFiles::FLoadedFile& File) { return File.Text.Contains(Wanted); }));
+		TestTrue(*FString::Printf(TEXT("store_%s has a door"), Store.Id), Store.DoorSide >= 0 && Store.DoorSide <= 3);
+		TestTrue(*FString::Printf(TEXT("store_%s is big enough to walk into"), Store.Id), Store.X1 - Store.X0 >= 600.0 && Store.Y1 - Store.Y0 >= 600.0);
+
+		const FVector2D Step = Store.Doorstep();
+		TestTrue(*FString::Printf(TEXT("store_%s has its doorstep outside"), Store.Id), Step.X < Store.X0 || Step.X > Store.X1 || Step.Y < Store.Y0 || Step.Y > Store.Y1);
+		const FVector2D Counter = Store.CounterSpot();
+		TestTrue(*FString::Printf(TEXT("store_%s has its counter inside"), Store.Id), Counter.X > Store.X0 && Counter.X < Store.X1 && Counter.Y > Store.Y0 && Counter.Y < Store.Y1);
+
+		for (int32 OtherIndex = Index + 1; OtherIndex < Stores.Num(); ++OtherIndex)
+		{
+			TestFalse(*FString::Printf(TEXT("store_%s does not stand on another store"), Store.Id), Store.Overlaps(Stores[OtherIndex]));
+		}
 	}
 	return true;
 }

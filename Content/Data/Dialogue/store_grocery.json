@@ -1,0 +1,153 @@
+{
+ "id": "store_grocery",
+ "start": "hello",
+ "starts": [
+  {
+   "node": "saved",
+   "conditions": [
+    {
+     "type": "gear_on",
+     "id": "store_grocery_saved"
+    }
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hello",
+   "speaker": "Grocer",
+   "text": "Morning. Oranges are good this week. Don't touch the melons.",
+   "choices": [
+    {
+     "text": "A sandwich and an orange. (-$7)",
+     "next": "buy",
+     "conditions": [
+      {
+       "type": "cash_min",
+       "amount": 7
+      }
+     ],
+     "effects": [
+      {
+       "type": "cash",
+       "amount": -7
+      }
+     ]
+    },
+    {
+     "text": "Any trouble around here lately?",
+     "next": "trouble"
+    },
+    {
+     "text": "Just looking. Thanks.",
+     "next": "bye"
+    }
+   ]
+  },
+  {
+   "id": "buy",
+   "speaker": "Grocer",
+   "text": "There you go. Keep the receipt, they make you keep the receipts now."
+  },
+  {
+   "id": "trouble",
+   "speaker": "Grocer",
+   "text": "The dock boys are fine, they buy lunch, they pay. It's the ones who come after dark and don't buy anything. They stand at the magazines and count who comes in."
+  },
+  {
+   "id": "bye",
+   "speaker": "Grocer",
+   "text": "Take your time. We're open late."
+  },
+  {
+   "id": "saved",
+   "speaker": "Grocer",
+   "text": "You came. They were still in here and you came through that door. My hands won't stop. I thought, this is the time it goes wrong, and then there was a badge in the doorway.",
+   "effects": [
+    {
+     "type": "gear_off",
+     "id": "store_grocery_saved"
+    },
+    {
+     "type": "reputation",
+     "stat": "PublicReputation",
+     "amount": 2
+    },
+    {
+     "type": "reputation",
+     "stat": "WitnessConfidence",
+     "amount": 2
+    }
+   ],
+   "choices": [
+    {
+     "text": "I'll need a statement. Take your time, start from when they came in.",
+     "next": "statement",
+     "effects": [
+      {
+       "type": "reputation",
+       "stat": "DepartmentTrust",
+       "amount": 2
+      },
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "text": "Glad you're all right. Lock the door for an hour and sit down.",
+     "next": "kind",
+     "effects": [
+      {
+       "type": "reputation",
+       "stat": "PublicReputation",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "text": "A thing like that deserves a thank-you. What's in the till? (+$120)",
+     "next": "till",
+     "effects": [
+      {
+       "type": "cash",
+       "amount": 120
+      },
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": -5
+      },
+      {
+       "type": "reputation",
+       "stat": "PublicReputation",
+       "amount": -3
+      },
+      {
+       "type": "reputation",
+       "stat": "InternalAffairsSuspicion",
+       "amount": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "statement",
+   "speaker": "Grocer",
+   "text": "Two of them. The tall one did the talking. He said a name when he thought I couldn't hear, I wrote it on my hand, look. ...You'll really use this? The last time, nobody even came."
+  },
+  {
+   "id": "kind",
+   "speaker": "Grocer",
+   "text": "I will. I will. ...Nobody ever says that part. They take the report and they go. Thank you."
+  },
+  {
+   "id": "till",
+   "speaker": "Grocer",
+   "text": "...Oh. I see. Yes. Of course, officer. Take it. ...I thought for a minute you were different from the two who just left."
+  }
+ ]
+}

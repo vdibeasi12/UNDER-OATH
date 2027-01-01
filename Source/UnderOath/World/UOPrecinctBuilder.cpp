@@ -19,6 +19,7 @@
 #include "World/UOCoverZone.h"
 #include "World/UOPlaceholderMaterial.h"
 #include "World/UOStashes.h"
+#include "World/UOStores.h"
 #include "World/UOStorySites.h"
 #include "UnderOath.h"
 
@@ -305,6 +306,90 @@ namespace
 			Origin = FVector::ZeroVector;
 		}
 
+		/** Stores: a room with a door, a counter, shelves and someone behind the till. */
+		void BuildStores()
+		{
+			Origin = FVector::ZeroVector;
+			const FLinearColor WallColor(0.46f, 0.4f, 0.3f);
+			const FLinearColor ShelfColor(0.3f, 0.32f, 0.36f);
+			const float Gap = 170.0f;
+
+			for (const FUOStore& Store : UOStores::All())
+			{
+				const float X0 = static_cast<float>(Store.X0);
+				const float Y0 = static_cast<float>(Store.Y0);
+				const float X1 = static_cast<float>(Store.X1);
+				const float Y1 = static_cast<float>(Store.Y1);
+				const float MidX = (X0 + X1) * 0.5f;
+				const float MidY = (Y0 + Y1) * 0.5f;
+
+				Box(FVector(MidX, MidY, 2.5), FVector(X1 - X0, Y1 - Y0, 3.0), ColFloor);
+
+				// Four walls, with a gap for the door in one of them and the name over it.
+				if (Store.DoorSide == 0)
+				{
+					Wall(X0, Y0, X0, MidY - Gap, WallColor);
+					Wall(X0, MidY + Gap, X0, Y1, WallColor);
+					Sign(FVector(X0 - 20.0f, MidY, 420.0f), 180.0f, Store.Name, 70.0f);
+				}
+				else
+				{
+					Wall(X0, Y0, X0, Y1, WallColor);
+				}
+				if (Store.DoorSide == 1)
+				{
+					Wall(X1, Y0, X1, MidY - Gap, WallColor);
+					Wall(X1, MidY + Gap, X1, Y1, WallColor);
+					Sign(FVector(X1 + 20.0f, MidY, 420.0f), 0.0f, Store.Name, 70.0f);
+				}
+				else
+				{
+					Wall(X1, Y0, X1, Y1, WallColor);
+				}
+				if (Store.DoorSide == 2)
+				{
+					Wall(X0, Y0, MidX - Gap, Y0, WallColor);
+					Wall(MidX + Gap, Y0, X1, Y0, WallColor);
+					Sign(FVector(MidX, Y0 - 20.0f, 420.0f), -90.0f, Store.Name, 70.0f);
+				}
+				else
+				{
+					Wall(X0, Y0, X1, Y0, WallColor);
+				}
+				if (Store.DoorSide == 3)
+				{
+					Wall(X0, Y1, MidX - Gap, Y1, WallColor);
+					Wall(MidX + Gap, Y1, X1, Y1, WallColor);
+					Sign(FVector(MidX, Y1 + 20.0f, 420.0f), 90.0f, Store.Name, 70.0f);
+				}
+				else
+				{
+					Wall(X0, Y1, X1, Y1, WallColor);
+				}
+
+				// The counter against the back wall, with the clerk behind it, and two runs of shelving.
+				const FVector2D Counter = Store.CounterSpot();
+				const bool bDoorAlongX = Store.DoorSide < 2;
+				Prop(FVector(Counter.X, Counter.Y, 0.0), bDoorAlongX ? FVector(70.0, 360.0, 105.0) : FVector(360.0, 70.0, 105.0), ColFurniture);
+				if (bDoorAlongX)
+				{
+					Prop(FVector(MidX, Y0 + 170.0f, 0.0), FVector(330.0, 60.0, 170.0), ShelfColor);
+					Prop(FVector(MidX, Y1 - 170.0f, 0.0), FVector(330.0, 60.0, 170.0), ShelfColor);
+				}
+				else
+				{
+					Prop(FVector(X0 + 170.0f, MidY, 0.0), FVector(60.0, 330.0, 170.0), ShelfColor);
+					Prop(FVector(X1 - 170.0f, MidY, 0.0), FVector(60.0, 330.0, 170.0), ShelfColor);
+				}
+
+				// The clerk stands between the counter and the back wall.
+				const FVector2D Behind = Counter + (Counter - Store.Middle()).GetSafeNormal() * 95.0;
+				const FString DialogueId = FString::Printf(TEXT("store_%s"), Store.Id);
+				const FString TalkPrompt = FString::Printf(TEXT("Talk to the %s"), *FString(Store.Clerk).ToLower());
+				StoryCharacter(FVector(Behind.X, Behind.Y, 0.0), FLinearColor(0.5f, 0.5f, 0.3f), *TalkPrompt, *DialogueId, {});
+			}
+		}
+
 		/** Things hidden around the city. Small, dark, and not on the compass. Each is gone once found. */
 		void BuildStashes()
 		{
@@ -453,7 +538,8 @@ namespace
 					SkyComponent->SetMobility(EComponentMobility::Movable);
 					SkyComponent->bRealTimeCapture = true;
 					// Less blue fill from the sky.
-					SkyComponent->SetIntensity(0.55f);
+					// Raised from 0.55: the shaded side of everything, people included, was coming out black.
+					SkyComponent->SetIntensity(0.95f);
 					SkyComponent->MarkRenderStateDirty();
 				}
 			}
@@ -1235,6 +1321,7 @@ FUOBuildResult FUOPrecinctBuilder::Build(UWorld* World)
 	Builder.BuildCombatSites();
 	Builder.BuildCoverZones();
 	Builder.BuildStashes();
+	Builder.BuildStores();
 	Builder.BuildSigns();
 
 	// Player starts on the plaza facing the entrance (+X).
