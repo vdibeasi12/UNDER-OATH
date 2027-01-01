@@ -3,6 +3,7 @@
 #include "World/UOPlaceholderMaterial.h"
 #include "Core/UOGameTypes.h"
 #include "Combat/UOCombatComponent.h"
+#include "Figures/UOHumanFigureComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -90,12 +91,19 @@ AUOPlayerCharacter::AUOPlayerCharacter()
 	HeadMesh->SetRelativeLocation(FVector(0.0, 0.0, 157.0));
 	HeadMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
+	// The old cylinder and ball stay as data but are no longer drawn: the figure replaces them.
+	BodyMesh->SetVisibility(false);
+	HeadMesh->SetVisibility(false);
+	Figure = CreateDefaultSubobject<UUOHumanFigureComponent>(TEXT("Figure"));
+	Figure->SetupAttachment(GetMesh());
+
 	// Small block on the chest so the facing direction is readable.
 	FacingMarker = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("FacingMarker"));
 	FacingMarker->SetupAttachment(GetMesh());
 	FacingMarker->SetStaticMesh(CubeFinder.Object);
-	FacingMarker->SetRelativeScale3D(FVector(0.12, 0.3, 0.12));
-	FacingMarker->SetRelativeLocation(FVector(30.0, 0.0, 120.0));
+	// A badge on the chest, so the front of the detective is obvious from any distance.
+	FacingMarker->SetRelativeScale3D(FVector(0.03, 0.08, 0.09));
+	FacingMarker->SetRelativeLocation(FVector(12.5, -10.0, 136.0));
 	FacingMarker->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
 	Combat = CreateDefaultSubobject<UUOCombatComponent>(TEXT("Combat"));
@@ -104,7 +112,7 @@ AUOPlayerCharacter::AUOPlayerCharacter()
 	WeaponMesh->SetupAttachment(GetMesh());
 	WeaponMesh->SetStaticMesh(CubeFinder.Object);
 	WeaponMesh->SetRelativeScale3D(FVector(0.4, 0.06, 0.08));
-	WeaponMesh->SetRelativeLocation(FVector(48.0, 20.0, 128.0));
+	WeaponMesh->SetRelativeLocation(FVector(70.0, 27.0, 150.0));
 	WeaponMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	WeaponMesh->SetVisibility(false);
 }
@@ -356,6 +364,10 @@ void AUOPlayerCharacter::HandleSwitchWeaponPressed()
 void AUOPlayerCharacter::ApplyProfile(const FUOCharacterProfile& Profile)
 {
 	UOPlaceholderMaterial::Tint(BodyMesh, FUOCharacterOptions::JacketColor(Profile.Jacket));
+	if (Figure)
+	{
+		Figure->SetJacketColor(FUOCharacterOptions::JacketColor(Profile.Jacket));
+	}
 	UOPlaceholderMaterial::Tint(HeadMesh, FLinearColor(0.75f, 0.6f, 0.5f));
 	UOPlaceholderMaterial::Tint(FacingMarker, FLinearColor(0.83f, 0.66f, 0.26f));
 	UOPlaceholderMaterial::Tint(WeaponMesh, FLinearColor(0.02f, 0.02f, 0.02f));
@@ -382,6 +394,10 @@ void AUOPlayerCharacter::ApplyAimPose()
 	if (WeaponMesh)
 	{
 		WeaponMesh->SetVisibility(bDrawn);
+	}
+	if (Figure)
+	{
+		Figure->SetPose(bDrawn ? EUOFigurePose::Aiming : EUOFigurePose::Standing);
 	}
 
 	// While aiming the body turns with the camera and the camera pulls in over the shoulder.

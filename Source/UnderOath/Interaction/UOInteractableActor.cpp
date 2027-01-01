@@ -1,4 +1,5 @@
 #include "Interaction/UOInteractableActor.h"
+#include "Figures/UOHumanFigureComponent.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Core/UOGameInstance.h"
@@ -37,6 +38,10 @@ AUOInteractableActor::AUOInteractableActor()
 	HeadMesh->SetStaticMesh(SphereMesh);
 	HeadMesh->SetVisibility(false);
 
+	Figure = CreateDefaultSubobject<UUOHumanFigureComponent>(TEXT("Figure"));
+	Figure->SetupAttachment(SceneRoot);
+	Figure->SetFigureVisible(false);
+
 	Prompt = FText::FromString(TEXT("Interact"));
 }
 
@@ -52,15 +57,20 @@ void AUOInteractableActor::ConfigurePlaceholder(EUOPlaceholderShape Shape, const
 		HeadMesh->SetStaticMesh(SphereMesh);
 		HeadMesh->SetRelativeScale3D(FVector(0.35, 0.35, 0.35));
 		HeadMesh->SetRelativeLocation(FVector(0.0, 0.0, 167.0));
-		HeadMesh->SetVisibility(true);
-		UOPlaceholderMaterial::Tint(HeadMesh, FLinearColor(0.78f, 0.62f, 0.5f));
+		// The cylinder still stops the player walking through, but the figure is what is drawn.
+		BodyMesh->SetVisibility(false);
+		HeadMesh->SetVisibility(false);
+		Figure->SetJacketColor(Color);
+		Figure->SetFigureVisible(true);
 	}
 	else
 	{
 		BodyMesh->SetStaticMesh(CubeMesh);
 		BodyMesh->SetRelativeScale3D(Size / 100.0);
 		BodyMesh->SetRelativeLocation(FVector(0.0, 0.0, Size.Z * 0.5));
+		BodyMesh->SetVisibility(true);
 		HeadMesh->SetVisibility(false);
+		Figure->SetFigureVisible(false);
 	}
 
 	UOPlaceholderMaterial::Tint(BodyMesh, Color);

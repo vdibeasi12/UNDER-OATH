@@ -1,4 +1,5 @@
 #include "Investigation/UOSuspectCharacter.h"
+#include "Figures/UOHumanFigureComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -54,6 +55,12 @@ AUOSuspectCharacter::AUOSuspectCharacter()
 	HeadMesh->SetRelativeScale3D(FVector(0.34, 0.34, 0.34));
 	HeadMesh->SetRelativeLocation(FVector(0.0, 0.0, 157.0));
 	HeadMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
+	BodyMesh->SetVisibility(false);
+	HeadMesh->SetVisibility(false);
+	Figure = CreateDefaultSubobject<UUOHumanFigureComponent>(TEXT("Figure"));
+	Figure->SetupAttachment(GetMesh());
+	Figure->SetJacketColor(FLinearColor(0.45f, 0.08f, 0.06f));
 
 	DisplayName = FText::FromString(TEXT("Suspect"));
 }

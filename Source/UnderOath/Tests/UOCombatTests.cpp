@@ -1,5 +1,6 @@
 #include "CoreMinimal.h"
 #include "Combat/UOCombatComponent.h"
+#include "Figures/UOHumanFigureComponent.h"
 #include "Misc/AutomationTest.h"
 #include "World/UOCoverZone.h"
 
@@ -19,6 +20,35 @@ bool FUOCombatHitChanceTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Never a certain miss"), FUOCombatMath::EnemyHitChance(100000.0f, true, true) > 0.0f);
 	TestTrue(TEXT("Crouching helps"), FUOCombatMath::EnemyHitChance(900.0f, true, false) < FUOCombatMath::EnemyHitChance(900.0f, false, false));
 	TestTrue(TEXT("Moving fast helps"), FUOCombatMath::EnemyHitChance(900.0f, false, true) < FUOCombatMath::EnemyHitChance(900.0f, false, false));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOFigureTest,
+	"UnderOath.Figures.LimbsAndStride",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOFigureTest::RunTest(const FString& Parameters)
+{
+	const FVector Shoulder(0.0, 27.0, FUOFigureMath::ShoulderHeight());
+	const float Arm = FUOFigureMath::ArmLength();
+
+	const FVector Hanging = FUOFigureMath::LimbCentre(Shoulder, Arm, 0.0f);
+	TestTrue(TEXT("An arm at rest hangs below the shoulder"), Hanging.Z < Shoulder.Z && FMath::IsNearlyZero(Hanging.X, 0.01));
+
+	const FVector Forward = FUOFigureMath::LimbCentre(Shoulder, Arm, 90.0f);
+	TestTrue(TEXT("An aiming arm points forward"), Forward.X > 20.0 && FMath::IsNearlyEqual(Forward.Z, Shoulder.Z, 0.5));
+
+	const FVector Raised = FUOFigureMath::LimbCentre(Shoulder, Arm, 180.0f);
+	TestTrue(TEXT("A raised arm is above the shoulder"), Raised.Z > Shoulder.Z + 20.0);
+
+	TestTrue(TEXT("The legs reach the ground from the hip"), FMath::IsNearlyEqual(FUOFigureMath::HipHeight(), FUOFigureMath::LegLength(), 0.5f));
+	TestTrue(TEXT("The figure is a person's height"), FUOFigureMath::TotalHeight() > 165.0f && FUOFigureMath::TotalHeight() < 195.0f);
+
+	TestTrue(TEXT("Nothing swings when standing still"), FMath::IsNearlyZero(FUOFigureMath::SwingDegrees(1.0f, 0.0f)));
+	TestTrue(TEXT("Limbs swing when walking"), FMath::Abs(FUOFigureMath::SwingDegrees(PI * 0.5f, 200.0f)) > 5.0f);
+	TestTrue(TEXT("A run has a longer stride than a walk"), FMath::Abs(FUOFigureMath::SwingDegrees(PI * 0.5f, 600.0f)) > FMath::Abs(FUOFigureMath::SwingDegrees(PI * 0.5f, 150.0f)));
+	TestTrue(TEXT("A stride never folds a leg past sixty degrees"), FMath::Abs(FUOFigureMath::SwingDegrees(PI * 0.5f, 5000.0f)) < 60.0f);
 	return true;
 }
 

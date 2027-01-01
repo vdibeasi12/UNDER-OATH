@@ -31,7 +31,7 @@ namespace
 	const FVector AmbientCarBodySize(440.0, 185.0, 70.0);
 	const FVector AmbientCarCabinSize(220.0, 168.0, 55.0);
 	const FVector AmbientPedBodySize(42.0, 30.0, 150.0);
-	const FVector AmbientPedHeadSize(26.0, 26.0, 26.0);
+	const FVector AmbientPedHeadSize(24.0, 22.0, 26.0);
 }
 
 namespace
@@ -368,6 +368,16 @@ void AUOAmbientLife::Setup(const TArray<FUORoadSegment>& InSegments)
 		TotalWeight += Type.Weight;
 	}
 	UOPlaceholderMaterial::Tint(PedestrianHeads, FLinearColor(0.75f, 0.6f, 0.5f));
+
+	PedestrianLegs = NewObject<UInstancedStaticMeshComponent>(this);
+	PedestrianLegs->SetMobility(EComponentMobility::Movable);
+	PedestrianLegs->SetStaticMesh(CubeMesh);
+	PedestrianLegs->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	PedestrianLegs->SetCastShadow(false);
+	PedestrianLegs->SetCanEverAffectNavigation(false);
+	PedestrianLegs->AttachToComponent(GetRootComponent(), FAttachmentTransformRules::KeepRelativeTransform);
+	PedestrianLegs->RegisterComponent();
+	UOPlaceholderMaterial::Tint(PedestrianLegs, FLinearColor(0.08f, 0.08f, 0.1f));
 	UOPlaceholderMaterial::Tint(CarBodies, FLinearColor(0.45f, 0.47f, 0.5f));
 	UOPlaceholderMaterial::Tint(CarCabins, FLinearColor(0.03f, 0.04f, 0.05f));
 
@@ -396,8 +406,13 @@ void AUOAmbientLife::Setup(const TArray<FUORoadSegment>& InSegments)
 		}
 
 		Pedestrians[Index].Type = TypeIndex;
+		// Three instances in the kind's own colour: the torso, then the two arms.
 		Pedestrians[Index].TypeSlot = PedestrianBodies[TypeIndex]->AddInstance(Hidden);
+		PedestrianBodies[TypeIndex]->AddInstance(Hidden);
+		PedestrianBodies[TypeIndex]->AddInstance(Hidden);
 		PedestrianHeads->AddInstance(Hidden);
+		PedestrianLegs->AddInstance(Hidden);
+		PedestrianLegs->AddInstance(Hidden);
 	}
 
 	// The stand-in that lets the detective stop whoever is nearest.
@@ -626,8 +641,12 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 			if (PedestrianBodies.IsValidIndex(Agent.Type) && PedestrianBodies[Agent.Type])
 			{
 				PedestrianBodies[Agent.Type]->UpdateInstanceTransform(Agent.TypeSlot, OutOfSight, true, false, true);
+				PedestrianBodies[Agent.Type]->UpdateInstanceTransform(Agent.TypeSlot + 1, OutOfSight, true, false, true);
+				PedestrianBodies[Agent.Type]->UpdateInstanceTransform(Agent.TypeSlot + 2, OutOfSight, true, false, true);
 			}
 			PedestrianHeads->UpdateInstanceTransform(Index, OutOfSight, true, false, true);
+			PedestrianLegs->UpdateInstanceTransform(Index * 2, OutOfSight, true, false, true);
+			PedestrianLegs->UpdateInstanceTransform(Index * 2 + 1, OutOfSight, true, false, true);
 
 			// Everyone nearby saw it.
 			PanicUntil = Now + 6.0;
@@ -742,35 +761,34 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 		Position = PositionOf(Agent, Direction);
 
 		const FRotator Facing(0.0f, FMath::RadiansToDegrees(FMath::Atan2(static_cast<float>(Direction.Y), static_cast<float>(Direction.X))), 0.0f);
-		const float BodyHeight = static_cast<float>(AmbientPedBodySize.Z) * Type.Height;
+		// A person in five boxes and a head: two legs, a torso and two arms. The limbs swing with each stride.
+		const float Tall = Type.Height;
+		const float HipZ = 84.0f * Tall;
+		const float ShoulderZ = 146.0f * Tall;
+		const float BodyHeight = 150.0f * Tall;
+		const bool bWalking = Pace > 0.0f && Agent.CruiseSpeed > 0.0f;
+		const float Stride = bWalking ? FMath::Sin(Agent.Distance / 30.0f) * 26.0f : 0.0f;
+		const FVector Feet(Position.X, Position.Y, 0.0);
+
+		const auto LimbTransform = [&Facing, &Feet](float Side, float PivotZ, float Length, float Thickness, float PitchDegrees)
+		{
+			const FRotator Swung(PitchDegrees, Facing.Yaw, 0.0f);
+			const FVector Pivot = Feet + Facing.RotateVector(FVector(0.0, Side, PivotZ));
+			return FTransform(Swung, Pivot + Swung.RotateVector(FVector(0.0, 0.0, -Length * 0.5)), FVector(Thickness, Thickness, Length) / 100.0);
+		};
+
 		if (PedestrianBodies.IsValidIndex(Agent.Type) && PedestrianBodies[Agent.Type])
 		{
-			PedestrianBodies[Agent.Type]->UpdateInstanceTransform(Agent.TypeSlot,
-				FTransform(Facing, FVector(Position.X, Position.Y, BodyHeight * 0.5f), FVector(AmbientPedBodySize.X, AmbientPedBodySize.Y, BodyHeight) / 100.0), true, false, true);
+			UInstancedStaticMeshComponent* Batch = PedestrianBodies[Agent.Type];
+			Batch->UpdateInstanceTransform(Agent.TypeSlot,
+				FTransform(Facing, FVector(Position.X, Position.Y, HipZ + 33.0f * Tall), FVector(22.0, 38.0, 66.0 * Tall) / 100.0), true, false, true);
+			Batch->UpdateInstanceTransform(Agent.TypeSlot + 1, LimbTransform(-25.0f, ShoulderZ, 58.0f * Tall, 11.0f, -Stride * 0.8f), true, false, true);
+			Batch->UpdateInstanceTransform(Agent.TypeSlot + 2, LimbTransform(25.0f, ShoulderZ, 58.0f * Tall, 11.0f, Stride * 0.8f), true, false, true);
 		}
+		PedestrianLegs->UpdateInstanceTransform(Index * 2, LimbTransform(-10.0f, HipZ, HipZ, 15.0f, Stride), true, false, true);
+		PedestrianLegs->UpdateInstanceTransform(Index * 2 + 1, LimbTransform(10.0f, HipZ, HipZ, 15.0f, -Stride), true, false, true);
 		PedestrianHeads->UpdateInstanceTransform(Index,
 			FTransform(Facing, FVector(Position.X, Position.Y, BodyHeight + AmbientPedHeadSize.Z * 0.5), AmbientPedHeadSize / 100.0), true, false, true);
-	}
-
-	// Put the stand-in on whoever is nearest, or out of the way if nobody is.
-	if (Proxy)
-	{
-		const int32 Target = HeldPedestrian != INDEX_NONE ? HeldPedestrian : NearestPedestrian;
-		if (Target != INDEX_NONE && Pedestrians.IsValidIndex(Target) && Pedestrians[Target].Segment != INDEX_NONE)
-		{
-			FVector2D TargetDirection;
-			const FVector2D TargetPosition = Target == NearestPedestrian ? NearestPosition : PositionOf(Pedestrians[Target], TargetDirection);
-			const FUOPedestrianType& TargetType = PedestrianTypes[FMath::Clamp(Pedestrians[Target].Type, 0, PedestrianTypes.Num() - 1)];
-			Proxy->PedestrianIndex = Target;
-			Proxy->KindName = TargetType.Name;
-			Proxy->DialogueId = TargetType.Dialogue;
-			Proxy->SetActorLocation(FVector(TargetPosition.X, TargetPosition.Y, 90.0));
-		}
-		else if (Proxy->PedestrianIndex != INDEX_NONE)
-		{
-			Proxy->PedestrianIndex = INDEX_NONE;
-			Proxy->SetActorLocation(FVector(0.0, 0.0, -5000.0));
-		}
 	}
 
 	for (UInstancedStaticMeshComponent* Component : PedestrianBodies)
@@ -781,6 +799,7 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 		}
 	}
 	PedestrianHeads->MarkRenderStateDirty();
+	PedestrianLegs->MarkRenderStateDirty();
 
 	// ---- Traffic
 	for (int32 Index = 0; Index < Traffic.Num(); ++Index)

@@ -1,5 +1,6 @@
 #include "Combat/UOEnemyCharacter.h"
 #include "Combat/UOCombatComponent.h"
+#include "Figures/UOHumanFigureComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -60,12 +61,17 @@ AUOEnemyCharacter::AUOEnemyCharacter()
 	HeadMesh->SetRelativeLocation(FVector(0.0, 0.0, 157.0));
 	HeadMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
+	BodyMesh->SetVisibility(false);
+	HeadMesh->SetVisibility(false);
+	Figure = CreateDefaultSubobject<UUOHumanFigureComponent>(TEXT("Figure"));
+	Figure->SetupAttachment(GetMesh());
+
 	// A dark bar held out in front: the gun, and which way they are facing.
 	WeaponMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("WeaponMesh"));
 	WeaponMesh->SetupAttachment(GetMesh());
 	WeaponMesh->SetStaticMesh(CubeFinder.Object);
 	WeaponMesh->SetRelativeScale3D(FVector(0.45, 0.07, 0.09));
-	WeaponMesh->SetRelativeLocation(FVector(45.0, 18.0, 125.0));
+	WeaponMesh->SetRelativeLocation(FVector(70.0, 27.0, 150.0));
 	WeaponMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
 	DisplayName = FText::FromString(TEXT("gunman"));
@@ -186,6 +192,12 @@ void AUOEnemyCharacter::EnterState(EUOEnemyState NewState)
 
 	// Pale when they have given up, so it is obvious who must not be shot.
 	UOPlaceholderMaterial::Tint(BodyMesh, NewState == EUOEnemyState::Surrendered ? FLinearColor(0.85f, 0.85f, 0.8f) : BodyColor);
+	if (Figure)
+	{
+		// Hands in the air says it better than a change of colour, so the jacket keeps its colour.
+		Figure->SetJacketColor(BodyColor);
+		Figure->SetPose(NewState == EUOEnemyState::Surrendered ? EUOFigurePose::HandsUp : EUOFigurePose::Aiming);
+	}
 	if (WeaponMesh)
 	{
 		WeaponMesh->SetVisibility(NewState != EUOEnemyState::Surrendered);

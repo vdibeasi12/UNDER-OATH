@@ -5,6 +5,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
+#include "Figures/UOHumanFigureComponent.h"
 #include "GameFramework/Pawn.h"
 #include "Kismet/GameplayStatics.h"
 #include "Organizations/UOOrganizationLibrary.h"
@@ -116,7 +117,17 @@ void AUOStreetCrime::Setup(const TArray<FUORoadSegment>& InSegments)
 	};
 
 	// The person being robbed, or the buyer: a pale figure who takes no part.
-	Bystander = MakeShape(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"), FVector(0.55, 0.55, 1.7), FLinearColor(0.75f, 0.7f, 0.55f));
+	Bystander = MakeShape(TEXT("/Engine/BasicShapes/Cylinder.Cylinder"), FVector(1.0, 1.0, 1.0), FLinearColor(0.75f, 0.7f, 0.55f));
+	if (Bystander)
+	{
+		// The cylinder only anchors the actor. What is drawn is a person.
+		Bystander->GetStaticMeshComponent()->SetVisibility(false);
+		UUOHumanFigureComponent* BystanderFigure = NewObject<UUOHumanFigureComponent>(Bystander);
+		BystanderFigure->SetupAttachment(Bystander->GetRootComponent());
+		BystanderFigure->RegisterComponent();
+		BystanderFigure->SetJacketColor(FLinearColor(0.75f, 0.7f, 0.55f));
+		BystanderFigure->SetPose(EUOFigurePose::HandsUp);
+	}
 	// An orange pillar, shorter than the red one dispatch uses.
 	Marker = MakeShape(TEXT("/Engine/BasicShapes/Cube.Cube"), FVector(0.25, 0.25, 16.0), FLinearColor(1.0f, 0.45f, 0.05f));
 }
@@ -215,7 +226,7 @@ bool AUOStreetCrime::TryStart(const FVector2D& PlayerLocation, bool bPlayerOnFoo
 		if (Bystander)
 		{
 			const FVector2D Beside = Place - Direction * 130.0f;
-			Bystander->SetActorLocation(Type.bVictim ? FVector(Beside.X, Beside.Y, 88.0) : StreetCrimeHidingPlace);
+			Bystander->SetActorLocation(Type.bVictim ? FVector(Beside.X, Beside.Y, 0.0) : StreetCrimeHidingPlace);
 			Bystander->SetActorHiddenInGame(!Type.bVictim);
 		}
 
