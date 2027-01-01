@@ -59,7 +59,7 @@ public:
 	void SetJacketColor(const FLinearColor& Color);
 	void SetTrouserColor(const FLinearColor& Color);
 	void SetPose(EUOFigurePose NewPose);
-	void SetFigureVisible(bool bVisible);
+	void SetFigureVisible(bool bShow);
 
 	EUOFigurePose GetPose() const { return Pose; }
 

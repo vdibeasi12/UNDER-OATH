@@ -3,6 +3,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Pawn.h"
 #include "World/UOPlaceholderMaterial.h"
 
@@ -153,8 +154,9 @@ void UUOHumanFigureComponent::TickComponent(float DeltaTime, ELevelTick TickType
 	}
 
 	// Duck with a crouching character.
-	const ACharacter* Character = Cast<ACharacter>(FigureOwner);
-	const bool bCrouched = Character && Character->bIsCrouched;
+	const ACharacter* Walker = Cast<ACharacter>(FigureOwner);
+	const UCharacterMovementComponent* Movement = Walker ? Walker->GetCharacterMovement() : nullptr;
+	const bool bCrouched = Movement && Movement->IsCrouching();
 	if (bCrouched != bWasCrouched)
 	{
 		bWasCrouched = bCrouched;
@@ -183,9 +185,10 @@ void UUOHumanFigureComponent::SetPose(EUOFigurePose NewPose)
 	}
 }
 
-void UUOHumanFigureComponent::SetFigureVisible(bool bVisible)
+void UUOHumanFigureComponent::SetFigureVisible(bool bShow)
 {
-	bFigureVisible = bVisible;
+	// Not called bVisible: the engine's scene component already has a member of that name.
+	bFigureVisible = bShow;
 	if (!bBuilt)
 	{
 		return;
@@ -195,7 +198,7 @@ void UUOHumanFigureComponent::SetFigureVisible(bool bVisible)
 	{
 		if (Part)
 		{
-			Part->SetVisibility(bVisible);
+			Part->SetVisibility(bShow);
 		}
 	}
 }
