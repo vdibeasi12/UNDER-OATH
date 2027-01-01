@@ -52,6 +52,9 @@ public:
 	/** Hit by the detective's weapon. */
 	void TakeShot(float Damage);
 
+	/** Hit by the detective's taser: down and ready to be cuffed, without a wound. */
+	void TakeTaser();
+
 	/** Puts the enemy back at its post and re-reads the persistent state. Call after a new game, a load, or the detective going down. */
 	void ResetFromState();
 

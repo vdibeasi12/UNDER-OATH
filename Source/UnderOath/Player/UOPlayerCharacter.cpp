@@ -136,6 +136,7 @@ void AUOPlayerCharacter::BuildInputAssets()
 	AimAction = MakeAction(TEXT("IA_Aim"), EInputActionValueType::Boolean);
 	FireAction = MakeAction(TEXT("IA_Fire"), EInputActionValueType::Boolean);
 	ReloadAction = MakeAction(TEXT("IA_Reload"), EInputActionValueType::Boolean);
+	SwitchWeaponAction = MakeAction(TEXT("IA_SwitchWeapon"), EInputActionValueType::Boolean);
 
 	MappingContext = NewObject<UInputMappingContext>(this, TEXT("IMC_Default"));
 	UInputMappingContext* Context = MappingContext;
@@ -206,6 +207,8 @@ void AUOPlayerCharacter::BuildInputAssets()
 	Context->MapKey(FireAction, EKeys::Gamepad_RightTrigger);
 	Context->MapKey(ReloadAction, EKeys::R);
 	Context->MapKey(ReloadAction, EKeys::Gamepad_DPad_Left);
+	Context->MapKey(SwitchWeaponAction, EKeys::F);
+	Context->MapKey(SwitchWeaponAction, EKeys::Gamepad_DPad_Right);
 }
 
 void AUOPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -249,6 +252,7 @@ void AUOPlayerCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputC
 		Input->BindAction(FireAction, Event, this, &AUOPlayerCharacter::HandleFirePressed);
 	}
 	Input->BindAction(ReloadAction, ETriggerEvent::Started, this, &AUOPlayerCharacter::HandleReloadPressed);
+	Input->BindAction(SwitchWeaponAction, ETriggerEvent::Started, this, &AUOPlayerCharacter::HandleSwitchWeaponPressed);
 	for (const ETriggerEvent Event : ReleaseEvents)
 	{
 		Input->BindAction(JumpAction, Event, this, &AUOPlayerCharacter::HandleJumpCompleted);
@@ -337,6 +341,15 @@ void AUOPlayerCharacter::HandleReloadPressed()
 	if (Combat)
 	{
 		Combat->StartReload();
+	}
+}
+
+void AUOPlayerCharacter::HandleSwitchWeaponPressed()
+{
+	// Only with a weapon already in hand, so the key does nothing surprising in the street.
+	if (Combat && Combat->IsWeaponDrawn())
+	{
+		Combat->CycleWeapon();
 	}
 }
 
