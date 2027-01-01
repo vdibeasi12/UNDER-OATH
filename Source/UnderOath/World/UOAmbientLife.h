@@ -56,6 +56,19 @@ struct UNDEROATH_API FUOPedestrianType
 	static bool ParseJson(const FString& JsonText, FUOPedestrianType& Out, FString& OutError);
 };
 
+/** What happens when a car and a pedestrian meet, kept apart from the crowd so it can be tested. */
+struct UNDEROATH_API FUORoadSafety
+{
+	/** True when a car moving at this speed (cm/s) with its centre this far (cm) from someone has hit them. */
+	static bool IsStruck(float CarSpeed, float Range);
+
+	/** What hitting someone costs. Running lights and siren is an emergency run, which counts for something. */
+	static void Penalty(bool bSirenOn, int32& OutPublicReputation, int32& OutInternalAffairs, int32& OutIntegrity);
+
+	/** People this close to a siren get off the road. Centimetres. */
+	static float SirenClearRange() { return 1700.0f; }
+};
+
 /**
  * Pedestrians are drawn as mesh instances, not actors, so there is nothing for
  * the detective to press Interact on. This invisible stand-in follows whichever
@@ -199,6 +212,7 @@ private:
 	int32 RecycleCursor = 0;
 	double NextSpeechAllowed = 0.0;
 	double PanicUntil = 0.0;
+	double NextHitAllowed = 0.0;
 	FVector2D PanicOrigin = FVector2D::ZeroVector;
 	TArray<FString> PanicLines;
 	bool bReady = false;

@@ -5,6 +5,7 @@
 #include "Player/UOPlayerController.h"
 #include "Components/TextRenderComponent.h"
 #include "Core/UODataFiles.h"
+#include "Core/UOGameInstance.h"
 #include "Dom/JsonObject.h"
 #include "Engine/TextRenderActor.h"
 #include "Camera/PlayerCameraManager.h"
@@ -179,6 +180,19 @@ void AUOAmbientLife::HoldPedestrian(int32 PedestrianIndex)
 {
 	HeldPedestrian = PedestrianIndex;
 	HeldSince = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+}
+
+bool FUORoadSafety::IsStruck(float CarSpeed, float Range)
+{
+	// Slower than about 15 mph, people get out of the way or are only shoved.
+	return CarSpeed >= 700.0f && Range <= 150.0f;
+}
+
+void FUORoadSafety::Penalty(bool bSirenOn, int32& OutPublicReputation, int32& OutInternalAffairs, int32& OutIntegrity)
+{
+	OutPublicReputation = bSirenOn ? -3 : -5;
+	OutInternalAffairs = bSirenOn ? 2 : 4;
+	OutIntegrity = bSirenOn ? 0 : -2;
 }
 
 void AUOAmbientLife::ReportGunshot(const UObject* WorldContext, const FVector& Location)
@@ -602,10 +616,60 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 		const bool bNear = PlayerRange < 330.0f;
 		const bool bCarClose = bPlayerDriving && PlayerSpeed > 300.0f && PlayerRange < 650.0f;
 
+		// Hit by the detective's car. They are taken off the street, and it goes on the record.
+		if (bPlayerDriving && Index != HeldPedestrian && Now >= NextHitAllowed && FUORoadSafety::IsStruck(PlayerSpeed, PlayerRange))
+		{
+			NextHitAllowed = Now + 1.5;
+			Agent.Segment = INDEX_NONE;
+			Agent.Dodge = 0.0f;
+			const FTransform OutOfSight(FRotator::ZeroRotator, FVector(Position.X, Position.Y, -5000.0), FVector(0.01, 0.01, 0.01));
+			if (PedestrianBodies.IsValidIndex(Agent.Type) && PedestrianBodies[Agent.Type])
+			{
+				PedestrianBodies[Agent.Type]->UpdateInstanceTransform(Agent.TypeSlot, OutOfSight, true, false, true);
+			}
+			PedestrianHeads->UpdateInstanceTransform(Index, OutOfSight, true, false, true);
+
+			// Everyone nearby saw it.
+			PanicUntil = Now + 6.0;
+			PanicOrigin = Position;
+
+			int32 PublicLoss = 0;
+			int32 InternalAffairsGain = 0;
+			int32 IntegrityLoss = 0;
+			FUORoadSafety::Penalty(bSirenNear, PublicLoss, InternalAffairsGain, IntegrityLoss);
+			if (UUOGameInstance* HitGameInstance = GetGameInstance<UUOGameInstance>())
+			{
+				HitGameInstance->RecordDiscovery(TEXT("road_hit_pedestrian"));
+				HitGameInstance->ModifyReputation(EUOReputationStat::PublicReputation, PublicLoss);
+				HitGameInstance->ModifyReputation(EUOReputationStat::InternalAffairsSuspicion, InternalAffairsGain);
+				HitGameInstance->ModifyReputation(EUOReputationStat::PoliceIntegrity, IntegrityLoss);
+			}
+			if (AUOPlayerController* HitController = Cast<AUOPlayerController>(PlayerPawn->GetController()))
+			{
+				HitController->ShowMessage(
+					FText::FromString(TEXT("YOU HIT SOMEBODY")),
+					FText::Format(
+						FText::FromString(bSirenNear
+							? TEXT("The {0} went over the bonnet. An ambulance is on its way. You were running lights and siren, and Internal Affairs will still want a statement.")
+							: TEXT("The {0} went over the bonnet. An ambulance is on its way, a dozen people saw the car, and Internal Affairs will want to know why you were driving like that.")),
+						Type.Name),
+					8.0f);
+			}
+			continue;
+		}
+
+		// Lights and siren clear the pavement edge for a long way ahead.
+		const bool bSirenClose = bSirenNear && PlayerRange < FUORoadSafety::SirenClearRange();
+
 		// How this kind of person reacts to someone in their way.
 		float WantedDodge = 0.0f;
 		float Pace = 1.0f;
-		if (bCarClose)
+		if (bSirenClose)
+		{
+			WantedDodge = 330.0f;
+			Pace = 1.6f;
+		}
+		else if (bCarClose)
 		{
 			// Everybody gets out of the way of a car.
 			WantedDodge = 260.0f;
