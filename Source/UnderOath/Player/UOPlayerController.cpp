@@ -23,6 +23,7 @@
 #include "UI/SUOMissionResultPanel.h"
 #include "UI/UOHUD.h"
 #include "Vehicles/UOVehicle.h"
+#include "World/UOStashes.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/StaticMeshActor.h"
@@ -121,6 +122,26 @@ void AUOPlayerController::UpdatePhoneRinging(float DeltaSeconds)
 	{
 		return;
 	}
+
+	// Hidden finds: say how many, out of how many, whenever the number goes up.
+	int32 StashesFound = 0;
+	for (const FUOStash& Stash : UOStashes::All())
+	{
+		if (GameInstance->GetState().HasDiscovery(FName(*FString::Printf(TEXT("stash_%s_found"), Stash.Id))))
+		{
+			++StashesFound;
+		}
+	}
+	if (StashesCounted >= 0 && StashesFound > StashesCounted)
+	{
+		StashesCounted = StashesFound;
+		ShowMessage(
+			FText::FromString(TEXT("HIDDEN FIND")),
+			FText::FromString(FString::Printf(TEXT("%d of %d found in Blackridge. None of them are on the compass."), StashesFound, UOStashes::All().Num())),
+			6.0f);
+		return;
+	}
+	StashesCounted = StashesFound;
 
 	const FName Opening = Phone->ResolveStart(GameInstance->GetState());
 	if (Opening == Phone->DefaultStart)

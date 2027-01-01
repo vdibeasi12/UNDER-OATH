@@ -1,0 +1,26 @@
+{
+ "id": "stash_country_slips",
+ "start": "find",
+ "nodes": [
+  {
+   "id": "find",
+   "speaker": "The mile marker",
+   "text": "A tobacco tin of betting slips, a season's worth, all on races that were never run at any track you have heard of. On the lid, scratched with a nail: R. WEDNESDAYS.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "stash_country_slips_found"
+    },
+    {
+     "type": "discovery",
+     "id": "rourke_identified"
+    },
+    {
+     "type": "org_pressure",
+     "org": "rourke",
+     "amount": 8
+    }
+   ]
+  }
+ ]
+}

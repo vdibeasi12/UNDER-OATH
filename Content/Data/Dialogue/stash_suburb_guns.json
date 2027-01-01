@@ -1,0 +1,32 @@
+{
+ "id": "stash_suburb_guns",
+ "start": "find",
+ "nodes": [
+  {
+   "id": "find",
+   "speaker": "The meter box",
+   "text": "Two revolvers wrapped in a tea towel, and a box of shells with half gone. No serial numbers. You photograph them where they lie, make them safe and call for a unit to collect them.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "stash_suburb_guns_found"
+    },
+    {
+     "type": "reputation",
+     "stat": "DepartmentTrust",
+     "amount": 2
+    },
+    {
+     "type": "reputation",
+     "stat": "PublicReputation",
+     "amount": 1
+    },
+    {
+     "type": "org_pressure",
+     "org": "rourke",
+     "amount": 4
+    }
+   ]
+  }
+ ]
+}

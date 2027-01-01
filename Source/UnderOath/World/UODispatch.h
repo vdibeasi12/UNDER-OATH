@@ -78,6 +78,8 @@ private:
 	float TimeLeft = 0.0f;
 	bool bActive = false;
 	bool bPursuit = false;
+	/** The next call was asked for on the phone, so it does not wait for the city to go quiet. */
+	bool bRequestedCall = false;
 	bool bPursuitNudged = false;
 	float LostFor = 0.0f;
 };

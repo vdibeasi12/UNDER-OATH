@@ -1,0 +1,27 @@
+{
+ "id": "stash_port_manifest",
+ "start": "find",
+ "nodes": [
+  {
+   "id": "find",
+   "speaker": "The clipboard",
+   "text": "A shipping manifest, rained on and dried again. Forty containers, and against nine of them somebody has written a second number in a different pen. The second numbers do not appear on any list the port authority gave the task force.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "stash_port_manifest_found"
+    },
+    {
+     "type": "org_pressure",
+     "org": "volkov",
+     "amount": 8
+    },
+    {
+     "type": "reputation",
+     "stat": "DepartmentTrust",
+     "amount": 2
+    }
+   ]
+  }
+ ]
+}

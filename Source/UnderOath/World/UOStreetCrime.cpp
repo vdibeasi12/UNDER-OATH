@@ -11,6 +11,7 @@
 #include "Player/UOPlayerCharacter.h"
 #include "Player/UOPlayerController.h"
 #include "UnderOath.h"
+#include "World/UOCityDirector.h"
 #include "World/UOPlaceholderMaterial.h"
 
 namespace
@@ -252,6 +253,11 @@ void AUOStreetCrime::End(bool bStopped, bool bAnnounce)
 		Marker->SetActorHiddenInGame(true);
 	}
 
+	if (UUOCityDirector* EndDirector = GetWorld() ? GetWorld()->GetSubsystem<UUOCityDirector>() : nullptr)
+	{
+		EndDirector->Release(UUOCityDirector::StreetKind());
+	}
+
 	const FUOStreetCrimeType& Type = GetType(TypeIndex);
 	bActive = false;
 	Deployed = 0;
@@ -317,6 +323,8 @@ void AUOStreetCrime::Tick(float DeltaSeconds)
 	const FVector PlayerLocation3D = PlayerPawn->GetActorLocation();
 	const FVector2D PlayerLocation(PlayerLocation3D.X, PlayerLocation3D.Y);
 
+	UUOCityDirector* Director = GetWorld() ? GetWorld()->GetSubsystem<UUOCityDirector>() : nullptr;
+
 	if (!bActive)
 	{
 		// Nothing extra while the detective is working under a cover identity.
@@ -328,10 +336,25 @@ void AUOStreetCrime::Tick(float DeltaSeconds)
 		}
 
 		NextIn -= DeltaSeconds;
-		if (NextIn <= 0.0f && !TryStart(PlayerLocation, Cast<AUOPlayerCharacter>(PlayerPawn) != nullptr))
+		if (NextIn <= 0.0f)
 		{
-			NextIn = 10.0f;
+			// Nothing new starts while the detective is busy with something else, or straight after it.
+			if (Director && !Director->MayStart(UUOCityDirector::StreetKind(), false))
+			{
+				NextIn = 5.0f;
+			}
+			else if (!TryStart(PlayerLocation, Cast<AUOPlayerCharacter>(PlayerPawn) != nullptr))
+			{
+				NextIn = 10.0f;
+			}
 		}
+		return;
+	}
+
+	// A crime nobody has seen yet gives way when a radio call comes in.
+	if (!bNoticed && Director && Director->IsHeldByOther(UUOCityDirector::StreetKind()))
+	{
+		End(false, false);
 		return;
 	}
 
@@ -340,6 +363,10 @@ void AUOStreetCrime::Tick(float DeltaSeconds)
 	if (!bNoticed && FVector2D::Distance(Spot, PlayerLocation) <= NoticeRange)
 	{
 		bNoticed = true;
+		if (Director)
+		{
+			Director->Claim(UUOCityDirector::StreetKind());
+		}
 		TimeLeft = FMath::Max(TimeLeft, 45.0f);
 		if (Marker)
 		{

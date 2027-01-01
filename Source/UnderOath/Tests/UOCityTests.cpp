@@ -3,7 +3,10 @@
 #include "World/UOCityBuilder.h"
 #include "Vehicles/UOVehicle.h"
 #include "World/UOAmbientLife.h"
+#include "Core/UODataFiles.h"
+#include "World/UOCityDirector.h"
 #include "World/UODispatch.h"
+#include "World/UOStashes.h"
 #include "World/UOFleeingCar.h"
 #include "World/UOStreetCrime.h"
 
@@ -174,6 +177,35 @@ bool FUODistrictsTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Both districts are read"), Kind.Districts.Num(), 2);
 	TestTrue(TEXT("District names are not case sensitive"), Kind.Districts.Contains(FName(TEXT("downtown"))));
 	TestTrue(TEXT("Standing is read"), Kind.bStands);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOCityPacingTest,
+	"UnderOath.City.PacingAndStashes",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOCityPacingTest::RunTest(const FString& Parameters)
+{
+	TestFalse(TEXT("Nothing starts while something else is going on"), FUOCityPacing::MayStart(true, 1000.0f, false));
+	TestFalse(TEXT("Not even something the detective asked for"), FUOCityPacing::MayStart(true, 1000.0f, true));
+	TestFalse(TEXT("The city takes a breath after an incident"), FUOCityPacing::MayStart(false, 5.0f, false));
+	TestTrue(TEXT("A requested call skips the breath"), FUOCityPacing::MayStart(false, 5.0f, true));
+	TestTrue(TEXT("After the breath, the next thing may start"), FUOCityPacing::MayStart(false, FUOCityPacing::QuietGap() + 1.0f, false));
+
+	// Every hidden thing has a conversation, and no two share an id or a spot.
+	TArray<UODataFiles::FLoadedFile> Files;
+	UODataFiles::LoadJsonFiles(TEXT("Dialogue"), Files);
+	TSet<FString> Ids;
+	TestTrue(TEXT("There are several things hidden in the city"), UOStashes::All().Num() >= 8);
+	for (const FUOStash& Stash : UOStashes::All())
+	{
+		const FString Wanted = FString::Printf(TEXT("\"id\": \"stash_%s\""), Stash.Id);
+		const bool bHasConversation = Files.ContainsByPredicate([&Wanted](const UODataFiles::FLoadedFile& File) { return File.Text.Contains(Wanted); });
+		TestTrue(*FString::Printf(TEXT("stash_%s has a conversation"), Stash.Id), bHasConversation);
+		TestFalse(*FString::Printf(TEXT("stash_%s is not listed twice"), Stash.Id), Ids.Contains(Stash.Id));
+		Ids.Add(Stash.Id);
+	}
 	return true;
 }
 

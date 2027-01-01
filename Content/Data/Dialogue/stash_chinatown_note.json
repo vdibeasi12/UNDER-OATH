@@ -1,0 +1,31 @@
+{
+ "id": "stash_chinatown_note",
+ "start": "find",
+ "nodes": [
+  {
+   "id": "find",
+   "speaker": "Behind the pipe",
+   "text": "A folded page in careful English: the dates the red jackets came, what they took each time, and the names of four other shops that paid. At the bottom: \"If a policeman ever reads this, we would have told you, if you had asked.\"",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "stash_chinatown_note_found"
+    },
+    {
+     "type": "discovery",
+     "id": "gang_red_knives_met"
+    },
+    {
+     "type": "org_pressure",
+     "org": "red_knives",
+     "amount": 12
+    },
+    {
+     "type": "reputation",
+     "stat": "WitnessConfidence",
+     "amount": 2
+    }
+   ]
+  }
+ ]
+}

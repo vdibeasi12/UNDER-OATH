@@ -18,6 +18,7 @@
 #include "Investigation/UOSuspectCharacter.h"
 #include "World/UOCoverZone.h"
 #include "World/UOPlaceholderMaterial.h"
+#include "World/UOStashes.h"
 #include "World/UOStorySites.h"
 #include "UnderOath.h"
 
@@ -302,6 +303,20 @@ namespace
 				TEXT("Every head at the table has turned. Get out of the club and get to your car."),
 				TEXT("wire_meridian"));
 			Origin = FVector::ZeroVector;
+		}
+
+		/** Things hidden around the city. Small, dark, and not on the compass. Each is gone once found. */
+		void BuildStashes()
+		{
+			Origin = FVector::ZeroVector;
+			for (const FUOStash& Stash : UOStashes::All())
+			{
+				const FString DialogueId = FString::Printf(TEXT("stash_%s"), Stash.Id);
+				const FString FoundFlag = FString::Printf(TEXT("stash_%s_found"), Stash.Id);
+				StoryCharacter(FVector(Stash.X, Stash.Y, 0.0), FLinearColor(0.09f, 0.08f, 0.07f), Stash.Prompt, *DialogueId,
+					{ FUOStateCondition::Make(EUOConditionType::NoDiscovery, FName(*FoundFlag)) },
+					EUOPlaceholderShape::Box, FVector(70.0, 50.0, 34.0));
+			}
 		}
 
 		void BuildCombatSites()
@@ -1219,6 +1234,7 @@ FUOBuildResult FUOPrecinctBuilder::Build(UWorld* World)
 	Builder.BuildChapterFive();
 	Builder.BuildCombatSites();
 	Builder.BuildCoverZones();
+	Builder.BuildStashes();
 	Builder.BuildSigns();
 
 	// Player starts on the plaza facing the entrance (+X).

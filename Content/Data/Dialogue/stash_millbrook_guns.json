@@ -1,0 +1,31 @@
+{
+ "id": "stash_millbrook_guns",
+ "start": "find",
+ "nodes": [
+  {
+   "id": "find",
+   "speaker": "The feed sack",
+   "text": "Under the grain, a rifle broken down into three pieces and an orange bandana folded over the bolt. Somebody meant to come back for it before the weather turned.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "stash_millbrook_guns_found"
+    },
+    {
+     "type": "discovery",
+     "id": "gang_black_cobras_met"
+    },
+    {
+     "type": "org_pressure",
+     "org": "black_cobras",
+     "amount": 10
+    },
+    {
+     "type": "reputation",
+     "stat": "DepartmentTrust",
+     "amount": 2
+    }
+   ]
+  }
+ ]
+}

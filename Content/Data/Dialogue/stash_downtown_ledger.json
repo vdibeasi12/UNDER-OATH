@@ -1,0 +1,27 @@
+{
+ "id": "stash_downtown_ledger",
+ "start": "find",
+ "nodes": [
+  {
+   "id": "find",
+   "speaker": "Under the drain cover",
+   "text": "A waterproof pouch holding a notebook: two columns, dates and amounts, and against each amount the name of a building. Every building is a construction site. None of the amounts is small. There is no name in it, but the handwriting is neat enough to match.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "stash_downtown_ledger_found"
+    },
+    {
+     "type": "org_pressure",
+     "org": "moretti",
+     "amount": 6
+    },
+    {
+     "type": "reputation",
+     "stat": "DepartmentTrust",
+     "amount": 2
+    }
+   ]
+  }
+ ]
+}
