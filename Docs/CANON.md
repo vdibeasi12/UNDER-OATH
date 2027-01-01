@@ -1,0 +1,64 @@
+# Canon audit
+
+The game's data files are the authority. This page records what they say, so
+new material is written to fit them. Checked against the files on 2026-12-31.
+Update it whenever a character, organization or place is added.
+
+## People in the police
+
+| Name | Role in the game | Where |
+| --- | --- | --- |
+| Captain Marcus Reed | The detective's captain at the 14th Precinct. Speaks more than anyone else in the game. Calls the detective on the phone. | Throughout |
+| Commissioner Richard Harlan | Police Commissioner. Has his own scene in Mission 17 ("The Inside Man"), a piece of evidence (`ev_harlan_pass`), a case file, and a part in the Mastermind ending. | M17, M18, endings |
+| Inspector Ruth Calloway | Internal Affairs. Secretly the Architect, who runs the Black Crown. First appears in Mission 13. Confronted in the Commissioner's office in Mission 25. Calls the detective about misconduct. | M13, M15, M17, M25 |
+| Detective Sarah Mitchell | The detective's partner in the story. | Throughout |
+| Lieutenant Victor Hale | Task force. The leak, if the player found the corruption lead in Mission 9. | M9, M15 |
+| Detective Aaron Brooks | Task force. The leak otherwise. | M15 |
+
+## Organizations
+
+| Id | Name | Leader | What it is | Where |
+| --- | --- | --- | --- | --- |
+| `moretti` | The Moretti Family | Don Carlo Moretti. His son Anthony runs the construction front; Sal Brenner runs the crews. | Traditional organized crime: extortion, gambling, construction kickbacks, political influence. | Downtown contracts, the Ironport Road yard |
+| `volkov` | The Volkov Organization | Irina Volkov. Pavel Orlov brokers her business on the docks. | International smuggling. | Ironport container yard |
+| `kingsley` | The Kingsley Crew | Marcus Kingsley, called "King". Deacon Vance keeps the money records. | Street-level empire: intimidation, gambling, street crews. | East Borough; pushing into Ironport |
+| `varela` | The Varela Syndicate | Elena Varela | Financial and corporate crime: shell companies, fraud, laundering. | Downtown |
+| `chen` | The Chen Organization | Victor Chen | Cybercrime and information brokerage. | No fixed territory |
+| `black_crown` | "Crown" | Unknown to the player until late. It is Calloway. Adrian Cross, who builds hospitals, is its public face. | Sits above the five families and directs them. It is not a sixth family with streets of its own. | The Meridian Club, downtown (M18) |
+
+## Added since the story was written
+
+| Id | Name | Leader | Status |
+| --- | --- | --- | --- |
+| `rourke` | The Rourke Outfit | Patrick Rourke | Added from the first expansion brief. The revised brief neither keeps nor drops it. Works the suburbs and the country. |
+| `iron_jackals` | Iron Jackals | Marcus "Jax" Holloway | Gang. Industrial zone and port. Answers to the Volkovs. |
+| `northside_reapers` | Northside Reapers | Andre "Dre" Coleman | Gang. East Borough. Answers to the Kingsleys. |
+| `black_cobras` | Black Cobras Motorcycle Club | Raymond "Razor" Vance | Gang. Country and suburbs. Answers to the Rourkes. |
+
+## Places
+
+- X is north and Y is east. The 14th Precinct is at the centre.
+- Core: the story streets around the precinct, including the East Borough and the pool hall.
+- North: the industrial zone, then the port and Ironport.
+- East: downtown, including the Meridian Club.
+- South: the suburbs.
+- West: the country highway and the village of Millbrook.
+- There is no Chinatown and no City Hall yet.
+
+## Names that are free
+
+- William Ashford (proposed mayor): no clash. "Mayor" does not appear anywhere in the game yet.
+
+## Names to avoid
+
+- Harlan, Calloway, Reed, Mitchell, Hale, Brooks for anyone new.
+- "Meridian" for anything but the club.
+- Victor Chen for anyone but the head of the Chen Organization.
+- Bellandi and Calder: dropped as duplicates of the Morettis and the Chen Organization.
+
+## Open questions
+
+- Two new gang leaders share names with established people: Marcus Holloway (with Marcus Reed and Marcus Kingsley) and Raymond Vance (with Deacon Vance).
+- "Northside" Reapers work the East Borough.
+- The Chinatown gang and any organization there still need names and leaders.
+- Whether the Rourke Outfit stays.

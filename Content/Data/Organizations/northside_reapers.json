@@ -7,7 +7,7 @@
   "leader": "Andre \"Dre\" Coleman",
   "member_name": "Reaper",
   "business": "Corner drug sales, robbery, car theft, holding their blocks",
-  "territory": "The East Borough blocks between the precinct and downtown",
+  "territory": "The East Borough blocks around the pool hall, east of the precinct",
   "summary": "Navy and silver. A neighbourhood crew with two people who each think they should be running it.",
   "color": [
     0.08,
@@ -15,7 +15,6 @@
     0.4
   ],
   "districts": [
-    "downtown",
     "core"
   ],
   "parent": "kingsley",

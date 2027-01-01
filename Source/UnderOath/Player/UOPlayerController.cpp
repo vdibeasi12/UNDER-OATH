@@ -643,6 +643,12 @@ void AUOPlayerController::OpenCaseFile()
 			FUOOrgView OrgView;
 			OrgView.Name = Org.Name;
 			OrgView.Kind = Org.Kind;
+			const int32 OrgPressure = State.GetOrgPressure(Org.Id);
+			if (Org.IsGang() && OrgPressure > 0)
+			{
+				OrgView.Kind = FText::FromString(FString::Printf(TEXT("%s. Police pressure %d of 100: %s"),
+					*Org.Kind.ToString(), OrgPressure, FUOFactionRules::StatusLabel(FUOFactionRules::StatusFor(OrgPressure))));
+			}
 			OrgView.Leader = Org.Leader;
 			OrgView.Business = Org.Business;
 			OrgView.Territory = Org.Territory;
