@@ -166,4 +166,7 @@ private:
 	int32 StashesCounted = -1;
 	FString LastObjectiveText;
 	FTimerHandle MessageTimer;
+
+	/** While this is in the future, no other message may replace the one on screen. Used when the detective is shot down. */
+	double MessageLockedUntil = 0.0;
 };

@@ -284,6 +284,9 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(
 bool FUORoadSafetyTest::RunTest(const FString& Parameters)
 {
 	TestTrue(TEXT("A fast car on top of someone hits them"), FUORoadSafety::IsStruck(2000.0f, 100.0f));
+	TestTrue(TEXT("Someone inside a wall is moved toward the road"), FUORoadSafety::NudgeTowardRoad(480.0f, 500.0f) < 480.0f);
+	TestTrue(TEXT("But never onto the road itself"), FUORoadSafety::NudgeTowardRoad(260.0f, 500.0f) > 250.0f);
+	TestTrue(TEXT("The kerb line is off the carriageway"), FUORoadSafety::KerbLine(500.0f) > 250.0f);
 	TestFalse(TEXT("A crawling car does not"), FUORoadSafety::IsStruck(200.0f, 100.0f));
 	TestFalse(TEXT("A fast car that misses does not"), FUORoadSafety::IsStruck(2000.0f, 400.0f));
 

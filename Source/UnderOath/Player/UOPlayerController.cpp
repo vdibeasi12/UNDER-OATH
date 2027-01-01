@@ -362,17 +362,20 @@ void AUOPlayerController::HandlePlayerDowned()
 	if (CashLost > 0)
 	{
 		ShowMessage(
-			FText::FromString(TEXT("YOU WERE SHOT")),
-			FText::FromString(FString::Printf(TEXT("Paramedics got to you in time. You are back at the 14th, patched up, and whoever did it is still out there. Your wallet is $%d lighter than it was."), CashLost)),
+			FText::FromString(TEXT("YOU WERE SHOT DOWN - BACK AT THE PRECINCT")),
+			FText::FromString(FString::Printf(TEXT("Somebody shot you and you went down. Paramedics got to you in time. You are back at the 14th, patched up, and whoever did it is still out there. Your wallet is $%d lighter than it was."), CashLost)),
 			10.0f);
 	}
 	else
 	{
 		ShowMessage(
-			FText::FromString(TEXT("YOU WERE SHOT")),
-			FText::FromString(TEXT("Paramedics got to you in time. You are back at the 14th, patched up, and whoever did it is still out there.")),
+			FText::FromString(TEXT("YOU WERE SHOT DOWN - BACK AT THE PRECINCT")),
+			FText::FromString(TEXT("Somebody shot you and you went down. Paramedics got to you in time. You are back at the 14th, patched up, and whoever did it is still out there.")),
 			10.0f);
 	}
+
+	// Keep that on screen: a phone ringing or a call ending must not hide why the detective is suddenly somewhere else.
+	MessageLockedUntil = GetWorld() ? GetWorld()->GetTimeSeconds() + 9.0 : 0.0;
 }
 
 void AUOPlayerController::UpdateInputDevice()
@@ -1005,6 +1008,12 @@ void AUOPlayerController::QuitToDesktop()
 
 void AUOPlayerController::ShowMessage(const FText& Title, const FText& Body, float Duration)
 {
+	// Some messages must be read: nothing else may push them off the screen.
+	if (GetWorld() && GetWorld()->GetTimeSeconds() < MessageLockedUntil)
+	{
+		return;
+	}
+
 	if (AUOHUD* HUD = GetUOHUD())
 	{
 		HUD->ShowMessage(Title, Body);

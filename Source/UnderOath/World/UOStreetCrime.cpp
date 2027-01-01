@@ -93,6 +93,8 @@ void AUOStreetCrime::Setup(const TArray<FUORoadSegment>& InSegments)
 		if (Enemy)
 		{
 			Enemy->bPooled = true;
+			// Street criminals mind their own business until a detective walks up. Nobody opens fire from across the road.
+			Enemy->SightRange = 1300.0f;
 			Enemy->BodyColor = StreetCrimeDefaultColor;
 			Pool.Add(Enemy);
 		}
@@ -202,8 +204,8 @@ bool AUOStreetCrime::TryStart(const FVector2D& PlayerLocation, bool bPlayerOnFoo
 		}
 
 		const float Range = static_cast<float>(FVector2D::Distance(Place, PlayerLocation));
-		const float MinRange = Type.bAgainstPlayer ? 500.0f : 3000.0f;
-		const float MaxRange = Type.bAgainstPlayer ? 1500.0f : 6500.0f;
+		const float MinRange = Type.bAgainstPlayer ? 450.0f : 3000.0f;
+		const float MaxRange = Type.bAgainstPlayer ? 1000.0f : 6500.0f;
 		if (Range < MinRange || Range > MaxRange)
 		{
 			continue;

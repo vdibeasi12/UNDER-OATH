@@ -302,3 +302,13 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   written.
 - 0.37.0 (2027-01-01): Backup and SWAT compiled first time, 34 tests.
   Narcotics case written.
+- 0.37.1 (2027-01-01): Narcotics compiled first time, 34 tests. Two faults
+  reported from play. People walking through buildings: each pedestrian now
+  checks every few frames whether they are inside something solid, and if so
+  moves in toward the kerb and stops stepping aside. Detective "ending up back
+  at the precinct": the only thing that does that is being shot down, and the
+  message saying so could be replaced at once by another. It is now locked on
+  screen for nine seconds and reworded, losing health shows a red warning,
+  street criminals no longer open fire from across the road (sight cut from
+  24 m to 13 m), and a mugger starts closer so the warning and the danger
+  arrive together. Neither fix has been seen working.

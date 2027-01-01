@@ -34,6 +34,9 @@ private:
 	TSharedPtr<STextBlock> CoverText;
 	TSharedPtr<STextBlock> CashText;
 	int32 CashShown = -1;
+	/** For the "under fire" warning: health last frame, and how long the warning stays up. */
+	float HealthLastFrame = -1.0f;
+	float UnderFireFor = 0.0f;
 	TSharedPtr<STextBlock> AimMarkText;
 	TSharedPtr<STextBlock> ObjectiveText;
 	TSharedPtr<STextBlock> PromptText;
