@@ -33,6 +33,36 @@ int32 FUOPursuitMath::ChooseExit(const TArray<FVector2D>& FarEnds, const FVector
 	return Best;
 }
 
+float FUOPursuitMath::SpeedOnFlats(float Speed)
+{
+	return Speed * 0.45f;
+}
+
+bool AUOFleeingCar::GetPointAhead(float Distance, FVector2D& OutPoint, FVector2D& OutDirection) const
+{
+	if (State != EUOFleeingCarState::Fleeing || !Segments.IsValidIndex(Segment))
+	{
+		return false;
+	}
+	const FUORoadSegment& Road = Segments[Segment];
+	const FVector2D From = bTowardB ? Road.A : Road.B;
+	const FVector2D To = bTowardB ? Road.B : Road.A;
+	const float Length = static_cast<float>(FVector2D::Distance(From, To));
+	OutDirection = (To - From).GetSafeNormal();
+	// No further than the end of this road: nobody knows which way the driver turns after that.
+	OutPoint = From + OutDirection * FMath::Min(Travelled + Distance, FMath::Max(Length - 150.0f, 0.0f));
+	return true;
+}
+
+void AUOFleeingCar::BlowTires()
+{
+	if (!bTiresBlown)
+	{
+		bTiresBlown = true;
+		Pressure = FMath::Min(Pressure + 0.3f, 0.95f);
+	}
+}
+
 float FUOPursuitMath::PressureRate(float Distance, bool bBoxedIn, bool bSiren)
 {
 	if (bBoxedIn)
@@ -138,6 +168,7 @@ void AUOFleeingCar::BeginRun(int32 SegmentIndex, const FVector2D& Threat)
 	bTowardB = FVector2D::DistSquared(Road.B, Threat) >= FVector2D::DistSquared(Road.A, Threat);
 	Travelled = static_cast<float>(FVector2D::Distance(Road.A, Road.B)) * 0.5f;
 	Pressure = 0.0f;
+	bTiresBlown = false;
 	State = EUOFleeingCarState::Fleeing;
 
 	bool bBoxedIn = false;
@@ -247,7 +278,7 @@ void AUOFleeingCar::Tick(float DeltaSeconds)
 	const FVector2D Threat(PlayerLocation.X, PlayerLocation.Y);
 
 	const float Before = Travelled;
-	Travelled += RunSpeed * DeltaSeconds;
+	Travelled += (bTiresBlown ? FUOPursuitMath::SpeedOnFlats(RunSpeed) : RunSpeed) * DeltaSeconds;
 	const float Length = static_cast<float>(FVector2D::Distance(Segments[Segment].A, Segments[Segment].B));
 	if (Travelled >= Length)
 	{

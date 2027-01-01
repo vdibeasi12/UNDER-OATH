@@ -8,6 +8,8 @@
 class AStaticMeshActor;
 class AUOEnemyCharacter;
 class AUOFleeingCar;
+class AUOHelicopter;
+class AUOPlayerController;
 
 /**
  * Calls over the radio while the detective is out in the city.
@@ -64,6 +66,10 @@ private:
 	bool TryStartCall(const FVector2D& PlayerLocation);
 	bool TryStartPursuit(const FVector2D& PlayerLocation);
 	bool TryStartStoreRobbery(const FVector2D& PlayerLocation);
+
+	/** Spike strips and the helicopter: answers requests made in a conversation, and keeps both up to date. */
+	void UpdateSupport(float DeltaSeconds, const FVector2D& PlayerLocation);
+	void HideStrip();
 	void TickPursuit(float DeltaSeconds, const FVector2D& PlayerLocation);
 	void EndCall(bool bCleared, bool bAnnounce);
 
@@ -75,6 +81,13 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<AUOFleeingCar> Runner;
+
+	UPROPERTY(Transient)
+	TObjectPtr<AUOHelicopter> Helicopter;
+
+	/** The spike strip, once a unit has laid it. */
+	UPROPERTY(Transient)
+	TObjectPtr<AStaticMeshActor> Strip;
 
 	TArray<FUORoadSegment> Segments;
 	FRandomStream Random;
@@ -89,6 +102,16 @@ private:
 	bool bPursuit = false;
 	/** The next call was asked for on the phone, so it does not wait for the city to go quiet. */
 	bool bRequestedCall = false;
+
+	/** Spike strip: where it is going, and how long until the unit has it across the road. Negative = none. */
+	FVector2D StripLocation = FVector2D::ZeroVector;
+	float StripReadyIn = -1.0f;
+	bool bStripDown = false;
+	bool bStripUsed = false;
+
+	float SinceAirRequest = 1000.0f;
+	float AirTimeLeft = 0.0f;
+	float AirReportIn = 0.0f;
 	bool bPursuitNudged = false;
 	float LostFor = 0.0f;
 };

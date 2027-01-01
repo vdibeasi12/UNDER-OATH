@@ -24,6 +24,9 @@ struct UNDEROATH_API FUOPursuitMath
 	 * boxed in, negative when they are getting away.
 	 */
 	static float PressureRate(float Distance, bool bBoxedIn, bool bSiren = false);
+
+	/** How fast a car runs on its rims after hitting a spike strip. Slower, but still moving. */
+	static float SpeedOnFlats(float Speed);
 };
 
 UENUM()
@@ -62,6 +65,14 @@ public:
 	/** Takes the car off the map. */
 	void Park();
 
+	/** A point on the road ahead of the car, on the stretch it is driving now. False if it is not running. */
+	bool GetPointAhead(float Distance, FVector2D& OutPoint, FVector2D& OutDirection) const;
+
+	/** The tyres have gone. The car slows right down and the driver's nerve goes with them. */
+	void BlowTires();
+
+	bool HasBlownTires() const { return bTiresBlown; }
+
 	EUOFleeingCarState GetRunState() const { return State; }
 	float GetPressure() const { return Pressure; }
 
@@ -97,4 +108,5 @@ private:
 	/** Centimetres travelled along the current segment. */
 	float Travelled = 0.0f;
 	float Pressure = 0.0f;
+	bool bTiresBlown = false;
 };

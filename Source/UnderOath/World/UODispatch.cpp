@@ -12,6 +12,7 @@
 #include "Vehicles/UOVehicle.h"
 #include "World/UOCityDirector.h"
 #include "World/UOFleeingCar.h"
+#include "World/UOHelicopter.h"
 #include "World/UOPlaceholderMaterial.h"
 #include "World/UOStores.h"
 
@@ -90,6 +91,21 @@ void AUODispatch::Setup(const TArray<FUORoadSegment>& InSegments)
 	if (Runner)
 	{
 		Runner->Setup(Segments);
+	}
+
+	Helicopter = World->SpawnActor<AUOHelicopter>(AUOHelicopter::StaticClass(), FTransform(FVector(0.0, 6000.0, -7000.0)), Params);
+
+	// A spike strip: a dark bar across the road, hidden until a unit lays one.
+	Strip = World->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FTransform::Identity, Params);
+	if (UStaticMesh* StripMesh = Strip ? LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube")) : nullptr)
+	{
+		UStaticMeshComponent* StripComponent = Strip->GetStaticMeshComponent();
+		StripComponent->SetMobility(EComponentMobility::Movable);
+		StripComponent->SetStaticMesh(StripMesh);
+		StripComponent->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		StripComponent->SetCastShadow(false);
+		UOPlaceholderMaterial::Tint(StripComponent, FLinearColor(0.9f, 0.75f, 0.05f));
+		Strip->SetActorHiddenInGame(true);
 	}
 
 	// A red pillar over the call, so it can be told apart from the yellow mission marker.
@@ -279,6 +295,171 @@ bool AUODispatch::TryStartPursuit(const FVector2D& PlayerLocation)
 	return false;
 }
 
+void AUODispatch::HideStrip()
+{
+	StripReadyIn = -1.0f;
+	bStripDown = false;
+	if (Strip)
+	{
+		Strip->SetActorHiddenInGame(true);
+	}
+}
+
+void AUODispatch::UpdateSupport(float DeltaSeconds, const FVector2D& PlayerLocation)
+{
+	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	AUOPlayerController* Radio = Cast<AUOPlayerController>(UGameplayStatics::GetPlayerController(this, 0));
+	if (!GameInstance || !Radio)
+	{
+		return;
+	}
+	SinceAirRequest += DeltaSeconds;
+
+	const FName SpikeFlag(TEXT("spike_request"));
+	const FName AirFlag(TEXT("air_request"));
+	const bool bWantsSpikes = GameInstance->GetState().IsGearOn(SpikeFlag);
+	const bool bWantsAir = GameInstance->GetState().IsGearOn(AirFlag);
+	if (bWantsSpikes || bWantsAir)
+	{
+		GameInstance->GetMutableState().SetGear(SpikeFlag, false);
+		GameInstance->GetMutableState().SetGear(AirFlag, false);
+	}
+
+	// ---- Spike strips
+	if (bWantsSpikes)
+	{
+		FVector2D Ahead;
+		FVector2D RoadDirection;
+		if (!bActive || !bPursuit || !Runner)
+		{
+			Radio->ShowMessage(FText::FromString(TEXT("DISPATCH")), FText::FromString(TEXT("There is nobody running to lay a strip for, Detective.")), 5.0f);
+		}
+		else if (bStripUsed)
+		{
+			Radio->ShowMessage(FText::FromString(TEXT("DISPATCH")), FText::FromString(TEXT("That was the only strip unit in the sector. You have had it.")), 5.0f);
+		}
+		else if (Runner->GetPointAhead(4200.0f, Ahead, RoadDirection))
+		{
+			bStripUsed = true;
+			StripLocation = Ahead;
+			StripReadyIn = 5.0f;
+			bStripDown = false;
+			if (Strip)
+			{
+				// Across the road, not along it.
+				Strip->SetActorLocationAndRotation(FVector(Ahead.X, Ahead.Y, 6.0), FRotator(0.0, FMath::RadiansToDegrees(FMath::Atan2(RoadDirection.Y, RoadDirection.X)), 0.0));
+				Strip->SetActorScale3D(FVector(0.5, 7.0, 0.08));
+				Strip->SetActorHiddenInGame(true);
+			}
+			Radio->ShowMessage(
+				FText::FromString(TEXT("DISPATCH: SPIKE STRIP")),
+				FText::FromString(TEXT("A unit is laying a strip on the road ahead of the car. Five seconds. If the driver turns off first, or is through before it is down, it is wasted.")),
+				7.0f);
+		}
+	}
+	if (StripReadyIn >= 0.0f && bPursuit && Runner)
+	{
+		const FVector RunnerLocation = Runner->GetActorLocation();
+		const float ToStrip = static_cast<float>(FVector2D::Distance(FVector2D(RunnerLocation.X, RunnerLocation.Y), StripLocation));
+		if (!bStripDown)
+		{
+			StripReadyIn -= DeltaSeconds;
+			if (StripReadyIn <= 0.0f)
+			{
+				StripReadyIn = 0.0f;
+				bStripDown = true;
+				if (Strip)
+				{
+					Strip->SetActorHiddenInGame(false);
+				}
+			}
+		}
+		else if (ToStrip <= 300.0f && !Runner->HasBlownTires())
+		{
+			Runner->BlowTires();
+			Radio->ShowMessage(
+				FText::FromString(TEXT("TYRES GONE")),
+				FText::FromString(TEXT("The car went over the strip. It is running on its rims at less than half speed and the driver knows it is over. Stay on it.")),
+				7.0f);
+		}
+	}
+
+	// ---- Air support
+	if (bWantsAir)
+	{
+		if (Helicopter && Helicopter->IsUp())
+		{
+			Radio->ShowMessage(FText::FromString(TEXT("AIR ONE")), FText::FromString(TEXT("\"Already overhead, Detective. Look up.\"")), 4.0f);
+		}
+		else if (!Helicopter || !FUOAirSupport::MayRequest(bActive, SinceAirRequest))
+		{
+			Radio->ShowMessage(
+				FText::FromString(TEXT("DISPATCH: AIR SUPPORT DENIED")),
+				FText::FromString(bActive
+					? TEXT("Air One is refuelling. It will be a few minutes.")
+					: TEXT("Air One does not fly for nothing. It needs a live call or a chase.")),
+				6.0f);
+		}
+		else
+		{
+			SinceAirRequest = 0.0f;
+			AirTimeLeft = FUOAirSupport::StaySeconds();
+			AirReportIn = 9.0f;
+			Helicopter->FlyIn(CallLocation, PlayerLocation);
+			Radio->ShowMessage(
+				FText::FromString(TEXT("AIR ONE")),
+				FText::FromString(bPursuit
+					? TEXT("\"Air One inbound. Once I have eyes on the car it is not getting lost, and I will call its turns for you.\"")
+					: TEXT("\"Air One inbound. I will put the light on it and tell you what I see.\"")),
+				7.0f);
+		}
+	}
+
+	if (Helicopter && Helicopter->IsUp())
+	{
+		if (!bActive)
+		{
+			Helicopter->FlyOff();
+			return;
+		}
+		const FVector2D Watching = bPursuit && Runner ? FVector2D(Runner->GetActorLocation().X, Runner->GetActorLocation().Y) : CallLocation;
+		Helicopter->SetWatch(Watching);
+
+		AirTimeLeft -= DeltaSeconds;
+		if (AirTimeLeft <= 0.0f)
+		{
+			Helicopter->FlyOff();
+			Radio->ShowMessage(FText::FromString(TEXT("AIR ONE")), FText::FromString(TEXT("\"Air One is bingo fuel and returning to base. Good luck down there.\"")), 5.0f);
+			return;
+		}
+
+		AirReportIn -= DeltaSeconds;
+		if (AirReportIn <= 0.0f && Helicopter->IsOverhead())
+		{
+			AirReportIn = 16.0f;
+			const int32 Metres = FMath::RoundToInt32(static_cast<float>(FVector2D::Distance(Watching, PlayerLocation)) / 100.0f);
+			if (bPursuit)
+			{
+				Radio->ShowMessage(FText::FromString(TEXT("AIR ONE")),
+					FText::FromString(FString::Printf(TEXT("\"Eyes on the red car. It is %d m to your %s.\""), Metres, *DirectionWord(PlayerLocation, Watching))), 5.0f);
+			}
+			else
+			{
+				int32 Armed = 0;
+				for (int32 Index = 0; Index < Deployed && Index < Pool.Num(); ++Index)
+				{
+					if (Pool[Index] && (Pool[Index]->GetEnemyState() == EUOEnemyState::Guarding || Pool[Index]->GetEnemyState() == EUOEnemyState::Fighting))
+					{
+						++Armed;
+					}
+				}
+				Radio->ShowMessage(FText::FromString(TEXT("AIR ONE")),
+					FText::FromString(FString::Printf(TEXT("\"I count %d still armed at the scene, %d m to your %s.\""), Armed, Metres, *DirectionWord(PlayerLocation, Watching))), 5.0f);
+			}
+		}
+	}
+}
+
 bool AUODispatch::StartPursuitFrom(int32 SegmentIndex, const FVector2D& Threat)
 {
 	UUOCityDirector* Director = GetWorld() ? GetWorld()->GetSubsystem<UUOCityDirector>() : nullptr;
@@ -349,8 +530,10 @@ void AUODispatch::TickPursuit(float DeltaSeconds, const FVector2D& PlayerLocatio
 
 	// Out of sight for a while, or the clock has run out with the car nowhere near: it got away.
 	const float Range = static_cast<float>(FVector2D::Distance(FVector2D(RunnerLocation.X, RunnerLocation.Y), PlayerLocation));
-	LostFor = Range > 20000.0f ? LostFor + DeltaSeconds : 0.0f;
-	TimeLeft -= DeltaSeconds;
+	// With the helicopter on it, a car cannot be lost and the clock does not run.
+	const bool bWatchedFromAir = Helicopter && Helicopter->IsOverhead();
+	LostFor = Range > 20000.0f && !bWatchedFromAir ? LostFor + DeltaSeconds : 0.0f;
+	TimeLeft -= bWatchedFromAir ? 0.0f : DeltaSeconds;
 	if (LostFor > 15.0f || (TimeLeft <= 0.0f && Range > 3500.0f))
 	{
 		EndCall(false, true);
@@ -361,6 +544,8 @@ void AUODispatch::EndCall(bool bCleared, bool bAnnounce)
 {
 	const bool bWasPursuit = bPursuit;
 	bPursuit = false;
+	HideStrip();
+	bStripUsed = false;
 	if (Runner)
 	{
 		Runner->Park();
@@ -456,6 +641,8 @@ void AUODispatch::Tick(float DeltaSeconds)
 
 	const FVector PlayerLocation3D = PlayerPawn->GetActorLocation();
 	const FVector2D PlayerLocation(PlayerLocation3D.X, PlayerLocation3D.Y);
+
+	UpdateSupport(DeltaSeconds, PlayerLocation);
 
 	if (!bActive)
 	{
