@@ -339,6 +339,10 @@
               "type": "org_trust",
               "org": "kingsley",
               "amount": 8
+            },
+            {
+              "type": "cash",
+              "amount": 500
             }
           ]
         },
@@ -364,7 +368,7 @@
     {
       "id": "fixer_yes",
       "speaker": "Unknown number",
-      "text": "\"Nothing much. A corner, here and there. You will find that not seeing things is the easiest work you have ever done.\" The line goes dead.",
+      "text": "\"Nothing much. A corner, here and there. You will find that not seeing things is the easiest work you have ever done.\" The line goes dead. An hour later there is an envelope under your wiper with five hundred dollars in it.",
       "next": "home"
     },
     {

@@ -50,6 +50,19 @@ bool FUOCoverSuspicionTest::RunTest(const FString& Parameters)
 	GearState.SetGear(FName(TEXT("radio")), false);
 	TestTrue(TEXT("The radio can be turned off"), FUOStateCondition::Make(EUOConditionType::GearOff, FName(TEXT("radio"))).Evaluate(GearState));
 
+	TestEqual(TEXT("A new detective has some cash"), GearState.Cash, FUOPersistentState::StartingCash());
+	FUOStateEffect Spend;
+	Spend.Type = EUOEffectType::Cash;
+	Spend.Amount = -100000;
+	Spend.Apply(GearState);
+	TestEqual(TEXT("Cash cannot go below zero"), GearState.Cash, 0);
+	FUOStateCondition CanPay;
+	CanPay.Type = EUOConditionType::CashMin;
+	CanPay.Amount = 20;
+	TestFalse(TEXT("An empty wallet cannot pay"), CanPay.Evaluate(GearState));
+	GearState.ModifyCash(FUOPersistentState::MissionPay());
+	TestTrue(TEXT("After payday it can"), CanPay.Evaluate(GearState));
+
 	TestTrue(TEXT("A drawn weapon blows a cover in a few seconds, not instantly"), FUOCoverMath::SuspicionRate(true, false, false, false) < 100.0f);
 	return true;
 }

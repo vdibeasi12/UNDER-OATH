@@ -252,10 +252,28 @@ void AUOPlayerController::HandlePlayerDowned()
 		GameInstance->RecordDiscovery(TEXT("force_was_shot"));
 	}
 
-	ShowMessage(
-		FText::FromString(TEXT("YOU WERE SHOT")),
-		FText::FromString(TEXT("Paramedics got to you in time. You are back at the 14th, patched up, and whoever did it is still out there.")),
-		10.0f);
+	// Somebody went through the detective's pockets on the way to the ambulance.
+	int32 CashLost = 0;
+	if (UUOGameInstance* WalletInstance = GetGameInstance<UUOGameInstance>())
+	{
+		CashLost = WalletInstance->GetState().Cash / 4;
+		WalletInstance->GetMutableState().ModifyCash(-CashLost);
+	}
+
+	if (CashLost > 0)
+	{
+		ShowMessage(
+			FText::FromString(TEXT("YOU WERE SHOT")),
+			FText::FromString(FString::Printf(TEXT("Paramedics got to you in time. You are back at the 14th, patched up, and whoever did it is still out there. Your wallet is $%d lighter than it was."), CashLost)),
+			10.0f);
+	}
+	else
+	{
+		ShowMessage(
+			FText::FromString(TEXT("YOU WERE SHOT")),
+			FText::FromString(TEXT("Paramedics got to you in time. You are back at the 14th, patched up, and whoever did it is still out there.")),
+			10.0f);
+	}
 }
 
 void AUOPlayerController::UpdateInputDevice()
@@ -1222,6 +1240,9 @@ void AUOPlayerController::CompleteMission(const FUOMissionDef& Mission)
 		return;
 	}
 	FUOStateEffect::ApplyAll(Mission.OnComplete, GameInstance->GetMutableState());
+
+	// Payday: the department pays the same whatever the grade.
+	GameInstance->GetMutableState().ModifyCash(FUOPersistentState::MissionPay());
 
 	// The last mission marks the campaign complete. The ending is worked out once,
 	// from the whole state, and stored so a reload shows the same one.

@@ -101,6 +101,7 @@ bool FUOStateCondition::Evaluate(const FUOPersistentState& State) const
 	case EUOConditionType::ReputationMax: return State.GetReputation(Stat) <= Amount;
 	case EUOConditionType::GearOn:        return State.IsGearOn(Id);
 	case EUOConditionType::GearOff:       return !State.IsGearOn(Id);
+	case EUOConditionType::CashMin:       return State.Cash >= Amount;
 	default:                              return false;
 	}
 }
@@ -195,6 +196,18 @@ bool FUOStateCondition::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateCondi
 		}
 		return true;
 	}
+	if (TypeName == TEXT("cash_min"))
+	{
+		double CashNumber = 0.0;
+		if (!Json->TryGetNumberField(TEXT("amount"), CashNumber))
+		{
+			OutError = TEXT("\"cash_min\" condition needs a numeric \"amount\"");
+			return false;
+		}
+		Out.Type = EUOConditionType::CashMin;
+		Out.Amount = FMath::RoundToInt32(CashNumber);
+		return true;
+	}
 	if (TypeName == TEXT("org_trust_min") || TypeName == TEXT("org_trust_max"))
 	{
 		Out.Type = TypeName == TEXT("org_trust_min") ? EUOConditionType::OrgTrustMin : EUOConditionType::OrgTrustMax;
@@ -234,6 +247,9 @@ void FUOStateEffect::Apply(FUOPersistentState& State) const
 		break;
 	case EUOEffectType::GearOff:
 		State.SetGear(Id, false);
+		break;
+	case EUOEffectType::Cash:
+		State.ModifyCash(Amount);
 		break;
 	default:
 		break;
@@ -294,6 +310,18 @@ bool FUOStateEffect::Parse(const TSharedPtr<FJsonObject>& Json, FUOStateEffect& 
 		return true;
 	}
 
+	if (TypeName == TEXT("cash"))
+	{
+		double CashNumber = 0.0;
+		if (!Json->TryGetNumberField(TEXT("amount"), CashNumber))
+		{
+			OutError = TEXT("\"cash\" effect needs a numeric \"amount\"");
+			return false;
+		}
+		Out.Type = EUOEffectType::Cash;
+		Out.Amount = FMath::RoundToInt32(CashNumber);
+		return true;
+	}
 	if (TypeName == TEXT("org_trust"))
 	{
 		Out.Type = EUOEffectType::OrgTrust;

@@ -27,6 +27,7 @@ class FJsonValue;
  *     { "type": "reputation_max", "stat": "PoliceIntegrity", "amount": 40 }
  *     { "type": "gear_on",        "id": "wire" }
  *     { "type": "gear_off",       "id": "radio" }
+ *     { "type": "cash_min",       "amount": 20 }
  *   Effects
  *     { "type": "reputation", "stat": "DepartmentTrust", "amount": 5 }
  *     { "type": "decision",   "mission": "M01", "decision": "M01_Attitude", "choice": "ByTheBook" }
@@ -35,6 +36,7 @@ class FJsonValue;
  *     { "type": "org_trust",  "org": "volkov", "amount": 15 }
  *     { "type": "gear_on",    "id": "wire" }
  *     { "type": "gear_off",   "id": "wire" }
+ *     { "type": "cash",       "amount": -20 }
  */
 
 enum class EUOConditionType : uint8
@@ -52,7 +54,8 @@ enum class EUOConditionType : uint8
 	ReputationMin,
 	ReputationMax,
 	GearOn,
-	GearOff
+	GearOff,
+	CashMin
 };
 
 struct UNDEROATH_API FUOStateCondition
@@ -80,7 +83,8 @@ enum class EUOEffectType : uint8
 	Evidence,
 	OrgTrust,
 	GearOn,
-	GearOff
+	GearOff,
+	Cash
 };
 
 struct UNDEROATH_API FUOStateEffect

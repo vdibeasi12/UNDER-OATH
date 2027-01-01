@@ -32,6 +32,8 @@ private:
 	TSharedPtr<STextBlock> CompassTargetText;
 	TSharedPtr<STextBlock> CombatStatusText;
 	TSharedPtr<STextBlock> CoverText;
+	TSharedPtr<STextBlock> CashText;
+	int32 CashShown = -1;
 	TSharedPtr<STextBlock> AimMarkText;
 	TSharedPtr<STextBlock> ObjectiveText;
 	TSharedPtr<STextBlock> PromptText;
