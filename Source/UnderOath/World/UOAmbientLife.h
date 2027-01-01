@@ -65,6 +65,12 @@ struct UNDEROATH_API FUORoadSafety
 	/** What hitting someone costs. Running lights and siren is an emergency run, which counts for something. */
 	static void Penalty(bool bSirenOn, int32& OutPublicReputation, int32& OutInternalAffairs, int32& OutIntegrity);
 
+	/** The nearest to the road a pedestrian is pushed when a building is in the way: just inside the kerb. Centimetres from the road's centre. */
+	static float KerbLine(float RoadWidth) { return RoadWidth * 0.5f + 40.0f; }
+
+	/** How far a pedestrian who is inside a wall is moved back toward the road each time it is noticed. */
+	static float NudgeTowardRoad(float Lateral, float RoadWidth);
+
 	/** People this close to a siren get off the road. Centimetres. */
 	static float SirenClearRange() { return 1700.0f; }
 };
@@ -167,6 +173,8 @@ private:
 		int32 TypeSlot = 0;
 		double QuietUntil = 0.0;
 		bool bPlayerWasNear = false;
+		/** Pedestrians only: they have walked into a wall once, so they no longer step away from the road to let things pass. */
+		bool bHemmedIn = false;
 		/** Cars only: a number the police computer turns into a registration record. New each time the car is placed. */
 		int32 Identity = 0;
 	};

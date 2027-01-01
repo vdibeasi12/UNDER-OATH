@@ -328,6 +328,17 @@ void SUOHudOverlay::Tick(const FGeometry& AllottedGeometry, const double InCurre
 		const bool bDrawn = Combat && Combat->IsWeaponDrawn();
 		const bool bHurt = Combat && Combat->GetHealth() < Combat->MaxHealth - 0.5f;
 
+		// Losing health is said in words, in red, so being shot is never a mystery.
+		if (Combat)
+		{
+			if (HealthLastFrame >= 0.0f && Combat->GetHealth() < HealthLastFrame - 0.5f)
+			{
+				UnderFireFor = 2.5f;
+			}
+			HealthLastFrame = Combat->GetHealth();
+		}
+		UnderFireFor = FMath::Max(UnderFireFor - InDeltaTime, 0.0f);
+
 		if (Combat && (bDrawn || bHurt))
 		{
 			const int32 HealthShown = FMath::CeilToInt32(Combat->GetHealth());
@@ -348,8 +359,12 @@ void SUOHudOverlay::Tick(const FGeometry& AllottedGeometry, const double InCurre
 			{
 				Line += Controller->IsUsingGamepad() ? TEXT("      hold LT to aim, RT to fire, D-pad right for next weapon") : TEXT("      hold right mouse to aim, left mouse to fire, F for next weapon");
 			}
+			if (UnderFireFor > 0.0f)
+			{
+				Line = FString(TEXT("YOU ARE BEING SHOT   ")) + Line;
+			}
 			CombatStatusText->SetText(FText::FromString(Line));
-			CombatStatusText->SetColorAndOpacity(HealthShown <= 35 ? FLinearColor(1.0f, 0.3f, 0.25f) : HudTextColor);
+			CombatStatusText->SetColorAndOpacity(HealthShown <= 35 || UnderFireFor > 0.0f ? FLinearColor(1.0f, 0.3f, 0.25f) : HudTextColor);
 			CombatStatusText->SetVisibility(EVisibility::HitTestInvisible);
 		}
 		else

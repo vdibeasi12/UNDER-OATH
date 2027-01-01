@@ -218,6 +218,11 @@ void AUOAmbientLife::RemoveCar(int32 CarIndex)
 	CarCabins->UpdateInstanceTransform(CarIndex, OutOfSight, true, true, true);
 }
 
+float FUORoadSafety::NudgeTowardRoad(float Lateral, float RoadWidth)
+{
+	return FMath::Max(Lateral - 90.0f, KerbLine(RoadWidth));
+}
+
 bool FUORoadSafety::IsStruck(float CarSpeed, float Range)
 {
 	// Slower than about 15 mph, people get out of the way or are only shoved.
@@ -544,6 +549,7 @@ bool AUOAmbientLife::PlaceNear(FAgent& Agent, const FVector2D& Around, float Min
 			Agent.Lateral = Segment.Width * 0.5f + Random.FRandRange(90.0f, 230.0f);
 		}
 		Agent.Speed = Agent.CruiseSpeed;
+		Agent.bHemmedIn = false;
 		Agent.Identity = Random.RandRange(1, 2000000000);
 		return true;
 	}
@@ -772,6 +778,23 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 			{
 				Say(Index, PanicLines, Now);
 			}
+		}
+
+		// Nobody steps back into a wall. Every few frames each person checks whether they are standing inside
+		// something solid, and if so moves in toward the road and stays there for the rest of their walk.
+		if ((Index + static_cast<int32>(GFrameCounter % 10)) % 10 == 0)
+		{
+			const FCollisionShape Body = FCollisionShape::MakeSphere(30.0f);
+			if (GetWorld()->OverlapAnyTestByObjectType(FVector(Position.X, Position.Y, 95.0), FQuat::Identity, FCollisionObjectQueryParams(ECC_WorldStatic), Body))
+			{
+				Agent.bHemmedIn = true;
+				Agent.Lateral = FUORoadSafety::NudgeTowardRoad(Agent.Lateral, Segments[Agent.Segment].Width);
+				Agent.Dodge = FMath::Min(Agent.Dodge, 0.0f);
+			}
+		}
+		if (Agent.bHemmedIn)
+		{
+			WantedDodge = FMath::Min(WantedDodge, 0.0f);
 		}
 
 		Agent.Dodge = FMath::FInterpTo(Agent.Dodge, WantedDodge, Step, 5.0f);
