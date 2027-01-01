@@ -131,6 +131,7 @@ bool FUOOrganizationDef::ParseJson(const FString& JsonText, FUOOrganizationDef& 
 	};
 	ReadNames(TEXT("districts"), Out.Districts, true);
 	ReadNames(TEXT("rivals"), Out.Rivals, false);
+	ReadNames(TEXT("partners"), Out.Partners, false);
 
 	return UOStateRules::ParseConditions(Root, TEXT("known_when"), Out.KnownWhen, OutError);
 }
