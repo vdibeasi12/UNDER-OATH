@@ -125,6 +125,373 @@
       "speaker": "The wire",
       "text": "You peel the tape off and put the wire in your pocket.",
       "next": "home"
+    },
+    {
+      "id": "call_ia_shot",
+      "speaker": "Inspector Ruth Calloway, Internal Affairs",
+      "text": "\"Detective. I have a report on my desk that says a man had his hands up and you shot him anyway. I would like to hear you say it before I read it again.\"",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "call_ia_shot_done"
+        }
+      ],
+      "choices": [
+        {
+          "text": "\"It happened the way the report says. I have no excuse.\"",
+          "next": "ia_shot_truth",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 3
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -3
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -2
+            }
+          ]
+        },
+        {
+          "text": "\"He went for something. I saw his hand move.\"",
+          "next": "ia_shot_lie",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -4
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "text": "\"Talk to my union rep.\"",
+          "next": "ia_shot_rep",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ia_shot_truth",
+      "speaker": "Inspector Ruth Calloway, Internal Affairs",
+      "text": "\"...That is not what I expected to hear. It will not save you, Detective. But it goes in the file next to the other thing, and I do read the whole file.\"",
+      "next": "home"
+    },
+    {
+      "id": "ia_shot_lie",
+      "speaker": "Inspector Ruth Calloway, Internal Affairs",
+      "text": "\"His hand. There were four witnesses, Detective, and I have spoken to three. I will note what you said, exactly as you said it.\"",
+      "next": "home"
+    },
+    {
+      "id": "ia_shot_rep",
+      "speaker": "Inspector Ruth Calloway, Internal Affairs",
+      "text": "\"Of course. That is your right. I find the ones who use it straight away are usually the ones who need it.\"",
+      "next": "home"
+    },
+    {
+      "id": "call_ia_road",
+      "speaker": "Inspector Ruth Calloway, Internal Affairs",
+      "text": "\"Detective. Traffic division sent me a hospital admission and a description of your car. Tell me about your driving.\"",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "call_ia_road_done"
+        }
+      ],
+      "choices": [
+        {
+          "text": "\"I was going too fast. That is on me. How are they?\"",
+          "next": "ia_road_truth",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": -2
+            }
+          ]
+        },
+        {
+          "text": "\"They stepped out in front of me. Nothing I could do.\"",
+          "next": "ia_road_blame",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -2
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "PublicReputation",
+              "amount": -1
+            }
+          ]
+        },
+        {
+          "text": "\"I was on a call. Check the dispatch log.\"",
+          "next": "ia_road_call",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ia_road_truth",
+      "speaker": "Inspector Ruth Calloway, Internal Affairs",
+      "text": "\"Alive. A broken leg and a great deal to say about the police. ...Slow down, Detective. I would rather not get to know you this way.\"",
+      "next": "home"
+    },
+    {
+      "id": "ia_road_blame",
+      "speaker": "Inspector Ruth Calloway, Internal Affairs",
+      "text": "\"People do step out. They stepped out in front of the last three officers I interviewed, too. It is remarkable how often they do that.\"",
+      "next": "home"
+    },
+    {
+      "id": "ia_road_call",
+      "speaker": "Inspector Ruth Calloway, Internal Affairs",
+      "text": "\"I will check the log. I check everything. If it says what you say it says, you will not hear from me about this again.\"",
+      "next": "home"
+    },
+    {
+      "id": "call_fixer",
+      "speaker": "Unknown number",
+      "text": "\"Detective. You took an envelope off one of our corner boys. No, do not hang up, nobody is angry. A man who takes one envelope can take a regular one. The Kingsleys pay on the first of the month. Think about it.\"",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "call_fixer_done"
+        }
+      ],
+      "choices": [
+        {
+          "text": "\"Lose this number.\"",
+          "next": "fixer_no",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": 2
+            },
+            {
+              "type": "org_trust",
+              "org": "kingsley",
+              "amount": -3
+            }
+          ]
+        },
+        {
+          "text": "\"What would I have to not see?\"",
+          "next": "fixer_yes",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "PoliceIntegrity",
+              "amount": -5
+            },
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 4
+            },
+            {
+              "type": "reputation",
+              "stat": "InternalAffairsSuspicion",
+              "amount": 3
+            },
+            {
+              "type": "org_trust",
+              "org": "kingsley",
+              "amount": 8
+            }
+          ]
+        },
+        {
+          "text": "Say nothing and listen.",
+          "next": "fixer_quiet",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "CriminalInfluence",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixer_no",
+      "speaker": "Unknown number",
+      "text": "\"Of course. But you kept the envelope, Detective. We both know what you are. We are only discussing the price.\" The line goes dead.",
+      "next": "home"
+    },
+    {
+      "id": "fixer_yes",
+      "speaker": "Unknown number",
+      "text": "\"Nothing much. A corner, here and there. You will find that not seeing things is the easiest work you have ever done.\" The line goes dead.",
+      "next": "home"
+    },
+    {
+      "id": "fixer_quiet",
+      "speaker": "Unknown number",
+      "text": "\"A careful man. Good. Careful men last.\" The line goes dead.",
+      "next": "home"
+    },
+    {
+      "id": "call_reed_wire",
+      "speaker": "Captain Marcus Reed",
+      "text": "\"That recording from the docks. I have played it four times. Voices, names, a price. Do you understand how rarely we get a price? ...Good work. Now take the wire off before it gets you killed.\"",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "call_reed_wire_done"
+        }
+      ],
+      "choices": [
+        {
+          "text": "\"Yes, Captain.\"",
+          "next": "home",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 2
+            },
+            {
+              "type": "reputation",
+              "stat": "PartnerLoyalty",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "call_reed_wire2",
+      "speaker": "Captain Marcus Reed",
+      "text": "\"You wore a wire into the Meridian Club. Into that room. ...I am not sure whether to put you up for a commendation or have your head examined. The tape is in the safe. Nobody else knows it exists. Keep it that way.\"",
+      "effects": [
+        {
+          "type": "discovery",
+          "id": "call_reed_wire2_done"
+        }
+      ],
+      "choices": [
+        {
+          "text": "\"Understood.\"",
+          "next": "home",
+          "effects": [
+            {
+              "type": "reputation",
+              "stat": "DepartmentTrust",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "starts": [
+    {
+      "node": "call_ia_shot",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "force_shot_surrendered"
+        },
+        {
+          "type": "no_discovery",
+          "id": "call_ia_shot_done"
+        }
+      ]
+    },
+    {
+      "node": "call_ia_road",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "road_hit_pedestrian"
+        },
+        {
+          "type": "no_discovery",
+          "id": "call_ia_road_done"
+        }
+      ]
+    },
+    {
+      "node": "call_fixer",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "street_took_dealer_cash"
+        },
+        {
+          "type": "no_discovery",
+          "id": "call_fixer_done"
+        }
+      ]
+    },
+    {
+      "node": "call_reed_wire",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "wire_ironport"
+        },
+        {
+          "type": "no_discovery",
+          "id": "call_reed_wire_done"
+        }
+      ]
+    },
+    {
+      "node": "call_reed_wire2",
+      "conditions": [
+        {
+          "type": "discovery",
+          "id": "wire_meridian"
+        },
+        {
+          "type": "no_discovery",
+          "id": "call_reed_wire2_done"
+        }
+      ]
     }
   ]
 }

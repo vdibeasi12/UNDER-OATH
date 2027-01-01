@@ -91,6 +91,57 @@ void AUOPlayerController::Tick(float DeltaSeconds)
 			MissionCheckCountdown = 0.25f;
 			UpdateMissions(false);
 		}
+
+		UpdatePhoneRinging(DeltaSeconds);
+	}
+}
+
+void AUOPlayerController::UpdatePhoneRinging(float DeltaSeconds)
+{
+	PhoneReminderCountdown -= DeltaSeconds;
+	PhoneCheckCountdown -= DeltaSeconds;
+	if (PhoneCheckCountdown > 0.0f)
+	{
+		return;
+	}
+	PhoneCheckCountdown = 2.0f;
+
+	const UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	const UUODialogueLibrary* Library = GameInstance ? GameInstance->GetSubsystem<UUODialogueLibrary>() : nullptr;
+	const FUODialogue* Phone = Library ? Library->FindDialogue(FName(TEXT("phone"))) : nullptr;
+	if (!Phone || !GetPawn())
+	{
+		return;
+	}
+
+	// Nobody rings while the detective is under a cover identity; the call waits.
+	FText CoverZone;
+	float Suspicion = 0.0f;
+	if (GetCover(CoverZone, Suspicion))
+	{
+		return;
+	}
+
+	const FName Opening = Phone->ResolveStart(GameInstance->GetState());
+	if (Opening == Phone->DefaultStart)
+	{
+		LastRungCall = NAME_None;
+		return;
+	}
+
+	// A new call rings at once. One that is being ignored rings again every so often.
+	if (Opening != LastRungCall || PhoneReminderCountdown <= 0.0f)
+	{
+		LastRungCall = Opening;
+		PhoneReminderCountdown = 40.0f;
+		const FUODialogueNode* Node = Phone->FindNode(Opening);
+		const FText Caller = Node ? Node->Speaker : FText::GetEmpty();
+		ShowMessage(
+			FText::FromString(TEXT("YOUR PHONE IS RINGING")),
+			FText::Format(
+				FText::FromString(bUsingGamepad ? TEXT("{0}. Press up on the D-pad to answer.") : TEXT("{0}. Press P to answer.")),
+				Caller),
+			7.0f);
 	}
 }
 

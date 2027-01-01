@@ -243,7 +243,7 @@ A file with the same `id` as a base-game kind replaces it.
 | `discovery` | `id` | Sets a discovery flag. Use these as your own memory flags. |
 | `evidence` | `id` | Gives the player that evidence (for example a witness statement). |
 | `org_trust` | `org`, `amount` | Adds `amount` to the player's standing with that organization (0-100). |
-| `gear_on` | `id` | Switches a piece of gear on. The phone is the dialogue `phone`, so a mod can add contacts or gear to it. |
+| `gear_on` | `id` | Switches a piece of gear on. The phone is the dialogue `phone`, so a mod can add contacts or gear to it. An entry in that dialogue's `starts` is an incoming call: the phone rings while its conditions pass, and opening the phone goes to its node. Have the node set a flag that its own conditions exclude, so it rings once. |
 | `gear_off` | `id` | Switches a piece of gear off. |
 
 ## Reputation stats
