@@ -182,6 +182,42 @@ void AUOAmbientLife::HoldPedestrian(int32 PedestrianIndex)
 	HeldSince = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
 }
 
+bool AUOAmbientLife::FindNearestCar(const FVector2D& From, float MaxRange, int32& OutCar, int32& OutIdentity, int32& OutSegment) const
+{
+	OutCar = INDEX_NONE;
+	double Best = static_cast<double>(MaxRange) * static_cast<double>(MaxRange);
+	for (int32 Index = 0; Index < Traffic.Num(); ++Index)
+	{
+		const FAgent& Agent = Traffic[Index];
+		if (Agent.Segment == INDEX_NONE)
+		{
+			continue;
+		}
+		FVector2D Direction;
+		const double Range = FVector2D::DistSquared(PositionOf(Agent, Direction), From);
+		if (Range < Best)
+		{
+			Best = Range;
+			OutCar = Index;
+			OutIdentity = Agent.Identity;
+			OutSegment = Agent.Segment;
+		}
+	}
+	return OutCar != INDEX_NONE;
+}
+
+void AUOAmbientLife::RemoveCar(int32 CarIndex)
+{
+	if (!Traffic.IsValidIndex(CarIndex))
+	{
+		return;
+	}
+	Traffic[CarIndex].Segment = INDEX_NONE;
+	const FTransform OutOfSight(FRotator::ZeroRotator, FVector(0.0, 0.0, -5000.0), FVector(0.01, 0.01, 0.01));
+	CarBodies->UpdateInstanceTransform(CarIndex, OutOfSight, true, true, true);
+	CarCabins->UpdateInstanceTransform(CarIndex, OutOfSight, true, true, true);
+}
+
 bool FUORoadSafety::IsStruck(float CarSpeed, float Range)
 {
 	// Slower than about 15 mph, people get out of the way or are only shoved.
@@ -508,6 +544,7 @@ bool AUOAmbientLife::PlaceNear(FAgent& Agent, const FVector2D& Around, float Min
 			Agent.Lateral = Segment.Width * 0.5f + Random.FRandRange(90.0f, 230.0f);
 		}
 		Agent.Speed = Agent.CruiseSpeed;
+		Agent.Identity = Random.RandRange(1, 2000000000);
 		return true;
 	}
 	return false;

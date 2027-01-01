@@ -40,6 +40,12 @@ public:
 	/** Compass word for a direction on the map, where X is north and Y is east. */
 	static FString DirectionWord(const FVector2D& From, const FVector2D& To);
 
+	/** Starts a chase after a car the detective has just run through the police computer. False if something else is already going on. */
+	bool StartPursuitFrom(int32 SegmentIndex, const FVector2D& Threat);
+
+	/** The current call in a line, as the police computer shows it. */
+	FString DescribeCall(const FVector2D& From) const;
+
 	/** Seconds of play before the first call. */
 	UPROPERTY(EditAnywhere, Category = "Under Oath|Dispatch")
 	float FirstCallDelay = 100.0f;

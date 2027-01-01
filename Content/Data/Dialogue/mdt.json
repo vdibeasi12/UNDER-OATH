@@ -1,0 +1,240 @@
+{
+ "id": "mdt",
+ "start": "home",
+ "nodes": [
+  {
+   "id": "home",
+   "speaker": "Police computer",
+   "text": "14TH PRECINCT MOBILE TERMINAL. Unit: unmarked, detective. Select.",
+   "choices": [
+    {
+     "text": "Run the plate of the nearest car",
+     "effects": [
+      {
+       "type": "gear_on",
+       "id": "mdt_plate"
+      }
+     ]
+    },
+    {
+     "text": "Current call",
+     "effects": [
+      {
+       "type": "gear_on",
+       "id": "mdt_call"
+      }
+     ]
+    },
+    {
+     "text": "Gang files",
+     "next": "gangs"
+    },
+    {
+     "text": "Organized crime files",
+     "next": "families"
+    },
+    {
+     "text": "Log off"
+    }
+   ]
+  },
+  {
+   "id": "g_iron_jackals",
+   "speaker": "Gang file",
+   "text": "IRON JACKALS. Leader: Darius \"Rook\" Mercer, at large. Red and black, a jackal on the jacket. Industrial zone and the streets behind the docks. Armed robbery, car theft, corner sales, protection. Believed to run errands for a larger organization at the port.",
+   "next": "gangs"
+  },
+  {
+   "id": "g_iron_jackals_x",
+   "speaker": "Gang file",
+   "text": "IRON JACKALS. Leader: Darius \"Rook\" Mercer, IN CUSTODY. Red and black, a jackal on the jacket. Industrial zone and the streets behind the docks. Armed robbery, car theft, corner sales, protection. Believed to run errands for a larger organization at the port. Expect the gang to splinter and rivals to move on its streets.",
+   "next": "gangs"
+  },
+  {
+   "id": "g_northside_reapers",
+   "speaker": "Gang file",
+   "text": "NORTHSIDE REAPERS. Leader: Andre \"Dre\" Coleman, at large. Navy and silver. East Borough, around the pool hall. Corner sales, robbery, car theft. Families displaced from the old Northside. Long-running feud with the Iron Jackals.",
+   "next": "gangs"
+  },
+  {
+   "id": "g_northside_reapers_x",
+   "speaker": "Gang file",
+   "text": "NORTHSIDE REAPERS. Leader: Andre \"Dre\" Coleman, IN CUSTODY. Navy and silver. East Borough, around the pool hall. Corner sales, robbery, car theft. Families displaced from the old Northside. Long-running feud with the Iron Jackals. Expect the gang to splinter and rivals to move on its streets.",
+   "next": "gangs"
+  },
+  {
+   "id": "g_black_cobras",
+   "speaker": "Gang file",
+   "text": "BLACK COBRAS MOTORCYCLE CLUB. Leader: Calvin \"Torque\" Briggs, at large. Black and orange, cobra patch. Western highway, country roads, Millbrook. Weapons, stolen vehicles, protection for roadside bars. County sheriff shares jurisdiction.",
+   "next": "gangs"
+  },
+  {
+   "id": "g_black_cobras_x",
+   "speaker": "Gang file",
+   "text": "BLACK COBRAS MOTORCYCLE CLUB. Leader: Calvin \"Torque\" Briggs, IN CUSTODY. Black and orange, cobra patch. Western highway, country roads, Millbrook. Weapons, stolen vehicles, protection for roadside bars. County sheriff shares jurisdiction. Expect the gang to splinter and rivals to move on its streets.",
+   "next": "gangs"
+  },
+  {
+   "id": "g_red_knives",
+   "speaker": "Gang file",
+   "text": "THE RED KNIVES. Leader: Daniel \"Dagger\" Wu, at large. Crimson jackets. Outer blocks of Chinatown. Street robbery, corner sales, protection. Independent. Residents describe them as outsiders to the neighbourhood.",
+   "next": "gangs"
+  },
+  {
+   "id": "g_red_knives_x",
+   "speaker": "Gang file",
+   "text": "THE RED KNIVES. Leader: Daniel \"Dagger\" Wu, IN CUSTODY. Crimson jackets. Outer blocks of Chinatown. Street robbery, corner sales, protection. Independent. Residents describe them as outsiders to the neighbourhood. Expect the gang to splinter and rivals to move on its streets.",
+   "next": "gangs"
+  },
+  {
+   "id": "gangs",
+   "speaker": "Police computer",
+   "text": "GANG FILES. A file opens once you have met the gang or seen it at work. If nothing is listed, you have not met any yet.",
+   "choices": [
+    {
+     "text": "Iron Jackals",
+     "next": "g_iron_jackals",
+     "conditions": [
+      {
+       "type": "discovery",
+       "id": "gang_iron_jackals_met"
+      },
+      {
+       "type": "no_discovery",
+       "id": "gang_iron_jackals_leader_arrested"
+      }
+     ]
+    },
+    {
+     "text": "Iron Jackals (leader in custody)",
+     "next": "g_iron_jackals_x",
+     "conditions": [
+      {
+       "type": "discovery",
+       "id": "gang_iron_jackals_leader_arrested"
+      }
+     ]
+    },
+    {
+     "text": "Northside Reapers",
+     "next": "g_northside_reapers",
+     "conditions": [
+      {
+       "type": "discovery",
+       "id": "gang_northside_reapers_met"
+      },
+      {
+       "type": "no_discovery",
+       "id": "gang_northside_reapers_leader_arrested"
+      }
+     ]
+    },
+    {
+     "text": "Northside Reapers (leader in custody)",
+     "next": "g_northside_reapers_x",
+     "conditions": [
+      {
+       "type": "discovery",
+       "id": "gang_northside_reapers_leader_arrested"
+      }
+     ]
+    },
+    {
+     "text": "Black Cobras Motorcycle Club",
+     "next": "g_black_cobras",
+     "conditions": [
+      {
+       "type": "discovery",
+       "id": "gang_black_cobras_met"
+      },
+      {
+       "type": "no_discovery",
+       "id": "gang_black_cobras_leader_arrested"
+      }
+     ]
+    },
+    {
+     "text": "Black Cobras Motorcycle Club (leader in custody)",
+     "next": "g_black_cobras_x",
+     "conditions": [
+      {
+       "type": "discovery",
+       "id": "gang_black_cobras_leader_arrested"
+      }
+     ]
+    },
+    {
+     "text": "The Red Knives",
+     "next": "g_red_knives",
+     "conditions": [
+      {
+       "type": "discovery",
+       "id": "gang_red_knives_met"
+      },
+      {
+       "type": "no_discovery",
+       "id": "gang_red_knives_leader_arrested"
+      }
+     ]
+    },
+    {
+     "text": "The Red Knives (leader in custody)",
+     "next": "g_red_knives_x",
+     "conditions": [
+      {
+       "type": "discovery",
+       "id": "gang_red_knives_leader_arrested"
+      }
+     ]
+    },
+    {
+     "text": "Back",
+     "next": "home"
+    }
+   ]
+  },
+  {
+   "id": "f_rourke",
+   "speaker": "Organized crime file",
+   "text": "THE ROURKE OUTFIT. Patrick Rourke. South suburbs, western highway. Illegal gambling, protection, stolen vehicles. No convictions in thirty years. Pays the Black Cobras to keep the highway quiet.",
+   "next": "families"
+  },
+  {
+   "id": "f_jade_serpent",
+   "speaker": "Organized crime file",
+   "text": "THE JADE SERPENT. Raymond \"Silk\" Liang. Chinatown and commercial property around it. Card rooms, smuggling, extortion through leases. Most complainants withdraw their statements.",
+   "next": "families"
+  },
+  {
+   "id": "families",
+   "speaker": "Police computer",
+   "text": "ORGANIZED CRIME FILES. Task force files on the five families are held at the precinct and are in your case file. Listed here: organizations identified from the street.",
+   "choices": [
+    {
+     "text": "The Rourke Outfit",
+     "next": "f_rourke",
+     "conditions": [
+      {
+       "type": "discovery",
+       "id": "rourke_identified"
+      }
+     ]
+    },
+    {
+     "text": "The Jade Serpent",
+     "next": "f_jade_serpent",
+     "conditions": [
+      {
+       "type": "discovery",
+       "id": "jade_serpent_identified"
+      }
+     ]
+    },
+    {
+     "text": "Back",
+     "next": "home"
+    }
+   ]
+  }
+ ]
+}

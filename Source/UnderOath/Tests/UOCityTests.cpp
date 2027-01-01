@@ -9,6 +9,7 @@
 #include "World/UOStashes.h"
 #include "World/UOStores.h"
 #include "World/UOFleeingCar.h"
+#include "World/UOPlates.h"
 #include "World/UOStreetCrime.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -230,6 +231,48 @@ bool FUOCityPacingTest::RunTest(const FString& Parameters)
 			TestFalse(*FString::Printf(TEXT("store_%s does not stand on another store"), Store.Id), Store.Overlaps(Stores[OtherIndex]));
 		}
 	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOPlatesTest,
+	"UnderOath.City.PlateRecords",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOPlatesTest::RunTest(const FString& Parameters)
+{
+	const FUOPlateRecord First = FUOPlates::Lookup(12345);
+	const FUOPlateRecord Again = FUOPlates::Lookup(12345);
+	TestEqual(TEXT("The same car always has the same plate"), First.Plate, Again.Plate);
+	TestEqual(TEXT("And the same owner"), First.Owner, Again.Owner);
+	TestTrue(TEXT("And the same status"), First.Status == Again.Status);
+	TestEqual(TEXT("A plate is three letters, a dash and four digits"), First.Plate.Len(), 8);
+	TestTrue(TEXT("The dash is in the middle"), First.Plate[3] == TEXT('-'));
+	TestTrue(TEXT("The report names the plate"), FUOPlates::Describe(First).Contains(First.Plate));
+
+	// Nobody in traffic shares a name with someone in the story, and most cars are clean.
+	const TCHAR* StoryNames[] = { TEXT("Reed"), TEXT("Harlan"), TEXT("Calloway"), TEXT("Kingsley"), TEXT("Vance"), TEXT("Chen"), TEXT("Hale"), TEXT("Moretti"), TEXT("Volkov"), TEXT("Varela"), TEXT("Marcus"), TEXT("Victor"), TEXT("Liang"), TEXT("Rourke"), TEXT("Whitlock"), TEXT("Brandt"), TEXT("Dana"), TEXT("Mitchell"), TEXT("Brooks"), TEXT("Mercer"), TEXT("Briggs") };
+	int32 Stolen = 0;
+	int32 Expired = 0;
+	const int32 Sample = 2000;
+	for (int32 Identity = 1; Identity <= Sample; ++Identity)
+	{
+		const FUOPlateRecord Record = FUOPlates::Lookup(Identity * 7919);
+		Stolen += Record.Status == EUOPlateStatus::Stolen ? 1 : 0;
+		Expired += Record.Status == EUOPlateStatus::Expired ? 1 : 0;
+		for (const TCHAR* StoryName : StoryNames)
+		{
+			if (Record.Owner.Contains(StoryName))
+			{
+				AddError(FString::Printf(TEXT("A car is registered to %s, which clashes with the story."), *Record.Owner));
+				return false;
+			}
+		}
+	}
+	TestTrue(TEXT("Some cars are stolen"), Stolen > Sample / 40);
+	TestTrue(TEXT("But not many"), Stolen < Sample / 6);
+	TestTrue(TEXT("Some have lapsed paperwork"), Expired > Sample / 30);
+	TestTrue(TEXT("Most cars are clean"), Sample - Stolen - Expired > Sample * 7 / 10);
 	return true;
 }
 

@@ -23,6 +23,9 @@
 #include "UI/SUOMissionResultPanel.h"
 #include "UI/UOHUD.h"
 #include "Vehicles/UOVehicle.h"
+#include "World/UOAmbientLife.h"
+#include "World/UODispatch.h"
+#include "World/UOPlates.h"
 #include "World/UOStashes.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -81,6 +84,12 @@ void AUOPlayerController::Tick(float DeltaSeconds)
 		StartDialogue(FName(TEXT("phone")));
 	}
 
+	// The police computer: C, or LB. Only from the driver's seat of the police car.
+	if (!IsModalOpen() && DrivenVehicle && DrivenVehicle->IsPoliceCar() && (WasInputKeyJustPressed(EKeys::C) || WasInputKeyJustPressed(EKeys::Gamepad_LeftShoulder)))
+	{
+		StartDialogue(FName(TEXT("mdt")));
+	}
+
 	if (!IsModalOpen())
 	{
 		RefreshPrompt();
@@ -94,7 +103,76 @@ void AUOPlayerController::Tick(float DeltaSeconds)
 		}
 
 		UpdatePhoneRinging(DeltaSeconds);
+		UpdateComputerRequests();
 	}
+}
+
+void AUOPlayerController::UpdateComputerRequests()
+{
+	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	const APawn* Body = GetPawn();
+	if (!GameInstance || !Body)
+	{
+		return;
+	}
+
+	const FName PlateRequest(TEXT("mdt_plate"));
+	const FName CallRequest(TEXT("mdt_call"));
+	const bool bPlate = GameInstance->GetState().IsGearOn(PlateRequest);
+	const bool bCall = GameInstance->GetState().IsGearOn(CallRequest);
+	if (!bPlate && !bCall)
+	{
+		return;
+	}
+	GameInstance->GetMutableState().SetGear(PlateRequest, false);
+	GameInstance->GetMutableState().SetGear(CallRequest, false);
+
+	const FVector2D Here(Body->GetActorLocation().X, Body->GetActorLocation().Y);
+	AUODispatch* Dispatch = Cast<AUODispatch>(UGameplayStatics::GetActorOfClass(this, AUODispatch::StaticClass()));
+
+	if (bCall)
+	{
+		ShowMessage(
+			FText::FromString(TEXT("POLICE COMPUTER: CURRENT CALL")),
+			FText::FromString(Dispatch ? Dispatch->DescribeCall(Here) : FString(TEXT("Dispatch is not answering."))),
+			8.0f);
+		return;
+	}
+
+	AUOAmbientLife* Life = Cast<AUOAmbientLife>(UGameplayStatics::GetActorOfClass(this, AUOAmbientLife::StaticClass()));
+	int32 Car = INDEX_NONE;
+	int32 Identity = 0;
+	int32 RoadSegment = INDEX_NONE;
+	if (!Life || !Life->FindNearestCar(Here, 3500.0f, Car, Identity, RoadSegment))
+	{
+		ShowMessage(
+			FText::FromString(TEXT("POLICE COMPUTER: PLATE CHECK")),
+			FText::FromString(TEXT("No vehicle close enough to read. Get within about 35 m of a car in traffic and try again.")),
+			6.0f);
+		return;
+	}
+
+	const FUOPlateRecord Record = FUOPlates::Lookup(Identity);
+	FString Report = FUOPlates::Describe(Record);
+	if (Record.Status == EUOPlateStatus::Stolen)
+	{
+		if (Dispatch && Dispatch->StartPursuitFrom(RoadSegment, Here))
+		{
+			// The driver has seen a police car sit on his bumper and does not wait to find out why.
+			Life->RemoveCar(Car);
+			Report += TEXT(" The driver has seen you reading his plate and is running. It is the red car under the red marker. Stay on its tail.");
+			GameInstance->ModifyReputation(EUOReputationStat::DepartmentTrust, 1);
+		}
+		else
+		{
+			Report += TEXT(" You are already on a call, so you radio the plate in for another unit and let it go.");
+		}
+	}
+	else if (Record.Status == EUOPlateStatus::Expired)
+	{
+		Report += TEXT(" A ticket will go out in the post.");
+	}
+	ShowMessage(FText::FromString(TEXT("POLICE COMPUTER: PLATE CHECK")), FText::FromString(Report), 11.0f);
 }
 
 void AUOPlayerController::UpdatePhoneRinging(float DeltaSeconds)
@@ -974,8 +1052,8 @@ void AUOPlayerController::RefreshPrompt()
 		else if (DrivenVehicle->IsPoliceCar())
 		{
 			PromptText = FText::FromString(bUsingGamepad
-				? FString::Printf(TEXT("%d mph      [RB] Siren      [X] Get out      [A] Handbrake"), Mph)
-				: FString::Printf(TEXT("%d mph      [H] Siren      [E] Get out      [Space] Handbrake"), Mph));
+				? FString::Printf(TEXT("%d mph      [RB] Siren      [LB] Computer      [X] Get out      [A] Handbrake"), Mph)
+				: FString::Printf(TEXT("%d mph      [H] Siren      [C] Computer      [E] Get out      [Space] Handbrake"), Mph));
 		}
 		else
 		{

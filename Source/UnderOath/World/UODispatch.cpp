@@ -279,6 +279,47 @@ bool AUODispatch::TryStartPursuit(const FVector2D& PlayerLocation)
 	return false;
 }
 
+bool AUODispatch::StartPursuitFrom(int32 SegmentIndex, const FVector2D& Threat)
+{
+	UUOCityDirector* Director = GetWorld() ? GetWorld()->GetSubsystem<UUOCityDirector>() : nullptr;
+	if (bActive || !Runner || !Segments.IsValidIndex(SegmentIndex) || (Director && !Director->MayStart(UUOCityDirector::DispatchKind(), true)))
+	{
+		return false;
+	}
+
+	Runner->BeginRun(SegmentIndex, Threat);
+	CallLocation = (Segments[SegmentIndex].A + Segments[SegmentIndex].B) * 0.5;
+	CallName = TEXT("STOLEN VEHICLE");
+	TimeLeft = CallDuration + 60.0f;
+	LostFor = 0.0f;
+	Deployed = 0;
+	bActive = true;
+	bPursuit = true;
+	bPursuitNudged = false;
+	if (Beacon)
+	{
+		Beacon->SetActorLocation(FVector(CallLocation.X, CallLocation.Y, 2850.0));
+		Beacon->SetActorHiddenInGame(false);
+	}
+	if (Director)
+	{
+		Director->Claim(UUOCityDirector::DispatchKind());
+	}
+	UE_LOG(LogUnderOath, Log, TEXT("Pursuit started from a plate check."));
+	return true;
+}
+
+FString AUODispatch::DescribeCall(const FVector2D& From) const
+{
+	if (!bActive)
+	{
+		return TEXT("No active call. Dispatch will radio the next one.");
+	}
+	const FVector2D Where = bPursuit && Runner ? FVector2D(Runner->GetActorLocation().X, Runner->GetActorLocation().Y) : CallLocation;
+	return FString::Printf(TEXT("%s. About %d m to the %s. %d seconds before another unit takes it."),
+		*CallName, FMath::RoundToInt32(static_cast<float>(FVector2D::Distance(Where, From)) / 100.0f), *DirectionWord(From, Where), FMath::Max(FMath::RoundToInt32(TimeLeft), 0));
+}
+
 void AUODispatch::TickPursuit(float DeltaSeconds, const FVector2D& PlayerLocation)
 {
 	if (!Runner)
