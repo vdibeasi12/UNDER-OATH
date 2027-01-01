@@ -559,9 +559,6 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 		return;
 	}
 
-	const AUOVehicle* PlayerVehicle = Cast<AUOVehicle>(PlayerPawn);
-	const bool bSirenNear = PlayerVehicle && PlayerVehicle->IsSirenOn();
-
 	const FVector PlayerLocation3D = PlayerPawn->GetActorLocation();
 	const FVector2D PlayerLocation(PlayerLocation3D.X, PlayerLocation3D.Y);
 	const float Step = FMath::Min(DeltaSeconds, 0.1f);
@@ -569,6 +566,7 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 
 	const AUOVehicle* PlayerVehicle = Cast<AUOVehicle>(PlayerPawn);
 	const bool bPlayerDriving = PlayerVehicle != nullptr;
+	const bool bSirenNear = PlayerVehicle && PlayerVehicle->IsSirenOn();
 	const float PlayerSpeed = bPlayerDriving ? FMath::Abs(PlayerVehicle->GetForwardSpeed()) : static_cast<float>(PlayerPawn->GetVelocity().Size2D());
 
 	// Someone the detective stopped stays put while they talk, and for a moment after.
