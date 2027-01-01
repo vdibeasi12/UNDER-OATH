@@ -4,6 +4,7 @@
 #include "UI/UOHUD.h"
 #include "World/UOAmbientLife.h"
 #include "World/UOCityBuilder.h"
+#include "Partner/UOBackup.h"
 #include "Partner/UOPartnerCharacter.h"
 #include "World/UODispatch.h"
 #include "World/UOStreetCrime.h"
@@ -48,6 +49,8 @@ void AUOGameMode::InitGame(const FString& MapName, const FString& Options, FStri
 			}
 			// The partner waits out of sight until she is asked to ride along.
 			GetWorld()->SpawnActor<AUOPartnerCharacter>(AUOPartnerCharacter::StaticClass(), FTransform(FVector(2400.0, 0.0, -6000.0)), Params);
+			// And the desk that answers requests for backup and SWAT.
+			GetWorld()->SpawnActor<AUOBackupManager>(AUOBackupManager::StaticClass(), FTransform::Identity, Params);
 		}
 	}
 }
