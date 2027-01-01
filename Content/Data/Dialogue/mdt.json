@@ -243,7 +243,7 @@
   {
    "id": "units",
    "speaker": "Police computer",
-   "text": "REQUEST UNITS. Patrol backup: two officers, about 15 seconds. SWAT: four officers, about 25 seconds, only for two or more armed suspects. Units arrive once you are out of the car.",
+   "text": "REQUEST UNITS. Patrol backup: two officers. SWAT: four, for two or more armed suspects. Spike strip: laid ahead of a car you are chasing, once per chase. Air One: the helicopter, for a live call or a chase.",
    "choices": [
     {
      "text": "Patrol backup",
@@ -260,6 +260,24 @@
       {
        "type": "gear_on",
        "id": "swat_request"
+      }
+     ]
+    },
+    {
+     "text": "Spike strip ahead of the fleeing car",
+     "effects": [
+      {
+       "type": "gear_on",
+       "id": "spike_request"
+      }
+     ]
+    },
+    {
+     "text": "Air One",
+     "effects": [
+      {
+       "type": "gear_on",
+       "id": "air_request"
       }
      ]
     },

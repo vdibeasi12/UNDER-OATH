@@ -9,6 +9,7 @@
 #include "World/UOStashes.h"
 #include "World/UOStores.h"
 #include "World/UOFleeingCar.h"
+#include "World/UOHelicopter.h"
 #include "World/UOPlates.h"
 #include "World/UOStreetCrime.h"
 
@@ -140,6 +141,12 @@ bool FUOPursuitRulesTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("The roof lights take turns"), FUOSirenMath::IsRedLit(0.0) != FUOSirenMath::IsRedLit(0.25));
 	TestTrue(TEXT("Traffic beside a siren pulls over"), FUOSirenMath::TrafficYields(1000.0f));
 	TestFalse(TEXT("Traffic far from a siren carries on"), FUOSirenMath::TrafficYields(20000.0f));
+	TestTrue(TEXT("A car on flat tyres is slower"), FUOPursuitMath::SpeedOnFlats(2000.0f) < 2000.0f);
+	TestTrue(TEXT("But it still moves"), FUOPursuitMath::SpeedOnFlats(2000.0f) > 500.0f);
+	TestFalse(TEXT("The helicopter does not fly for nothing"), FUOAirSupport::MayRequest(false, 10000.0f));
+	TestTrue(TEXT("It flies for a live call"), FUOAirSupport::MayRequest(true, 10000.0f));
+	TestFalse(TEXT("It does not come back straight away"), FUOAirSupport::MayRequest(true, 30.0f));
+	TestTrue(TEXT("It circles at its orbit radius"), FMath::IsNearlyEqual(static_cast<float>(FVector2D::Distance(FUOAirSupport::OrbitPoint(FVector2D(500.0, -300.0), 7.0f), FVector2D(500.0, -300.0))), FUOAirSupport::OrbitRadius(), 1.0f));
 	TestTrue(TEXT("In sight but not close holds steady"), FMath::IsNearlyZero(FUOPursuitMath::PressureRate(2500.0f, false)));
 	return true;
 }

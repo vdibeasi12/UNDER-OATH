@@ -811,6 +811,24 @@
           ]
         },
         {
+          "text": "\"Lay a spike strip ahead of the car I am chasing.\"",
+          "effects": [
+            {
+              "type": "gear_on",
+              "id": "spike_request"
+            }
+          ]
+        },
+        {
+          "text": "\"I need Air One overhead.\"",
+          "effects": [
+            {
+              "type": "gear_on",
+              "id": "air_request"
+            }
+          ]
+        },
+        {
           "text": "\"Never mind.\"",
           "next": "home"
         }
