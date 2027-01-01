@@ -123,6 +123,10 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Placeholder")
 	TObjectPtr<UStaticMeshComponent> HeadMesh;
 
+	/** The placeholder person: legs, torso, arms, head. Drawn in place of the old cylinder. */
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Placeholder")
+	TObjectPtr<class UUOHumanFigureComponent> Figure;
+
 private:
 	void EnterState(EUOSuspectState NewState);
 	void SetPresentInWorld(bool bPresent);

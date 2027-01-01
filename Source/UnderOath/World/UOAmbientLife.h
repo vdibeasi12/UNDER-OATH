@@ -182,6 +182,10 @@ private:
 	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Ambient")
 	TObjectPtr<UInstancedStaticMeshComponent> PedestrianHeads;
 
+	/** Two legs for everyone, in one batch: instance 2n and 2n+1 belong to pedestrian n. */
+	UPROPERTY(Transient)
+	TObjectPtr<UInstancedStaticMeshComponent> PedestrianLegs;
+
 	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Ambient")
 	TObjectPtr<UInstancedStaticMeshComponent> CarBodies;
 
