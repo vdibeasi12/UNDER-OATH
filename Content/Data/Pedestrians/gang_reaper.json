@@ -12,7 +12,6 @@
   "manner": "stubborn",
   "weight": 5,
   "districts": [
-    "downtown",
     "core"
   ],
   "lines": {

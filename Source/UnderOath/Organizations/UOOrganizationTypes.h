@@ -3,6 +3,29 @@
 #include "CoreMinimal.h"
 #include "Core/UOStateRules.h"
 
+/** How a gang is holding up under police pressure. */
+enum class EUOGangStatus : uint8
+{
+	/** Running its streets as usual. */
+	Established,
+	/** Feeling it, but intact. */
+	UnderPressure,
+	/** Its leader is in custody. Rivals start working its streets. */
+	Leaderless,
+	/** Finished as a gang. Its streets belong to whoever takes them. */
+	Broken
+};
+
+/** The rules that turn police pressure into what happens on the street, kept apart so they can be tested. */
+struct UNDEROATH_API FUOFactionRules
+{
+	static EUOGangStatus StatusFor(int32 Pressure);
+	static const TCHAR* StatusLabel(EUOGangStatus Status);
+
+	/** Whether a rival, and not the home gang, commits the next gang crime on these streets. Roll is 0 or 1. */
+	static bool RivalActs(EUOGangStatus HomeStatus, bool bRivalAvailable, int32 Roll);
+};
+
 /**
  * A criminal organization, defined in a data file. What the detective knows
  * about it is controlled by conditions, so an organization stays out of the

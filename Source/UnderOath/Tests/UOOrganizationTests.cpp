@@ -123,9 +123,13 @@ bool FUOFactionsTest::RunTest(const FString& Parameters)
 		++Gangs;
 		TestTrue(*FString::Printf(TEXT("%s has streets of its own"), *Org.Id.ToString()), Org.Districts.Num() > 0);
 		TestFalse(*FString::Printf(TEXT("%s members have a name"), *Org.Id.ToString()), Org.MemberName.IsEmpty());
+		// A gang may be independent. If it answers to someone, that someone must exist and not be another gang.
 		const FName Parent = Org.Parent;
-		TestTrue(*FString::Printf(TEXT("%s answers to an organization that exists and is not a gang"), *Org.Id.ToString()),
-			All.ContainsByPredicate([Parent](const FUOOrganizationDef& Other) { return Other.Id == Parent && !Other.IsGang(); }));
+		if (!Parent.IsNone())
+		{
+			TestTrue(*FString::Printf(TEXT("%s answers to an organization that exists and is not a gang"), *Org.Id.ToString()),
+				All.ContainsByPredicate([Parent](const FUOOrganizationDef& Other) { return Other.Id == Parent && !Other.IsGang(); }));
+		}
 		for (const FName District : Org.Districts)
 		{
 			// Two gangs may not claim the same district yet: the street would not know whose crime it was.
@@ -134,6 +138,16 @@ bool FUOFactionsTest::RunTest(const FString& Parameters)
 		}
 	}
 	TestTrue(TEXT("There are at least three street gangs"), Gangs >= 3);
+
+	TestTrue(TEXT("A gang nobody has leaned on is established"), FUOFactionRules::StatusFor(0) == EUOGangStatus::Established);
+	TestTrue(TEXT("Thirty is under pressure"), FUOFactionRules::StatusFor(30) == EUOGangStatus::UnderPressure);
+	TestTrue(TEXT("Sixty is leaderless"), FUOFactionRules::StatusFor(60) == EUOGangStatus::Leaderless);
+	TestTrue(TEXT("Ninety is broken"), FUOFactionRules::StatusFor(90) == EUOGangStatus::Broken);
+	TestFalse(TEXT("An established gang keeps its streets"), FUOFactionRules::RivalActs(EUOGangStatus::Established, true, 0));
+	TestFalse(TEXT("A gang under pressure keeps its streets"), FUOFactionRules::RivalActs(EUOGangStatus::UnderPressure, true, 0));
+	TestTrue(TEXT("A leaderless gang loses them some of the time"), FUOFactionRules::RivalActs(EUOGangStatus::Leaderless, true, 0) && !FUOFactionRules::RivalActs(EUOGangStatus::Leaderless, true, 1));
+	TestTrue(TEXT("A broken gang has lost them"), FUOFactionRules::RivalActs(EUOGangStatus::Broken, true, 1));
+	TestFalse(TEXT("Nobody moves in without a rival"), FUOFactionRules::RivalActs(EUOGangStatus::Broken, false, 0));
 	return true;
 }
 

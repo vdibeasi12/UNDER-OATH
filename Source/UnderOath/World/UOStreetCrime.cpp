@@ -153,6 +153,36 @@ bool AUOStreetCrime::TryStart(const FVector2D& PlayerLocation, bool bPlayerOnFoo
 			continue;
 		}
 
+		// A gang that has been leaned on hard enough loses its streets to a rival, or loses them altogether.
+		FString HomeGangName;
+		if (Gang && CrimeInstance)
+		{
+			const FUOPersistentState& CrimeState = CrimeInstance->GetState();
+			const EUOGangStatus HomeStatus = FUOFactionRules::StatusFor(CrimeState.GetOrgPressure(Gang->Id));
+
+			const FUOOrganizationDef* Rival = nullptr;
+			for (const FName RivalId : Gang->Rivals)
+			{
+				const FUOOrganizationDef* Candidate = Organizations->FindOrganization(RivalId);
+				if (Candidate && Candidate->IsGang() && static_cast<int32>(FUOFactionRules::StatusFor(CrimeState.GetOrgPressure(Candidate->Id))) < static_cast<int32>(EUOGangStatus::Leaderless))
+				{
+					Rival = Candidate;
+					break;
+				}
+			}
+
+			if (FUOFactionRules::RivalActs(HomeStatus, Rival != nullptr, Random.RandRange(0, 1)))
+			{
+				HomeGangName = Gang->Name.ToString();
+				Gang = Rival;
+			}
+			else if (HomeStatus == EUOGangStatus::Broken)
+			{
+				// Nobody is left to work these streets.
+				continue;
+			}
+		}
+
 		const FString AllowedDistricts(Type.Districts);
 		if (!AllowedDistricts.IsEmpty() && !AllowedDistricts.Contains(FUOCityBuilder::DistrictAt(Place).ToString()))
 		{
@@ -190,6 +220,7 @@ bool AUOStreetCrime::TryStart(const FVector2D& PlayerLocation, bool bPlayerOnFoo
 
 		GangId = Gang ? Gang->Id : NAME_None;
 		GangName = Gang ? Gang->Name.ToString() : FString();
+		TurfOf = HomeGangName;
 		Spot = Place;
 		TypeIndex = Chosen;
 		TimeLeft = Duration;
@@ -237,7 +268,7 @@ void AUOStreetCrime::End(bool bStopped, bool bAnnounce)
 		if (!GangId.IsNone())
 		{
 			// Every one of these that is stopped leans on the gang behind it.
-			PressureNow = GameInstance->GetMutableState().ModifyOrgPressure(GangId, 6);
+			PressureNow = GameInstance->GetMutableState().ModifyOrgPressure(GangId, 15);
 		}
 	}
 	else if (!bStopped && bAnnounce && GameInstance)
@@ -269,6 +300,7 @@ void AUOStreetCrime::End(bool bStopped, bool bAnnounce)
 	}
 	GangId = NAME_None;
 	GangName.Reset();
+	TurfOf.Reset();
 }
 
 void AUOStreetCrime::Tick(float DeltaSeconds)
@@ -321,9 +353,19 @@ void AUOStreetCrime::Tick(float DeltaSeconds)
 			{
 				SeenInstance->RecordDiscovery(FName(*FString::Printf(TEXT("gang_%s_met"), *GangId.ToString())));
 			}
-			PlayerController->ShowMessage(
-				FText::FromString(FString::Printf(TEXT("%s: SHAKEDOWN"), *GangName.ToUpper())),
-				FText::FromString(Type.Seen), 9.0f);
+			if (TurfOf.IsEmpty())
+			{
+				PlayerController->ShowMessage(
+					FText::FromString(FString::Printf(TEXT("%s: SHAKEDOWN"), *GangName.ToUpper())),
+					FText::FromString(Type.Seen), 9.0f);
+			}
+			else
+			{
+				PlayerController->ShowMessage(
+					FText::FromString(FString::Printf(TEXT("%s: MOVING IN"), *GangName.ToUpper())),
+					FText::FromString(FString::Printf(TEXT("These were %s streets a month ago. Not any more. %s"), *TurfOf, Type.Seen)),
+					10.0f);
+			}
 		}
 		else
 		{

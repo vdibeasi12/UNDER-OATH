@@ -16,6 +16,44 @@ namespace
 	}
 }
 
+EUOGangStatus FUOFactionRules::StatusFor(int32 Pressure)
+{
+	if (Pressure >= 90)
+	{
+		return EUOGangStatus::Broken;
+	}
+	if (Pressure >= 60)
+	{
+		return EUOGangStatus::Leaderless;
+	}
+	if (Pressure >= 30)
+	{
+		return EUOGangStatus::UnderPressure;
+	}
+	return EUOGangStatus::Established;
+}
+
+const TCHAR* FUOFactionRules::StatusLabel(EUOGangStatus Status)
+{
+	switch (Status)
+	{
+	case EUOGangStatus::UnderPressure: return TEXT("under pressure");
+	case EUOGangStatus::Leaderless:    return TEXT("leaderless");
+	case EUOGangStatus::Broken:        return TEXT("broken");
+	default:                           return TEXT("established");
+	}
+}
+
+bool FUOFactionRules::RivalActs(EUOGangStatus HomeStatus, bool bRivalAvailable, int32 Roll)
+{
+	if (!bRivalAvailable)
+	{
+		return false;
+	}
+	// A broken gang has lost its streets. A leaderless one is losing them about half the time.
+	return HomeStatus == EUOGangStatus::Broken || (HomeStatus == EUOGangStatus::Leaderless && Roll == 0);
+}
+
 bool FUOOrganizationDef::IsKnown(const FUOPersistentState& State) const
 {
 	return FUOStateCondition::AllPass(KnownWhen, State);

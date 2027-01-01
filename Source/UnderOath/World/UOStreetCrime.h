@@ -104,4 +104,6 @@ private:
 	/** The gang behind the current crime, if any, and what to call it. */
 	FName GangId;
 	FString GangName;
+	/** When a rival has moved in: the gang whose streets these used to be. */
+	FString TurfOf;
 };
