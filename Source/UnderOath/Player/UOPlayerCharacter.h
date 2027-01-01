@@ -119,6 +119,7 @@ private:
 	void HandleFirePressed();
 	void HandleFireReleased();
 	void HandleReloadPressed();
+	void HandleSwitchWeaponPressed();
 	void ApplyAimPose();
 
 	UPROPERTY(Transient)
@@ -162,6 +163,9 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> ReloadAction;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> SwitchWeaponAction;
 
 	bool bSprinting = false;
 	bool bWalking = false;

@@ -23,16 +23,50 @@ float FUOCombatMath::EnemyHitChance(float DistanceCm, bool bTargetCrouched, bool
 	return Chance;
 }
 
+const FUOWeaponSpec& UUOCombatComponent::GetSpec(EUOWeapon Weapon)
+{
+	//                                   name          mag  reserve  damage  pellets  spread  interval  reload  range    stuns  loud
+	static const FUOWeaponSpec Pistol  { TEXT("PISTOL"),  12,  48,      34.0f,  1,       0.0f,   0.28f,    1.6f,   9000.0f, false, true };
+	static const FUOWeaponSpec Shotgun { TEXT("SHOTGUN"), 6,   18,      15.0f,  8,       4.5f,   0.95f,   2.6f,   2600.0f, false, true };
+	static const FUOWeaponSpec Taser   { TEXT("TASER"),   1,   5,       0.0f,   1,       0.0f,   0.5f,    2.0f,   750.0f,  true,  false };
+	switch (Weapon)
+	{
+	case EUOWeapon::Shotgun: return Shotgun;
+	case EUOWeapon::Taser:   return Taser;
+	default:                 return Pistol;
+	}
+}
+
 UUOCombatComponent::UUOCombatComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
+	Restock();
+}
+
+void UUOCombatComponent::Restock()
+{
+	for (int32 Index = 0; Index < static_cast<int32>(EUOWeapon::Count); ++Index)
+	{
+		const FUOWeaponSpec& Spec = GetSpec(static_cast<EUOWeapon>(Index));
+		AmmoInMagazine[Index] = Spec.MagazineSize;
+		AmmoInReserve[Index] = Spec.StartingReserve;
+	}
+	ReloadRemaining = 0.0f;
+}
+
+void UUOCombatComponent::CycleWeapon()
+{
+	CurrentWeapon = static_cast<EUOWeapon>((static_cast<int32>(CurrentWeapon) + 1) % static_cast<int32>(EUOWeapon::Count));
+	ReloadRemaining = 0.0f;
+	// A moment to get the new one up.
+	ShotCooldown = FMath::Max(ShotCooldown, 0.4f);
 }
 
 void UUOCombatComponent::ResetForNewLife()
 {
 	Health = MaxHealth;
-	AmmoInMagazine = MagazineSize;
-	AmmoInReserve = StartingReserve;
+	Restock();
+	CurrentWeapon = EUOWeapon::Pistol;
 	SinceLastHit = RegenDelay;
 	ShotCooldown = 0.0f;
 	ReloadRemaining = 0.0f;
@@ -52,10 +86,11 @@ void UUOCombatComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAc
 		if (ReloadRemaining <= 0.0f)
 		{
 			ReloadRemaining = 0.0f;
-			const int32 Wanted = MagazineSize - AmmoInMagazine;
-			const int32 Moved = FMath::Min(Wanted, AmmoInReserve);
-			AmmoInMagazine += Moved;
-			AmmoInReserve -= Moved;
+			const int32 Slot = static_cast<int32>(CurrentWeapon);
+			const int32 Wanted = GetSpec(CurrentWeapon).MagazineSize - AmmoInMagazine[Slot];
+			const int32 Moved = FMath::Min(Wanted, AmmoInReserve[Slot]);
+			AmmoInMagazine[Slot] += Moved;
+			AmmoInReserve[Slot] -= Moved;
 		}
 	}
 
@@ -83,9 +118,11 @@ void UUOCombatComponent::SetAiming(bool bWantsAim)
 
 void UUOCombatComponent::StartReload()
 {
-	if (bWeaponDrawn && ReloadRemaining <= 0.0f && AmmoInMagazine < MagazineSize && AmmoInReserve > 0)
+	const FUOWeaponSpec& Spec = GetSpec(CurrentWeapon);
+	const int32 Slot = static_cast<int32>(CurrentWeapon);
+	if (bWeaponDrawn && ReloadRemaining <= 0.0f && AmmoInMagazine[Slot] < Spec.MagazineSize && AmmoInReserve[Slot] > 0)
 	{
-		ReloadRemaining = ReloadSeconds;
+		ReloadRemaining = Spec.ReloadSeconds;
 	}
 }
 
@@ -95,7 +132,10 @@ bool UUOCombatComponent::TryFire()
 	{
 		return false;
 	}
-	if (AmmoInMagazine <= 0)
+
+	const FUOWeaponSpec& Spec = GetSpec(CurrentWeapon);
+	const int32 Slot = static_cast<int32>(CurrentWeapon);
+	if (AmmoInMagazine[Slot] <= 0)
 	{
 		StartReload();
 		return false;
@@ -109,34 +149,52 @@ bool UUOCombatComponent::TryFire()
 		return false;
 	}
 
-	--AmmoInMagazine;
-	ShotCooldown = ShotInterval;
-	AUOAmbientLife::ReportGunshot(this, OwnerPawn->GetActorLocation());
+	--AmmoInMagazine[Slot];
+	ShotCooldown = Spec.ShotInterval;
+	if (Spec.bLoud)
+	{
+		AUOAmbientLife::ReportGunshot(this, OwnerPawn->GetActorLocation());
+	}
 
-	// The shot goes where the camera's centre dot points.
+	// The shot goes where the camera's centre dot points. A shotgun sends several, spread over a cone.
 	const FVector CameraLocation = PlayerController->PlayerCameraManager->GetCameraLocation();
 	const FVector AimDirection = PlayerController->PlayerCameraManager->GetCameraRotation().Vector();
-	const FVector TraceEnd = CameraLocation + AimDirection * Range;
-
-	FCollisionQueryParams Params(FName(TEXT("UOPlayerShot")), false, OwnerPawn);
-	FHitResult Hit;
-	const bool bHit = World->LineTraceSingleByChannel(Hit, CameraLocation, TraceEnd, ECC_Visibility, Params);
-	const FVector ImpactPoint = bHit ? Hit.ImpactPoint : TraceEnd;
-
-	// A short-lived line from the gun hand to the impact, so the shot can be seen.
 	const FVector Muzzle = OwnerPawn->GetActorLocation() + FVector(0.0, 0.0, 45.0) + OwnerPawn->GetActorForwardVector() * 55.0;
-	DrawDebugLine(World, Muzzle, ImpactPoint, FColor(255, 230, 140), false, 0.08f, 0, 2.5f);
-	if (bHit)
+	const FColor TracerColor = Spec.bStuns ? FColor(120, 190, 255) : FColor(255, 230, 140);
+	FCollisionQueryParams Params(FName(TEXT("UOPlayerShot")), false, OwnerPawn);
+
+	for (int32 Pellet = 0; Pellet < Spec.Pellets; ++Pellet)
 	{
-		DrawDebugPoint(World, ImpactPoint, 9.0f, FColor(255, 255, 255), false, 0.25f);
+		const FVector PelletDirection = Spec.SpreadDegrees > 0.0f
+			? FMath::VRandCone(AimDirection, FMath::DegreesToRadians(Spec.SpreadDegrees))
+			: AimDirection;
+		const FVector TraceEnd = CameraLocation + PelletDirection * Spec.Range;
+
+		FHitResult Hit;
+		const bool bHit = World->LineTraceSingleByChannel(Hit, CameraLocation, TraceEnd, ECC_Visibility, Params);
+		const FVector ImpactPoint = bHit ? Hit.ImpactPoint : TraceEnd;
+
+		// A short-lived line from the hand to the impact, so the shot can be seen.
+		DrawDebugLine(World, Muzzle, ImpactPoint, TracerColor, false, Spec.bStuns ? 0.25f : 0.08f, 0, 2.5f);
+		if (bHit)
+		{
+			DrawDebugPoint(World, ImpactPoint, 9.0f, FColor(255, 255, 255), false, 0.25f);
+		}
+
+		if (AUOEnemyCharacter* Enemy = bHit ? Cast<AUOEnemyCharacter>(Hit.GetActor()) : nullptr)
+		{
+			if (Spec.bStuns)
+			{
+				Enemy->TakeTaser();
+			}
+			else
+			{
+				Enemy->TakeShot(Spec.Damage);
+			}
+		}
 	}
 
-	if (AUOEnemyCharacter* Enemy = bHit ? Cast<AUOEnemyCharacter>(Hit.GetActor()) : nullptr)
-	{
-		Enemy->TakeShot(ShotDamage);
-	}
-
-	if (AmmoInMagazine <= 0)
+	if (AmmoInMagazine[Slot] <= 0)
 	{
 		StartReload();
 	}

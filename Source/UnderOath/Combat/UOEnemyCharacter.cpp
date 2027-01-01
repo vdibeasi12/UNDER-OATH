@@ -327,6 +327,51 @@ void AUOEnemyCharacter::TakeShot(float Damage)
 	}
 }
 
+void AUOEnemyCharacter::TakeTaser()
+{
+	if (EnemyState == EUOEnemyState::Dormant || EnemyState == EUOEnemyState::Gone)
+	{
+		return;
+	}
+
+	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
+	AUOPlayerController* PlayerController = Cast<AUOPlayerController>(UGameplayStatics::GetPlayerController(this, 0));
+
+	if (EnemyState == EUOEnemyState::Surrendered)
+	{
+		// He had already given up. Not a shooting, but not nothing either.
+		if (GameInstance)
+		{
+			GameInstance->RecordDiscovery(TEXT("force_tased_surrendered"));
+			GameInstance->ModifyReputation(EUOReputationStat::PoliceIntegrity, -3);
+			GameInstance->ModifyReputation(EUOReputationStat::InternalAffairsSuspicion, 3);
+		}
+		if (PlayerController)
+		{
+			PlayerController->ShowMessage(
+				FText::FromString(TEXT("HE HAD ALREADY GIVEN UP")),
+				FText::Format(FText::FromString(TEXT("You used the taser on a {0} with his hands up. That goes in the report too.")), DisplayName),
+				7.0f);
+		}
+		return;
+	}
+
+	// The others see it happen.
+	AlertGroup();
+	EnterState(EUOEnemyState::Surrendered);
+	if (GameInstance)
+	{
+		GameInstance->RecordDiscovery(TEXT("force_used_taser"));
+	}
+	if (PlayerController)
+	{
+		PlayerController->ShowMessage(
+			FText::FromString(TEXT("TASER HIT")),
+			FText::Format(FText::FromString(TEXT("The {0} is on the ground and not getting up. Walk up and arrest him.")), DisplayName),
+			6.0f);
+	}
+}
+
 void AUOEnemyCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);

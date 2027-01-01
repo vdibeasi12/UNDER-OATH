@@ -338,15 +338,15 @@ void SUOHudOverlay::Tick(const FGeometry& AllottedGeometry, const double InCurre
 			}
 			else if (Combat->IsReloading())
 			{
-				Line = FString::Printf(TEXT("HEALTH %d      PISTOL  reloading...  / %d"), HealthShown, Combat->GetAmmoInReserve());
+				Line = FString::Printf(TEXT("HEALTH %d      %s  reloading...  / %d"), HealthShown, Combat->GetWeaponName(), Combat->GetAmmoInReserve());
 			}
 			else
 			{
-				Line = FString::Printf(TEXT("HEALTH %d      PISTOL  %d / %d"), HealthShown, Combat->GetAmmoInMagazine(), Combat->GetAmmoInReserve());
+				Line = FString::Printf(TEXT("HEALTH %d      %s  %d / %d"), HealthShown, Combat->GetWeaponName(), Combat->GetAmmoInMagazine(), Combat->GetAmmoInReserve());
 			}
 			if (bDrawn && !Combat->IsAiming())
 			{
-				Line += Controller->IsUsingGamepad() ? TEXT("      hold LT to aim, RT to fire") : TEXT("      hold right mouse to aim, left mouse to fire");
+				Line += Controller->IsUsingGamepad() ? TEXT("      hold LT to aim, RT to fire, D-pad right for next weapon") : TEXT("      hold right mouse to aim, left mouse to fire, F for next weapon");
 			}
 			CombatStatusText->SetText(FText::FromString(Line));
 			CombatStatusText->SetColorAndOpacity(HealthShown <= 35 ? FLinearColor(1.0f, 0.3f, 0.25f) : HudTextColor);

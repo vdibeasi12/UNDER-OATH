@@ -117,7 +117,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 		.Padding(FMargin(0.0f, 0.0f, 32.0f, 24.0f))
 		[
 			SNew(STextBlock)
-			.Text(MenuLabel(TEXT("v0.25.0  Open world, combat  -  greybox placeholders")))
+			.Text(MenuLabel(TEXT("v0.26.0  Open world, combat  -  greybox placeholders")))
 			.Font(FCoreStyle::GetDefaultFontStyle("Regular", 10))
 			.ColorAndOpacity(MenuMutedColor)
 		]
@@ -547,6 +547,7 @@ void SUOMainMenu::BuildControlsGuide()
 		TEXT("Aim (hold)            Right mouse         LT"),
 		TEXT("Fire (while aiming)   Left mouse          RT"),
 		TEXT("Reload                R                   D-pad left"),
+		TEXT("Next weapon           F                   D-pad right  (pistol, shotgun, taser)"),
 		TEXT("Phone and gear        P                   D-pad up"),
 		TEXT(""),
 		TEXT("IN A CAR"),

@@ -347,6 +347,15 @@ void AUOPlayerController::EnterVehicle(AUOVehicle* Vehicle)
 	Possess(Vehicle);
 	UE_LOG(LogUnderOath, Log, TEXT("Entered a vehicle."));
 
+	// The police car carries spare ammunition and taser cartridges in the trunk.
+	if (Vehicle->IsPoliceCar())
+	{
+		if (UUOCombatComponent* TrunkCombat = GetPlayerCombat())
+		{
+			TrunkCombat->Restock();
+		}
+	}
+
 	ShowMessage(
 		FText::FromString(TEXT("DRIVING")),
 		FText::FromString(bUsingGamepad

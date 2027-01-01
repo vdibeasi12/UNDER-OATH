@@ -23,6 +23,37 @@ bool FUOCombatHitChanceTest::RunTest(const FString& Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUOWeaponSpecsTest,
+	"UnderOath.Combat.WeaponSpecs",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUOWeaponSpecsTest::RunTest(const FString& Parameters)
+{
+	const FUOWeaponSpec& Pistol = UUOCombatComponent::GetSpec(EUOWeapon::Pistol);
+	const FUOWeaponSpec& Shotgun = UUOCombatComponent::GetSpec(EUOWeapon::Shotgun);
+	const FUOWeaponSpec& Taser = UUOCombatComponent::GetSpec(EUOWeapon::Taser);
+
+	for (int32 Index = 0; Index < static_cast<int32>(EUOWeapon::Count); ++Index)
+	{
+		const FUOWeaponSpec& Spec = UUOCombatComponent::GetSpec(static_cast<EUOWeapon>(Index));
+		TestTrue(TEXT("Every weapon has a name"), FString(Spec.Name).Len() > 0);
+		TestTrue(TEXT("Every weapon holds at least one round"), Spec.MagazineSize >= 1);
+		TestTrue(TEXT("Every weapon fires at least one trace"), Spec.Pellets >= 1);
+		TestTrue(TEXT("Every weapon has a range"), Spec.Range > 0.0f);
+	}
+
+	TestTrue(TEXT("A shotgun blast up close does more than a pistol round"), Shotgun.Damage * Shotgun.Pellets > Pistol.Damage);
+	TestTrue(TEXT("The shotgun is a short-range weapon"), Shotgun.Range < Pistol.Range);
+	TestTrue(TEXT("The shotgun fires more slowly"), Shotgun.ShotInterval > Pistol.ShotInterval);
+	TestTrue(TEXT("The taser stuns"), Taser.bStuns);
+	TestTrue(TEXT("The taser does no damage"), Taser.Damage <= 0.0f);
+	TestFalse(TEXT("The taser does not panic the street"), Taser.bLoud);
+	TestTrue(TEXT("The taser means getting close"), Taser.Range < 1000.0f);
+	TestFalse(TEXT("The pistol and shotgun do not stun"), Pistol.bStuns || Shotgun.bStuns);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
 	FUOCoverSuspicionTest,
 	"UnderOath.Undercover.SuspicionRate",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
