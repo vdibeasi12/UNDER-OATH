@@ -1,0 +1,17 @@
+{
+ "id": "stash_downtown_photos",
+ "start": "find",
+ "nodes": [
+  {
+   "id": "find",
+   "speaker": "The envelope",
+   "text": "Eleven photographs, long lens. The front steps of the 14th Precinct at shift change, and on the back of each one a time, in pencil. Three of them are of you. Whoever took these stood across the street and was patient.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "stash_downtown_photos_found"
+    }
+   ]
+  }
+ ]
+}

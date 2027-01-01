@@ -1,0 +1,31 @@
+{
+ "id": "stash_chinatown_ledger",
+ "start": "find",
+ "nodes": [
+  {
+   "id": "find",
+   "speaker": "The crate",
+   "text": "The crate is supposed to hold tea. Under the tea is a ledger bound in green cloth: card rooms, addresses, the take for each night, and a column headed only with a small drawing of a snake. Two of the addresses are restaurants whose owners you would bet know nothing about it.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "stash_chinatown_ledger_found"
+    },
+    {
+     "type": "discovery",
+     "id": "jade_serpent_identified"
+    },
+    {
+     "type": "org_pressure",
+     "org": "jade_serpent",
+     "amount": 10
+    },
+    {
+     "type": "reputation",
+     "stat": "DepartmentTrust",
+     "amount": 2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "stash_downtown_cash",
+ "start": "find",
+ "nodes": [
+  {
+   "id": "find",
+   "speaker": "Behind the panel",
+   "text": "A freezer bag, taped flat. Inside, three hundred dollars in twenties and a betting slip with no name on it. Somebody's float, hidden in a hurry and never collected.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "stash_downtown_cash_found"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Bag it, tag it and log it as found property.",
+     "next": "logged",
+     "effects": [
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": 2
+      },
+      {
+       "type": "reputation",
+       "stat": "DepartmentTrust",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "text": "Nobody knows it is here. Keep it. (+$300)",
+     "next": "kept",
+     "effects": [
+      {
+       "type": "cash",
+       "amount": 300
+      },
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": -3
+      },
+      {
+       "type": "reputation",
+       "stat": "CriminalInfluence",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logged",
+   "speaker": "Behind the panel",
+   "text": "It goes into an evidence bag with the date, the place and your initials. The property clerk will be amazed."
+  },
+  {
+   "id": "kept",
+   "speaker": "Behind the panel",
+   "text": "It goes into your jacket. The panel goes back. Nobody was ever here."
+  }
+ ]
+}

@@ -10,6 +10,7 @@
 #include "Player/UOPlayerController.h"
 #include "UnderOath.h"
 #include "Vehicles/UOVehicle.h"
+#include "World/UOCityDirector.h"
 #include "World/UOFleeingCar.h"
 #include "World/UOPlaceholderMaterial.h"
 
@@ -278,6 +279,10 @@ void AUODispatch::EndCall(bool bCleared, bool bAnnounce)
 	bActive = false;
 	Deployed = 0;
 	NextCallIn = Random.FRandRange(MinGap, MaxGap);
+	if (UUOCityDirector* Director = GetWorld() ? GetWorld()->GetSubsystem<UUOCityDirector>() : nullptr)
+	{
+		Director->Release(UUOCityDirector::DispatchKind());
+	}
 
 	AUOPlayerController* PlayerController = Cast<AUOPlayerController>(UGameplayStatics::GetPlayerController(this, 0));
 	UUOGameInstance* GameInstance = GetGameInstance<UUOGameInstance>();
@@ -363,12 +368,30 @@ void AUODispatch::Tick(float DeltaSeconds)
 		{
 			GameInstance->GetMutableState().SetGear(FName(TEXT("dispatch_request")), false);
 			NextCallIn = FMath::Min(NextCallIn, 6.0f);
+			bRequestedCall = true;
 		}
 
 		NextCallIn -= DeltaSeconds;
-		if (NextCallIn <= 0.0f && !TryStartCall(PlayerLocation))
+		if (NextCallIn <= 0.0f)
 		{
-			NextCallIn = 20.0f;
+			// One thing at a time: ask the city director before starting anything.
+			UUOCityDirector* Director = GetWorld() ? GetWorld()->GetSubsystem<UUOCityDirector>() : nullptr;
+			if (Director && !Director->MayStart(UUOCityDirector::DispatchKind(), bRequestedCall))
+			{
+				NextCallIn = 5.0f;
+			}
+			else if (!TryStartCall(PlayerLocation))
+			{
+				NextCallIn = 20.0f;
+			}
+			else
+			{
+				bRequestedCall = false;
+				if (Director)
+				{
+					Director->Claim(UUOCityDirector::DispatchKind());
+				}
+			}
 		}
 		return;
 	}

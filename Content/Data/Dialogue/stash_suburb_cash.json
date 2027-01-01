@@ -1,0 +1,65 @@
+{
+ "id": "stash_suburb_cash",
+ "start": "find",
+ "nodes": [
+  {
+   "id": "find",
+   "speaker": "Under the slab",
+   "text": "A biscuit tin, and in it five hundred dollars rolled in rubber bands, damp at the edges. A street this quiet, and somebody needed to hide money from their own house.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "stash_suburb_cash_found"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Bag it, tag it and log it as found property.",
+     "next": "logged",
+     "effects": [
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": 2
+      },
+      {
+       "type": "reputation",
+       "stat": "DepartmentTrust",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "text": "Nobody knows it is here. Keep it. (+$500)",
+     "next": "kept",
+     "effects": [
+      {
+       "type": "cash",
+       "amount": 500
+      },
+      {
+       "type": "reputation",
+       "stat": "PoliceIntegrity",
+       "amount": -3
+      },
+      {
+       "type": "reputation",
+       "stat": "CriminalInfluence",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logged",
+   "speaker": "Under the slab",
+   "text": "Found property, logged. If nobody claims it in ninety days it goes to the city. Somebody will be watching that slab for a long time."
+  },
+  {
+   "id": "kept",
+   "speaker": "Under the slab",
+   "text": "Five hundred, a little damp. You press the slab back down with your heel."
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "stash_industrial_plates",
+ "start": "find",
+ "nodes": [
+  {
+   "id": "find",
+   "speaker": "The oil drum",
+   "text": "Forty licence plates, bundled in tens with cable ties, and a list of the cars they came off. Six are marked with a small red jackal. The chop shops have to get their plates from somewhere.",
+   "effects": [
+    {
+     "type": "discovery",
+     "id": "stash_industrial_plates_found"
+    },
+    {
+     "type": "discovery",
+     "id": "gang_iron_jackals_met"
+    },
+    {
+     "type": "org_pressure",
+     "org": "iron_jackals",
+     "amount": 10
+    },
+    {
+     "type": "reputation",
+     "stat": "DepartmentTrust",
+     "amount": 2
+    }
+   ]
+  }
+ ]
+}
