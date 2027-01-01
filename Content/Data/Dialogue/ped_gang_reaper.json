@@ -18,6 +18,10 @@
           "next": "who"
         },
         {
+          "text": "Northside Reapers. This is the east side.",
+          "next": "name"
+        },
+        {
           "text": "A hundred dollars. You were never here, and you tell me who you answer to. (-$100)",
           "next": "paid",
           "conditions": [
@@ -98,6 +102,11 @@
       "id": "bye",
       "speaker": "Reaper",
       "text": "Yeah. Walk yourself."
+    },
+    {
+      "id": "name",
+      "speaker": "Reaper",
+      "text": "You're not from here. Northside was north of your precinct. Whole neighbourhood. My grandmother's house is a loading dock now. City knocked it down for the factories and put everybody in the East Borough, and said thank you. We kept the name. And the Jackals stand on those streets like they were always theirs. So no. It's not a mistake."
     }
   ]
 }
