@@ -57,6 +57,14 @@ AUOVehicle::AUOVehicle()
 	CabinMesh = MakePart(TEXT("Cabin"), FVector(-30.0, 0.0, 45.0), FVector(230.0, 172.0, 55.0));
 	NoseMesh = MakePart(TEXT("Nose"), FVector(226.0, 0.0, -5.0), FVector(12.0, 170.0, 22.0));
 
+	// Two lights on the roof. Only the police car ever shows them, and only with the siren on.
+	RedLight = MakePart(TEXT("RedLight"), FVector(-30.0, -45.0, 80.0), FVector(40.0, 60.0, 16.0));
+	BlueLight = MakePart(TEXT("BlueLight"), FVector(-30.0, 45.0, 80.0), FVector(40.0, 60.0, 16.0));
+	RedLight->SetVisibility(false);
+	BlueLight->SetVisibility(false);
+	RedLight->SetCastShadow(false);
+	BlueLight->SetCastShadow(false);
+
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(RootComponent);
 	CameraBoom->SetRelativeRotation(FRotator(-14.0, 0.0, 0.0));
@@ -94,6 +102,56 @@ void AUOVehicle::SetBodyColor(const FLinearColor& Color)
 	UOPlaceholderMaterial::Tint(BodyMesh, Color);
 	UOPlaceholderMaterial::Tint(CabinMesh, FLinearColor(0.03f, 0.04f, 0.05f));
 	UOPlaceholderMaterial::Tint(NoseMesh, FLinearColor(0.95f, 0.9f, 0.6f));
+	UOPlaceholderMaterial::Tint(RedLight, FLinearColor(1.0f, 0.03f, 0.03f));
+	UOPlaceholderMaterial::Tint(BlueLight, FLinearColor(0.05f, 0.15f, 1.0f));
+}
+
+bool FUOSirenMath::IsRedLit(double Seconds)
+{
+	// Four changes a second.
+	return (static_cast<int64>(FMath::FloorToDouble(Seconds * 4.0)) % 2) == 0;
+}
+
+bool FUOSirenMath::TrafficYields(float DistanceToSiren)
+{
+	return DistanceToSiren <= 4500.0f;
+}
+
+bool AUOVehicle::IsPoliceCar() const
+{
+	return DisplayName.ToString().Contains(TEXT("police"));
+}
+
+void AUOVehicle::HandleSirenPressed()
+{
+	if (bSirenDown)
+	{
+		return;
+	}
+	bSirenDown = true;
+
+	if (!IsPoliceCar())
+	{
+		return;
+	}
+	bSirenOn = !bSirenOn;
+	if (!bSirenOn)
+	{
+		RedLight->SetVisibility(false);
+		BlueLight->SetVisibility(false);
+	}
+	if (AUOPlayerController* PlayerController = Cast<AUOPlayerController>(Driver.Get()))
+	{
+		PlayerController->ShowMessage(
+			FText::FromString(bSirenOn ? TEXT("LIGHTS AND SIREN ON") : TEXT("LIGHTS AND SIREN OFF")),
+			FText::FromString(bSirenOn ? TEXT("Traffic will pull over for you, and anyone you are chasing loses their nerve faster. Everyone for a block knows a police car is coming.") : TEXT("Just another car again.")),
+			4.0f);
+	}
+}
+
+void AUOVehicle::HandleSirenReleased()
+{
+	bSirenDown = false;
 }
 
 void AUOVehicle::ClearInput()
@@ -122,6 +180,13 @@ void AUOVehicle::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 
 	const bool bHasDriver = Driver.IsValid();
+
+	if (bSirenOn)
+	{
+		const bool bRed = FUOSirenMath::IsRedLit(GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0);
+		RedLight->SetVisibility(bRed);
+		BlueLight->SetVisibility(!bRed);
+	}
 	const float Throttle = bHasDriver ? FMath::Clamp(static_cast<float>(DriveInput.Y) + AccelerateInput - ReverseInput, -1.0f, 1.0f) : 0.0f;
 	const float Steer = bHasDriver ? FMath::Clamp(static_cast<float>(DriveInput.X), -1.0f, 1.0f) : 0.0f;
 
@@ -218,6 +283,7 @@ void AUOVehicle::BuildInputAssets()
 	ReverseAction = MakeAction(TEXT("IA_Reverse"), EInputActionValueType::Axis1D);
 	HandbrakeAction = MakeAction(TEXT("IA_Handbrake"), EInputActionValueType::Boolean);
 	ExitAction = MakeAction(TEXT("IA_ExitVehicle"), EInputActionValueType::Boolean);
+	SirenAction = MakeAction(TEXT("IA_Siren"), EInputActionValueType::Boolean);
 	PauseAction = MakeAction(TEXT("IA_VehiclePause"), EInputActionValueType::Boolean);
 
 	MappingContext = NewObject<UInputMappingContext>(this, TEXT("IMC_Vehicle"));
@@ -269,6 +335,8 @@ void AUOVehicle::BuildInputAssets()
 	Context->MapKey(ReverseAction, EKeys::Gamepad_LeftTriggerAxis);
 	Context->MapKey(HandbrakeAction, EKeys::SpaceBar);
 	Context->MapKey(HandbrakeAction, EKeys::Gamepad_FaceButton_Bottom);
+	Context->MapKey(SirenAction, EKeys::H);
+	Context->MapKey(SirenAction, EKeys::Gamepad_RightShoulder);
 	Context->MapKey(ExitAction, EKeys::E);
 	Context->MapKey(ExitAction, EKeys::Gamepad_FaceButton_Left);
 	Context->MapKey(ExitAction, EKeys::Gamepad_FaceButton_Top);
@@ -313,12 +381,14 @@ void AUOVehicle::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent
 	{
 		Input->BindAction(HandbrakeAction, Event, this, &AUOVehicle::HandleHandbrakeOn);
 		Input->BindAction(ExitAction, Event, this, &AUOVehicle::HandleExitPressed);
+		Input->BindAction(SirenAction, Event, this, &AUOVehicle::HandleSirenPressed);
 		Input->BindAction(PauseAction, Event, this, &AUOVehicle::HandlePausePressed);
 	}
 	for (const ETriggerEvent Event : ReleaseEvents)
 	{
 		Input->BindAction(HandbrakeAction, Event, this, &AUOVehicle::HandleHandbrakeOff);
 		Input->BindAction(ExitAction, Event, this, &AUOVehicle::HandleExitReleased);
+		Input->BindAction(SirenAction, Event, this, &AUOVehicle::HandleSirenReleased);
 		Input->BindAction(PauseAction, Event, this, &AUOVehicle::HandlePauseReleased);
 	}
 }
@@ -349,6 +419,12 @@ void AUOVehicle::UnPossessed()
 	}
 	Driver.Reset();
 	ClearInput();
+
+	// Nobody leaves the siren going when they get out.
+	bSirenOn = false;
+	bSirenDown = false;
+	RedLight->SetVisibility(false);
+	BlueLight->SetVisibility(false);
 
 	Super::UnPossessed();
 }

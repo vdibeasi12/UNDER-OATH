@@ -13,6 +13,19 @@ class USpringArmComponent;
 class UStaticMeshComponent;
 struct FInputActionValue;
 
+/** Lights and siren rules, kept apart from the car so they can be tested. */
+struct UNDEROATH_API FUOSirenMath
+{
+	/** The two roof lights take turns. True while it is the red one's turn. */
+	static bool IsRedLit(double Seconds);
+
+	/** Traffic this close to a car running its siren pulls over and stops. Centimetres. */
+	static bool TrafficYields(float DistanceToSiren);
+
+	/** How far towards the kerb a yielding car moves. Centimetres. */
+	static float PullOverDistance() { return 190.0f; }
+};
+
 /**
  * A car the detective can get into and drive.
  *
@@ -51,6 +64,11 @@ public:
 
 	/** Speed for the HUD, in miles per hour. Never negative. */
 	int32 GetSpeedMph() const;
+
+	/** True for the detective's own car, which has a radio, lights and a siren. */
+	bool IsPoliceCar() const;
+
+	bool IsSirenOn() const { return bSirenOn; }
 
 	/** Centimetres per second along the car's nose. Negative when reversing. */
 	float GetForwardSpeed() const { return Speed; }
@@ -91,6 +109,12 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Placeholder")
 	TObjectPtr<UStaticMeshComponent> NoseMesh;
 
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Placeholder")
+	TObjectPtr<UStaticMeshComponent> RedLight;
+
+	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Placeholder")
+	TObjectPtr<UStaticMeshComponent> BlueLight;
+
 	UPROPERTY(VisibleAnywhere, Category = "Under Oath|Camera")
 	TObjectPtr<USpringArmComponent> CameraBoom;
 
@@ -105,6 +129,8 @@ private:
 	void HandleReverse(const FInputActionValue& Value);
 	void HandleHandbrakeOn();
 	void HandleHandbrakeOff();
+	void HandleSirenPressed();
+	void HandleSirenReleased();
 	void HandleExitPressed();
 	void HandleExitReleased();
 	void HandlePausePressed();
@@ -126,6 +152,9 @@ private:
 	TObjectPtr<UInputAction> HandbrakeAction;
 
 	UPROPERTY(Transient)
+	TObjectPtr<UInputAction> SirenAction;
+
+	UPROPERTY(Transient)
 	TObjectPtr<UInputAction> ExitAction;
 
 	UPROPERTY(Transient)
@@ -138,6 +167,8 @@ private:
 	float ReverseInput = 0.0f;
 	bool bHandbrake = false;
 	bool bExitDown = false;
+	bool bSirenDown = false;
+	bool bSirenOn = false;
 	bool bPauseDown = false;
 
 	/** Forward speed in centimetres per second. Negative when reversing. */

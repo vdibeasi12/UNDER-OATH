@@ -117,7 +117,7 @@ void SUOMainMenu::Construct(const FArguments& InArgs)
 		.Padding(FMargin(0.0f, 0.0f, 32.0f, 24.0f))
 		[
 			SNew(STextBlock)
-			.Text(MenuLabel(TEXT("v0.21.0  Open world, combat  -  greybox placeholders")))
+			.Text(MenuLabel(TEXT("v0.22.0  Open world, combat  -  greybox placeholders")))
 			.Font(FCoreStyle::GetDefaultFontStyle("Regular", 10))
 			.ColorAndOpacity(MenuMutedColor)
 		]
@@ -554,6 +554,7 @@ void SUOMainMenu::BuildControlsGuide()
 		TEXT("Accelerate / reverse  W / S               RT / LT, or left stick"),
 		TEXT("Steer                 A / D               Left stick"),
 		TEXT("Handbrake             Space               A"),
+		TEXT("Lights and siren      H                   RB  (police car only)"),
 		TEXT(""),
 		TEXT("IN A CONVERSATION"),
 		TEXT("Pick a reply          1 to 6              A B X Y, then LB RB"),

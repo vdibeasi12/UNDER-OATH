@@ -80,7 +80,12 @@ void AUOCoverZone::Tick(float DeltaSeconds)
 	const bool bWeaponDrawn = Combat && Combat->IsWeaponDrawn();
 	const bool bAiming = Combat && Combat->IsAiming();
 	const bool bSprinting = OnFoot && OnFoot->IsSprinting();
-	const bool bInPoliceCar = Vehicle && Vehicle->DisplayName.ToString().Contains(TEXT("police"));
+	const bool bInPoliceCar = Vehicle && Vehicle->IsPoliceCar();
+	if (Vehicle && Vehicle->IsSirenOn())
+	{
+		// Arriving with the siren going ends a cover identity in a couple of seconds.
+		Suspicion += 60.0f * DeltaSeconds;
+	}
 
 	const bool bRadioOn = State.IsGearOn(FName(TEXT("radio")));
 	const bool bWire = State.IsGearOn(FName(TEXT("wire")));

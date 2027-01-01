@@ -7,6 +7,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Player/UOPlayerController.h"
 #include "UObject/ConstructorHelpers.h"
+#include "Vehicles/UOVehicle.h"
 #include "World/UOPlaceholderMaterial.h"
 
 namespace
@@ -32,7 +33,7 @@ int32 FUOPursuitMath::ChooseExit(const TArray<FVector2D>& FarEnds, const FVector
 	return Best;
 }
 
-float FUOPursuitMath::PressureRate(float Distance, bool bBoxedIn)
+float FUOPursuitMath::PressureRate(float Distance, bool bBoxedIn, bool bSiren)
 {
 	if (bBoxedIn)
 	{
@@ -41,8 +42,8 @@ float FUOPursuitMath::PressureRate(float Distance, bool bBoxedIn)
 	}
 	if (Distance <= 1600.0f)
 	{
-		// On their tail: about nine seconds.
-		return 0.11f;
+		// On their tail: about nine seconds, or six with lights and siren going.
+		return bSiren ? 0.165f : 0.11f;
 	}
 	if (Distance <= 3500.0f)
 	{
@@ -262,7 +263,9 @@ void AUOFleeingCar::Tick(float DeltaSeconds)
 	}
 
 	const float Distance = static_cast<float>(FVector::Dist2D(GetActorLocation(), PlayerLocation));
-	Pressure = FMath::Clamp(Pressure + FUOPursuitMath::PressureRate(Distance, bBoxedIn) * DeltaSeconds, 0.0f, 1.0f);
+	const AUOVehicle* PlayerVehicle = Cast<AUOVehicle>(PlayerPawn);
+	const bool bSiren = PlayerVehicle && PlayerVehicle->IsSirenOn();
+	Pressure = FMath::Clamp(Pressure + FUOPursuitMath::PressureRate(Distance, bBoxedIn, bSiren) * DeltaSeconds, 0.0f, 1.0f);
 	if (Pressure >= 1.0f)
 	{
 		State = EUOFleeingCarState::Stopped;

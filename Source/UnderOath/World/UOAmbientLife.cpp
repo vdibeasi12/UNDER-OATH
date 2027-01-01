@@ -566,6 +566,7 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 
 	const AUOVehicle* PlayerVehicle = Cast<AUOVehicle>(PlayerPawn);
 	const bool bPlayerDriving = PlayerVehicle != nullptr;
+	const bool bSirenNear = PlayerVehicle && PlayerVehicle->IsSirenOn();
 	const float PlayerSpeed = bPlayerDriving ? FMath::Abs(PlayerVehicle->GetForwardSpeed()) : static_cast<float>(PlayerPawn->GetVelocity().Size2D());
 
 	// Someone the detective stopped stays put while they talk, and for a moment after.
@@ -754,6 +755,11 @@ void AUOAmbientLife::Tick(float DeltaSeconds)
 			const float Sideways = static_cast<float>(FMath::Abs(FVector2D::CrossProduct(Direction, ToOther)));
 			bBlocked = Ahead > 0.0f && Ahead < 800.0f && Sideways < 220.0f;
 		}
+
+		// Lights and siren: pull over to the kerb and stop until it has gone by.
+		const bool bYield = bSirenNear && FUOSirenMath::TrafficYields(static_cast<float>(FVector2D::Distance(Position, PlayerLocation)));
+		Agent.Dodge = FMath::FInterpConstantTo(Agent.Dodge, bYield ? FUOSirenMath::PullOverDistance() : 0.0f, Step, 260.0f);
+		bBlocked = bBlocked || bYield;
 
 		Agent.Speed = FMath::FInterpConstantTo(Agent.Speed, bBlocked ? 0.0f : Agent.CruiseSpeed, Step, bBlocked ? 2600.0f : 700.0f);
 		Advance(Agent, Agent.Speed * Step, true);

@@ -23,7 +23,7 @@ struct UNDEROATH_API FUOPursuitMath
 	 * giving up. Positive while the detective is on their tail or has them
 	 * boxed in, negative when they are getting away.
 	 */
-	static float PressureRate(float Distance, bool bBoxedIn);
+	static float PressureRate(float Distance, bool bBoxedIn, bool bSiren = false);
 };
 
 UENUM()
