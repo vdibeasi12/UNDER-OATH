@@ -1,6 +1,7 @@
 #include "CoreMinimal.h"
 #include "Combat/UOCombatComponent.h"
 #include "Figures/UOHumanFigureComponent.h"
+#include "Partner/UOBackup.h"
 #include "Partner/UOPartnerCharacter.h"
 #include "Misc/AutomationTest.h"
 #include "World/UOCoverZone.h"
@@ -73,6 +74,15 @@ bool FUOPartnerTest::RunTest(const FString& Parameters)
 	FUOPersistentState State;
 	State.Reset();
 	TestFalse(TEXT("She is not riding along at the start"), State.IsGearOn(AUOPartnerCharacter::AlongFlag()));
+
+	TestTrue(TEXT("Backup comes when nobody has asked lately"), FUOBackupRules::MayRequestBackup(1000.0f));
+	TestFalse(TEXT("Backup does not come twice in a row"), FUOBackupRules::MayRequestBackup(10.0f));
+	TestFalse(TEXT("SWAT does not roll for one man"), FUOBackupRules::MayRequestSwat(1, 1000.0f));
+	TestTrue(TEXT("SWAT rolls for two armed suspects"), FUOBackupRules::MayRequestSwat(2, 1000.0f));
+	TestFalse(TEXT("SWAT does not roll twice in a row"), FUOBackupRules::MayRequestSwat(5, 10.0f));
+	TestTrue(TEXT("SWAT brings more officers than patrol"), FUOBackupRules::SwatOfficers() > FUOBackupRules::BackupOfficers());
+	TestTrue(TEXT("SWAT takes longer to arrive"), FUOBackupRules::SwatDelay() > FUOBackupRules::BackupDelay());
+	TestTrue(TEXT("SWAT shoots better than patrol"), FUOPartnerMath::HitChance(1000.0f, FUOBackupRules::Skill(true)) > FUOPartnerMath::HitChance(1000.0f, FUOBackupRules::Skill(false)));
 	return true;
 }
 

@@ -26,6 +26,10 @@
      ]
     },
     {
+     "text": "Request units",
+     "next": "units"
+    },
+    {
      "text": "Gang files",
      "next": "gangs"
     },
@@ -227,6 +231,35 @@
       {
        "type": "discovery",
        "id": "jade_serpent_identified"
+      }
+     ]
+    },
+    {
+     "text": "Back",
+     "next": "home"
+    }
+   ]
+  },
+  {
+   "id": "units",
+   "speaker": "Police computer",
+   "text": "REQUEST UNITS. Patrol backup: two officers, about 15 seconds. SWAT: four officers, about 25 seconds, only for two or more armed suspects. Units arrive once you are out of the car.",
+   "choices": [
+    {
+     "text": "Patrol backup",
+     "effects": [
+      {
+       "type": "gear_on",
+       "id": "backup_request"
+      }
+     ]
+    },
+    {
+     "text": "SWAT",
+     "effects": [
+      {
+       "type": "gear_on",
+       "id": "swat_request"
       }
      ]
     },

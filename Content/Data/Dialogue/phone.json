@@ -8,14 +8,8 @@
       "text": "Contacts, and the gear you are carrying.",
       "choices": [
         {
-          "text": "Call dispatch: \"Anything going on?\"",
-          "effects": [
-            {
-              "type": "gear_on",
-              "id": "dispatch_request"
-            }
-          ],
-          "next": "dispatch"
+          "text": "Call dispatch",
+          "next": "dispatch_menu"
         },
         {
           "text": "Call Captain Reed",
@@ -782,6 +776,45 @@
       "speaker": "Detective Sarah Mitchell",
       "text": "\"Fine. Somebody has to do the paperwork. Call me if it gets interesting.\"",
       "next": "home"
+    },
+    {
+      "id": "dispatch_menu",
+      "speaker": "Dispatch",
+      "text": "\"Dispatch. Go ahead, Detective.\"",
+      "choices": [
+        {
+          "text": "\"Anything going on?\"",
+          "next": "dispatch",
+          "effects": [
+            {
+              "type": "gear_on",
+              "id": "dispatch_request"
+            }
+          ]
+        },
+        {
+          "text": "\"I need backup at my location.\"",
+          "effects": [
+            {
+              "type": "gear_on",
+              "id": "backup_request"
+            }
+          ]
+        },
+        {
+          "text": "\"I need SWAT at my location.\"",
+          "effects": [
+            {
+              "type": "gear_on",
+              "id": "swat_request"
+            }
+          ]
+        },
+        {
+          "text": "\"Never mind.\"",
+          "next": "home"
+        }
+      ]
     }
   ],
   "starts": [
