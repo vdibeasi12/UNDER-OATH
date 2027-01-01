@@ -175,6 +175,34 @@ bool FUODistrictsTest::RunTest(const FString& Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FUORoadSafetyTest,
+	"UnderOath.City.RoadSafety",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FUORoadSafetyTest::RunTest(const FString& Parameters)
+{
+	TestTrue(TEXT("A fast car on top of someone hits them"), FUORoadSafety::IsStruck(2000.0f, 100.0f));
+	TestFalse(TEXT("A crawling car does not"), FUORoadSafety::IsStruck(200.0f, 100.0f));
+	TestFalse(TEXT("A fast car that misses does not"), FUORoadSafety::IsStruck(2000.0f, 400.0f));
+
+	int32 Public = 0;
+	int32 Affairs = 0;
+	int32 Integrity = 0;
+	FUORoadSafety::Penalty(false, Public, Affairs, Integrity);
+	TestTrue(TEXT("Hitting someone costs public reputation"), Public < 0);
+	TestTrue(TEXT("Hitting someone interests Internal Affairs"), Affairs > 0);
+	TestTrue(TEXT("Hitting someone without a siren costs integrity"), Integrity < 0);
+
+	int32 SirenPublic = 0;
+	int32 SirenAffairs = 0;
+	int32 SirenIntegrity = 0;
+	FUORoadSafety::Penalty(true, SirenPublic, SirenAffairs, SirenIntegrity);
+	TestTrue(TEXT("An emergency run is judged less harshly"), SirenPublic > Public && SirenAffairs < Affairs);
+	TestTrue(TEXT("But it still costs"), SirenPublic < 0 && SirenAffairs > 0);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
 	FUOStreetCrimeTypesTest,
 	"UnderOath.City.StreetCrimeTypes",
 	EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
