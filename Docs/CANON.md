@@ -30,18 +30,18 @@ Update it whenever a character, organization or place is added.
 
 | Id | Name | Leader | Status |
 | --- | --- | --- | --- |
-| `rourke` | The Rourke Outfit | Patrick Rourke | Added from the first expansion brief. The revised brief neither keeps nor drops it. Works the suburbs and the country. |
+| `rourke` | The Rourke Outfit | Patrick Rourke | Kept. The regional organization for the suburbs and the country, above the street gangs. Dark green. Partner of the Black Cobras. |
 | `iron_jackals` | Iron Jackals | Darius "Rook" Mercer | Gang. Industrial zone and port. Answers to the Volkovs. |
-| `northside_reapers` | Northside Reapers | Andre "Dre" Coleman | Gang. East Borough. Answers to the Kingsleys. |
+| `northside_reapers` | Northside Reapers | Andre "Dre" Coleman | Gang. East Borough. Answers to the Kingsleys. Named for the Northside, the old workers' neighbourhood north of the precinct that was cleared for the industrial zone; its families were rehoused in the East Borough. Rival of the Iron Jackals, who now hold that ground. |
 | `jade_serpent` | The Jade Serpent | Raymond "Silk" Liang | Business-connected organization in Chinatown and the commercial property around it. Emerald, black and gold. Not connected to the Black Crown. Most of the neighbourhood are its victims, not its members. |
 | `red_knives` | The Red Knives | Daniel "Dagger" Wu | Gang. Chinatown's outer blocks. Independent: answers to nobody. Does business with the Jade Serpent as a partner, not a subordinate. Rival of the Iron Jackals. |
-| `black_cobras` | Black Cobras Motorcycle Club | Calvin "Torque" Briggs | Gang. Country and suburbs. Answers to the Rourkes. |
+| `black_cobras` | Black Cobras Motorcycle Club | Calvin "Torque" Briggs | Gang. Country and suburbs. Independent. Does business with the Rourkes as a partner; the relationship is deliberately left open. |
 
 ## Places
 
 - X is north and Y is east. The 14th Precinct is at the centre.
 - Core: the story streets around the precinct, including the East Borough and the pool hall.
-- North: the industrial zone, then the port and Ironport.
+- North: the industrial zone, then the port and Ironport. The part nearest the precinct was once the Northside, a residential neighbourhood; Northside Auto, a chop shop in one of the side jobs, still carries the name.
 - East: downtown, including the Meridian Club.
 - South: the suburbs.
 - West: the country highway and the village of Millbrook.
@@ -65,6 +65,4 @@ Update it whenever a character, organization or place is added.
 
 ## Open questions
 
-- "Northside" Reapers work the East Borough.
-- Whether the Rourke Outfit stays.
 - Shop signs in Chinatown are in English only. Chinese-language signs need a font that has the characters, which the project does not have yet.

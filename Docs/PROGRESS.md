@@ -274,3 +274,7 @@ phases and packaging need a dedicated GPU and 32 GB or more.
   leaders renamed to Mercer and Briggs. Chinatown written.
 - 0.30.0 (2026-12-31): Chinatown compiled first time, 30 tests. The Jade
   Serpent written.
+- 0.30.1 (2026-12-31): The Jade Serpent compiled first time, 30 tests. Two
+  canon decisions written in: the Rourke Outfit stays and the Black Cobras are
+  its partner, not its subordinate; the Northside Reapers keep their name, with
+  the cleared Northside as their history.
